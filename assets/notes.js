@@ -120,9 +120,9 @@
       + (visual ? visualExample(visual) : '')
       + (current.tables ?? []).map(comparison).join("")
       + PB.figure(current.figure)
-      + '<section class="note-section note-example"' + (hasPollinationLesson ? ' id="pollination-types" tabindex="-1"' : '')
-      + '><h2>সমাধানসহ উদাহরণ</h2><p>' + escape(current.example.prompt)
-      + '</p>' + list("ol", current.example.steps) + '</section>'
+      + (current.example ? '<section class="note-section note-example"' + (hasPollinationLesson ? ' id="pollination-types" tabindex="-1"' : '')
+        + '><h2>সমাধানসহ উদাহরণ</h2><p>' + escape(current.example.prompt)
+        + '</p>' + list("ol", current.example.steps) + '</section>' : '')
       + '<section class="note-section"><h2>এ ভুলটি এড়ান</h2><p>' + escape(current.commonMistake) + '</p></section>'
       + quickCheck(current)
       + '<div class="actions"><a class="btn btn-primary" href="' + escape(PB.href("question-bank.html", selection)) + '">অনুশীলনী ও সমাধান</a>'
