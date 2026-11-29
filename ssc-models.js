@@ -25,6 +25,16 @@ const SSC_MODELS = (() => {
     return picked.sort((a, b) => order.get(a.chapter) - order.get(b.chapter));
   }
 
+  // সেটের নিজস্ব বহুনির্বাচনি প্রশ্ন (সঠিক উত্তর লেখা থাকে প্রথম বিকল্পে; এখানে নির্দিষ্ট ক্রমে ছড়িয়ে দেওয়া হয়)
+  const spots = [2, 0, 3, 1, 1, 3, 0, 2, 3, 2, 0, 1];
+  function ownMcq(subject, list) {
+    return list.map(([chapter, q, options, explain], i) => {
+      const rest = options.slice(1), answer = spots[i % spots.length];
+      rest.splice(answer, 0, options[0]);
+      return { type: "mcq", classId: "c9", subjectId: subject, chapter, marks: 1, q, options: rest, answer, explain, reference: chapter };
+    });
+  }
+
   const codes = { bangla1: 101, bangla2: 102, english1: 107, english2: 108, math: 109, bgs: 150, ict: 154,
     physics: 136, chemistry: 137, biology: 138 };
   const base = (subject, number, groups, totalMarks, minutes, extra) => ({
@@ -45,7 +55,8 @@ const SSC_MODELS = (() => {
     for (const [index, set] of (content[subject] ?? []).entries()) {
       const cqTotal = spec.answer * 10;
       const theory = spec.mcq + cqTotal;
-      const mcqs = pickMcq(subject, index, spec.mcq);
+      const mcqs = set.mcq ? ownMcq(subject, set.mcq) : pickMcq(subject, index, spec.mcq);
+      if (mcqs.length !== spec.mcq) console.warn("SSC model: MCQ count", subject, index + 1, mcqs.length);
       let start = 1;
       const cqGroups = set.sections.map((section, i) => {
         const group = { label: (i === 0 ? "খ অংশ · সৃজনশীল প্রশ্ন" : "") + (section.title ? (i === 0 ? " · " : "") + section.title : ""),
