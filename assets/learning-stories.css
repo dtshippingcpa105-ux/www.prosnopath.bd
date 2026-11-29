@@ -383,3 +383,9 @@
 @media print {
   .pollination-guide, .preparation-nav { position: static; }
 }
+
+/* SSC model test listing: one column, no step navigation */
+.preparation-path-single { display: block; }
+@media (min-width: 900px) {
+  .preparation-path-single .preparation-papers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

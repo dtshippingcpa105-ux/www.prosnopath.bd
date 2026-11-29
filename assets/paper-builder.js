@@ -159,10 +159,15 @@
   });
   availableSets.unshift(CLASS_EIGHT_BANGLA_MODEL, ...CLASS_EIGHT_BANGLA_MODELS,
     CLASS_EIGHT_ENGLISH_MODEL, ...CLASS_EIGHT_ENGLISH_MODELS);
+  if (typeof SSC_MODELS !== "undefined") availableSets.push(...SSC_MODELS);
   const exam = params.get("exam");
-  const model = availableSets.find(({ subject, number }) => exam === subject + "-britti-" + number);
+  const setId = (set) => set.id ?? set.subject + "-britti-" + set.number;
+  const model = availableSets.find((set) => exam === setId(set));
+  const ssc = model?.level === "ssc";
+  const englishSubjects = ["english", "english1", "english2"];
+  const longSubjects = ["bangla", "bangla1", "bangla2", "bgs"];
   const packSets = ["bangla", "english", "math", "science", "bgs"]
-    .map((subject) => availableSets.find((set) => set.subject === subject && set.number === 1));
+    .map((subject) => availableSets.find((set) => !set.level && set.subject === subject && set.number === 1));
   const packReady = packSets.every(Boolean) && packSets.reduce((sum, set) => sum + set.totalMarks, 0) === 400;
   const packMode = exam === "pack-britti-1" && packReady;
 
@@ -307,18 +312,20 @@
   }
 
   function paperMarkup(selected, model, marks) {
-    const english = model?.subject === "english";
+    const english = englishSubjects.includes(model?.subject);
     const numeral = english ? String : PB.bn;
     const classes = [...new Set(selected.map(({ classId }) => PB.classById(classId).name))].join(", ");
     const subjects = [...new Set(selected.map(({ subjectId }) => SUBJECTS[subjectId].name))].join(", ");
-    const title = model ? "জুনিয়র বৃত্তি · " + SUBJECTS[model.subject].name + " · মডেল সেট " + PB.bn(model.number)
+    const title = model ? (ssc ? "এসএসসি মডেল টেস্ট · " : "জুনিয়র বৃত্তি · ") + SUBJECTS[model.subject].name + " · "
+        + (ssc ? "সেট " : "মডেল সেট ") + PB.bn(model.number)
       : clean(byId("paperTitle").value, 100) || "অধ্যায়ভিত্তিক অনুশীলন";
     const school = model ? "" : clean(byId("paperSchool").value, 100);
     const minutes = model ? model.minutes : byId("paperTime").valueAsNumber;
     const header = english ? '<header class="printed-header">'
-      + '<h3>Junior Scholarship Practice · English Model Paper ' + model.number
+      + '<h3>' + (ssc ? 'SSC Model Test · ' + SUBJECTS[model.subject].en + ' Paper · Set '
+        : 'Junior Scholarship Practice · English Model Paper ') + model.number
       + (keyMode ? ' · Answer Key' : '') + '</h3>'
-      + '<p>Class 8 · Subject Code ' + model.subjectCode + '</p><p>Full Marks ' + marks + ' · Time '
+      + '<p>' + (ssc ? 'Class 9–10' : 'Class 8') + ' · Subject Code ' + model.subjectCode + '</p><p>Full Marks ' + marks + ' · Time '
       + model.minutes / 60 + ' hours</p>'
       + (keyMode ? '' : '<p class="printed-name">Name ________________________</p>') + '</header>'
       : '<header class="printed-header">'
@@ -342,7 +349,7 @@
         const marksByPart = item.criteria?.map((step) => step.marks) ?? [];
         if (marksByPart.length === parts.length && marksByPart.every(Number.isInteger)
             && marksByPart.reduce((sum, mark) => sum + mark, 0) === item.marks) {
-          const intro = ["bangla", "bgs"].includes(model.subject)
+          const intro = longSubjects.includes(model.subject)
             ? '<span class="printed-stimulus">' + esc(stimulus) + '</span>' : esc(stimulus);
           return intro + '&nbsp;<span>[মোট ' + total + ']</span>\n'
             + parts.map((part, i) => esc(part) + '&nbsp;<span>[' + PB.bn(marksByPart[i]) + ']</span>').join("\n");
@@ -392,7 +399,7 @@
             ? PB.figure(item.figure) + '<ol class="printed-options">' + item.options.map((option, oi) => '<li>'
               + "কখগঘ"[oi] + '. ' + esc(option) + '</li>').join("") + '</ol>' : questionDetails(item);
         }
-        const longAnswer = english || (keyMode && ["bangla", "bgs"].includes(model?.subject) && item.type !== "mcq");
+        const longAnswer = english || (keyMode && (ssc || longSubjects.includes(model?.subject)) && item.type !== "mcq");
         return '<li' + (longAnswer ? ' class="printed-long-answer"' : '') + '><p class="printed-question question-lines">' + questionText(item)
           + '</p>' + (keyMode && model && (!english || item.reference)
             ? '<p class="muted">' + esc(item.reference || "অধ্যায় · " + item.chapter) + '</p>' : '')
@@ -422,7 +429,11 @@
       : model.instructions || "সব প্রশ্নের উত্তর দাও। বহুনির্বাচনি প্রশ্নে একটি উত্তর বেছে নাও।";
     return header + '<p class="model-paper-instructions">' + esc(instructions) + '</p>'
       + model.groups.map((group) => {
-        const headingMarks = Number.isInteger(group.marks)
+        const headingMarks = group.note ? esc(group.note) : Number.isInteger(group.answer)
+          ? (english ? 'Answer any ' + group.answer + ' of ' + group.items.length + ' · ' + group.answer + ' × ' + group.marks + ' = ' + group.answer * group.marks
+            : PB.bn(group.items.length) + 'টি থেকে যেকোনো ' + PB.bn(group.answer) + 'টি · ' + PB.bn(group.answer) + ' × '
+              + PB.bn(group.marks) + ' = ' + PB.bn(group.answer * group.marks))
+          : Number.isInteger(group.marks)
           ? PB.bn(group.count) + ' × ' + PB.bn(group.marks) + ' = ' + PB.bn(group.count * group.marks)
           : numeral(group.items.reduce((total, item) => total + item.marks, 0)) + (english ? ' marks' : ' নম্বর');
         return '<section class="model-paper-group"><h4>' + esc(group.label) + ' · ' + headingMarks
@@ -442,20 +453,24 @@
     const scholarship = byId("paperScholarship");
     const links = byId("paperScholarshipLinks");
     scholarship.hidden = false;
-    const shownSets = model || packMode
-      ? availableSets.filter((set) => set.subject === model?.subject || set.number === 1)
-      : availableSets;
-    links.innerHTML = shownSets.map(({ subject, number }) => '<a class="btn btn-secondary" href="'
-      + esc(PB.href("paper-builder.html", { exam: subject + "-britti-" + number })) + '"'
-      + (model?.subject === subject && model.number === number ? ' aria-current="page"' : "") + '>'
-      + (model?.subject === subject ? "" : esc(SUBJECTS[subject].name) + " · ") + 'মডেল সেট ' + PB.bn(number) + '</a>').join("")
-      + (packReady && !packMode ? '<a class="btn btn-secondary" href="'
+    const shownSets = ssc
+      ? availableSets.filter((set) => set.level === "ssc" && set.subject === model.subject)
+      : model || packMode
+      ? availableSets.filter((set) => !set.level && (set.subject === model?.subject || set.number === 1))
+      : availableSets.filter((set) => !set.level);
+    links.innerHTML = shownSets.map((set) => '<a class="btn btn-secondary" href="'
+      + esc(PB.href("paper-builder.html", { exam: setId(set) })) + '"'
+      + (model === set ? ' aria-current="page"' : "") + '>'
+      + (model?.subject === set.subject ? "" : esc(SUBJECTS[set.subject].name) + " · ") + (set.level ? 'সেট ' : 'মডেল সেট ') + PB.bn(set.number) + '</a>').join("")
+      + (ssc ? '<a class="btn btn-secondary" href="ssc-model-tests.html">সব বিষয়ের এসএসসি মডেল টেস্ট</a>' : "")
+      + (packReady && !packMode && !ssc ? '<a class="btn btn-secondary" href="'
         + esc(PB.href("paper-builder.html", { exam: "pack-britti-1" })) + '">৪০০ নম্বরের অনুশীলন প্যাক</a>' : "")
       + (model || packMode ? '<a class="btn btn-secondary" href="'
         + esc(PB.href("paper-builder.html")) + '">নিজের প্রশ্নপত্র তৈরি</a>' : "");
   }
   if (model || packMode) {
     const title = packMode ? "অষ্টম শ্রেণির ৪০০ নম্বরের বৃত্তি অনুশীলন প্যাক"
+      : ssc ? "এসএসসি " + SUBJECTS[model.subject].name + " · মডেল টেস্ট সেট " + PB.bn(model.number)
       : "অষ্টম শ্রেণির " + SUBJECTS[model.subject].name + " · বৃত্তি মডেল প্রশ্নপত্র";
     const summary = packMode ? "পাঁচ বিষয়ের প্রথম মডেল সেট। পুরো প্রশ্নপত্র ও উত্তরমালা আলাদাভাবে প্রিন্ট করা যায়।"
       : (model.summary || "৮ম শ্রেণির " + PB.bn(examSpecs[model.subject].chapters) + " অধ্যায় থেকে প্রতি সেটে ")

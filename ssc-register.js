@@ -40,3 +40,16 @@ function sscRegister(chapters) {
     QUESTION_BANK[key] = { ...(QUESTION_BANK[key] ?? {}), chapters: ordered };
   }
 }
+
+// এসএসসি মডেল টেস্টের সৃজনশীল প্রশ্ন: উদ্দীপক + ক (জ্ঞান ১), খ (অনুধাবন ২), গ (প্রয়োগ ৩), ঘ (উচ্চতর দক্ষতা ৪)
+function sscCq(subject, chapter, stimulus, parts, answers) {
+  const labels = ["ক", "খ", "গ", "ঘ"];
+  return {
+    type: "short", kind: "creative", classId: "c9", subjectId: subject, chapter, marks: 10,
+    q: stimulus + "\n" + parts.map((part, i) => labels[i] + ". " + part).join("\n"),
+    solution: answers.map((answer, i) => labels[i] + ". " + answer).join("\n"),
+    criteria: [["ক · জ্ঞান", 1], ["খ · অনুধাবন", 2], ["গ · প্রয়োগ", 3], ["ঘ · উচ্চতর দক্ষতা", 4]]
+      .map(([text, marks]) => ({ text, marks })),
+    reference: chapter
+  };
+}
