@@ -659,6 +659,13 @@
 .focus-ssc .focus-links a:is(:hover, :focus-visible) { background: #f5b335; color: #1b1405; border-color: #f5b335; }
 .focus-britti .focus-links a { background: #fff; color: #7a5310; border: 1px solid #e8cf8f; }
 .focus-britti .focus-links a:is(:hover, :focus-visible) { background: #e0a325; color: #2b1d04; }
+.focus-dua { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem 1.5rem; background: #fbf4ee; border: 1px solid #ecd9c8; }
+.focus-dua h2 { color: #6e1c2a; }
+.focus-dua p { color: #5a4636; margin-bottom: 0; }
+.focus-dua .focus-links { grid-row: 1 / span 2; grid-column: 2; }
+.focus-dua .focus-links a { background: #fff; color: #8a2232; border: 1px solid #e4c6b4; }
+.focus-dua .focus-links a:is(:hover, :focus-visible) { background: #9b2335; color: #fff; border-color: #9b2335; }
+@media (max-width: 900px) { .focus-dua { grid-template-columns: 1fr; } .focus-dua .focus-links { grid-row: auto; grid-column: auto; margin-top: .8rem; } }
 
 /* প্রশ্নোত্তর: এক রঙের শান্ত নকশা */
 .faq-item { --faq-accent: #2848a8; --faq-soft: #e9eefc; border-left-width: 3px; }

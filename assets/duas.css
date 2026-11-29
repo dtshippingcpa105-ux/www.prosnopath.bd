@@ -1,0 +1,25 @@
+/* শিক্ষার্থীর দোয়া page */
+.duas-page { --dua-ink: #1f2a44; --dua-accent: #9b2335; --dua-paper: #fbf8f2; --dua-line: #e8dfcf; background: var(--dua-paper); }
+.duas-hero { padding-block: clamp(2rem, 6vw, 4rem) 1rem; }
+.duas-hero h1 { color: var(--dua-ink); font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.duas-hero p { max-width: 62ch; color: #4b5468; }
+.dua-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+.dua-chips a { padding: .35rem .8rem; border: 1px solid var(--dua-line); border-radius: 999px; background: #fff; color: var(--dua-ink); font-weight: 600; text-decoration: none; }
+.dua-chips a:hover, .dua-chips a:focus-visible { border-color: var(--dua-accent); color: var(--dua-accent); }
+.dua-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.dua-card { display: flex; flex-direction: column; gap: .55rem; padding: clamp(1.1rem, 3vw, 1.6rem); background: #fff; border: 1px solid var(--dua-line); border-radius: 1rem; scroll-margin-top: 96px; }
+.dua-card:target { border-color: var(--dua-accent); box-shadow: 0 0 0 3px #9b233522; }
+.dua-when { margin: 0; color: var(--dua-accent); font-weight: 700; font-size: .92rem; }
+.dua-card h2 { margin: 0; color: var(--dua-ink); font-size: clamp(1.25rem, 2.4vw, 1.5rem); line-height: 1.35; }
+.dua-arabic { margin: .4rem 0; padding: .9rem 1rem; background: var(--dua-paper); border-radius: .7rem; color: #14213d; font: 500 clamp(1.45rem, 3vw, 1.8rem)/2.1 "Noto Naskh Arabic", "Amiri", serif; text-align: center; }
+.dua-card dl { margin: 0; display: grid; gap: .45rem; }
+.dua-card dt { color: #6b7280; font-size: .85rem; font-weight: 700; }
+.dua-card dd { margin: 0; color: #2b3447; }
+.dua-meaning { font-weight: 600; color: var(--dua-ink); }
+.dua-tip { margin: 0; color: #4b5468; }
+.dua-ref { margin: auto 0 0; padding-top: .55rem; border-top: 1px dashed var(--dua-line); color: #6b7280; font-size: .88rem; }
+.dua-note { margin-top: 1.4rem; color: #4b5468; max-width: 70ch; }
+@media print {
+  .site-header, .site-footer, .dua-chips, .dua-note { display: none; }
+  .dua-card { break-inside: avoid; }
+}
