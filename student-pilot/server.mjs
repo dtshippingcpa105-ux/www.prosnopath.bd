@@ -1,7 +1,8 @@
 import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
-import { mkdir, readFile } from "node:fs/promises";
-import { dirname } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { backup, DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 import { runInNewContext } from "node:vm";
 import { setupTeacherHub } from "./teacher.mjs";
@@ -218,6 +219,14 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       created_at INTEGER NOT NULL,
       last_viewed INTEGER
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS page_views (
+      day TEXT NOT NULL,
+      page TEXT NOT NULL,
+      views INTEGER NOT NULL DEFAULT 0,
+      visits INTEGER NOT NULL DEFAULT 0,
+      mobile INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (day, page)
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS mistake_resolutions (
       student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
       source TEXT NOT NULL,
@@ -235,7 +244,14 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
   const studentColumns = new Set(db.prepare("PRAGMA table_info(students)").all().map((c) => c.name));
   if (!studentColumns.has("recovery_hash")) db.exec("ALTER TABLE students ADD COLUMN recovery_hash TEXT");
   if (!studentColumns.has("created_at")) db.exec("ALTER TABLE students ADD COLUMN created_at INTEGER");
+  // সাইট পরিসংখ্যান: কুকি, আইপি বা ব্যক্তিগত কোনো তথ্য রাখা হয় না; শুধু দিনভিত্তিক পাতার গণনা।
+  const sitePages = new Set((await readdir(new URL(".", contentRoot))).filter((f) => /^[a-z0-9-]+\.html$/.test(f)).map((f) => f.slice(0, -5)));
+  let hitWindow = 0, hitCount = 0;
   const sql = {
+    addView: db.prepare(`INSERT INTO page_views(day, page, views, visits, mobile) VALUES (?, ?, 1, ?, ?)
+      ON CONFLICT(day, page) DO UPDATE SET views = views + 1, visits = visits + excluded.visits, mobile = mobile + excluded.mobile`),
+    trafficDays: db.prepare("SELECT day, sum(views) AS views, sum(visits) AS visits, sum(mobile) AS mobile FROM page_views WHERE day >= ? GROUP BY day ORDER BY day"),
+    trafficPages: db.prepare("SELECT page, sum(views) AS views FROM page_views WHERE day >= ? GROUP BY page ORDER BY views DESC LIMIT 15"),
     findStudent: db.prepare("SELECT * FROM students WHERE username = ?"),
     addStudent: db.prepare("INSERT INTO students(id, username, salt, password_hash, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(username) DO NOTHING"),
     findStudentById: db.prepare("SELECT * FROM students WHERE id = ?"),
@@ -552,6 +568,38 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
   function adminCookie(token, seconds) {
     return adminCookieName + "=" + token + "; Path=/; HttpOnly; SameSite=Strict; Max-Age=" + seconds + (hosted ? "; Secure" : "");
   }
+  function countView(request, response) {
+    const query = new URL(request.url, "http://x").searchParams;
+    const page = query.get("p") || "";
+    const now = Date.now();
+    if (now >= hitWindow) { hitWindow = now + 60_000; hitCount = 0; }
+    // অচেনা পাতা বা অস্বাভাবিক বেশি অনুরোধ নীরবে বাদ
+    if (sitePages.has(page) && ++hitCount <= 1200) {
+      sql.addView.run(dhakaDay(now), page, query.get("s") === "1" ? 1 : 0, query.get("m") === "1" ? 1 : 0);
+    }
+    response.writeHead(204, { "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" }).end();
+  }
+  async function sendBackup(response) {
+    const work = await mkdtemp(join(tmpdir(), "prosnopath-backup-"));
+    try {
+      const file = join(work, "students.sqlite");
+      await backup(db, file);
+      const copy = new DatabaseSync(file);
+      try {
+        // লগইন সেশন ব্যাকআপে রাখা হয় না
+        copy.exec("PRAGMA journal_mode = DELETE; DELETE FROM sessions;");
+        if (!copy.prepare("PRAGMA quick_check").all().every((r) => r.quick_check === "ok")) throw new Error("Backup failed integrity check");
+      } finally { copy.close(); }
+      const data = await readFile(file);
+      response.writeHead(200, {
+        "Content-Type": "application/vnd.sqlite3",
+        "Content-Disposition": 'attachment; filename="prosnopath-students-' + dhakaDay(Date.now()) + '.sqlite"',
+        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"
+      }).end(data);
+    } finally {
+      await rm(work, { recursive: true, force: true });
+    }
+  }
   async function handleAdmin(request, response, path, method) {
     const signedIn = adminToken(request);
     if (method === "GET" && path === "/admin/session") return json(response, 200, { enabled: !!adminHash, signedIn: !!signedIn });
@@ -583,6 +631,15 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
         }))
       });
     }
+    if (method === "GET" && path === "/admin/traffic") {
+      const since30 = dhakaDay(now - 29 * 86_400_000), since7 = dhakaDay(now - 6 * 86_400_000);
+      return json(response, 200, {
+        days: sql.trafficDays.all(since30).map((r) => ({ ...r })),
+        pages7: sql.trafficPages.all(since7).map((r) => ({ ...r })),
+        pages30: sql.trafficPages.all(since30).map((r) => ({ ...r }))
+      });
+    }
+    if (method === "GET" && path === "/admin/backup") return sendBackup(response);
     if (method === "POST" && (path === "/admin/reset-code" || path === "/admin/delete-student")) {
       const body = await readBody(request);
       const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
@@ -614,6 +671,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       throw new RequestError(403, "একই সাইট থেকে আবার চেষ্টা করুন।");
     }
 
+    if (method === "GET" && path === "/hit") return countView(request, response);
     if (method === "POST" && path === "/register") return authenticate(request, response, true);
     if (method === "POST" && path === "/login") return authenticate(request, response, false);
     if (method === "POST" && path === "/reset-password") {
@@ -782,7 +840,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     close() { db.close(); },
     async serve(request, response, path) {
       try {
-        await handle(request, response, path);
+        await handle(request, response, path.split("?")[0]);
       } catch (error) {
         if (!(error instanceof RequestError)) console.error("Student pilot request failed", error);
         json(response, error.status || 500, { error: error.status ? error.message : "সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।" });

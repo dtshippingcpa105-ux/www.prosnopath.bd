@@ -71,6 +71,29 @@
     } catch (error) { say(error.message); }
   });
 
+  const pageNames = { index: "হোম", "ssc-model-tests": "এসএসসি মডেল টেস্ট", "paper-builder": "প্রশ্নপত্র", "question-bank": "প্রশ্নব্যাংক", quiz: "কুইজ", notes: "নোট",
+    junior: "খুদে পাঠশালা", "junior-math": "মজার গণিত", "junior-english": "মজার ইংরেজি", duas: "দোয়া", vocabulary: "শব্দভান্ডার", visual: "চিত্রে শিখি",
+    scholarship: "বৃত্তি", planner: "পড়ার পরিকল্পনা", textbooks: "পাঠ্যবই", student: "আমার অগ্রগতি", assistant: "সহায়ক", search: "খুঁজুন" };
+  async function loadTraffic() {
+    const data = await PB.studentRequest("/admin/traffic");
+    const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
+    const today = new Date(Date.now() + 6 * 3_600_000).toISOString().slice(0, 10);
+    const last7 = data.days.filter((d) => d.day >= new Date(Date.now() + 6 * 3_600_000 - 6 * 86_400_000).toISOString().slice(0, 10));
+    const todayRow = data.days.find((d) => d.day === today) || { views: 0, visits: 0 };
+    const views30 = sum(data.days, "views");
+    get("adminTrafficTotals").innerHTML = [
+      ["আজ পরিদর্শন", todayRow.visits], ["আজ পাতা দেখা", todayRow.views], ["গত ৭ দিনে পরিদর্শন", sum(last7, "visits")],
+      ["গত ৩০ দিনে পাতা দেখা", views30], ["মোবাইল থেকে", views30 ? Math.round(sum(data.days, "mobile") / views30 * 100) + "%" : "—"]
+    ].map(([label, n]) => '<div class="panel"><strong>' + PB.bn(n) + '</strong><span>' + label + '</span></div>').join("");
+    const max = Math.max(1, ...data.days.map((d) => d.views));
+    get("adminTrafficChart").innerHTML = data.days.length
+      ? data.days.map((d) => '<span style="--h:' + Math.round(d.views / max * 100) + '%" title="' + PB.bn(d.day) + ': ' + PB.bn(d.views) + ' বার দেখা, ' + PB.bn(d.visits) + ' পরিদর্শন"></span>').join("")
+      : '<p class="muted">এখনো কোনো পরিদর্শন গোনা হয়নি।</p>';
+    const list = (rows) => rows.map((r) => '<li><span>' + PB.escape(pageNames[r.page] || r.page) + '</span><b>' + PB.bn(r.views) + '</b></li>').join("") || '<li class="muted">—</li>';
+    get("adminPages7").innerHTML = list(data.pages7);
+    get("adminPages30").innerHTML = list(data.pages30);
+  }
+
   async function loadPanel() {
     const data = await PB.studentRequest("/admin/overview");
     students = data.students;
@@ -80,6 +103,7 @@
       ["গত ৭ দিনে কুইজ", t.quizzes7], ["অভিভাবক লিংক", t.parent_links]
     ].map(([label, n]) => '<div class="panel"><strong>' + PB.bn(n) + '</strong><span>' + label + '</span></div>').join("");
     renderRows();
+    loadTraffic().catch(() => { get("adminTrafficTotals").textContent = "পরিসংখ্যান লোড হয়নি।"; });
     get("adminLogin").hidden = true;
     get("adminPanel").hidden = false;
     say(data.inviteRequired ? "" : "সতর্কতা: আমন্ত্রণ কোড ছাড়াই যে কেউ আইডি খুলতে পারছে।");

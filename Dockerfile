@@ -2,7 +2,7 @@ FROM node:26-bookworm-slim
 
 WORKDIR /app
 ENV NODE_ENV=production
-COPY *.html *.js *.txt preview.mjs ./
+COPY *.html *.js *.txt manifest.json preview.mjs ./
 COPY assets/ ./assets/
 COPY student-pilot/server.mjs student-pilot/teacher.mjs student-pilot/backup.mjs student-pilot/container-start.mjs ./student-pilot/
 

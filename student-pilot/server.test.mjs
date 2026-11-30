@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import { mkdtemp, rmdir, unlink } from "node:fs/promises";
+import { mkdtemp, rmdir, unlink, writeFile } from "node:fs/promises";
 import { createServer, request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -321,6 +321,36 @@ test("subject results stay separate, private, and available across logins and re
   await client("/admin/delete-student", { cookie: adminCookie, body: { username: "learner-two", confirm: "learner-two" } });
   assert.equal((await client("/admin/overview", { cookie: adminCookie })).data.totals.students, 1);
   await client("/login", { body: { username: "learner-two", password: secondPassword }, status: 401 });
+  // সাইট পরিসংখ্যান ও ব্যাকআপ
+  const raw = (path, cookie) => new Promise((resolve, reject) => {
+    const connection = request(origin + path, { headers: cookie ? { Cookie: cookie } : {} }, (response) => {
+      const chunks = [];
+      response.on("data", (chunk) => chunks.push(chunk));
+      response.on("end", () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks) }));
+    });
+    connection.on("error", reject);
+    connection.end();
+  });
+  assert.equal((await raw("/hit?p=index&s=1&m=1")).status, 204);
+  await raw("/hit?p=index&s=0&m=0");
+  await raw("/hit?p=junior-math&s=1&m=0");
+  await raw("/hit?p=not-a-page&s=1&m=0");
+  const traffic = (await client("/admin/traffic", { cookie: adminCookie })).data;
+  assert.equal(traffic.days.length, 1);
+  assert.deepEqual({ views: traffic.days[0].views, visits: traffic.days[0].visits, mobile: traffic.days[0].mobile }, { views: 3, visits: 2, mobile: 1 });
+  assert.deepEqual(traffic.pages7.map((r) => [r.page, r.views]), [["index", 2], ["junior-math", 1]]);
+  await client("/admin/traffic", { cookie: cookieB, status: 401 });
+  assert.equal((await raw("/admin/backup")).status, 401);
+  const saved = await raw("/admin/backup", adminCookie);
+  assert.equal(saved.status, 200);
+  assert.match(saved.headers["content-disposition"], /attachment; filename="prosnopath-students-\d{4}-\d{2}-\d{2}\.sqlite"/);
+  const backupFile = join(testDirectory, "backup.sqlite");
+  await writeFile(backupFile, saved.body);
+  const copy = new DatabaseSync(backupFile, { readOnly: true });
+  assert.equal(copy.prepare("SELECT count(*) AS n FROM students").get().n, 1);
+  assert.equal(copy.prepare("SELECT count(*) AS n FROM sessions").get().n, 0);
+  copy.close();
+  await unlink(backupFile);
   await client("/admin/logout", { cookie: adminCookie, body: {} });
   await client("/admin/overview", { cookie: adminCookie, status: 401 });
 

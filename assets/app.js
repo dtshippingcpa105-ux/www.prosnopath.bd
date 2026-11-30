@@ -226,3 +226,22 @@ const PB = {
   link.setAttribute("aria-label", "প্রশ্নপাঠ সহায়কের কাছে প্রশ্ন করুন");
   document.body.append(link);
 })();
+
+// সাইট পরিসংখ্যান: শুধু কোন পাতা কতবার খোলা হলো তা গোনা হয়। কুকি, আইপি বা ব্যক্তিগত তথ্য রাখা হয় না।
+(() => {
+  if (navigator.doNotTrack === "1" || navigator.webdriver) return;
+  const portal = "https://student-portal-production-b3ce231b.up.railway.app";
+  const host = location.hostname;
+  const base = location.origin === portal ? "" : /github\.io$|prosnopath\./.test(host) ? portal : null;
+  if (base === null) return;
+  const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  let fresh = "0";
+  try { if (!sessionStorage.getItem("pp-visit")) { sessionStorage.setItem("pp-visit", "1"); fresh = "1"; } } catch { /* সংরক্ষণ বন্ধ থাকলেও চলবে */ }
+  const mobile = matchMedia("(max-width: 760px)").matches ? "1" : "0";
+  fetch(base + "/api/student/hit?p=" + encodeURIComponent(page) + "&s=" + fresh + "&m=" + mobile, { mode: "no-cors", keepalive: true, credentials: "omit" }).catch(() => {});
+})();
+
+// অ্যাপের মতো ব্যবহার: একবার খোলা পাতা পরে ইন্টারনেট ছাড়াও খুলবে
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}

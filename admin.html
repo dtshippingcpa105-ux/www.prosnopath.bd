@@ -8,16 +8,17 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/favicon.png?v=bpfhBBfwCnGH" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3250BxUQ-YSI">
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Noto+Serif+Bengali:wght@700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=H3bgN76r-xgT">
   <link rel="stylesheet" href="assets/premium.css?v=M13Ds1Wya5W4">
-  <link rel="stylesheet" href="assets/student.css?v=qnG-423PNsZ1">
+  <link rel="stylesheet" href="assets/student.css?v=keL5DOfDrzl-">
   <meta name="referrer" content="no-referrer">
   <script defer src="data.js?v=qcigarUlbiHd"></script>
-  <script defer src="assets/app.js?v=IIN1uoQ2dQf3"></script>
-    <script defer src="assets/admin.js?v=lnGUUS_L_r5q"></script>
+  <script defer src="assets/app.js?v=WqOe0v5JgtQu"></script>
+    <script defer src="assets/admin.js?v=5blJ-K5GJZjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -53,6 +54,18 @@
       <section id="adminPanel" hidden>
         <div class="student-account"><p>অ্যাডমিন হিসেবে লগইন আছেন</p><button class="text-button" id="adminLogout" type="button">লগআউট</button></div>
         <div class="admin-totals" id="adminTotals"></div>
+        <section class="panel admin-list admin-traffic" aria-labelledby="adminTrafficTitle">
+          <h2 id="adminTrafficTitle">সাইটের পরিদর্শন</h2>
+          <p class="muted">কোন পাতা কতবার খোলা হয়েছে। কুকি, আইপি বা ব্যক্তিগত কোনো তথ্য রাখা হয় না।</p>
+          <div class="admin-totals" id="adminTrafficTotals"></div>
+          <div class="admin-traffic-chart" id="adminTrafficChart" role="img" aria-label="গত ৩০ দিনের দৈনিক পরিদর্শন"></div>
+          <div class="admin-traffic-pages"><div><h3>গত ৭ দিনের জনপ্রিয় পাতা</h3><ol id="adminPages7"></ol></div><div><h3>গত ৩০ দিনের জনপ্রিয় পাতা</h3><ol id="adminPages30"></ol></div></div>
+        </section>
+        <section class="panel admin-list" aria-labelledby="adminBackupTitle">
+          <h2 id="adminBackupTitle">তথ্যের ব্যাকআপ</h2>
+          <p class="muted">শিক্ষার্থী আইডি, কুইজ ও মডেল টেস্টের ফলের একটি যাচাই করা কপি নামান। সপ্তাহে অন্তত একবার নামিয়ে নিরাপদ জায়গায় (যেমন Google Drive) রাখুন। ফাইলে পাসওয়ার্ড সংরক্ষিত থাকে সাংকেতিক রূপে, তবু ফাইলটি কারও সাথে শেয়ার করবেন না।</p>
+          <p><a class="btn btn-secondary" id="adminBackup" href="/api/student/admin/backup" download>ব্যাকআপ নামান</a></p>
+        </section>
         <section class="panel admin-reset-result" id="adminCodeBox" hidden aria-live="polite">
           <h2>রিসেট কোড তৈরি হয়েছে</h2>
           <p id="adminCodeFor"></p>

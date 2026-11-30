@@ -280,3 +280,10 @@
 .teacher-opts .is-answer::after { content: " ✓"; }
 .teacher-note { padding: .4rem .6rem; border-radius: 8px; background: #fdecec; color: #9b2227; }
 @media (max-width: 760px) { .teacher-auth { grid-template-columns: minmax(0, 1fr); } }
+.admin-traffic h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.admin-traffic-chart { display: flex; align-items: flex-end; gap: 3px; height: 140px; padding: .6rem; border-radius: 12px; background: #f4f7fb; margin-bottom: 1rem; }
+.admin-traffic-chart span { flex: 1; min-width: 4px; height: max(3px, var(--h)); background: #2b6cb0; border-radius: 4px 4px 0 0; }
+.admin-traffic-chart span:hover { background: #f0a020; }
+.admin-traffic-pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.admin-traffic-pages ol { margin: 0; padding-left: 1.4rem; }
+.admin-traffic-pages li { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border-bottom: 1px solid #eef2f6; }
