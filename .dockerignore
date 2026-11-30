@@ -10,3 +10,4 @@
 !student-pilot/container-start.mjs
 !*.txt
 !student-pilot/teacher.mjs
+!manifest.json
