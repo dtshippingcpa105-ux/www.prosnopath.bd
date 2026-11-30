@@ -20,11 +20,12 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3250BxUQ-YSI">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Noto+Serif+Bengali:wght@700&amp;family=Baloo+Da+2:wght@500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Noto+Serif+Bengali:wght@700&amp;family=Baloo+Da+2:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=H3bgN76r-xgT">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
   <link rel="stylesheet" href="assets/premium.css?v=M13Ds1Wya5W4">
-  <link rel="stylesheet" href="assets/junior.css?v=u5j-h_IM3ULh">
+  <link rel="stylesheet" href="assets/junior.css?v=QNcOSQVzMKex">
+  <script defer src="assets/junior.js?v=JlAAmoiIDSBN"></script>
   <script defer src="assets/app.js?v=IIN1uoQ2dQf3"></script>
 </head>
 <body>
@@ -61,33 +62,52 @@
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="jr">
-    <section class="jr-hero"><div class="jr-wrap">
-      <div class="jr-blocks" aria-hidden="true"><span>১</span><span>২</span><span>৩</span><span>A</span><span>B</span><span>C</span></div>
-      <h1>খুদে পাঠশালা</h1>
-      <p>১ম থেকে ৪র্থ শ্রেণির শিশুদের জন্য খেলতে খেলতে গণিত আর ইংরেজি। ছবি দেখে, ছুঁয়ে, শুনে শেখা, প্রতিটি সঠিক উত্তরে একটি করে তারা।</p>
-    </div></section>
+  <main id="main" tabindex="-1" class="jr" data-junior="hub">
     <div class="jr-wrap">
-      <div class="jr-doors">
-        <a class="jr-door" href="junior-math.html">
-          <span class="jr-emo" aria-hidden="true">🧮</span><h2>মজার গণিত</h2>
-          <p>গোনা থেকে ভগ্নাংশ পর্যন্ত ১৩টি খেলা, শ্রেণি অনুযায়ী সহজ-কঠিন।</p>
-          <ul><li>গুনে দেখি, দশের ঘর, সংখ্যারেখায় লাফ</li><li>ছবিতে যোগ-বিয়োগ, বড়-ছোট তুলনা</li><li>আকৃতি, জিওবোর্ড, প্যাটার্ন</li><li>গুণ-ভাগ, ভগ্নাংশ পিৎজা, টাকা গুনি, গল্পে অঙ্ক</li></ul>
-          <span class="jr-go">খেলা শুরু করো →</span>
-        </a>
-        <a class="jr-door" href="junior-english.html">
-          <span class="jr-emo" aria-hidden="true">🔤</span><h2>মজার ইংরেজি</h2>
-          <p>ABC থেকে ছোট বাক্য, প্রতিটি শব্দ ছুঁলেই শোনা যায়।</p>
-          <ul><li>ABC বর্ণমালা, ছবিতে ৯ বিষয়ের শব্দ</li><li>শুনে ছবি বাছো, ছবি দেখে শব্দ</li><li>হারানো অক্ষর, প্রথম অক্ষরের খেলা</li><li>ছোট বাক্য, বাক্য সাজাও, বিপরীত শব্দ</li></ul>
-          <span class="jr-go">খেলা শুরু করো →</span>
-        </a>
+      <div class="jr-map"><svg viewBox="0 0 1200 600" role="img" aria-label="খুদে পাঠশালার গ্রাম: বাঁয়ে গণিতের ঘর, ডানে ইংরেজির বাগান">
+ <defs><linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#e3f5ff"/></linearGradient></defs>
+ <rect width="1200" height="600" fill="url(#mSky)"/>
+ <circle cx="1080" cy="96" r="52" fill="#ffd54a"/><circle cx="1080" cy="96" r="74" fill="#ffd54a" opacity=".25"/>
+ <g fill="#fff" class="jr-clouds"><ellipse cx="760" cy="80" rx="74" ry="24"/><ellipse cx="806" cy="62" rx="44" ry="28"/><ellipse cx="560" cy="150" rx="50" ry="16"/></g>
+ <path d="M0 330 Q200 250 420 310 T820 290 T1200 280 V600 H0Z" fill="#b5e59b"/>
+ <g fill="#5aa84f"><circle cx="90" cy="300" r="34"/><circle cx="130" cy="292" r="26"/><circle cx="1150" cy="276" r="30"/><circle cx="700" cy="292" r="22"/></g>
+ <path d="M0 380 Q300 330 600 372 T1200 352 V600 H0Z" fill="#8fd27a"/>
+ <path d="M-20 520 Q260 430 520 470 T980 430 T1240 410 V470 Q1000 490 760 520 T320 560 T-20 600Z" fill="#6cc3ee"/>
+ <path d="M60 545 Q300 470 540 500" stroke="#bfe8fb" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M520 600 C560 520 600 470 600 420 C600 400 610 390 640 380" stroke="#f0d9a6" stroke-width="46" fill="none"/>
+ <g stroke="#6fb85e" stroke-width="5" stroke-linecap="round"><path d="M360 420 l-6 -18 M360 420 l0 -22 M360 420 l6 -18"/><path d="M400 440 l-6 -18 M400 440 l0 -22 M400 440 l6 -18"/><path d="M860 410 l-6 -18 M860 410 l0 -22 M860 410 l6 -18"/><path d="M910 430 l-6 -18 M910 430 l0 -22 M910 430 l6 -18"/><path d="M980 400 l-6 -18 M980 400 l0 -22 M980 400 l6 -18"/><path d="M250 410 l-6 -18 M250 410 l0 -22 M250 410 l6 -18"/><path d="M1050 420 l-6 -18 M1050 420 l0 -22 M1050 420 l6 -18"/></g>
+ <a href="junior-math.html" aria-label="মজার গণিত">
+  <g class="jr-gate">
+   <rect x="170" y="250" width="230" height="150" rx="10" fill="#e9c38c"/><path d="M150 262 L285 170 L420 262 Z" fill="#d1913c"/><path d="M150 262 L285 170 L420 262" stroke="#9a6224" stroke-width="10" fill="none" stroke-linejoin="round"/>
+   <rect x="260" y="320" width="52" height="80" rx="8" fill="#9a6224"/><rect x="190" y="290" width="46" height="40" rx="6" fill="#bde6ff" stroke="#9a6224" stroke-width="5"/><rect x="336" y="290" width="46" height="40" rx="6" fill="#bde6ff" stroke="#9a6224" stroke-width="5"/>
+   <g font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="34" text-anchor="middle"><rect x="196" y="410" width="56" height="56" rx="10" fill="#ef5b3b"/><text x="224" y="450" fill="#fff">১</text><rect x="258" y="400" width="56" height="56" rx="10" fill="#ffc928"/><text x="286" y="440" fill="#24324a">২</text><rect x="320" y="410" width="56" height="56" rx="10" fill="#2f9e62"/><text x="348" y="450" fill="#fff">৩</text></g>
+   <rect class="jr-plank" x="180" y="196" width="210" height="58" rx="14" fill="#fffdf7" stroke="#b7793f" stroke-width="5"/>
+   <text x="285" y="236" text-anchor="middle" font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="32" fill="#24324a">মজার গণিত</text>
+  </g></a>
+ <a href="junior-english.html" aria-label="মজার ইংরেজি">
+  <g class="jr-gate">
+   <path d="M820 400 V250 Q910 170 1000 250 V400" stroke="#2f9e62" stroke-width="22" fill="none" stroke-linecap="round"/>
+   <g fill="#ff7aa8"><circle cx="828" cy="300" r="12"/><circle cx="860" cy="226" r="12"/><circle cx="960" cy="226" r="12"/><circle cx="994" cy="300" r="12"/></g><g fill="#ffd23f"><circle cx="828" cy="300" r="5"/><circle cx="860" cy="226" r="5"/><circle cx="960" cy="226" r="5"/><circle cx="994" cy="300" r="5"/></g>
+   <g font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="36" text-anchor="middle"><rect x="836" y="342" width="56" height="56" rx="10" fill="#3fa7e0"/><text x="864" y="383" fill="#fff">A</text><rect x="898" y="330" width="56" height="56" rx="10" fill="#8f6cf0"/><text x="926" y="371" fill="#fff">B</text><rect x="930" y="392" width="56" height="56" rx="10" fill="#ef5b3b" transform="rotate(8 958 420)"/><text x="958" y="433" fill="#fff" transform="rotate(8 958 420)">C</text></g>
+   <rect class="jr-plank" x="806" y="252" width="210" height="58" rx="14" fill="#fffdf7" stroke="#b7793f" stroke-width="5"/>
+   <text x="911" y="292" text-anchor="middle" font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="32" fill="#24324a">মজার ইংরেজি</text>
+  </g></a>
+ <rect x="604" y="396" width="14" height="70" rx="4" fill="#9a6224"/>
+</svg>
+        <div class="jr-map-title"><h1>খুদে পাঠশালা</h1><p>১ম–৪র্থ শ্রেণির খেলার গ্রাম। ঘরে বা বাগানে ছুঁয়ে ঢুকে পড়ো!</p></div>
+        <div class="jr-map-buddy" data-buddy></div>
       </div>
+      <div class="jr-doors">
+        <a class="jr-door" href="junior-math.html"><span class="jr-tile-ico" aria-hidden="true">🧮</span><h2>মজার গণিত</h2><p>গোনা, ঝুড়িতে ফল রাখা, দশের ঘর, সংখ্যারেখা, যোগ-বিয়োগ, গুণ-ভাগ, আকৃতি, জিওবোর্ড, ভগ্নাংশ পিৎজা, টাকা গোনা, গল্পে অঙ্ক।</p><span class="jr-go">১৪টি খেলা খেলো</span></a>
+        <a class="jr-door" href="junior-english.html"><span class="jr-tile-ico" aria-hidden="true">🔤</span><h2>মজার ইংরেজি</h2><p>ABC, ছবিতে শব্দ, শুনে ছবি বাছা, হারানো অক্ষর, ছোট বাক্য, বাক্য সাজানো, বিপরীত শব্দ। সব শব্দ ছুঁলেই শোনা যায়।</p><span class="jr-go">৯টি খেলা খেলো</span></a>
+      </div>
+      <section class="jr-book" aria-labelledby="bookTitle"><h2 id="bookTitle">আমার স্টিকার খাতা</h2><p>মোট তারা: ⭐ <b data-total-stars>০</b></p><div class="jr-stickers" data-stickers></div></section>
       <h2 class="jr-h2">অভিভাবক ও শিক্ষকদের জন্য</h2>
       <div class="jr-steps">
         <div class="jr-step"><h3>১. আগে হাতে-কলমে</h3><p>নতুন বিষয় শুরু করুন ঘরের জিনিস দিয়ে: চামচ, বোতাম বা বিচি গুনে যোগ-বিয়োগ। শিশুরা আগে ছুঁয়ে বোঝে।</p></div>
-        <div class="jr-step"><h3>২. তারপর ছবিতে</h3><p>এরপর এখানকার ছবি, দশের ঘর ও সংখ্যারেখায় খেলুক। ছবি বাস্তব জিনিস আর সংখ্যার মাঝে সেতু তৈরি করে।</p></div>
+        <div class="jr-step"><h3>২. তারপর ছবিতে</h3><p>এরপর এখানকার ঝুড়ি, দশের ঘর আর সংখ্যারেখায় খেলুক। ছবি বাস্তব জিনিস আর সংখ্যার মাঝে সেতু তৈরি করে।</p></div>
         <div class="jr-step"><h3>৩. শেষে সংখ্যা ও চিহ্ন</h3><p>ছবিতে স্বচ্ছন্দ হলে খাতায় ৩ + ২ = ৫ লেখার অভ্যাস করান। এই ক্রমে শিখলে গণিত মুখস্থ নয়, বোঝার বিষয় হয়।</p></div>
-        <div class="jr-step"><h3>৪. অল্প, কিন্তু রোজ</h3><p>দিনে ১০–১৫ মিনিটই যথেষ্ট। ভুল হলে বকা নয়, “আরেকবার দেখি” বলুন। প্রশংসা আর তারা শিশুকে আগ্রহী রাখে।</p></div>
+        <div class="jr-step"><h3>৪. অল্প, কিন্তু রোজ</h3><p>দিনে একটি-দুটি রাউন্ড (১০–১৫ মিনিট) যথেষ্ট। ভুল হলে বকা নয়, “আরেকবার দেখি” বলুন। স্টিকার খাতা দেখে প্রশংসা করুন।</p></div>
       </div>
     </div>
   </main>
