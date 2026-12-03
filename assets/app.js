@@ -1,3 +1,9 @@
+// পুরোনো GitHub ঠিকানা থেকে এলে একই পাতার নতুন ঠিকানায় পাঠানো হয়।
+if (location.hostname.endsWith("github.io")) {
+  const page = location.pathname.replace(/^\/www\.prosnopath\.bd/, "") || "/";
+  location.replace("https://prosnopath.com" + page + location.search + location.hash);
+}
+
 const PB = {
   id(id) {
     return document.getElementById(id);
@@ -230,9 +236,8 @@ const PB = {
 // সাইট পরিসংখ্যান: শুধু কোন পাতা কতবার খোলা হলো তা গোনা হয়। কুকি, আইপি বা ব্যক্তিগত তথ্য রাখা হয় না।
 (() => {
   if (navigator.doNotTrack === "1" || navigator.webdriver) return;
-  const portal = "https://student-portal-production-b3ce231b.up.railway.app";
   const host = location.hostname;
-  const base = location.origin === portal ? "" : /github\.io$|prosnopath\./.test(host) ? portal : null;
+  const base = /(^|\.)prosnopath\.com$|\.hostingersite\.com$/.test(host) ? "" : null;
   if (base === null) return;
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   let fresh = "0";

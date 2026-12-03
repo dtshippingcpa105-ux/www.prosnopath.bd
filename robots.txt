@@ -7,3 +7,4 @@ Disallow: /admin.html
 Disallow: /api/
 
 # ডোমেইন ঠিক হলে `node make-sitemap.mjs https://আপনার-ডোমেইন` চালান; তখন নিচের লাইনটি নিজে থেকে যোগ হবে।
+Sitemap: https://prosnopath.com/sitemap.xml

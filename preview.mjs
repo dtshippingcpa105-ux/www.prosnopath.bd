@@ -107,6 +107,13 @@ const server = createServer(hosted ? { headersTimeout: 10_000, requestTimeout: 2
     return;
   }
   if (publicOrigin) {
+    // www বা অস্থায়ী ঠিকানা থেকে এলে স্থায়ী ঠিকানায় পাঠানো হয়, যাতে লগইন একটাই ঠিকানায় থাকে।
+    const host = String(request.headers.host || "").toLowerCase().replace(/:\d+$/, "");
+    const home = new URL(publicOrigin).hostname;
+    if (hosted && host !== home && (host === "www." + home || host.endsWith(".hostingersite.com"))) {
+      response.writeHead(301, { Location: publicOrigin + request.url, "Cache-Control": "no-store" }).end();
+      return;
+    }
     response.setHeader("Referrer-Policy", "no-referrer");
     if (request.headers["x-forwarded-proto"] === "http") {
       response.writeHead(303, { Location: publicOrigin + "/student.html", "Cache-Control": "no-store" }).end();

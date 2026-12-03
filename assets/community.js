@@ -1,7 +1,7 @@
 // শিক্ষকদের প্রকাশিত প্রশ্ন, রিসোর্স ও শিক্ষক তালিকা (শিক্ষার্থী সার্ভার থেকে)। সার্ভার না পেলে অংশটি লুকানো থাকে।
 (() => {
-  const portal = "https://student-portal-production-b3ce231b.up.railway.app";
-  const base = location.origin === portal || /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? "" : portal;
+  const portal = "https://prosnopath.com";
+  const base = location.origin === portal || /^(127\.0\.0\.1|localhost)$|\.hostingersite\.com$/.test(location.hostname) ? "" : portal;
   const letters = ["ক", "খ", "গ", "ঘ"];
   const place = (item) => (CLASSES.find((c) => c.id === item.classId)?.name ?? "") + " · " + (SUBJECTS[item.subjectId]?.name ?? "");
   const byline = (t) => '<p class="community-by">✍️ ' + PB.escape(t.name) + (t.institution ? ", " + PB.escape(t.institution) : "") + '</p>';

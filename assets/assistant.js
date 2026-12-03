@@ -6,8 +6,8 @@
   const input = get("chatInput");
   const classSel = get("chatClass");
   const classKey = "proshnopath-assistant-class";
-  const portal = "https://student-portal-production-b3ce231b.up.railway.app";
-  const onPortal = location.origin === portal || /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  const portal = "https://prosnopath.com";
+  const onPortal = location.origin === portal || /^(127\.0\.0\.1|localhost)$|\.hostingersite\.com$/.test(location.hostname);
   const letters = ["ক", "খ", "গ", "ঘ"];
   const clip = (text, max = 260) => (text.length > max ? text.slice(0, max).replace(/\s+\S*$/, "") + "…" : text);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
