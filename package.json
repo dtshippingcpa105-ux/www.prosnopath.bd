@@ -4,7 +4,7 @@
   "description": "প্রশ্নপাঠ: স্থির সাইট ও শিক্ষার্থী পোর্টাল একই Node.js সার্ভারে",
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "start": "node preview.mjs --student-hosted",
+    "start": "node hostinger-start.mjs",
     "test": "node --test"
   }
 }
