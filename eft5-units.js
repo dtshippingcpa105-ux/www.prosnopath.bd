@@ -56,7 +56,7 @@ window.EFT5_UNITS[1] = {
   ],
   rules: [
     {
-      title: "শব্দে জোর (Stressed Syllables)",
+      title: "শব্দে জোর (Stressed Syllables)", syll: true,
       body: "একটা শব্দ কয়েকটা টুকরা (syllable) দিয়ে তৈরি। উচ্চারণের সময় একটা টুকরায় একটু বেশি জোর দিই। বড় হাতের অক্ষরের অংশটাতে জোর দিয়ে বলো, আর সেই অংশে হাতে তালি দাও 👏",
       examples: [["en-JOY", "enjoy"], ["FA-mous", "famous"], ["to-MOR-row", "tomorrow"], ["ba-NA-na", "banana"], ["com-PU-ter", "computer"], ["TEA-cher", "teacher"]]
     },
@@ -71,6 +71,8 @@ window.EFT5_UNITS[1] = {
       examples: [["Are you ready? ↗", "হ্যাঁ/না প্রশ্ন"], ["Hello! ↗", "সম্ভাষণ"], ["Where do you live? ↘", "Wh- প্রশ্ন"], ["I like mangoes. ↘", "সাধারণ বাক্য"]]
     }
   ],
+  phrasesTitle: "নিজের পরিচয় দিতে কাজে লাগবে",
+  rulesIntro: "এই ইউনিটে আমরা কথা বলার সুর শিখি: কোথায় জোর দেব আর কখন গলা উঠবে বা নামবে।",
   phrases: [
     ["Hello! My name is …", "হ্যালো! আমার নাম …"],
     ["Nice to meet you.", "তোমার সাথে পরিচিত হয়ে ভালো লাগল।"],
@@ -121,3 +123,6 @@ window.EFT5_UNITS[1] = {
   },
   tip: "অভিভাবক ও শিক্ষকদের জন্য: শিশুকে আগে বইয়ের ১–২ পৃষ্ঠার কথোপকথন জোরে পড়তে দিন, পরিবারের কেউ রিনা-ওমর-রুপার ভূমিকায় অভিনয় করুন। তারপর এখানে শব্দ শুনে বলা আর অনুশীলন করুন। ভুল উচ্চারণে থামাবেন না, শেষে একসাথে ঠিক করে নিন।"
 };
+
+// সংক্ষিপ্ত শব্দকার্ড: [word, say, pos, bn, ex, exbn, syn, ant, emoji]
+window.EFT5_V = (rows) => rows.map(([w, say, pos, bn, ex, exbn, syn, ant, emoji]) => ({ w, say, pos, bn, ex, exbn, syn: syn || "—", ant: ant || "—", emoji }));

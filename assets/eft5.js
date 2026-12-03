@@ -53,13 +53,14 @@
   </svg>`;
 
   // ── অগ্রগতি ──
-  const STAMPS = [
-    ["vocab", "শব্দ", "🔤"], ["blanks", "শূন্যস্থান", "✏️"], ["truefalse", "সত্য/মিথ্যা", "✅"],
+  const ALL_STAMPS = [
+    ["vocab", "শব্দ", "🔤"], ["blanks", "শূন্যস্থান", "✏️"], ["truefalse", "সত্য/মিথ্যা", "✅"], ["choose", "নিয়মের খেলা", "🧩"], ["order", "বাক্য সাজাও", "🔀"],
     ["intonation", "স্বর ↗↘", "🎵"], ["stress", "জোর", "👏"], ["short", "প্রশ্নোত্তর", "💬"], ["write", "লেখা", "📝"], ["speak", "বলা", "🗣️"]
   ];
   const params = new URLSearchParams(location.search);
   const unitNo = Number(params.get("unit")) || 1;
   const U = UNITS[unitNo];
+  const STAMPS = U ? ALL_STAMPS.filter(([id]) => id === "vocab" || id === "speak" || (U.practice[id] && (U.practice[id].length || U.practice[id].prompt))) : [];
   const key = `eft5:u${unitNo}`;
   const load = () => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
   let progress = load();
@@ -126,13 +127,13 @@
   function storySec() {
     return section("story", "🦜", "গল্পটা কী নিয়ে?", "সহজ বাংলায় মূলভাব। আসল কথোপকথন বইয়ের পৃষ্ঠায় পড়ো।",
       `<div class="eft-story"><ol class="eft-story-steps">${U.story.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
-      <div class="eft-people">${U.people.map(([e, en, bn, like]) => `<figure><span aria-hidden="true">${e}</span><figcaption><b lang="en">${en}</b> <small>${bn}</small><em>পছন্দ: ${esc(like)}</em></figcaption></figure>`).join("")}</div></div>`);
+      <div class="eft-people">${(U.people || []).map(([e, en, bn, like]) => `<figure><span aria-hidden="true">${e}</span><figcaption><b lang="en">${en}</b> <small>${bn}</small><em>পছন্দ: ${esc(like)}</em></figcaption></figure>`).join("")}</div></div>`);
   }
 
   function sentencesSec() {
     return section("lines", "🔑", "কাজের বাক্যগুলো", "বাক্যে চাপ দিলে বাংলা অর্থ দেখাবে। 🔊 চেপে শোনো, তারপর নিজে বলো।",
       `<ul class="eft-lines">${U.sentences.map(([en, bn, tip]) => `<li><button class="eft-line" type="button" aria-expanded="false"><span lang="en">${esc(en)}</span><span class="eft-line-bn">${esc(bn)}<small>${esc(tip)}</small></span></button>${hear(en)}</li>`).join("")}</ul>
-      <div class="eft-phrases"><h3>নিজের পরিচয় দিতে কাজে লাগবে</h3><ul>${U.phrases.map(([en, bn]) => `<li><span lang="en">${esc(en)}</span> ${hear(en)}<small>${esc(bn)}</small></li>`).join("")}</ul></div>`);
+      <div class="eft-phrases"><h3>${esc(U.phrasesTitle || "কথা বলতে কাজে লাগবে")}</h3><ul>${U.phrases.map(([en, bn]) => `<li><span lang="en">${esc(en)}</span> ${hear(en)}<small>${esc(bn)}</small></li>`).join("")}</ul></div>`);
   }
 
   function vocabSec() {
@@ -147,23 +148,26 @@
   }
 
   function rulesSec() {
-    return section("rules", "✏️", "ভাষার মজার নিয়ম", "এই ইউনিটে আমরা কথা বলার সুর শিখি: কোথায় জোর দেব আর কখন গলা উঠবে বা নামবে।",
-      `<div class="eft-rules">${U.rules.map((r, i) => `<article class="eft-rule"><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p>
-        <ul>${r.examples.map(([a, b]) => `<li><span lang="en" class="${i === 0 ? "eft-syll" : ""}">${i === 0 ? a.split("-").map((p) => p === p.toUpperCase() ? `<b>${p}</b>` : p).join("·") : esc(a)}</span>${hear(i === 0 ? b : a.replace(/[↗↘]/g, ""))}<small>${esc(i === 0 ? b : b)}</small></li>`).join("")}</ul></article>`).join("")}</div>`);
+    return section("rules", "✏️", "ভাষার মজার নিয়ম", esc(U.rulesIntro || "এই ইউনিটের ভাষার নিয়মগুলো উদাহরণসহ দেখো, 🔊 চেপে শোনো।"),
+      `<div class="eft-rules">${U.rules.map((r) => { const i = r.syll ? 0 : 1; return `<article class="eft-rule"><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p>
+        <ul>${r.examples.map(([a, b]) => `<li><span lang="en" class="${i === 0 ? "eft-syll" : ""}">${i === 0 ? a.split("-").map((p) => p === p.toUpperCase() ? `<b>${p}</b>` : p).join("·") : esc(a)}</span>${hear(i === 0 ? b : a.replace(/[↗↘]/g, ""))}<small>${esc(b)}</small></li>`).join("")}</ul></article>`; }).join("")}</div>`);
   }
 
   function practiceSec() {
     const P = U.practice;
     const g = (id, icon, title, sub) => section(id, icon, title, sub, `<div class="eft-game" data-game="${id}"><button class="eft-start" type="button" data-start="${id}">শুরু করো</button></div>`, "eft-sec-game");
-    return `<div class="eft-practice">
-      ${g("blanks", "✏️", "শূন্যস্থান পূরণ", `${bnDigits(P.blanks.length)}টি বাক্য। ঠিক শব্দটা বেছে নাও।`)}
-      ${g("truefalse", "✅", "সত্য না মিথ্যা?", "গল্পটা মনে আছে তো? বলো তো কোনটা ঠিক।")}
-      ${g("intonation", "🎵", "স্বর উঠবে না নামবে?", "বাক্যটা শোনো, তারপর বলো শেষে গলা ওঠে ↗ নাকি নামে ↘।")}
-      ${g("stress", "👏", "জোরটা কোথায়?", "শব্দের যে টুকরায় জোর পড়ে, সেটায় চাপ দাও।")}
-      ${g("short", "💬", "ছোট প্রশ্নের উত্তর", "আগে নিজে উত্তর ভাবো বা লেখো, তারপর মিলিয়ে দেখো।")}
-      ${g("write", "📝", "নিজে লেখো", esc(P.write.prompt))}
-      ${g("speak", "🗣️", "জোরে বলার চ্যালেঞ্জ", "বাক্যগুলো জোরে পড়ো। ফোন শুনতে পারলে মিলিয়েও দেবে।")}
-    </div>`;
+    const meta = {
+      blanks: ["✏️", "শূন্যস্থান পূরণ", () => `${bnDigits(P.blanks.length)}টি বাক্য। ঠিক শব্দটা বেছে নাও।`],
+      truefalse: ["✅", "সত্য না মিথ্যা?", () => "পাঠটা মনে আছে তো? বলো তো কোনটা ঠিক।"],
+      choose: ["🧩", P.chooseTitle || "নিয়মের খেলা", () => P.chooseSub || "এই ইউনিটের নিয়ম কাজে লাগিয়ে ঠিক উত্তরটা বাছো।"],
+      order: ["🔀", "এলোমেলো শব্দে বাক্য", () => "শব্দগুলো ঠিক ক্রমে চাপো, বাক্য তৈরি হবে।"],
+      intonation: ["🎵", "স্বর উঠবে না নামবে?", () => "বাক্যটা শোনো, তারপর বলো শেষে গলা ওঠে ↗ নাকি নামে ↘।"],
+      stress: ["👏", "জোরটা কোথায়?", () => "শব্দের যে টুকরায় জোর পড়ে, সেটায় চাপ দাও।"],
+      short: ["💬", "ছোট প্রশ্নের উত্তর", () => "আগে নিজে উত্তর ভাবো বা লেখো, তারপর মিলিয়ে দেখো।"],
+      write: ["📝", "নিজে লেখো", () => esc(P.write.prompt)],
+      speak: ["🗣️", "জোরে বলার চ্যালেঞ্জ", () => "বাক্যগুলো জোরে পড়ো। ফোন শুনতে পারলে মিলিয়েও দেবে।"]
+    };
+    return `<div class="eft-practice">${STAMPS.filter(([id]) => meta[id]).map(([id]) => g(id, meta[id][0], meta[id][1], meta[id][2]())).join("")}</div>`;
   }
 
   function tipSec() {
@@ -237,6 +241,34 @@
         q.innerHTML = `<p class="eft-prompt"><b lang="en">${esc(w)}</b> ${hear(w)} শব্দের কোন টুকরায় জোর?</p><div class="eft-choices is-syll">${parts.map((p, i) => `<button type="button" data-choice="${i}" lang="en">${p.toLowerCase()}</button>`).join("")}</div>`;
         bindChoices(q, (c) => { const ok = Number(c) === k; return { ok, report, msg: ok ? `ঠিক! ${parts.map((p, i) => (i === k ? p.toUpperCase() : p.toLowerCase())).join("-")} 👏` : "আবার বলে দেখো, কোথায় গলা একটু জোরে হয়?" }; });
       }, "stress");
+    },
+    choose(box) {
+      runner(box, shuffle(U.practice.choose), (q, [p, ans, opts, why], report) => {
+        q.innerHTML = `<p class="eft-prompt">${esc(p).replace("___", '<span class="eft-gap">_____</span>')}</p>${choices(shuffle(opts).map(esc))}`;
+        bindChoices(q, (c) => {
+          const ok = c === esc(ans);
+          const gap = q.querySelector(".eft-gap");
+          if (ok && gap) { gap.textContent = ans; gap.classList.add("is-filled"); }
+          return { ok, report, msg: ok ? (why ? `ঠিক! ${why}` : "ঠিক হয়েছে!") : "উঁহু, নিয়মটা আরেকবার মনে করো।" };
+        });
+      }, "choose");
+    },
+    order(box) {
+      runner(box, shuffle(U.practice.order), (q, sentence, report) => {
+        const words = sentence.replace(/[.?!]$/, "").split(" ");
+        const end = sentence.match(/[.?!]$/)?.[0] || ".";
+        let pos = 0, bad = false;
+        q.innerHTML = `<p class="eft-built" lang="en" aria-live="polite"><span class="eft-ph">শব্দে চাপ দিয়ে বাক্য বানাও…</span></p><div class="eft-choices is-order">${shuffle(words.map((w, i) => [w, i])).map(([w, i]) => `<button type="button" lang="en" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
+        const built = q.querySelector(".eft-built");
+        q.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-w]"); if (!b || b.disabled) return;
+          if (b.dataset.w === words[pos]) {
+            if (pos === 0) built.innerHTML = "";
+            built.insertAdjacentHTML("beforeend", `<span>${esc(words[pos])}</span> `); b.disabled = true; b.classList.add("is-right"); pos++;
+            if (pos === words.length) { built.insertAdjacentText("beforeend", end); say(sentence); report(true, bad ? "হয়ে গেছে! পরের বার এক চাপেই পারবে।" : "চমৎকার! একদম ঠিক বাক্য।"); }
+          } else { bad = true; b.classList.add("is-wrong"); setTimeout(() => b.classList.remove("is-wrong"), 400); report(false, "এই শব্দটা এখন নয়, আরেকটা দেখো।"); }
+        });
+      }, "order");
     },
     short(box) {
       const items = U.practice.short;
