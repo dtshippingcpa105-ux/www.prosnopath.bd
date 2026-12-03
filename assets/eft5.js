@@ -57,11 +57,12 @@
     ["vocab", "শব্দ", "🔤"], ["blanks", "শূন্যস্থান", "✏️"], ["truefalse", "সত্য/মিথ্যা", "✅"], ["choose", "নিয়মের খেলা", "🧩"], ["order", "বাক্য সাজাও", "🔀"],
     ["intonation", "স্বর ↗↘", "🎵"], ["stress", "জোর", "👏"], ["short", "প্রশ্নোত্তর", "💬"], ["write", "লেখা", "📝"], ["speak", "বলা", "🗣️"]
   ];
+  const CLS = BOOK.cls || "৫ম শ্রেণি", UL = BOOK.unitLabel || "ইউনিট";
   const params = new URLSearchParams(location.search);
   const unitNo = Number(params.get("unit")) || 1;
   const U = UNITS[unitNo];
   const STAMPS = U ? ALL_STAMPS.filter(([id]) => id === "vocab" || id === "speak" || (U.practice[id] && (U.practice[id].length || U.practice[id].prompt))) : [];
-  const key = `eft5:u${unitNo}`;
+  const key = `${BOOK.key || "eft5"}:u${unitNo}`;
   const load = () => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
   let progress = load();
   const save = () => { try { localStorage.setItem(key, JSON.stringify(progress)); } catch { /* ব্যক্তিগত মোডে সংরক্ষণ না হলেও চলবে */ } };
@@ -96,7 +97,7 @@
     `<section class="eft-sec ${cls}" id="${id}" aria-labelledby="${id}-h"><header class="eft-sec-head"><span class="eft-sec-icon" aria-hidden="true">${icon}</span><div><h2 id="${id}-h">${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div></header>${inner}</section>`;
 
   function shelf() {
-    return `<nav class="eft-shelf" aria-label="ইউনিট তালিকা"><ol>${BOOK.units.map(([n, t]) => {
+    return `<nav class="eft-shelf" aria-label="${UL} তালিকা"><ol>${BOOK.units.map(([n, t]) => {
       const ready = !!UNITS[n];
       return `<li class="${n === unitNo ? "is-current" : ""}${ready ? "" : " is-soon"}">${ready ? `<a href="?unit=${n}"${n === unitNo ? ' aria-current="page"' : ""}>` : "<span>"}<b>${bnDigits(n)}</b><span class="eft-spine-title">${esc(t)}</span>${ready ? "</a>" : '<small>শীঘ্রই</small></span>'}</li>`;
     }).join("")}</ol></nav>`;
@@ -106,7 +107,7 @@
     const unitPage = BOOK.units.find((u) => u[0] === unitNo);
     return `<section class="eft-hero">
       <div class="eft-hero-text">
-        <p class="eft-crumb"><a href="index.html#classes">৫ম শ্রেণি</a> / English for Today / ইউনিট ${bnDigits(unitNo)}</p>
+        <p class="eft-crumb"><a href="index.html#classes">${CLS}</a> / English for Today / ${UL} ${bnDigits(unitNo)}</p>
         <h1><span lang="en">${esc(U.title)}</span><small>${U.emoji} ${esc(U.bn)}</small></h1>
         <ul class="eft-goals">${U.goals.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
         <div class="eft-book">
@@ -116,7 +117,7 @@
         <p class="eft-book-note">আগে বই থেকে পৃষ্ঠা ${U.pages} একবার পড়ে নাও, তারপর এখানে খেলতে খেলতে শেখো।</p>
       </div>
       <aside class="eft-card" aria-label="আমার লাইব্রেরি কার্ড">
-        <div class="eft-card-top"><span>লাইব্রেরি কার্ড</span><span class="eft-card-no">ইউনিট ${bnDigits(unitNo)}</span></div>
+        <div class="eft-card-top"><span>লাইব্রেরি কার্ড</span><span class="eft-card-no">${UL} ${bnDigits(unitNo)}</span></div>
         <div class="eft-card-buddy"><div class="eft-bird">${BIRD}</div><p class="eft-bubble"><span data-cheer>প্রতিটি অনুশীলন শেষ করলে কার্ডে একটা সিল পড়বে। চলো শুরু করি!</span></p></div>
         <ol class="eft-stamps" data-stamps></ol>
         <p class="eft-card-total">মোট তারা: <b data-total>০</b> / ${bnDigits(STAMPS.length * 3)}</p>
@@ -126,14 +127,14 @@
 
   function videoSec() {
     if (!U.video) return "";
-    return section("video", "🎬", "ভিডিও পাঠ", `টুনটুনির সাথে পুরো ইউনিট এক নজরে (${U.video.length} মিনিট)। ভিডিওতে "এবার তুমি বলো" এলে থেমে জোরে বলো।`,
+    return section("video", "🎬", "ভিডিও পাঠ", `টুনটুনির সাথে পুরো পাঠ এক নজরে (${U.video.length} মিনিট)। ভিডিওতে "এবার তুমি বলো" এলে থেমে জোরে বলো।`,
       `<div class="eft-video"><video controls preload="none" playsinline poster="${U.video.poster}" src="${U.video.src}"></video></div>`);
   }
 
   function storySec() {
     return section("story", "🦜", "গল্পটা কী নিয়ে?", "সহজ বাংলায় মূলভাব। আসল কথোপকথন বইয়ের পৃষ্ঠায় পড়ো।",
       `<div class="eft-story"><ol class="eft-story-steps">${U.story.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
-      <div class="eft-people">${(U.people || []).map(([e, en, bn, like]) => `<figure><span aria-hidden="true">${e}</span><figcaption><b lang="en">${en}</b> <small>${bn}</small><em>পছন্দ: ${esc(like)}</em></figcaption></figure>`).join("")}</div></div>`);
+      <div class="eft-people">${(U.people || []).map(([e, en, bn, like]) => `<figure><span aria-hidden="true">${e}</span><figcaption><b lang="en">${en}</b> <small>${bn}</small><em>${BOOK.peopleLabel ?? "পছন্দ: "}${esc(like)}</em></figcaption></figure>`).join("")}</div></div>`);
   }
 
   function sentencesSec() {
@@ -154,7 +155,7 @@
   }
 
   function rulesSec() {
-    return section("rules", "✏️", "ভাষার মজার নিয়ম", esc(U.rulesIntro || "এই ইউনিটের ভাষার নিয়মগুলো উদাহরণসহ দেখো, 🔊 চেপে শোনো।"),
+    return section("rules", "✏️", "ভাষার মজার নিয়ম", esc(U.rulesIntro || "এই পাঠের ভাষার নিয়মগুলো উদাহরণসহ দেখো, 🔊 চেপে শোনো।"),
       `<div class="eft-rules">${U.rules.map((r) => { const i = r.syll ? 0 : 1; return `<article class="eft-rule"><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p>
         <ul>${r.examples.map(([a, b]) => `<li><span lang="en" class="${i === 0 ? "eft-syll" : ""}">${i === 0 ? a.split("-").map((p) => p === p.toUpperCase() ? `<b>${p}</b>` : p).join("·") : esc(a)}</span>${hear(i === 0 ? b : a.replace(/[↗↘]/g, ""))}<small>${esc(b)}</small></li>`).join("")}</ul></article>`; }).join("")}</div>`);
   }
@@ -165,7 +166,7 @@
     const meta = {
       blanks: ["✏️", "শূন্যস্থান পূরণ", () => `${bnDigits(P.blanks.length)}টি বাক্য। ঠিক শব্দটা বেছে নাও।`],
       truefalse: ["✅", "সত্য না মিথ্যা?", () => "পাঠটা মনে আছে তো? বলো তো কোনটা ঠিক।"],
-      choose: ["🧩", P.chooseTitle || "নিয়মের খেলা", () => P.chooseSub || "এই ইউনিটের নিয়ম কাজে লাগিয়ে ঠিক উত্তরটা বাছো।"],
+      choose: ["🧩", P.chooseTitle || "নিয়মের খেলা", () => P.chooseSub || "এই পাঠের নিয়ম কাজে লাগিয়ে ঠিক উত্তরটা বাছো।"],
       order: ["🔀", "এলোমেলো শব্দে বাক্য", () => "শব্দগুলো ঠিক ক্রমে চাপো, বাক্য তৈরি হবে।"],
       intonation: ["🎵", "স্বর উঠবে না নামবে?", () => "বাক্যটা শোনো, তারপর বলো শেষে গলা ওঠে ↗ নাকি নামে ↘।"],
       stress: ["👏", "জোরটা কোথায়?", () => "শব্দের যে টুকরায় জোর পড়ে, সেটায় চাপ দাও।"],
@@ -330,14 +331,14 @@
 
   // ── পৃষ্ঠা গঠন ──
   if (!U) {
-    root.innerHTML = `<div class="wrap eft-empty"><h1>এই ইউনিটটি শীঘ্রই আসছে</h1><p>আপাতত <a href="?unit=1">ইউনিট ১: At the Library</a> দেখে নাও।</p></div>${shelf()}`;
+    root.innerHTML = `<div class="wrap eft-empty"><h1>এই ${UL}টি শীঘ্রই আসছে</h1><p>আপাতত <a href="?unit=1">${UL} ১: ${esc(BOOK.units[0][1])}</a> দেখে নাও।</p></div>${shelf()}`;
     return;
   }
-  document.title = `৫ম শ্রেণি ইংরেজি ইউনিট ${bnDigits(unitNo)}: ${U.title} | প্রশ্নপাঠ`;
+  document.title = `${CLS} ইংরেজি ${UL} ${bnDigits(unitNo)}: ${U.title} | প্রশ্নপাঠ`;
   root.innerHTML = `<div class="wrap">${hero()}
     <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}<a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a><a href="#blanks">অনুশীলন</a></nav>
     ${videoSec()}${storySec()}${sentencesSec()}${vocabSec()}${rulesSec()}${practiceSec()}${tipSec()}
-    <h2 class="eft-shelf-h">বইয়ের সব ইউনিট</h2>${shelf()}</div>`;
+    <h2 class="eft-shelf-h">বইয়ের সব ${UL}</h2>${shelf()}</div>`;
   renderCard();
 
   root.addEventListener("click", (e) => {
