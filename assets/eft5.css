@@ -185,3 +185,4 @@
 @media (max-width: 420px) { .eft-stamps { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .eft-root *, .eft-root *::before { animation: none !important; transition: none !important; } }
 .eft-words + .eft-game { margin-top: 1.2rem; }
+.eft-video video { width: 100%; max-width: 900px; display: block; margin: 0 auto; border-radius: 14px; background: #17465a; aspect-ratio: 16 / 9; }

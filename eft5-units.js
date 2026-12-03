@@ -20,6 +20,7 @@ window.EFT5_UNITS[1] = {
   bn: "লাইব্রেরিতে",
   pages: "১–৬",
   emoji: "📚",
+  video: { src: "assets/video/eft5-unit1.mp4", poster: "assets/eft5-unit1-poster.jpg", length: "৪:১৫" },
   goals: [
     "নতুন কারও সাথে পরিচিত হয়ে ইংরেজিতে কথা বলতে পারব",
     "কে কোন ধরনের বই পছন্দ করে, তা জিজ্ঞেস করতে ও বলতে পারব",

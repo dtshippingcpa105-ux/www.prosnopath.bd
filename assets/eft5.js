@@ -124,6 +124,12 @@
     </section>`;
   }
 
+  function videoSec() {
+    if (!U.video) return "";
+    return section("video", "🎬", "ভিডিও পাঠ", `টুনটুনির সাথে পুরো ইউনিট এক নজরে (${U.video.length} মিনিট)। ভিডিওতে "এবার তুমি বলো" এলে থেমে জোরে বলো।`,
+      `<div class="eft-video"><video controls preload="none" playsinline poster="${U.video.poster}" src="${U.video.src}"></video></div>`);
+  }
+
   function storySec() {
     return section("story", "🦜", "গল্পটা কী নিয়ে?", "সহজ বাংলায় মূলভাব। আসল কথোপকথন বইয়ের পৃষ্ঠায় পড়ো।",
       `<div class="eft-story"><ol class="eft-story-steps">${U.story.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
@@ -329,8 +335,8 @@
   }
   document.title = `৫ম শ্রেণি ইংরেজি ইউনিট ${bnDigits(unitNo)}: ${U.title} | প্রশ্নপাঠ`;
   root.innerHTML = `<div class="wrap">${hero()}
-    <nav class="eft-jump" aria-label="এই পাতায়"><a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a><a href="#blanks">অনুশীলন</a></nav>
-    ${storySec()}${sentencesSec()}${vocabSec()}${rulesSec()}${practiceSec()}${tipSec()}
+    <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}<a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a><a href="#blanks">অনুশীলন</a></nav>
+    ${videoSec()}${storySec()}${sentencesSec()}${vocabSec()}${rulesSec()}${practiceSec()}${tipSec()}
     <h2 class="eft-shelf-h">বইয়ের সব ইউনিট</h2>${shelf()}</div>`;
   renderCard();
 

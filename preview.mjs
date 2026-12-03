@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { createReadStream } from "node:fs";
 import { readFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -130,6 +131,27 @@ const server = createServer(hosted ? { headersTimeout: 10_000, requestTimeout: 2
   }
 
   const file = path === "/" ? "index.html" : path.slice(1);
+  if (/^assets\/video\/[a-z\d-]+\.mp4$/.test(file)) {
+    try {
+      const full = fileURLToPath(new URL(file, root));
+      const { size } = await stat(full);
+      const range = /^bytes=(\d*)-(\d*)$/.exec(String(request.headers.range ?? ""));
+      const headers = { "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" };
+      if (range && (range[1] || range[2])) {
+        const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+        const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+        if (start >= size || start > end) { response.writeHead(416, { "Content-Range": `bytes */${size}` }).end(); return; }
+        response.writeHead(206, { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+        if (request.method === "HEAD") { response.end(); return; }
+        createReadStream(full, { start, end }).pipe(response);
+        return;
+      }
+      response.writeHead(200, { ...headers, "Content-Length": size });
+      if (request.method === "HEAD") { response.end(); return; }
+      createReadStream(full).pipe(response);
+      return;
+    } catch { /* নিচে 404 */ }
+  }
   const extension = file.split(".").at(-1);
   const pilotPage = file === "student.html" || file === "student-model.html" || file === "parent-view.html" || file === "admin.html" || file === "teacher-hub.html";
   if ((studentPilot || !pilotPage) && (/^(?:assets\/)?[a-z\d-]+\.(?:html|js|css|png|jpg)$/.test(file) || /^assets\/fonts\/[a-z\d-]+\.woff2?$/.test(file)) || file === "robots.txt" || file === "sitemap.xml" || file === "manifest.json") {

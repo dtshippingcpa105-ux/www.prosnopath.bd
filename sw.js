@@ -1,7 +1,7 @@
 // প্রশ্নপাঠ সার্ভিস ওয়ার্কার: একবার খোলা পাতা ও ফাইল ফোনে জমা থাকে, ইন্টারনেট না থাকলেও খোলে।
 // পাতা (HTML): আগে নেটওয়ার্ক, না পেলে জমা কপি। সংস্করণ-চিহ্নিত ফাইল (?v=): জমা কপি আগে।
 // শিক্ষার্থী সার্ভারের তথ্য (/api/) কখনো জমা রাখা হয় না।
-const CACHE = "prosnopath-v1";
+const CACHE = "prosnopath-v2";
 const CORE = ["./", "index.html", "offline.html", "junior.html", "junior-math.html", "junior-english.html", "manifest.json", "assets/logo-mark-512.png"];
 const LIMIT = 220;
 
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   const sameSite = url.origin === self.location.origin;
   const fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if ((!sameSite && !fonts) || url.pathname.includes("/api/")) return;
+  if ((!sameSite && !fonts) || url.pathname.includes("/api/") || url.pathname.endsWith(".mp4")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(fetch(request)
