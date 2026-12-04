@@ -51,6 +51,21 @@
       + '<p class="note-check-score" id="noteCheckScore" role="status"></p></section>';
   }
 
+  // কোন শিক্ষাবর্ষের বই ধরে নোট লেখা হয়েছে। বই বদলালে শুধু এখানে বদলাতে হবে।
+  const BOOK_EDITION = { c5: "২০২৫ শিক্ষাবর্ষের পরিমার্জিত সংস্করণ", c8: "২০২৬ শিক্ষাবর্ষ", c9: "২০২৫ শিক্ষাবর্ষ থেকে নির্ধারিত সংস্করণ" };
+  function citation(note) {
+    if (/প্রশ্নকাঠামো/.test(note.source?.label || "")) {
+      return '<aside class="note-citation" aria-label="তথ্যসূত্র"><p><strong>তথ্যসূত্র:</strong> ' + escape(note.source.label.replace(/^এনসিটিবি · /, "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ")) + '।</p>'
+        + '<p class="muted">অনুচ্ছেদ, ব্যাখ্যা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব লেখা।</p></aside>';
+    }
+    const book = PB.classById(note.classId).name + "র " + subjectName(note);
+    const edition = BOOK_EDITION[note.classId];
+    const where = [note.number ? "অধ্যায় " + PB.bn(note.number) : "", note.source?.pages ? "পৃষ্ঠা " + note.source.pages : ""].filter(Boolean).join(", ");
+    return '<aside class="note-citation" aria-label="তথ্যসূত্র"><p><strong>তথ্যসূত্র:</strong> জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), '
+      + escape(book) + ' পাঠ্যবই' + (edition ? ' (' + escape(edition) + ')' : '') + (where ? ', ' + escape(where) : '') + '।</p>'
+      + '<p class="muted">নোট, ব্যাখ্যা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব লেখা। পরীক্ষার উত্তরে পাঠ্যবইয়ের ভাষা অনুসরণ করুন, সন্দেহ হলে শিক্ষকের সাথে মিলিয়ে নিন।</p></aside>';
+  }
+
   function subjectName(note) {
     return SUBJECTS[note.subjectId].name;
   }
@@ -130,6 +145,7 @@
       + (savedQuiz ? '<a class="btn btn-secondary" href="'
         + escape(PB.href("quiz.html", { student: current.id }) + "#quizWorkspace") + '">আইডিতে ফল সেভ করে কুইজ দিন</a>' : '')
       + '<a class="btn btn-secondary" href="' + escape(PB.href("paper-builder.html", selection)) + '">এই অধ্যায়ের প্রশ্নপত্র</a></div>'
+      + citation(current)
       + nextLinks
       + '<p class="source-extra"><a href="' + escape(notesUrl) + '">সব নোট</a>'
       + (chapterIndex >= 0 && current.classId === "c8" && scholarshipSubjects.includes(current.subjectId)
