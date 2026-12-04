@@ -1,0 +1,65 @@
+/* শব্দভান্ডার ২: শব্দ-পাতা, ছবিসহ ফ্ল্যাশকার্ড, কুইজের ধরন */
+.vw-page { padding: clamp(1rem, 3vw, 1.5rem); }
+.vw-nav { display: flex; gap: .4rem; }
+.vw-nav .btn { min-height: 40px; padding: 0 .9rem; }
+.vw-sheet {
+  display: grid; grid-template-columns: 180px 1fr 1fr; grid-template-areas: "art head head" "mean mean fam" "ex ex ex" "syn ant ant";
+  gap: .8rem; padding: clamp(.9rem, 2.5vw, 1.4rem); border-radius: 18px;
+  background: #fffdf6 repeating-linear-gradient(transparent 0 31px, #f1e7cf 31px 32px); border: 1px solid #eadcb8;
+}
+.vw-art { grid-area: art; display: grid; place-items: center; align-content: center; gap: .3rem; border-radius: 16px; background: linear-gradient(160deg, #1e3a8a, #3b5fc4); color: #dfe7ff; min-height: 150px; }
+.vw-art span { font-size: 4.4rem; line-height: 1; filter: drop-shadow(0 6px 10px #0004); }
+.vw-art small { font-size: .82rem; }
+.vw-head { grid-area: head; align-self: center; }
+.vw-level { margin: 0 0 .2rem; color: #8a6d2b; font-size: .9rem; font-weight: 600; }
+.vw-head h3 { margin: 0; display: flex; align-items: center; gap: .5rem; font-size: clamp(2.1rem, 6vw, 3rem); color: #13245e; line-height: 1.1; }
+.vw-head h3 [lang="en"] { font-family: Georgia, "Times New Roman", serif; }
+.vw-say-bn { margin: .3rem 0 .5rem; color: #4b5566; }
+.vw-pos { display: inline-block; padding: .2rem .8rem; border-radius: 999px; background: #e8762c; color: #fff; font-weight: 700; font-size: .9rem; }
+.vw-box { background: #fff; border: 1px solid #e6e9f2; border-radius: 14px; padding: .7rem .9rem; }
+.vw-box h4 { margin: 0 0 .4rem; font-size: .95rem; color: #1e3a8a; }
+.vw-box p { margin: .1rem 0; }
+.vw-mean { grid-area: mean; border: 2px solid #d64545; }
+.vw-mean p { font-size: 1.35rem; font-weight: 700; color: #a8282c; }
+.vw-fam { grid-area: fam; }
+.vw-fam ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .15rem; }
+.vw-ex { grid-area: ex; background: #fff6ec; border-color: #f3d2ae; }
+.vw-ex p[lang="en"] { font-size: 1.12rem; font-weight: 600; }
+.vw-syn { grid-area: syn; }
+.vw-ant { grid-area: ant; }
+.vw-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.vw-chips span { padding: .2rem .7rem; border-radius: 999px; background: #eef2ff; color: #1e3a8a; font-weight: 600; }
+.vw-ant .vw-chips span { background: #fdecec; color: #a8282c; }
+.vw-say { border: 0; background: #e5ecff; border-radius: 999px; padding: .2rem .55rem; font-size: 1rem; cursor: pointer; vertical-align: middle; }
+.vw-say:hover { background: #d3defd; }
+
+/* ছবিসহ ফ্ল্যাশকার্ড */
+.vocab-card.vc2 { height: 290px; }
+.vc2 .vocab-front em { color: #dbe4ff; font-style: normal; }
+.vc-emoji { font-size: 3.6rem; line-height: 1; }
+.vc2 .vocab-back strong { font-size: 1.6rem; }
+.vc2 .vocab-back p[lang="en"] { font-weight: 600; }
+.vc-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1rem; font-size: .92rem; color: #5b4a1e; }
+
+/* কুইজ */
+.vq-modes { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.vq-modes button { min-height: 38px; padding: 0 .85rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.vq-modes button[aria-pressed="true"] { background: #e8762c; border-color: #e8762c; color: #fff; }
+.vocab-quiz-q p { margin: .2rem 0; }
+.vq-pic { font-size: 4rem; line-height: 1.1; }
+.vq-spell { grid-column: 1 / -1; display: flex; gap: .5rem; flex-wrap: wrap; }
+.vq-spell input { flex: 1; min-width: 180px; min-height: 48px; font-size: 1.2rem; }
+.vq-open { border: 0; background: none; color: #1e3a8a; text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* তালিকা */
+.vl-open { display: grid; gap: .1rem; flex: 1; text-align: left; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.vl-open strong { font-size: 1.05rem; }
+.vl-open small { color: #6b7280; }
+.vl-emoji { font-size: 1.4rem; }
+.vocab-topics button small { color: inherit; opacity: .7; margin-left: .2rem; }
+
+@media (max-width: 760px) {
+  .vw-sheet { grid-template-columns: 1fr 1fr; grid-template-areas: "art art" "head head" "mean mean" "fam fam" "ex ex" "syn ant"; }
+  .vw-art { min-height: 120px; }
+}
+@media (max-width: 420px) { .vw-sheet { grid-template-areas: "art art" "head head" "mean mean" "fam fam" "ex ex" "syn syn" "ant ant"; } }

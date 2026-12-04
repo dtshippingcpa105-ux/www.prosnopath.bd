@@ -6,11 +6,11 @@
   <link rel="canonical" href="https://prosnopath.com/vocabulary.html">
   <meta property="og:url" content="https://prosnopath.com/vocabulary.html">
   <title>শব্দভান্ডার | প্রশ্নপাঠ</title>
-  <meta name="description" content="ইংরেজি শব্দ, বাংলা অর্থ, উদাহরণ ও উচ্চারণ। ফ্ল্যাশকার্ড আর কুইজে প্রতিদিন নতুন শব্দ শিখুন।">
+  <meta name="description" content="৩০০ দরকারি ইংরেজি শব্দ: ছবি, বাংলায় উচ্চারণ, অর্থ, উদাহরণ ও অনুবাদ, সমার্থক-বিপরীত, শব্দপরিবার। ফ্ল্যাশকার্ড আর পাঁচ রকম কুইজে শিখুন।">
   <meta name="theme-color" content="#12306e">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:title" content="শব্দভান্ডার | প্রশ্নপাঠ">
-  <meta property="og:description" content="ইংরেজি শব্দ, বাংলা অর্থ, উদাহরণ ও উচ্চারণ। ফ্ল্যাশকার্ড আর কুইজে প্রতিদিন নতুন শব্দ শিখুন।">
+  <meta property="og:description" content="৩০০ দরকারি ইংরেজি শব্দ: ছবি, বাংলায় উচ্চারণ, অর্থ, উদাহরণ ও অনুবাদ, সমার্থক-বিপরীত, শব্দপরিবার। ফ্ল্যাশকার্ড আর পাঁচ রকম কুইজে শিখুন।">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="প্রশ্নপাঠ">
   <meta property="og:locale" content="bn_BD">
@@ -27,10 +27,12 @@
   <link rel="stylesheet" href="assets/style.css?v=H3bgN76r-xgT">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
   <link rel="stylesheet" href="assets/premium.css?v=M13Ds1Wya5W4">
+  <link rel="stylesheet" href="assets/vocab2.css?v=EM80XqnyjqXR">
   <script defer src="data.js?v=qcigarUlbiHd"></script>
-  <script defer src="vocab-data.js?v=c4iIRvw7cykt"></script>
+  <script defer src="vocab-data.js?v=xLkavL_p1d6k"></script>
+  <script defer src="vocab-data-2.js?v=Ol0DL1Xsp3Pc"></script>
   <script defer src="assets/app.js?v=mst58T6Ggljr"></script>
-  <script defer src="assets/vocab.js?v=SlXtfJzf4z_O"></script>
+  <script defer src="assets/vocab.js?v=lgr8XBkRuIAr"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -71,11 +73,11 @@
       <div class="wrap themed-hero-grid">
         <div class="themed-hero-copy">
           <h1>শব্দভান্ডার</h1>
-          <p>ইংরেজি শব্দের বাংলা অর্থ, উদাহরণ বাক্য আর উচ্চারণ। ফ্ল্যাশকার্ডে শিখুন, কুইজে যাচাই করুন। যে শব্দ ভুলে যান, সেটা বারবার ফিরে আসবে।</p>
+          <p>১৫টি বিষয়ে ৩০০টি দরকারি ইংরেজি শব্দ: ছবি, বাংলায় উচ্চারণ, অর্থ, উদাহরণ ও তার অনুবাদ, সমার্থক-বিপরীত আর শব্দপরিবার। ফ্ল্যাশকার্ডে শিখুন, পাঁচ রকম কুইজে যাচাই করুন। যে শব্দ ভুলে যান, সেটা বারবার ফিরে আসবে।</p>
           <div class="actions"><a class="btn btn-primary" href="#vocabCards">আজকের শব্দ শিখুন</a><a class="btn btn-secondary" href="#vocabQuizTitle">শব্দ কুইজ</a></div>
         </div>
         <div class="hero-scene vocab-scene" aria-hidden="true">
-          <div class="sample-card vocab-sample"><p class="scene-label">আজকের শব্দ</p><strong>diligent</strong><span>পরিশ্রমী</span><em>Rafi is a diligent student.</em></div>
+          <div class="sample-card vocab-sample"><p class="scene-label">৩০০ শব্দ · ১৫ বিষয়</p><strong>📚 diligent</strong><span>পরিশ্রমী · ডিলিজেন্ট</span><em>Rafi is a diligent student.</em></div>
         </div>
       </div>
     </section>
@@ -83,11 +85,15 @@
       <noscript><p class="status-box">শব্দভান্ডার ব্যবহার করতে জাভাস্ক্রিপ্ট চালু করুন।</p></noscript>
       <div class="panel vocab-stats" id="vocabStats" aria-live="polite"></div>
       <div class="vocab-topics" id="vocabTopics" role="group" aria-label="বিষয় অনুযায়ী শব্দ"></div>
+      <section class="panel vw-page" id="vocabWord" aria-labelledby="vwTitle">
+        <div class="vocab-head"><h2 id="vwTitle">আজকের শব্দ</h2><div class="vw-nav"><button type="button" class="btn btn-secondary" id="vwPrev" aria-label="আগের শব্দ">‹</button><button type="button" class="btn btn-secondary" id="vwRandom">🎲 অন্য শব্দ</button><button type="button" class="btn btn-secondary" id="vwNext" aria-label="পরের শব্দ">›</button></div></div>
+        <div id="vwBody" aria-live="polite"></div>
+      </section>
       <section class="panel vocab-cards" id="vocabCards" aria-labelledby="vocabCardsTitle">
         <div class="vocab-head"><h2 id="vocabCardsTitle">ফ্ল্যাশকার্ড</h2><p id="vocabDue" class="muted"></p></div>
-        <div class="vocab-card" id="vocabCard" tabindex="0" role="button" aria-label="কার্ড উল্টাতে চাপুন">
-          <div class="vocab-front"><span class="vocab-pos" id="vocabPos"></span><strong id="vocabWord"></strong><small>কার্ডে চাপ দিয়ে অর্থ দেখুন</small></div>
-          <div class="vocab-back"><strong id="vocabMeaning"></strong><p id="vocabExample"></p><p id="vocabSyn" class="muted"></p></div>
+        <div class="vocab-card vc2" id="vocabCard" tabindex="0" role="button" aria-label="কার্ড উল্টাতে চাপুন">
+          <div class="vocab-front" id="vcFront"></div>
+          <div class="vocab-back" id="vcBack"></div>
         </div>
         <div class="vocab-card-actions">
           <button type="button" class="btn btn-secondary" id="vocabSpeak">🔊 উচ্চারণ শুনুন</button>
@@ -98,13 +104,15 @@
       </section>
       <section class="panel vocab-quiz" aria-labelledby="vocabQuizTitle">
         <div class="vocab-head"><h2 id="vocabQuizTitle">শব্দ কুইজ</h2><p id="vocabQuizScore" class="muted"></p></div>
-        <p class="vocab-quiz-q" id="vocabQuizQ"></p>
+        <div class="vq-modes" id="vqModes" role="group" aria-label="কুইজের ধরন"></div>
+        <div class="vocab-quiz-q" id="vocabQuizQ"></div>
         <div class="vocab-quiz-options" id="vocabQuizOptions"></div>
         <p id="vocabQuizFeedback" role="status"></p>
         <button type="button" class="btn btn-primary" id="vocabQuizNext">পরের প্রশ্ন</button>
       </section>
       <section class="panel vocab-list-panel" aria-labelledby="vocabListTitle">
         <div class="vocab-head"><h2 id="vocabListTitle">সব শব্দ</h2><label class="vocab-search">শব্দ খুঁজুন<input type="search" id="vocabSearch" placeholder="ইংরেজি বা বাংলা"></label></div>
+        <p class="muted">যেকোনো শব্দে চাপ দিলে ওপরে পুরো শব্দ-পাতা খুলবে।</p>
         <div id="vocabList" class="vocab-list"></div>
       </section>
     </div></section>
