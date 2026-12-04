@@ -31,6 +31,10 @@ const PB = {
   },
 
   href(page, filters = {}) {
+    // অধ্যায়ের নোটের নিজস্ব ঠিকানা: /notes/<id>
+    const keys = Object.keys(filters).filter((key) => filters[key]);
+    if (page === "notes.html" && !window.PP_ROUTES && keys.length === 1 && keys[0] === "note" && /^[a-z0-9-]+$/.test(filters.note)
+      && /^https?:$/.test(location.protocol)) return "/notes/" + filters.note;
     const route = window.PP_ROUTES?.[page] || page;
     const params = new URLSearchParams();
     const prefix = window.PP_ROUTES ? "pp_" : "";
@@ -268,6 +272,21 @@ const PB = {
   link.setAttribute("aria-label", "প্রশ্নপাঠ সহায়কের কাছে প্রশ্ন করুন");
   document.body.append(link);
 })();
+
+// /notes/<id> পাতায় <base href="/"> থাকে; তাই "#..." লিংক যেন হোমে না গিয়ে একই পাতার অংশে যায়।
+if (document.querySelector("base[href]") && location.pathname !== "/") {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const id = decodeURIComponent(link.getAttribute("href").slice(1));
+    const target = id ? document.getElementById(id) : document.body;
+    history.pushState(null, "", location.pathname + location.search + "#" + id);
+    target?.scrollIntoView();
+    if (target && target.tabIndex < 0 && !/^(a|button|input|select|textarea)$/i.test(target.tagName)) target.setAttribute("tabindex", "-1");
+    target?.focus({ preventScroll: true });
+  });
+}
 
 // সমস্যা রিপোর্ট: প্রতিটি পাতার কোণে একটি ছোট বোতাম। নাম বা ইমেইল চাওয়া হয় না।
 (() => {

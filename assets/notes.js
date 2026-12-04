@@ -9,8 +9,10 @@
   const classId = params.get("class");
   const catalog = STUDY_CHAPTERS.filter((note) => !classId || note.classId === classId);
   const subjects = [...new Set(catalog.map((note) => note.subjectId))];
-  const requestedNote = params.get("note");
+  const pathNote = /^\/notes\/([a-z0-9-]+)\/?$/.exec(location.pathname)?.[1];
+  const requestedNote = pathNote || params.get("note");
   const current = STUDY_CHAPTERS.find((note) => note.id === requestedNote);
+
   const scholarshipSubjects = ["science", "math", "bgs"];
   const scholarship = (subject) => PB.href("paper-builder.html", { exam: subject + "-britti-1" });
 

@@ -100,6 +100,34 @@ async function cached(file, extension) {
   return entry;
 }
 
+// প্রতিটি অধ্যায়ের নিজস্ব ঠিকানা: /notes/<id>। notes.html-ই দেখানো হয়, তবে শিরোনাম, বিবরণ ও canonical অধ্যায় অনুযায়ী বদলায়।
+const noteMeta = JSON.parse(await readFile(fileURLToPath(new URL("note-meta.json", root)), "utf8").catch(() => "{}"));
+const noteCache = new Map();
+const attr = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+async function notePage(id) {
+  const base = await cached("notes.html", "html");
+  const hit = noteCache.get(id);
+  if (hit && hit.base === base.version) return hit;
+  const meta = noteMeta[id];
+  const url = "https://prosnopath.com/notes/" + id;
+  const title = attr(meta.title + " | প্রশ্নপাঠ");
+  const description = attr(meta.description);
+  const html = base.raw.toString("utf8")
+    .replace(/<meta charset="utf-8">/i, (m) => m + '\n  <base href="/">')
+    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
+    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">')
+    .replace(/<title>[^<]*<\/title>/, "<title>" + title + "</title>")
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + description + '">')
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + title + '">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + description + '">');
+  const raw = Buffer.from(html);
+  const version = hashOf(raw);
+  const entry = { base: base.version, raw, version, etag: '"' + version + '"',
+    br: brotliCompressSync(raw, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 10 } }), gzip: gzipSync(raw, { level: 9 }) };
+  noteCache.set(id, entry);
+  return entry;
+}
+
 const server = createServer(hosted ? { headersTimeout: 10_000, requestTimeout: 20_000 } : {}, async (request, response) => {
   const path = request.url.split("?")[0];
   if (hosted && path === "/healthz" && (request.method === "GET" || request.method === "HEAD")) {
@@ -130,6 +158,23 @@ const server = createServer(hosted ? { headersTimeout: 10_000, requestTimeout: 2
     return;
   }
 
+  const noteMatch = /^\/notes\/([a-z0-9-]+)\/?$/.exec(path);
+  if (noteMatch && Object.hasOwn(noteMeta, noteMatch[1])) {
+    const entry = await notePage(noteMatch[1]);
+    const headers = { "Content-Type": types.html, "Cache-Control": "no-cache", "ETag": entry.etag, "Vary": "Accept-Encoding", "X-Content-Type-Options": "nosniff" };
+    if (request.headers["if-none-match"] === entry.etag) { response.writeHead(304, headers).end(); return; }
+    const accepts = String(request.headers["accept-encoding"] ?? "");
+    let body = entry.raw;
+    if (/\bbr\b/.test(accepts)) { body = entry.br; headers["Content-Encoding"] = "br"; }
+    else if (/\bgzip\b/.test(accepts)) { body = entry.gzip; headers["Content-Encoding"] = "gzip"; }
+    headers["Content-Length"] = body.length;
+    response.writeHead(200, headers).end(request.method === "HEAD" ? undefined : body);
+    return;
+  }
+  if (/^\/notes\/[^/]*\/?$/.test(path)) {
+    response.writeHead(302, { Location: "/notes.html", "Cache-Control": "no-store" }).end();
+    return;
+  }
   const file = path === "/" ? "index.html" : path.slice(1);
   if (/^assets\/video\/[a-z\d-]+\.mp4$/.test(file)) {
     try {
