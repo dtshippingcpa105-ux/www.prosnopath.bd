@@ -80,7 +80,7 @@
         + '</span><h3>' + (note.number ? PB.bn(note.number) + '. ' : '') + escape(note.chapter) + '</h3><p>'
         + escape(note.goal) + '</p><span class="card-link">' + (readMap()[note.id] ? "✓ পড়া হয়েছে · আবার পড়ুন" : "নোট পড়ুন") + '</span></a>').join("")
       || '<p class="status-box">এই শ্রেণি ও বিষয়ের কোনো নোট নেই।</p>';
-    for (const link of filters.querySelectorAll("[data-scholarship-subject]")) {
+    for (const link of index.querySelectorAll("[data-scholarship-subject]")) {
       link.hidden = (classId && classId !== "c8") || (subject && subject !== link.dataset.scholarshipSubject);
     }
   }
@@ -200,9 +200,22 @@
     alert.textContent = "এই নামে কোনো অধ্যায়ের নোট পাওয়া যায়নি। নিচের তালিকা থেকে বেছে নিন।";
     index.prepend(alert);
   }
-  filters.innerHTML = [["", "সব বিষয়"], ...subjects.map((id) => [id, SUBJECTS[id].name])]
-    .map(([id, name]) => '<button type="button" class="btn btn-secondary" data-subject="' + escape(id)
-      + '" aria-pressed="false">' + escape(name) + "</button>").join("");
+  if (classId && subjects.length > 1) {
+    // শ্রেণি বাছাই করা থাকলে বিষয়গুলো বইয়ের তাকের মতো দেখায়
+    filters.classList.add("shelf-shelf");
+    filters.setAttribute("role", "group");
+    filters.innerHTML = '<button type="button" class="shelf-all" data-subject="" aria-pressed="false">সব বই<span>' + PB.bn(catalog.length) + 'টি অধ্যায়</span></button>'
+      + subjects.map((id) => '<button type="button" class="shelf-card" data-subject="' + escape(id) + '" aria-pressed="false" aria-label="'
+        + escape(SUBJECTS[id]?.name || id) + ', ' + PB.bn(catalog.filter((n) => n.subjectId === id).length) + 'টি অধ্যায়">'
+        + PB.bookCover(id, classId) + '<span class="shelf-count">' + PB.bn(catalog.filter((n) => n.subjectId === id).length) + 'টি অধ্যায়</span></button>').join("");
+  } else {
+    filters.innerHTML = [["", "সব বিষয়"], ...subjects.map((id) => [id, SUBJECTS[id].name])]
+      .map(([id, name]) => '<button type="button" class="btn btn-secondary" data-subject="' + escape(id)
+        + '" aria-pressed="false">' + escape(name) + "</button>").join("");
+  }
+  const extraLinks = document.createElement("div");
+  extraLinks.className = "actions note-filters";
+  filters.after(extraLinks);
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-subject]");
     if (button) renderCards(button.dataset.subject);
@@ -213,7 +226,7 @@
     modelLink.href = scholarship(subject);
     modelLink.dataset.scholarshipSubject = subject;
     modelLink.textContent = "৮ম শ্রেণির " + SUBJECTS[subject].name + " · বৃত্তি মডেল প্রশ্নপত্র";
-    filters.append(modelLink);
+    extraLinks.append(modelLink);
   }
   const initial = params.get("subject");
   renderCards(subjects.includes(initial) ? initial : "");

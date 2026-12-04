@@ -51,6 +51,42 @@ const PB = {
     return params;
   },
 
+  // প্রশ্নপাঠের নিজস্ব বই-কার্ড: বিষয়ের রং ও আইকন। পাঠ্যবইয়ের আসল প্রচ্ছদ ব্যবহার করা হয় না।
+  bookStyle(subjectId) {
+    const base = String(subjectId).replace(/\d+$/, "");
+    const styles = {
+      bangla: ["#9f2f3f", "#d9546a", "অ"], english: ["#24486f", "#4a7fb5", "Aa"], math: ["#1f6b44", "#3fa36b", "π"],
+      highermath: ["#245a3a", "#5aa06f", "∫"], science: ["#16697a", "#38a3b8", "atom"], physics: ["#2f4c94", "#5b7fd6", "atom"],
+      chemistry: ["#5e3a8c", "#9b6fd0", "flask"], biology: ["#3f7323", "#79b04b", "leaf"], bgs: ["#a2600f", "#e09a3c", "globe"],
+      religion: ["#155e4f", "#3c9c85", "moon"], ict: ["#2d3e50", "#5d7a96", "screen"], agriculture: ["#5b7a1c", "#9cbc3f", "sprout"]
+    };
+    return styles[base] || ["#3c4a63", "#7a8aa6", "book"];
+  },
+
+  bookIcon(name) {
+    const icons = {
+      atom: '<circle cx="24" cy="24" r="3.2" fill="currentColor"/><ellipse cx="24" cy="24" rx="17" ry="6.5"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(-60 24 24)"/>',
+      flask: '<path d="M19 7h10M21 7v12L11 37a4 4 0 0 0 3.5 6h19a4 4 0 0 0 3.5-6L27 19V7"/><path d="M15 31h18"/>',
+      leaf: '<path d="M10 38C10 20 22 9 39 9c0 18-11 29-29 29Z"/><path d="M10 38 30 18"/>',
+      globe: '<circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c-6 5-6 27 0 32M24 8c6 5 6 27 0 32"/>',
+      moon: '<path d="M30 8a16 16 0 1 0 10 25A13 13 0 0 1 30 8Z"/><path d="m35 13 1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.8 1.5.5-3-2.2-2 3-.5Z" fill="currentColor"/>',
+      screen: '<rect x="7" y="10" width="34" height="22" rx="2"/><path d="M18 40h12M24 32v8"/>',
+      sprout: '<path d="M24 40V22M24 24c0-8-6-12-14-12 0 8 6 12 14 12ZM24 22c0-7 5-11 13-11 0 7-5 11-13 11Z"/><path d="M14 40h20"/>',
+      book: '<path d="M8 10h12a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8ZM40 10H28a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h13Z"/>'
+    };
+    if (!icons[name]) return '<span class="shelf-glyph" lang="' + (/^[A-Za-z]/.test(name) ? "en" : "bn") + '">' + this.escape(name) + '</span>';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
+  },
+
+  bookCover(subjectId, classId) {
+    const [deep, light, icon] = this.bookStyle(subjectId);
+    const subject = (typeof SUBJECTS !== "undefined" && SUBJECTS[subjectId]?.name) || subjectId;
+    return '<span class="shelf-cover" style="--book:' + deep + ';--book-light:' + light + '" aria-hidden="true">'
+      + '<span class="shelf-class">' + this.escape(this.classById(classId)?.name || "") + '</span>'
+      + '<span class="shelf-icon">' + this.bookIcon(icon) + '</span>'
+      + '<span class="shelf-title">' + this.escape(subject) + '</span><span class="shelf-brand">প্রশ্নপাঠ</span></span>';
+  },
+
   feedbackHref(page, { type = "content", question = "" } = {}) {
     const url = new URL(page, location.href);
     return this.href("contact.html", { page: url.href, type, question: question.slice(0, 250) }) + "#feedbackForm";
