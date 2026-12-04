@@ -51,6 +51,20 @@
       + '<p class="note-check-score" id="noteCheckScore" role="status"></p></section>';
   }
 
+  // অধ্যায়ভিত্তিক সৃজনশীল প্রশ্ন: উদ্দীপক, চার অংশ, প্রতিটির উত্তর ভাঁজ করা থাকে।
+  function creative(note) {
+    const set = (window.CREATIVE_QUESTIONS || {})[note.id];
+    if (!set?.length) return "";
+    const marks = ["১", "২", "৩", "৪"];
+    return '<section class="note-section note-creative" aria-labelledby="noteCreativeTitle"><h2 id="noteCreativeTitle">সৃজনশীল প্রশ্ন</h2>'
+      + '<p class="muted">উদ্দীপক পড়ে আগে নিজে খাতায় উত্তর লিখুন, তারপর নমুনা উত্তর মিলিয়ে নিন। উদ্দীপক ও উত্তর প্রশ্নপাঠের নিজস্ব।</p>'
+      + set.map((item, n) => '<article class="creative-item"><p class="creative-stem"><strong>' + (set.length > 1 ? PB.bn(n + 1) + '. ' : '') + 'উদ্দীপক:</strong> ' + escape(item.stem) + '</p>'
+        + item.parts.map(([q, a], i) => '<details class="creative-part"><summary><span class="creative-letter">' + letters[i] + '.</span> ' + escape(q)
+          + ' <span class="creative-marks">' + marks[i] + '</span></summary><div class="creative-answer"><strong>নমুনা উত্তর:</strong> ' + escape(a) + '</div></details>').join("")
+        + '</article>').join("")
+      + '</section>';
+  }
+
   // কোন শিক্ষাবর্ষের বই ধরে নোট লেখা হয়েছে। বই বদলালে শুধু এখানে বদলাতে হবে।
   const BOOK_EDITION = { c5: "২০২৫ শিক্ষাবর্ষের পরিমার্জিত সংস্করণ", c8: "২০২৬ শিক্ষাবর্ষ", c9: "২০২৫ শিক্ষাবর্ষ থেকে নির্ধারিত সংস্করণ" };
   function citation(note) {
@@ -140,6 +154,7 @@
         + '</p>' + list("ol", current.example.steps) + '</section>' : '')
       + '<section class="note-section"><h2>এ ভুলটি এড়ান</h2><p>' + escape(current.commonMistake) + '</p></section>'
       + quickCheck(current)
+      + creative(current)
       + '<div class="actions"><a class="btn btn-primary" href="' + escape(PB.href("question-bank.html", selection)) + '">অনুশীলনী ও সমাধান</a>'
       + '<a class="btn btn-secondary" href="' + escape(PB.href("quiz.html", selection)) + '">কুইজ দিন</a>'
       + (savedQuiz ? '<a class="btn btn-secondary" href="'

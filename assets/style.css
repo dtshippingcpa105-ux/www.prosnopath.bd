@@ -786,3 +786,16 @@ progress::-webkit-progress-value { background: var(--blue); }
 .shelf-all[aria-pressed="true"] { border-style: solid; border-color: #f59e0b; background: #fff8e8; }
 @media (max-width: 600px) { .shelf-all { grid-column: 1 / -1; justify-self: start; display: flex; gap: .6rem; align-items: baseline; padding: .45rem .9rem; } .shelf-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem .6rem; padding: .8rem .7rem 1.1rem; } .shelf-title { font-size: .85rem; } .shelf-class { font-size: .68rem; } .shelf-glyph { font-size: 2rem; } }
 @media (prefers-reduced-motion: reduce) { .shelf-cover { transition: none; } }
+
+/* সৃজনশীল প্রশ্ন */
+.creative-item { display: grid; gap: .5rem; margin-top: .8rem; }
+.creative-stem { margin: 0; padding: .85rem 1rem; border-radius: 10px; background: #fff8e6; border: 1px solid #f1dfae; }
+.creative-part { border: 1px solid #e3e7ef; border-radius: 10px; background: #fff; }
+.creative-part summary { display: flex; gap: .45rem; align-items: baseline; padding: .65rem .9rem; font-weight: 600; list-style: none; }
+.creative-part summary::-webkit-details-marker { display: none; }
+.creative-part summary::after { content: "উত্তর দেখুন"; margin-left: auto; flex: none; font-size: .82rem; font-weight: 600; color: var(--blue, #1d4ed8); }
+.creative-part[open] summary::after { content: "লুকান"; }
+.creative-letter { flex: none; }
+.creative-marks { flex: none; display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #eef2fa; font-size: .82rem; }
+.creative-answer { padding: 0 .9rem .8rem; line-height: 1.75; }
+@media print { .creative-part { break-inside: avoid; } }
