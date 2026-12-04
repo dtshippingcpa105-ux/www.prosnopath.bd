@@ -357,7 +357,7 @@ progress::-webkit-progress-value { background: var(--blue); }
 .paper-logo-label { font-weight: 600; }
 .paper-logo-row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
 .paper-logo-thumb { width: 56px; height: 56px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 3px; }
-.paper-logo-pick { cursor: pointer; }
+.paper-logo-pick { cursor: pointer; position: relative; overflow: hidden; }
 .paper-logo-pick:focus-within { outline: 3px solid var(--focus, #2563eb); outline-offset: 2px; }
 .paper-check { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
 .paper-pdf-hint { margin: .4rem 0 .8rem; }
