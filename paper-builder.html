@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Noto+Serif+Bengali:wght@700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=H3bgN76r-xgT">
+  <link rel="stylesheet" href="assets/style.css?v=DlAhxoPhjZ4k">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
   <link rel="stylesheet" href="assets/premium.css?v=M13Ds1Wya5W4">
   <script defer src="data.js?v=qcigarUlbiHd"></script>
@@ -53,7 +53,7 @@
   <script defer src="bangla-eight-models.js?v=bu94-1ATz74F"></script>
   <script defer src="english-eight-models.js?v=irjiW9mxUHqb"></script>
   <script defer src="assets/app.js?v=mst58T6Ggljr"></script>
-  <script defer src="assets/paper-builder.js?v=cMkMc7JuPcjP"></script>
+  <script defer src="assets/paper-builder.js?v=mfwQ7yBS08Nz"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -117,6 +117,17 @@
           <p class="list-status">শ্রেণি, বিষয় ও অধ্যায় দিয়ে প্রশ্ন খুঁজুন। প্রিভিউতে নির্বাচিত প্রশ্নের শ্রেণি ও বিষয় দেখা যাবে।</p>
           <div class="filter-grid">
             <label>প্রতিষ্ঠান (ঐচ্ছিক)<input id="paperSchool" type="text" maxlength="100" placeholder="প্রতিষ্ঠানের নাম"></label>
+            <label>ঠিকানা (ঐচ্ছিক)<input id="paperAddress" type="text" maxlength="120" placeholder="যেমন: সদর, নীলফামারী"></label>
+            <div class="paper-logo-field paper-wide">
+              <span class="paper-logo-label">প্রতিষ্ঠানের লোগো (ঐচ্ছিক)</span>
+              <div class="paper-logo-row">
+                <img id="paperLogoPreview" class="paper-logo-thumb" alt="নির্বাচিত লোগো" hidden>
+                <label class="btn btn-secondary paper-logo-pick">লোগো বেছে নিন<input id="paperLogo" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only"></label>
+                <button type="button" class="text-button" id="paperLogoRemove" hidden>লোগো সরান</button>
+              </div>
+              <small class="muted">PNG বা JPG। লোগো শুধু আপনার এই ব্রাউজারে থাকে, কোথাও আপলোড হয় না।</small>
+            </div>
+            <label class="paper-check"><input id="paperRoll" type="checkbox" checked> নাম, রোল ও শাখা লেখার ঘর দেখান</label>
             <label>শিরোনাম<input id="paperTitle" type="text" maxlength="100" value="অধ্যায়ভিত্তিক অনুশীলন"></label>
             <label>শ্রেণি<select id="paperClass"></select></label>
             <label>বিষয়<select id="paperSubject"></select></label>
@@ -197,9 +208,11 @@
           <div class="actions">
             <button type="button" class="btn btn-secondary" id="paperStudent" aria-pressed="true">প্রশ্নপত্র</button>
             <button type="button" class="btn btn-secondary" id="paperKey" aria-pressed="false">উত্তরমালা</button>
-            <button type="button" class="btn btn-primary" id="paperPrint" disabled>প্রিন্ট / PDF</button>
+            <button type="button" class="btn btn-secondary" id="paperPdf" disabled>PDF সংরক্ষণ</button>
+            <button type="button" class="btn btn-primary" id="paperPrint" disabled>প্রিন্ট</button>
           </div>
         </div>
+        <p class="muted paper-pdf-hint" id="paperPdfHint" hidden>প্রিন্টের ঘর খুললে “Destination” বা “প্রিন্টার” থেকে <strong>Save as PDF</strong> বেছে নিন। মোবাইলে শেয়ার → প্রিন্ট → PDF হিসেবে সেভ করুন।</p>
         <article id="paperPreview" class="panel paper-preview"></article>
       </section>
     </div></section>

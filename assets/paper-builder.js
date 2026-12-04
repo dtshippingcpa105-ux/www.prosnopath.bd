@@ -9,6 +9,20 @@
   const order = byId("paperOrder");
   const print = byId("paperPrint");
   const preview = byId("paperPreview");
+  const pdf = byId("paperPdf");
+  function printAs(asPdf) {
+    const original = document.title;
+    const heading = preview.querySelector(".printed-header h3")?.textContent.trim();
+    if (asPdf) {
+      byId("paperPdfHint").hidden = false;
+      if (heading) document.title = heading.replace(/[\\/:*?"<>|]+/g, " ").slice(0, 90);
+    }
+    const restoreTitle = () => { document.title = original; window.removeEventListener("afterprint", restoreTitle); };
+    window.addEventListener("afterprint", restoreTitle);
+    window.print();
+    setTimeout(restoreTitle, 1500);
+  }
+  pdf.addEventListener("click", () => printAs(true));
   const status = byId("paperStatus");
   const storageKey = "proshnopath-paper-v1";
   const maxQuestions = 100;
@@ -171,6 +185,13 @@
   const packReady = packSets.every(Boolean) && packSets.reduce((sum, set) => sum + set.totalMarks, 0) === 400;
   const packMode = exam === "pack-britti-1" && packReady;
 
+  const logoKey = "proshnopath-paper-logo-v1";
+  const brand = { logo: "", address: "", roll: true };
+  try {
+    const savedLogo = localStorage.getItem(logoKey) || "";
+    if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(savedLogo)) brand.logo = savedLogo;
+  } catch { /* ব্রাউজারে সংরক্ষণ বন্ধ */ }
+
   function clean(value, max) {
     return typeof value === "string" ? value.trim().slice(0, max) : "";
   }
@@ -200,6 +221,7 @@
     try {
       localStorage.setItem(storageKey, JSON.stringify({
         fields: Object.fromEntries(controls.map((id) => [id, byId(id).value])),
+        address: brand.address, roll: brand.roll,
         selected: selected.map((item) => byKey.has(item.id) ? item.id : item)
       }));
       return true;
@@ -275,6 +297,7 @@
     byId("paperStudent").setAttribute("aria-pressed", String(!keyMode));
     byId("paperKey").setAttribute("aria-pressed", String(keyMode));
     print.disabled = !packMode && !selected.length;
+    pdf.disabled = print.disabled;
     if (packMode) {
       preview.innerHTML = packMarkup(marks);
       return;
@@ -328,13 +351,18 @@
       + '<p>' + (ssc ? 'Class 9–10' : 'Class 8') + ' · Subject Code ' + model.subjectCode + '</p><p>Full Marks ' + marks + ' · Time '
       + model.minutes / 60 + ' hours</p>'
       + (keyMode ? '' : '<p class="printed-name">Name ________________________</p>') + '</header>'
-      : '<header class="printed-header">'
-      + (school ? '<p>' + esc(school) + '</p>' : '')
+      : '<header class="printed-header' + (brand.logo && !model ? ' has-logo' : '') + '">'
+      + (!model && (brand.logo || school || brand.address) ? '<div class="printed-brand">'
+        + (brand.logo ? '<img class="printed-logo" src="' + esc(brand.logo) + '" alt="">' : '')
+        + '<div class="printed-brand-text">' + (school ? '<p class="printed-school">' + esc(school) + '</p>' : '')
+        + (brand.address ? '<p class="printed-address">' + esc(brand.address) + '</p>' : '') + '</div></div>' : '')
       + '<h3>' + esc(title) + (keyMode ? " · উত্তরমালা" : "") + '</h3>'
       + '<p>' + esc(classes) + ' · ' + esc(subjects)
       + (model?.subjectCode ? ' · বিষয় কোড ' + PB.bn(model.subjectCode) : '') + '</p><p>পূর্ণমান ' + PB.bn(marks)
       + (Number.isInteger(minutes) && minutes >= 1 && minutes <= 300 ? " · সময় " + PB.bn(minutes) + " মিনিট" : "")
-      + '</p>' + (!keyMode ? '<p class="printed-name">নাম ________________________</p>' : '') + '</header>';
+      + '</p>' + (keyMode ? '' : model ? '<p class="printed-name">নাম ________________________</p>'
+        : brand.roll ? '<p class="printed-name printed-idline"><span>নাম: ______________________</span>'
+          + '<span>রোল: ________</span><span>শাখা: ________</span></p>' : '') + '</header>';
     function questionText(item) {
       const total = numeral(item.marks);
       if (item.points !== undefined) {
@@ -501,7 +529,7 @@
         renderPreview(marks);
       });
     }
-    print.addEventListener("click", () => window.print());
+    print.addEventListener("click", () => printAs(false));
     updateReviewLink();
     renderPreview(marks);
     return;
@@ -513,6 +541,48 @@
   for (const field of controls.slice(0, 3)) {
     if (typeof draft.fields?.[field] === "string") byId(field).value = draft.fields[field].slice(0, 100);
   }
+  brand.address = clean(draft.address, 120);
+  brand.roll = draft.roll !== false;
+  byId("paperAddress").value = brand.address;
+  byId("paperRoll").checked = brand.roll;
+  const logoInput = byId("paperLogo"), logoThumb = byId("paperLogoPreview"), logoRemove = byId("paperLogoRemove");
+  function showLogo() {
+    logoThumb.hidden = !brand.logo; logoRemove.hidden = !brand.logo;
+    if (brand.logo) logoThumb.src = brand.logo; else logoThumb.removeAttribute("src");
+  }
+  showLogo();
+  byId("paperAddress").addEventListener("input", (event) => { brand.address = clean(event.target.value, 120); renderPreview(renderOrder()); save(); });
+  byId("paperRoll").addEventListener("change", (event) => { brand.roll = event.target.checked; renderPreview(renderOrder()); save(); });
+  logoInput.addEventListener("change", () => {
+    const file = logoInput.files?.[0];
+    logoInput.value = "";
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
+      status.textContent = "PNG, JPG বা WEBP ছবি দিন (৫ এমবির কম)।"; return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 320 / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      brand.logo = canvas.toDataURL(file.type === "image/jpeg" ? "image/jpeg" : "image/png", .9);
+      try { localStorage.setItem(logoKey, brand.logo); status.textContent = "লোগো যোগ হয়েছে।"; }
+      catch { status.textContent = "লোগো যোগ হয়েছে, তবে এই ব্রাউজারে সংরক্ষণ করা গেল না।"; }
+      showLogo(); renderPreview(renderOrder());
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); status.textContent = "ছবিটি খোলা গেল না। অন্য ছবি দিন।"; };
+    img.src = url;
+  });
+  logoRemove.addEventListener("click", () => {
+    brand.logo = "";
+    try { localStorage.removeItem(logoKey); } catch { /* উপেক্ষা */ }
+    showLogo(); renderPreview(renderOrder()); status.textContent = "লোগো সরানো হয়েছে।";
+    logoInput.focus();
+  });
   const grades = CLASSES.filter((grade) => all.some((topic) => topic.classId === grade.id));
   PB.select(gradeSelect, grades.map((grade) => [grade.id, grade.name]), params.get("class") ?? draft.fields?.paperClass ?? "c9");
   fillSubjects(params.get("subject") ?? draft.fields?.paperSubject, params.get("chapter") ?? draft.fields?.paperChapter);
@@ -601,7 +671,7 @@
     selected = [];
     render("খসড়া থেকে সব প্রশ্ন সরানো হয়েছে।", () => byId("paperQuery").focus());
   });
-  print.addEventListener("click", () => window.print());
+  print.addEventListener("click", () => printAs(false));
 
 
   // ---- এক ক্লিকে প্রশ্নপত্র ----
