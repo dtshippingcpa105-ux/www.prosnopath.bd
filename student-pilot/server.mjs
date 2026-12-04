@@ -227,6 +227,15 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       mobile INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (day, page)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS issue_reports (
+      id INTEGER PRIMARY KEY,
+      created_at INTEGER NOT NULL,
+      page TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      message TEXT NOT NULL,
+      context TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'new'
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS mistake_resolutions (
       student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
       source TEXT NOT NULL,
@@ -263,6 +272,11 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     setResetCode: db.prepare("INSERT INTO reset_codes VALUES (?, ?, ?) ON CONFLICT(student_id) DO UPDATE SET code_hash = excluded.code_hash, expires_at = excluded.expires_at"),
     deleteResetCode: db.prepare("DELETE FROM reset_codes WHERE student_id = ?"),
     deleteStudent: db.prepare("DELETE FROM students WHERE id = ?"),
+    addReport: db.prepare("INSERT INTO issue_reports(created_at, page, kind, message, context) VALUES (?, ?, ?, ?, ?)"),
+    countReportsSince: db.prepare("SELECT count(*) AS n FROM issue_reports WHERE created_at >= ?"),
+    listReports: db.prepare("SELECT id, created_at, page, kind, message, context, status FROM issue_reports ORDER BY status = 'new' DESC, id DESC LIMIT 200"),
+    setReportStatus: db.prepare("UPDATE issue_reports SET status = ? WHERE id = ?"),
+    newReports: db.prepare("SELECT count(*) AS n FROM issue_reports WHERE status = 'new'"),
     adminStudents: db.prepare(`SELECT s.username, s.created_at,
       (SELECT count(*) FROM quiz_attempts q WHERE q.student_id = s.id AND q.completed_at IS NOT NULL) AS quizzes,
       (SELECT max(completed_at) FROM quiz_attempts q WHERE q.student_id = s.id) AS last_active,
@@ -600,6 +614,27 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       await rm(work, { recursive: true, force: true });
     }
   }
+  // সমস্যা রিপোর্ট: নাম, ইমেইল, আইপি বা কুকি রাখা হয় না; শুধু পাতা, ধরন আর লেখা।
+  const reportKinds = new Set(["wrong-info", "typo", "broken", "suggestion", "other"]);
+  let reportWindow = 0, reportCount = 0;
+  async function saveReport(request, response) {
+    const body = await readBody(request);
+    if (typeof body.website === "string" && body.website) return json(response, 201, { saved: true }); // স্প্যাম-ফাঁদ
+    const clean = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, max) : "");
+    const message = clean(body.message, 1200);
+    const kind = reportKinds.has(body.kind) ? body.kind : "other";
+    let page = clean(body.page, 400);
+    try { const u = new URL(page, "https://prosnopath.com"); page = u.pathname + u.search; } catch { page = ""; }
+    if (!/^\/[a-z0-9-]*(?:\.html)?(?:\?.*)?$/i.test(page)) page = "/";
+    if ([...message].length < 5) throw new RequestError(400, "সমস্যাটি অন্তত কয়েকটি শব্দে লিখুন।");
+    const now = Date.now();
+    if (now >= reportWindow) { reportWindow = now + 60_000; reportCount = 0; }
+    if (++reportCount > 20 || sql.countReportsSince.get(now - 86_400_000).n >= 500) {
+      throw new RequestError(429, "এই মুহূর্তে অনেক রিপোর্ট জমা হচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+    }
+    sql.addReport.run(now, page, kind, message, clean(body.context, 300));
+    return json(response, 201, { saved: true });
+  }
   async function handleAdmin(request, response, path, method) {
     const signedIn = adminToken(request);
     if (method === "GET" && path === "/admin/session") return json(response, 200, { enabled: !!adminHash, signedIn: !!signedIn });
@@ -640,6 +675,15 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       });
     }
     if (method === "GET" && path === "/admin/backup") return sendBackup(response);
+    if (method === "GET" && path === "/admin/reports") {
+      return json(response, 200, { reports: sql.listReports.all().map((r) => ({ ...r })), open: sql.newReports.get().n });
+    }
+    if (method === "POST" && path === "/admin/report-status") {
+      const body = await readBody(request);
+      const status = body.status === "done" ? "done" : body.status === "new" ? "new" : "";
+      if (!status || !Number.isInteger(body.id) || !sql.setReportStatus.run(status, body.id).changes) throw new RequestError(400, "রিপোর্টটি পাওয়া যায়নি।");
+      return json(response, 200, { id: body.id, status });
+    }
     if (method === "POST" && (path === "/admin/reset-code" || path === "/admin/delete-student")) {
       const body = await readBody(request);
       const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
@@ -672,6 +716,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     }
 
     if (method === "GET" && path === "/hit") return countView(request, response);
+    if (method === "POST" && path === "/report") return saveReport(request, response);
     if (method === "POST" && path === "/register") return authenticate(request, response, true);
     if (method === "POST" && path === "/login") return authenticate(request, response, false);
     if (method === "POST" && path === "/reset-password") {

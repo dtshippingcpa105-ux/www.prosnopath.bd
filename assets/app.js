@@ -233,6 +233,66 @@ const PB = {
   document.body.append(link);
 })();
 
+// সমস্যা রিপোর্ট: প্রতিটি পাতার কোণে একটি ছোট বোতাম। নাম বা ইমেইল চাওয়া হয় না।
+(() => {
+  const page = location.pathname.split("/").pop() || "index.html";
+  if (["admin.html", "offline.html"].includes(page) || !document.body) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "report-fab";
+  button.innerHTML = '<span aria-hidden="true">⚑</span> সমস্যা জানান';
+  button.setAttribute("aria-haspopup", "dialog");
+  const dialog = document.createElement("dialog");
+  dialog.className = "report-dialog";
+  dialog.setAttribute("aria-labelledby", "reportTitle");
+  dialog.innerHTML = `<form method="dialog" class="report-form" novalidate>
+    <div class="report-head"><h2 id="reportTitle">এই পাতায় কোনো সমস্যা?</h2><button type="button" class="report-close" aria-label="বন্ধ করুন">×</button></div>
+    <p class="muted">ভুল তথ্য, বানান ভুল, কাজ না করা বোতাম বা কোনো পরামর্শ জানান। আপনার নাম বা ইমেইল লাগবে না।</p>
+    <fieldset class="report-kinds"><legend>কী ধরনের সমস্যা</legend>
+      <label><input type="radio" name="kind" value="wrong-info" checked> ভুল তথ্য বা উত্তর</label>
+      <label><input type="radio" name="kind" value="typo"> বানান বা লেখার ভুল</label>
+      <label><input type="radio" name="kind" value="broken"> কিছু কাজ করছে না</label>
+      <label><input type="radio" name="kind" value="suggestion"> পরামর্শ</label>
+    </fieldset>
+    <label class="report-text">কী সমস্যা দেখলেন, লিখুন
+      <textarea name="message" rows="4" maxlength="1200" required placeholder="যেমন: ৩ নম্বর প্রশ্নের সঠিক উত্তর 'খ' হবে, 'গ' নয়।"></textarea></label>
+    <label class="report-trap" aria-hidden="true">ওয়েবসাইট<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="report-status" role="status" aria-live="polite"></p>
+    <div class="report-actions"><button type="submit" class="btn btn-primary">রিপোর্ট পাঠান</button><a class="text-button report-alt" href="#">যোগাযোগ পাতায় লিখুন</a></div>
+  </form>`;
+  document.body.append(button, dialog);
+  const form = dialog.querySelector("form");
+  const status = dialog.querySelector(".report-status");
+  const send = form.querySelector('[type="submit"]');
+  // নির্বাচিত লেখা থাকলে সেটি প্রসঙ্গ হিসেবে যায়, যাতে কোন প্রশ্নের কথা বলা হচ্ছে তা বোঝা যায়।
+  let context = "";
+  button.addEventListener("click", () => {
+    context = String(getSelection?.() || "").trim().slice(0, 250);
+    dialog.querySelector(".report-alt").href = PB.feedbackHref(location.href, { question: context });
+    status.textContent = context ? "নির্বাচিত লেখাটিও রিপোর্টের সাথে যাবে।" : "";
+    form.hidden = false;
+    dialog.showModal();
+    form.message.focus();
+  });
+  dialog.querySelector(".report-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = form.message.value.trim();
+    if ([...message].length < 5) { status.textContent = "সমস্যাটি অন্তত কয়েকটি শব্দে লিখুন।"; form.message.focus(); return; }
+    send.disabled = true;
+    status.textContent = "পাঠানো হচ্ছে…";
+    try {
+      await PB.studentRequest("/report", { page: location.pathname + location.search, kind: form.kind.value, message, context, website: form.website.value });
+      form.reset();
+      status.textContent = "ধন্যবাদ! রিপোর্টটি আমাদের কাছে পৌঁছেছে। আমরা দেখে ঠিক করে দেব।";
+      setTimeout(() => dialog.open && dialog.close(), 2500);
+    } catch (error) {
+      status.innerHTML = PB.escape(error.status === 429 || error.status === 400 ? error.message : "এখন পাঠানো গেল না।") + ' <a href="' + PB.escape(dialog.querySelector(".report-alt").href) + '">যোগাযোগ পাতায় লিখুন</a>।';
+    } finally { send.disabled = false; }
+  });
+})();
+
 // সাইট পরিসংখ্যান: শুধু কোন পাতা কতবার খোলা হলো তা গোনা হয়। কুকি, আইপি বা ব্যক্তিগত তথ্য রাখা হয় না।
 (() => {
   if (navigator.doNotTrack === "1" || navigator.webdriver) return;

@@ -94,6 +94,27 @@
     get("adminPages30").innerHTML = list(data.pages30);
   }
 
+  const reportKinds = { "wrong-info": "ভুল তথ্য", typo: "বানান", broken: "কাজ করছে না", suggestion: "পরামর্শ", other: "অন্যান্য" };
+  async function loadReports() {
+    const data = await PB.studentRequest("/admin/reports");
+    get("adminReportCount").textContent = PB.bn(data.open);
+    const when = (ts) => new Date(ts).toLocaleString("bn-BD", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" });
+    get("adminReportList").innerHTML = data.reports.map((r) => '<article class="admin-report' + (r.status === "done" ? " is-done" : "") + '">'
+      + '<p class="admin-report-meta"><b>' + PB.escape(reportKinds[r.kind] || r.kind) + '</b> · <a href="' + PB.escape(r.page) + '" target="_blank" rel="noopener">' + PB.escape(r.page) + '</a> · ' + PB.escape(when(r.created_at)) + '</p>'
+      + '<p class="admin-report-text">' + PB.escape(r.message) + '</p>'
+      + (r.context ? '<p class="admin-report-context">প্রসঙ্গ: ' + PB.escape(r.context) + '</p>' : '')
+      + '<button type="button" class="text-button" data-report="' + r.id + '" data-status="' + (r.status === "done" ? "new" : "done") + '">' + (r.status === "done" ? "আবার খোলা হিসেবে রাখুন" : "সমাধান হয়েছে") + '</button></article>').join("")
+      || '<p class="muted">এখনো কোনো রিপোর্ট আসেনি।</p>';
+  }
+  get("adminReportList").addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-report]");
+    if (!button) return;
+    try {
+      await PB.studentRequest("/admin/report-status", { id: Number(button.dataset.report), status: button.dataset.status });
+      await loadReports();
+    } catch (error) { say(error.message); }
+  });
+
   async function loadPanel() {
     const data = await PB.studentRequest("/admin/overview");
     students = data.students;
@@ -104,6 +125,7 @@
     ].map(([label, n]) => '<div class="panel"><strong>' + PB.bn(n) + '</strong><span>' + label + '</span></div>').join("");
     renderRows();
     loadTraffic().catch(() => { get("adminTrafficTotals").textContent = "পরিসংখ্যান লোড হয়নি।"; });
+    loadReports().catch(() => { get("adminReportList").textContent = "রিপোর্ট লোড হয়নি।"; });
     get("adminLogin").hidden = true;
     get("adminPanel").hidden = false;
     say(data.inviteRequired ? "" : "সতর্কতা: আমন্ত্রণ কোড ছাড়াই যে কেউ আইডি খুলতে পারছে।");
