@@ -811,3 +811,24 @@ progress::-webkit-progress-value { background: var(--blue); }
 .diagram-info { flex: 1 1 260px; margin: 0; padding: .6rem .85rem; border-radius: 10px; background: #fff8e6; border: 1px solid #f1dfae; min-height: 2.6em; }
 @media print { .diagram-bar .btn { display: none; } }
 .diagram-stage [data-part]:focus:not(:focus-visible) { outline: none; }
+
+/* প্রচ্ছদের সাজ: হালকা নকশা, ওপরের ফিতা ও নিচের পাড় */
+.shelf-cover { overflow: hidden; isolation: isolate; }
+.shelf-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255,255,255,.28) 0 18%, transparent 19%),
+    radial-gradient(circle at 92% 30%, rgba(255,255,255,.12) 0 9%, transparent 10%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 10px),
+    linear-gradient(transparent 82%, rgba(0,0,0,.18) 82% 84%, rgba(255,255,255,.14) 84% 85%, transparent 85%); }
+.shelf-icon svg, .shelf-glyph { filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.shelf-icon { margin: .2rem 0; }
+.shelf-icon::before { content: ""; position: absolute; width: 58%; max-width: 84px; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); z-index: -1; }
+.bank-shelf { margin-top: .8rem; text-decoration: none; }
+.bank-shelf .shelf-card { text-decoration: none; }
+.bank-shelf .shelf-card.is-soon { cursor: default; }
+.bank-shelf .shelf-card.is-soon .shelf-cover { filter: grayscale(.75) opacity(.7); }
+.bank-shelf .shelf-card:hover .shelf-cover, .bank-shelf .shelf-card:focus-visible .shelf-cover { transform: translateY(-6px) rotate(-1deg); }
+.bank-shelf .shelf-card.is-soon:hover .shelf-cover { transform: none; }
+.bank-shelf { align-items: start; }
+.bank-shelf .shelf-count { text-align: center; line-height: 1.3; }
+@media (max-width: 600px) { .bank-shelf .shelf-count { font-size: .76rem; } }
