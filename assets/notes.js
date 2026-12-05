@@ -53,6 +53,54 @@
       + '<p class="note-check-score" id="noteCheckScore" role="status"></p></section>';
   }
 
+  // চলমান ও ছোঁয়া-যায় এমন চিত্র (NOTE_DIAGRAMS)
+  function diagram(note) {
+    const d = (window.NOTE_DIAGRAMS || {})[note.id];
+    if (!d) return "";
+    return '<section class="note-section note-diagram" aria-labelledby="noteDiagramTitle"><h2 id="noteDiagramTitle">চিত্রে দেখি: ' + escape(d.title) + '</h2>'
+      + '<p class="muted">' + escape(d.intro) + '</p><div class="diagram-stage">' + d.svg + '</div>'
+      + '<div class="diagram-bar">' + (d.animated ? '<button type="button" class="btn btn-primary" id="diagramPlay">▶ চালাও</button>' : '')
+      + '<p class="diagram-info" id="diagramInfo" aria-live="polite">ছবির যেকোনো অংশে চাপ দাও, তার নাম ও কাজ এখানে দেখাবে।</p></div></section>';
+  }
+  function wireDiagram(note) {
+    const d = (window.NOTE_DIAGRAMS || {})[note.id];
+    const stage = detail.querySelector(".diagram-stage");
+    if (!d || !stage) return;
+    const svg = stage.querySelector("svg");
+    const info = PB.id("diagramInfo");
+    for (const el of svg.querySelectorAll("[data-part]")) {
+      if (el.parentElement.closest("[data-part]")?.dataset.part === el.dataset.part) continue;
+      const part = d.parts[el.dataset.part];
+      if (!part) continue;
+      el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); el.setAttribute("aria-label", part[0]);
+    }
+    const show = (el) => {
+      const part = d.parts[el.dataset.part];
+      if (!part) return;
+      svg.querySelectorAll(".is-picked").forEach((x) => x.classList.remove("is-picked"));
+      svg.querySelectorAll('[data-part="' + el.dataset.part + '"]').forEach((x) => x.classList.add("is-picked"));
+      info.innerHTML = "<strong>" + escape(part[0]) + ":</strong> " + escape(part[1]);
+    };
+    svg.addEventListener("click", (event) => { const el = event.target.closest("[data-part]"); if (el) show(el); });
+    svg.addEventListener("keydown", (event) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-part]")) { event.preventDefault(); show(event.target); }
+    });
+    const play = PB.id("diagramPlay");
+    const run = () => {
+      for (const item of d.start || []) {
+        const [id, delay] = item.split("@");
+        const anim = svg.querySelector("#" + id);
+        if (anim?.beginElement) setTimeout(() => anim.beginElement(), (Number(delay) || 0) * 1000);
+      }
+    };
+    play?.addEventListener("click", () => { svg.setCurrentTime?.(0); run(); play.textContent = "↻ আবার চালাও"; });
+    // যারা কম নড়াচড়া পছন্দ করেন, তাঁদের জন্য অ্যানিমেশন নিজে থেকে চলে না; বোতাম চাপলে চলে।
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const seen = new IntersectionObserver((entries) => { if (entries[0].isIntersecting) { seen.disconnect(); run(); if (play) play.textContent = "↻ আবার চালাও"; } }, { threshold: 0.5 });
+      seen.observe(stage);
+    }
+  }
+
   // অধ্যায়ভিত্তিক সৃজনশীল প্রশ্ন: উদ্দীপক, চার অংশ, প্রতিটির উত্তর ভাঁজ করা থাকে।
   function creative(note) {
     const set = (window.CREATIVE_QUESTIONS || {})[note.id];
@@ -68,7 +116,7 @@
   }
 
   // কোন শিক্ষাবর্ষের বই ধরে নোট লেখা হয়েছে। বই বদলালে শুধু এখানে বদলাতে হবে।
-  const BOOK_EDITION = { c5: "২০২৫ শিক্ষাবর্ষের পরিমার্জিত সংস্করণ", c8: "২০২৬ শিক্ষাবর্ষ", c9: "২০২৫ শিক্ষাবর্ষ থেকে নির্ধারিত সংস্করণ" };
+  const BOOK_EDITION = { c5: "২০২৫ শিক্ষাবর্ষের পরিমার্জিত সংস্করণ", c6: "২০২৬ শিক্ষাবর্ষ", c8: "২০২৬ শিক্ষাবর্ষ", c9: "২০২৫ শিক্ষাবর্ষ থেকে নির্ধারিত সংস্করণ" };
   function citation(note) {
     if (/প্রশ্নকাঠামো/.test(note.source?.label || "")) {
       return '<aside class="note-citation" aria-label="তথ্যসূত্র"><p><strong>তথ্যসূত্র:</strong> ' + escape(note.source.label.replace(/^এনসিটিবি · /, "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ")) + '।</p>'
@@ -148,6 +196,7 @@
       + (hasPollinationLesson ? '<p><a href="#pollination">পরাগায়নের চিত্রপাঠ দেখুন</a></p>' : '')
       + (visual ? '<p><a href="#science-visual">চিত্রসহ বাস্তব উদাহরণ দেখো</a></p>' : '')
       + '<section class="note-section"><h2>মূল ধারণা</h2>' + keyPointList(current) + '</section>'
+      + diagram(current)
       + (visual ? visualExample(visual) : '')
       + (current.tables ?? []).map(comparison).join("")
       + PB.figure(current.figure)
@@ -172,6 +221,7 @@
       + (current.source?.pages ? '<span>পাঠ্যবইয়ের পৃষ্ঠা ' + escape(current.source.pages) + '</span>' : '') + '</p>'
       + '<p class="question-feedback"><a href="' + escape(PB.feedbackHref(PB.href("notes.html", { note: current.id })))
       + '">এই নোটে ভুল জানান</a></p>';
+    wireDiagram(current);
     if (hasPollinationLesson) {
       const lesson = PB.id("pollinationLesson").content.cloneNode(true);
       lesson.querySelector("[data-pollination-quiz]").href = PB.href("quiz.html", selection);

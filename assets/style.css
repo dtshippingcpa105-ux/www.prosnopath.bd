@@ -799,3 +799,15 @@ progress::-webkit-progress-value { background: var(--blue); }
 .creative-marks { flex: none; display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #eef2fa; font-size: .82rem; }
 .creative-answer { padding: 0 .9rem .8rem; line-height: 1.75; }
 @media print { .creative-part { break-inside: avoid; } }
+
+/* চিত্রে দেখি: চলমান ও ছোঁয়া-যায় এমন চিত্র */
+.diagram-stage { margin-top: .6rem; padding: .6rem; border: 1px solid #e3e7ef; border-radius: 14px; background: #fbfdff; }
+.diagram-stage svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.diagram-stage [data-part] { cursor: pointer; transition: filter .15s; }
+.diagram-stage [data-part]:hover { filter: brightness(1.08) drop-shadow(0 0 3px rgba(37, 99, 235, .45)); }
+.diagram-stage [data-part]:focus-visible { outline: 3px solid var(--focus, #2563eb); outline-offset: 2px; }
+.diagram-stage .is-picked { filter: drop-shadow(0 0 4px #f59e0b) drop-shadow(0 0 2px #f59e0b); }
+.diagram-bar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: .7rem; }
+.diagram-info { flex: 1 1 260px; margin: 0; padding: .6rem .85rem; border-radius: 10px; background: #fff8e6; border: 1px solid #f1dfae; min-height: 2.6em; }
+@media print { .diagram-bar .btn { display: none; } }
+.diagram-stage [data-part]:focus:not(:focus-visible) { outline: none; }
