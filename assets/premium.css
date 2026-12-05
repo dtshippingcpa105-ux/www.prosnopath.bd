@@ -711,3 +711,23 @@
 .focus-junior p { color: #4d6479; }
 .focus-junior .focus-links a { color: #17324d; border-color: #cfe2ee; }
 .focus-junior .focus-links a:is(:hover, :focus-visible) { background: #17324d; color: #fff; border-color: #17324d; }
+
+/* শ্রেণির বইয়ের প্রচ্ছদ: ফ্রেম, শ্রেণিভিত্তিক ছবি ও প্রশ্নপাঠ ছাপ */
+.book {
+  --cover-light: color-mix(in srgb, var(--cover) 62%, #fff);
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.26) 0 8px, rgba(255,255,255,.18) 8px 10px, transparent 10px),
+    radial-gradient(120% 70% at 75% 8%, color-mix(in srgb, var(--cover-light) 70%, transparent), transparent 60%),
+    linear-gradient(165deg, var(--cover) 0%, color-mix(in srgb, var(--cover) 78%, #000) 100%);
+  padding: 1rem .85rem .85rem 1.15rem;
+}
+.book::before { top: 8px; bottom: 8px; left: 16px; right: 8px; inset-inline: auto; width: auto; height: auto; inset: 8px 8px 8px 16px; background: none; border: 1px solid rgba(255,255,255,.32); border-radius: 6px; }
+.book::after { display: none; }
+.book-c8 .book::before, .book-c8::before { border-color: rgba(43,29,4,.3); }
+.book-num { margin-top: .35rem; }
+.book-art { display: grid; place-items: center; margin: .5rem 0 .2rem; padding: .45rem; border-radius: 50%; width: clamp(3rem, 5.4vw, 4.2rem); aspect-ratio: 1; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.book-c8 .book-art { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(43,29,4,.2); }
+.book-art svg { width: 100%; height: auto; }
+.book-meta { min-height: 0; }
+.book-brand { margin-top: .35rem; font-size: .7rem; font-weight: 700; opacity: .75; }
+@media (max-width: 900px) { .book-art { width: 3.2rem; } }
