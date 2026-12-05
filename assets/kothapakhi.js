@@ -80,13 +80,13 @@
 
   function shell() {
     const unit = EFT5_UNITS[unitNo];
-    const support = Rec ? "" : `<div class="kp-warn" role="status"><strong>এই ব্রাউজারে মাইক দিয়ে বলা কাজ করছে না।</strong> অ্যান্ড্রয়েড ফোন বা কম্পিউটারে <b>Google Chrome</b> বা <b>Microsoft Edge</b> দিয়ে এই পাতা খোলো। ততক্ষণ শুনে শুনে জোরে বলো, তারপর "আমি বলেছি" চাপো।</div>`;
+    const support = Rec ? "" : `<div class="kp-warn" role="status"><strong>এই ব্রাউজারে মাইক দিয়ে বলা কাজ করছে না।</strong> অ্যান্ড্রয়েড ফোন বা কম্পিউটারে <b>Google Chrome</b> বা <b>Microsoft Edge</b> দিয়ে এই পাতা খোলো। ততক্ষণ শুনে শুনে জোরে বলো, তারপর "I said it" চাপো।</div>`;
     root.innerHTML = `
       <section class="kp-hero"><div class="wrap kp-hero-in">
         <div class="kp-hero-bird">${BIRD("happy")}</div>
         <div><p class="kp-kicker">প্রশ্নপাঠ · ৫ম শ্রেণি · English for Today</p>
-          <h1>কথাপাখি</h1>
-          <p class="kp-lead">শোনো, মুখে বলো, মিলিয়ে নাও। তুমি যা বলবে কথাপাখি শুনে দেখাবে কোন শব্দ ঠিক হলো আর কোনটা আবার বলতে হবে।</p>
+          <h1 lang="en">KothaPakhi</h1><p class="kp-sub" lang="en">Listen. Speak. Shine!</p>
+          <p class="kp-lead">শোনো, মুখে বলো, মিলিয়ে নাও। তুমি যা বলবে KothaPakhi শুনে দেখাবে কোন শব্দ ঠিক হলো আর কোনটা আবার বলতে হবে।</p>
           <p class="kp-today" data-today>আজ বলেছ ${bn(todayCount())}টি বাক্য ও শব্দ</p></div>
       </div></section>
       <div class="wrap kp-body">
@@ -95,14 +95,14 @@
           const n = items(u).length; const d = doneCount(u.no, mode, n);
           return `<button type="button" data-unit="${u.no}" aria-pressed="${u.no === unitNo}"><span>${bn(u.no)}</span><small>${esc(u.title)}</small>${d ? `<i aria-label="${bn(d)}টি হয়েছে">${d >= n ? "★" : bn(d)}</i>` : ""}</button>`;
         }).join("")}</nav>
-        <div class="kp-head"><h2>ইউনিট ${bn(unit.no)}: <span lang="en">${esc(unit.title)}</span> ${unit.emoji || ""}</h2>
+        <div class="kp-head"><h2 lang="en">Unit ${unit.no}: ${esc(unit.title)} ${unit.emoji || ""}</h2>
           <div class="kp-modes" role="tablist" aria-label="অনুশীলনের ধরন">
-            ${[["lines", "💬 বাক্য বলো"], ["words", "🔤 শব্দ বলো"], ["talk", "⏱️ এক মিনিট বলো"]].map(([m, l]) => `<button role="tab" type="button" data-mode="${m}" aria-selected="${m === mode}">${l}</button>`).join("")}
+            ${[["lines", "💬 Say the Sentence"], ["words", "🔤 Say the Word"], ["talk", "⏱️ One-Minute Talk"]].map(([m, l]) => `<button role="tab" type="button" data-mode="${m}" aria-selected="${m === mode}">${l}</button>`).join("")}
           </div></div>
         <div data-stage></div>
         <details class="kp-help"><summary>কীভাবে ব্যবহার করবে, আর তোমার কথা কোথায় যায়?</summary>
-          <ol><li><b>🔊 শোনো</b> চেপে বাক্যটা শোনো। ধীরে শুনতে <b>🐢</b> চাপো।</li><li><b>🎤 বলো</b> চেপে জোরে ও পরিষ্কার করে বলো। প্রথমবার ব্রাউজার মাইক ব্যবহারের অনুমতি চাইবে, "Allow" দাও।</li><li>সবুজ শব্দ ঠিক হয়েছে, হলুদ শব্দ আবার বলো। সব সবুজ হলে পরের বাক্যে যাও।</li></ol>
-          <p>কথাপাখি তোমার কোনো রেকর্ডিং আমাদের কাছে জমা রাখে না। তবে Chrome-এ কথা লেখায় বদলাতে ব্রাউজার তোমার কণ্ঠ Google-এর সার্ভারে পাঠায়, তাই ইন্টারনেট লাগে। কখনো নিজের নাম-ঠিকানা বা ফোন নম্বর বলো না। তোমার অগ্রগতি শুধু এই ডিভাইসেই থাকে।</p>
+          <ol><li><b>🔊 Listen</b> চেপে বাক্যটা শোনো। ধীরে শুনতে <b>🐢</b> চাপো।</li><li><b>🎤 Speak</b> চেপে জোরে ও পরিষ্কার করে বলো। প্রথমবার ব্রাউজার মাইক ব্যবহারের অনুমতি চাইবে, "Allow" দাও।</li><li>সবুজ শব্দ ঠিক হয়েছে, হলুদ শব্দ আবার বলো। সব সবুজ হলে পরের বাক্যে যাও।</li></ol>
+          <p>KothaPakhi তোমার কোনো রেকর্ডিং আমাদের কাছে জমা রাখে না। তবে Chrome-এ কথা লেখায় বদলাতে ব্রাউজার তোমার কণ্ঠ Google-এর সার্ভারে পাঠায়, তাই ইন্টারনেট লাগে। কখনো নিজের নাম-ঠিকানা বা ফোন নম্বর বলো না। তোমার অগ্রগতি শুধু এই ডিভাইসেই থাকে।</p>
           <p>মূল পাঠ পড়ো <a href="english-five.html?unit=${unit.no}">৫ম শ্রেণি ইংরেজি পাঠ</a> পাতায়।</p></details>
       </div>`;
     root.querySelector(".kp-units").addEventListener("click", (e) => { const b = e.target.closest("[data-unit]"); if (b) { unitNo = Number(b.dataset.unit); index = 0; go(); } });
@@ -144,13 +144,13 @@
           </div>
         </div>
         <div class="kp-actions">
-          <button type="button" class="kp-btn kp-listen" data-act="listen" ${canSpeak ? "" : "disabled"}>🔊 শোনো</button>
+          <button type="button" class="kp-btn kp-listen" data-act="listen" ${canSpeak ? "" : "disabled"}>🔊 Listen</button>
           <button type="button" class="kp-btn kp-slow" data-act="slow" aria-label="ধীরে শোনো" ${canSpeak ? "" : "disabled"}>🐢</button>
-          ${Rec ? `<button type="button" class="kp-btn kp-mic" data-act="mic">🎤 বলো</button>` : `<button type="button" class="kp-btn kp-mic" data-act="self">✅ আমি বলেছি</button>`}
+          ${Rec ? `<button type="button" class="kp-btn kp-mic" data-act="mic">🎤 Speak</button>` : `<button type="button" class="kp-btn kp-mic" data-act="self">✅ I said it</button>`}
         </div>
         <div class="kp-nav">
-          <button type="button" class="kp-link" data-act="prev" ${index ? "" : "disabled"}>← আগের</button>
-          <button type="button" class="kp-link" data-act="next">${index < list.length - 1 ? "পরের →" : "ইউনিট শেষ 🎉"}</button>
+          <button type="button" class="kp-link" data-act="prev" ${index ? "" : "disabled"}>← Back</button>
+          <button type="button" class="kp-link" data-act="next">${index < list.length - 1 ? "Next →" : "Unit done 🎉"}</button>
         </div>
       </div>`;
     const target = box.querySelector("[data-target]"), bubble = box.querySelector("[data-bubble]"), heard = box.querySelector("[data-heard]");
@@ -174,11 +174,11 @@
     });
     function listen() {
       const btn = box.querySelector("[data-act=mic]");
-      if (rec) { stopRec(); btn.textContent = "🎤 বলো"; btn.classList.remove("on"); return; }
+      if (rec) { stopRec(); btn.textContent = "🎤 Speak"; btn.classList.remove("on"); return; }
       speechSynthesis?.cancel?.();
       rec = new Rec(); rec.lang = "en-US"; rec.interimResults = true; rec.maxAlternatives = 4; rec.continuous = false;
       let best = null, finalGot = false;
-      btn.textContent = "⏹ থামো"; btn.classList.add("on"); setBird("listen", "শুনছি… এবার বলো!"); heard.hidden = false; heard.textContent = "…";
+      btn.textContent = "⏹ Stop"; btn.classList.add("on"); setBird("listen", "শুনছি… এবার বলো!"); heard.hidden = false; heard.textContent = "…";
       rec.onresult = (ev) => {
         const r = ev.results[ev.results.length - 1];
         const alts = Array.from(r).map((a) => a.transcript);
@@ -194,7 +194,7 @@
         if (msg) setBird("idle", msg);
       };
       rec.onend = () => {
-        rec = null; btn.textContent = "🎤 আবার বলো"; btn.classList.remove("on");
+        rec = null; btn.textContent = "🎤 Try again"; btn.classList.remove("on");
         if (!finalGot || !best) { if (heard.textContent === "…") heard.hidden = true; return; }
         heard.textContent = "তুমি বললে: " + best.a;
         // শব্দভিত্তিক রং
@@ -224,8 +224,8 @@
           </div>
         </div>
         <div class="kp-actions">
-          <button type="button" class="kp-btn kp-listen" data-act="model" ${canSpeak ? "" : "disabled"}>🔊 নমুনা শোনো</button>
-          ${Rec ? `<button type="button" class="kp-btn kp-mic" data-act="go">🎤 শুরু করো</button>` : ""}
+          <button type="button" class="kp-btn kp-listen" data-act="model" ${canSpeak ? "" : "disabled"}>🔊 Hear a sample</button>
+          ${Rec ? `<button type="button" class="kp-btn kp-mic" data-act="go">🎤 Start</button>` : ""}
         </div>
       </div>`;
     const bubble = box.querySelector("[data-bubble]"), heard = box.querySelector("[data-heard]"), out = box.querySelector("[data-result]");
@@ -234,7 +234,7 @@
     let timer = null, text = "", t0 = 0, running = false;
     function finish() {
       running = false; clearInterval(timer); stopRec();
-      const btn = box.querySelector("[data-act=go]"); if (btn) { btn.textContent = "🎤 আবার শুরু করো"; btn.classList.remove("on"); }
+      const btn = box.querySelector("[data-act=go]"); if (btn) { btn.textContent = "🎤 Start again"; btn.classList.remove("on"); }
       const n = words(text).length, stars = n >= 40 ? 3 : n >= 20 ? 2 : n >= 8 ? 1 : 0;
       out.innerHTML = n ? `তুমি বলেছ <b>${bn(n)}টি</b> শব্দ ${"⭐".repeat(stars) || "🙂"}` : "";
       const bestK = "talk:" + unitNo; const prev = Number(store.get(bestK)) || 0;
@@ -261,7 +261,7 @@
         const btn = e.target.closest("[data-act]");
         if (running) return finish();
         speechSynthesis?.cancel?.(); text = ""; out.textContent = ""; heard.hidden = false; heard.textContent = "…";
-        running = true; t0 = Date.now(); btn.textContent = "⏹ শেষ করো"; btn.classList.add("on"); setBird("listen", "শুনছি… বলতে থাকো!");
+        running = true; t0 = Date.now(); btn.textContent = "⏹ Finish"; btn.classList.add("on"); setBird("listen", "শুনছি… বলতে থাকো!");
         startRec();
         timer = setInterval(() => {
           const left = Math.max(0, 60 - (Date.now() - t0) / 1000);
