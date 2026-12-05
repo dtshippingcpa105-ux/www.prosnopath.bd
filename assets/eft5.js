@@ -336,7 +336,7 @@
   }
   document.title = `${CLS} ইংরেজি ${UL} ${bnDigits(unitNo)}: ${U.title} | প্রশ্নপাঠ`;
   root.innerHTML = `<div class="wrap">${hero()}
-    <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}<a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a><a href="#blanks">অনুশীলন</a></nav>
+    <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}<a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a><a href="#blanks">অনুশীলন</a><a href="kothapakhi.html?unit=${U.no}" class="eft-speak">🎤 কথাপাখিতে বলো</a></nav>
     ${videoSec()}${storySec()}${sentencesSec()}${vocabSec()}${rulesSec()}${practiceSec()}${tipSec()}
     <h2 class="eft-shelf-h">বইয়ের সব ${UL}</h2>${shelf()}</div>`;
   renderCard();
