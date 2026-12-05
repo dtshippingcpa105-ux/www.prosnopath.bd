@@ -78,15 +78,12 @@
           }).join("") + '</div>';
       }
       return '<div class="section-head"><h2>' + escape(PB.classById(filters.class).name)
-        + '</h2><p>অনুশীলনের বিষয়ের বইটি বেছে নিন।</p></div><div class="shelf-shelf bank-shelf">'
+        + '</h2><p>অনুশীলনের বিষয়ের বইটি বেছে নিন।</p></div><div class="art-shelf">'
         + SUBJECTS_BY_CLASS[filters.class].map((id) => {
           const count = entries.filter((entry) => entry.classId === filters.class && entry.subjectId === id).length;
-          const title = escape(SUBJECTS[id].name);
           return count
-            ? '<a class="shelf-card" href="' + escape(bank({ class: filters.class, subject: id })) + '" aria-label="' + title + ', '
-              + PB.bn(count) + 'টি অনুশীলন সেট">' + PB.bookCover(id, filters.class) + '<span class="shelf-count">' + PB.bn(count) + 'টি অনুশীলন সেট</span></a>'
-            : '<div class="shelf-card is-soon" aria-label="' + title + ', অনুশীলনী যোগ করা হয়নি">' + PB.bookCover(id, filters.class)
-              + '<span class="shelf-count">শীঘ্রই আসছে</span></div>';
+            ? PB.bigCover(id, PB.bn(count) + 'টি অনুশীলন সেট', bank({ class: filters.class, subject: id }))
+            : PB.bigCover(id, 'শীঘ্রই আসছে');
         }).join("") + '</div>';
     }
 
