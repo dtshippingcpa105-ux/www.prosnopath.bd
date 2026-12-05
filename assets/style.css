@@ -848,3 +848,9 @@ a.art-book:focus-visible { outline: 3px solid #f5b335; outline-offset: 4px; }
 .art-book.is-soon { filter: grayscale(.7); opacity: .75; }
 @media (max-width: 600px) { .art-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .9rem; } .art-book-title { padding: .65rem .6rem .6rem 1rem; font-size: .95rem; } .art-book-foot { padding: .5rem .55rem .55rem 1rem; font-size: .76rem; } .art-book-go svg { width: 1.4rem; height: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { .art-book, .art-book-go svg { transition: none; } }
+button.art-book { padding: 0; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.art-book[aria-pressed="true"] { outline: 4px solid #f59e0b; outline-offset: 4px; }
+.note-art-shelf .shelf-all { grid-column: 1 / -1; justify-self: start; display: flex; gap: .6rem; align-items: baseline; padding: .5rem 1rem; }
+.note-art-shelf { padding: 1rem 1.4rem 1.4rem 1rem; border-radius: 14px; background: linear-gradient(#f6f1e7, #efe6d5); }
+.home-art-shelf { margin-bottom: 1rem; }
+.note-art-shelf button.art-book, .note-art-shelf button.art-book[aria-pressed] { background: var(--book); color: #fff; border: 0; }

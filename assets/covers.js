@@ -88,13 +88,15 @@
     const draw = art[base] || art.book;
     return '<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + draw().replace(/id="(g[a-z]+)"/g, 'id="$1-' + subjectId + '"').replace(/url\(#(g[a-z]+)\)/g, 'url(#$1-' + subjectId + ')') + '</svg>';
   };
-  PB.bigCover = function (subjectId, footer, href) {
+  PB.bigCover = function (subjectId, footer, href, button) {
     const [deep] = PB.bookStyle(subjectId);
     const subject = (typeof SUBJECTS !== "undefined" && SUBJECTS[subjectId]?.name) || subjectId;
-    const tag = href ? "a" : "div";
-    return '<' + tag + ' class="art-book' + (href ? "" : " is-soon") + '" style="--book:' + deep + '"' + (href ? ' href="' + PB.escape(href) + '"' : "") + '>'
+    const live = Boolean(href || button);
+    const tag = button ? "button" : href ? "a" : "div";
+    const attrs = button ? ' type="button" data-subject="' + PB.escape(subjectId) + '" aria-pressed="false"' : href ? ' href="' + PB.escape(href) + '"' : "";
+    return '<' + tag + ' class="art-book' + (live ? "" : " is-soon") + '" style="--book:' + deep + '"' + attrs + '>'
       + '<span class="art-book-title">' + PB.escape(subject) + '</span>'
       + '<span class="art-book-pic">' + PB.coverArt(subjectId) + '</span>'
-      + '<span class="art-book-foot"><span>' + PB.escape(footer) + '</span>' + (href ? '<span class="art-book-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4"/></svg></span>' : "") + '</span></' + tag + '>';
+      + '<span class="art-book-foot"><span>' + PB.escape(footer) + '</span>' + (live ? '<span class="art-book-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4"/></svg></span>' : "") + '</span></' + tag + '>';
   };
 })();

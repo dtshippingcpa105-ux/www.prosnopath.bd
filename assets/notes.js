@@ -269,12 +269,10 @@
   }
   if (classId && subjects.length > 1) {
     // শ্রেণি বাছাই করা থাকলে বিষয়গুলো বইয়ের তাকের মতো দেখায়
-    filters.classList.add("shelf-shelf");
+    filters.classList.add("art-shelf", "note-art-shelf");
     filters.setAttribute("role", "group");
     filters.innerHTML = '<button type="button" class="shelf-all" data-subject="" aria-pressed="false">সব বই<span>' + PB.bn(catalog.length) + 'টি অধ্যায়</span></button>'
-      + subjects.map((id) => '<button type="button" class="shelf-card" data-subject="' + escape(id) + '" aria-pressed="false" aria-label="'
-        + escape(SUBJECTS[id]?.name || id) + ', ' + PB.bn(catalog.filter((n) => n.subjectId === id).length) + 'টি অধ্যায়">'
-        + PB.bookCover(id, classId) + '<span class="shelf-count">' + PB.bn(catalog.filter((n) => n.subjectId === id).length) + 'টি অধ্যায়</span></button>').join("");
+      + subjects.map((id) => PB.bigCover(id, PB.bn(catalog.filter((n) => n.subjectId === id).length) + 'টি অধ্যায়', "", true)).join("");
   } else {
     filters.innerHTML = [["", "সব বিষয়"], ...subjects.map((id) => [id, SUBJECTS[id].name])]
       .map(([id, name]) => '<button type="button" class="btn btn-secondary" data-subject="' + escape(id)

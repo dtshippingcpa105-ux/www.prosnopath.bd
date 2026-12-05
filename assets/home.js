@@ -28,11 +28,10 @@
       totals.set(entry.subjectId, count);
     }
     const list = [...totals].sort((a, b) => b[1].questions - a[1].questions);
+    subjects.className = "art-shelf home-art-shelf";
     subjects.innerHTML = list.slice(0, showAll ? list.length : 6).map(([id, count]) =>
-      '<a class="tool-card" href="' + escape(PB.href("question-bank.html", { class: grade.value, subject: id })) + '">'
-      + '<span class="tool-icon" aria-hidden="true">' + escape(glyphs[id] ?? "▤") + '</span>'
-      + '<h3>' + escape(SUBJECTS[id].name) + '</h3><span class="subject-count">'
-      + PB.bn(count.chapters) + 'টি অধ্যায় · ' + PB.bn(count.questions) + 'টি প্রশ্ন</span></a>').join("");
+      PB.bigCover(id, PB.bn(count.chapters) + 'টি অধ্যায় · ' + PB.bn(count.questions) + 'টি প্রশ্ন',
+        PB.href("question-bank.html", { class: grade.value, subject: id }))).join("");
     more.hidden = showAll || list.length <= 6;
     more.textContent = 'আরও ' + PB.bn(list.length - 6) + 'টি বিষয় দেখুন';
   }
