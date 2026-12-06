@@ -1,6 +1,6 @@
 /* ক্যারিয়ার কর্নার: গাঢ় সবুজাভ নীল কাঠামো, গুরুত্বের জন্য চারটি স্পষ্ট রং */
 .cp-hero { background: #0e3f3d; color: #e7f2ef; }
-.cp-hero .wrap { padding-block: clamp(30px, 5vw, 60px); display: grid; gap: 1.2rem; }
+.cp-hero .wrap { padding-block: clamp(30px, 5vw, 56px); display: grid; gap: 1.6rem; }
 .cp-hero h1 { margin: 0; font-family: var(--heading); color: #fff; font-size: clamp(1.8rem, 4.2vw, 2.7rem); }
 .cp-hero p { margin: 0; max-width: 60ch; color: #c9e0db; }
 .cp-hub { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .7rem; }
@@ -70,3 +70,22 @@
 .cp-result h2 { font-family: var(--heading); color: #0e3f3d; }
 .cp-result .actions { justify-content: center; }
 @media (max-width: 640px) { .cp-stats { grid-template-columns: repeat(2, 1fr); } .cp-flabel { min-width: 0; width: 100%; } }
+
+/* হিরো দৃশ্য: পড়ার টেবিলের কোণ */
+.cp-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.cp-hero-copy { display: grid; gap: .8rem; }
+.cp-kicker { color: #f5c451 !important; font-weight: 700; font-size: .95rem; }
+.cp-desk { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 16px 22px #04201f80); }
+.cp-desk .cd-t { font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+.cp-desk .cd-bold { font-weight: 700; }
+.cd-cone, .cd-bulb { animation: cd-glow 3.4s ease-in-out infinite alternate; }
+.cd-steam path { animation: cd-steam 3s ease-in-out infinite; }
+.cd-steam path + path { animation-delay: 1.4s; }
+.cd-notice { transform-box: fill-box; }
+@keyframes cd-glow { from { opacity: .65; } to { opacity: 1; } }
+@keyframes cd-steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-10px); } }
+@media (max-width: 760px) {
+  .cp-hero-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .cp-desk { max-width: 420px; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .cd-cone, .cd-bulb, .cd-steam path { animation: none; } }
