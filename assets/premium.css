@@ -731,3 +731,35 @@
 .book-meta { min-height: 0; }
 .book-brand { margin-top: .35rem; font-size: .7rem; font-weight: 700; opacity: .75; }
 @media (max-width: 900px) { .book-art { width: 3.2rem; } }
+
+/* হিরো: মা ও মেয়ের পড়ার দৃশ্য (জীবন্ত ২.৫D ছবি) */
+.study-photo { position: relative; width: min(100%, 500px); aspect-ratio: 594 / 408; transform-style: preserve-3d; animation: sp-float 6s ease-in-out infinite; }
+.study-photo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 26px #070c2a80); transform: translateZ(0); }
+.study-photo > span { position: absolute; pointer-events: none; }
+.sp-glow { left: 6%; top: 28%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffe9a8cc 0%, #ffc85a55 38%, transparent 70%); mix-blend-mode: screen; transform: translateZ(30px); animation: sp-glow 3.4s ease-in-out infinite alternate; }
+.sp-moon { left: 33.6%; top: 7.4%; width: 6.5%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff6c9aa, transparent 70%); mix-blend-mode: screen; animation: sp-twinkle 2.8s ease-in-out infinite alternate; }
+.sp-star { width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px #fff8; animation: sp-twinkle 2.2s ease-in-out infinite alternate; }
+.sp-star-1 { left: 26%; top: 14%; }
+.sp-star-2 { left: 39%; top: 6%; animation-delay: .9s; }
+.sp-star-3 { left: 28.5%; top: 25%; animation-delay: 1.6s; width: 4px; height: 4px; }
+.sp-shine { left: 22%; top: 69%; width: 50%; height: 18%; border-radius: 40%; overflow: hidden; transform: skewX(-8deg); }
+.sp-shine::before { content: ""; position: absolute; inset: 0; width: 35%; background: linear-gradient(100deg, transparent, #fff7d870, transparent); animation: sp-shine 7s ease-in-out infinite; }
+.sp-letter { left: 46%; top: 66%; font-family: var(--heading, serif); font-weight: 700; font-size: clamp(.9rem, 1.6vw, 1.25rem); color: #ffe7a3; text-shadow: 0 0 10px #ffc85acc; opacity: 0; transform: translateZ(60px); animation: sp-rise 6.5s ease-in infinite; }
+.sp-l2 { left: 52%; animation-delay: 1.3s; --dx: 40px; }
+.sp-l3 { left: 40%; animation-delay: 2.6s; --dx: -45px; }
+.sp-l4 { left: 56%; animation-delay: 3.9s; --dx: 55px; }
+.sp-l5 { left: 44%; animation-delay: 5.2s; --dx: -20px; color: #fff; }
+@keyframes sp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes sp-glow { from { opacity: .55; transform: translateZ(30px) scale(.94); } to { opacity: 1; transform: translateZ(30px) scale(1.06); } }
+@keyframes sp-twinkle { from { opacity: .25; } to { opacity: 1; } }
+@keyframes sp-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(320%); } }
+@keyframes sp-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 60px) scale(.7); }
+  15% { opacity: 1; }
+  75% { opacity: .85; }
+  100% { opacity: 0; transform: translate3d(var(--dx, -30px), -150px, 60px) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-photo, .sp-glow, .sp-moon, .sp-star, .sp-shine::before { animation: none; }
+  .sp-letter { display: none; }
+}
