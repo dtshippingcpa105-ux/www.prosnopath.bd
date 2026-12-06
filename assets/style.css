@@ -854,3 +854,4 @@ button.art-book { padding: 0; border: 0; font: inherit; text-align: left; cursor
 .note-art-shelf { padding: 1rem 1.4rem 1.4rem 1rem; border-radius: 14px; background: linear-gradient(#f6f1e7, #efe6d5); }
 .home-art-shelf { margin-bottom: 1rem; }
 .note-art-shelf button.art-book, .note-art-shelf button.art-book[aria-pressed] { background: var(--book); color: #fff; border: 0; }
+.note-video video { width: 100%; display: block; border-radius: 14px; background: #1d3f5c; aspect-ratio: 16 / 9; }

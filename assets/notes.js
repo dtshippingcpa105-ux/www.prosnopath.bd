@@ -53,6 +53,15 @@
       + '<p class="note-check-score" id="noteCheckScore" role="status"></p></section>';
   }
 
+  // অধ্যায়ের ভিডিও পাঠ (NOTE_VIDEOS)
+  function lessonVideo(note) {
+    const v = (window.NOTE_VIDEOS || {})[note.id];
+    if (!v) return "";
+    return '<section class="note-section note-video" id="video" aria-labelledby="noteVideoTitle"><h2 id="noteVideoTitle">🎬 ভিডিও পাঠ (' + escape(v.length) + ' মিনিট)</h2>'
+      + '<p class="muted">' + (v.practice ? 'ভিডিওতে "এবার তুমি করো" এলে ভিডিও থামিয়ে খাতায় অঙ্কটি করো, তারপর মিলিয়ে নাও।' : 'পুরো অধ্যায় এক নজরে: মূল কথা, চিত্র, কুইজ ও লেখার প্রশ্ন।') + '</p>'
+      + '<video controls preload="none" playsinline poster="' + escape(v.poster) + '" src="' + escape(v.src) + '"></video></section>';
+  }
+
   // চলমান ও ছোঁয়া-যায় এমন চিত্র (NOTE_DIAGRAMS)
   function diagram(note) {
     const d = (window.NOTE_DIAGRAMS || {})[note.id];
@@ -195,6 +204,7 @@
       + '<button type="button" class="btn btn-secondary" id="notePrint">🖨️ প্রিন্ট / PDF</button></div>'
       + (hasPollinationLesson ? '<p><a href="#pollination">পরাগায়নের চিত্রপাঠ দেখুন</a></p>' : '')
       + (visual ? '<p><a href="#science-visual">চিত্রসহ বাস্তব উদাহরণ দেখো</a></p>' : '')
+      + lessonVideo(current)
       + '<section class="note-section"><h2>মূল ধারণা</h2>' + keyPointList(current) + '</section>'
       + diagram(current)
       + (visual ? visualExample(visual) : '')
