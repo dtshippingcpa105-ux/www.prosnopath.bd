@@ -53,3 +53,18 @@ function sscCq(subject, chapter, stimulus, parts, answers) {
     reference: chapter
   };
 }
+
+// অধ্যায়ভিত্তিক সৃজনশীল প্রশ্ন: নোট পাতায় দেখায় (CREATIVE_QUESTIONS) এবং প্রশ্নব্যাংক ও প্রশ্নপত্র তৈরিতেও যোগ হয়।
+// sets: { অধ্যায়-id: [{ stem, parts: [[ক-প্রশ্ন, উত্তর], [খ, …], [গ, …], [ঘ, …]] }] }
+function sscCreative(subjectId, sets) {
+  window.CREATIVE_QUESTIONS = Object.assign(window.CREATIVE_QUESTIONS || {}, sets);
+  for (const [id, list] of Object.entries(sets)) {
+    const chapter = STUDY_CHAPTERS.find((c) => c.id === id && c.classId === "c9");
+    const bank = chapter && QUESTION_BANK["c9|" + subjectId]?.chapters?.[chapter.chapter];
+    if (!bank) { console.warn("sscCreative: অধ্যায় পাওয়া যায়নি", id); continue; }
+    for (const item of list) {
+      if (bank.short.some((q) => q.kind === "creative" && q.q.startsWith(item.stem))) continue;
+      bank.short.push(sscCq(subjectId, chapter.chapter, item.stem, item.parts.map((p) => p[0]), item.parts.map((p) => p[1])));
+    }
+  }
+}
