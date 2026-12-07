@@ -213,3 +213,4 @@
 .wv-empty { margin: 0; opacity: .85; }
 .wv-all { display: grid; gap: .5rem; padding-inline-start: 1.3rem; margin-top: .7rem; }
 .wv-all small { display: block; color: var(--muted); margin-top: .15rem; }
+.wv-glabel { font-size: .85rem; font-weight: 700; color: var(--muted); align-self: center; min-width: 6.5rem; }
