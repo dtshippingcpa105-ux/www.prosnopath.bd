@@ -27,10 +27,12 @@
       count.questions += entry.mcq.length + entry.short.length;
       totals.set(entry.subjectId, count);
     }
-    const list = [...totals].sort((a, b) => b[1].questions - a[1].questions);
+    // শুধু নমুনা প্রশ্নের বিষয়গুলো (কোনো শ্রেণিতেই পূর্ণ সেট নেই) তালিকার শেষে, আলাদা লেবেলে
+    const ready = (id) => sections.some((entry) => entry.subjectId === id && PB.subjectStatus(entry.classId, id, entries) === "ready");
+    const list = [...totals].sort((a, b) => ready(b[0]) - ready(a[0]) || b[1].questions - a[1].questions);
     subjects.className = "art-shelf home-art-shelf";
     subjects.innerHTML = list.slice(0, showAll ? list.length : 6).map(([id, count]) =>
-      PB.bigCover(id, PB.bn(count.chapters) + 'টি অধ্যায় · ' + PB.bn(count.questions) + 'টি প্রশ্ন',
+      PB.bigCover(id, ready(id) ? PB.bn(count.chapters) + 'টি অধ্যায় · ' + PB.bn(count.questions) + 'টি প্রশ্ন' : 'নমুনা প্রশ্ন · পূর্ণ সেট শীঘ্রই',
         PB.href("question-bank.html", { class: grade.value, subject: id }))).join("");
     more.hidden = showAll || list.length <= 6;
     more.textContent = 'আরও ' + PB.bn(list.length - 6) + 'টি বিষয় দেখুন';
@@ -55,8 +57,13 @@
   };
   // তাকের প্রতিটি বইয়ে সেই শ্রেণির বিষয় ও অধ্যায়ের সংখ্যা
   for (const meta of root.querySelectorAll("[data-class-meta]")) {
-    const own = entries.filter((entry) => entry.classId === meta.dataset.classMeta);
-    if (own.length) meta.textContent = PB.bn(new Set(own.map((entry) => entry.subjectId)).size) + "টি বিষয় · " + PB.bn(own.length) + "টি অধ্যায়";
+    const classId = meta.dataset.classMeta;
+    const own = entries.filter((entry) => entry.classId === classId);
+    const all = [...new Set(own.map((entry) => entry.subjectId))];
+    const ready = all.filter((id) => PB.subjectStatus(classId, id, entries) === "ready" || PB.lessonPages[classId + "|" + id]);
+    const chapters = own.filter((entry) => ready.includes(entry.subjectId)).length;
+    if (!ready.length) meta.textContent = "শীঘ্রই আসছে";
+    else meta.textContent = PB.bn(ready.length) + "টি বিষয় · " + PB.bn(chapters) + "টি অধ্যায়" + (ready.length < all.length ? " · আরও আসছে" : "");
   }
   const statsBox = root.querySelector(".premium-stats");
   const counters = Object.entries(stats).map(([name, total]) => {

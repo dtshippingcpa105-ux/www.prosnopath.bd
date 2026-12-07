@@ -72,17 +72,22 @@
         return '<div class="section-head"><h2>শ্রেণি নির্বাচন করুন</h2></div><div class="class-grid">'
           + CLASSES.map(({ id, name, icon }) => {
             const count = entries.filter((entry) => entry.classId === id).length;
+            const anyReady = SUBJECTS_BY_CLASS[id].some((sid) => PB.subjectStatus(id, sid, entries) === "ready");
             return '<a class="class-card" href="' + escape(bank({ class: id })) + '">'
               + '<span class="class-badge" aria-hidden="true">' + escape(icon) + '</span><span><strong>'
-              + escape(name) + '</strong><small>' + PB.bn(count) + 'টি অনুশীলন সেট</small></span></a>';
+              + escape(name) + '</strong><small>' + (anyReady ? PB.bn(count) + 'টি অনুশীলন সেট' : 'নমুনা প্রশ্ন · পূর্ণ সেট শীঘ্রই') + '</small></span></a>';
           }).join("") + '</div>';
       }
       return '<div class="section-head"><h2>' + escape(PB.classById(filters.class).name)
         + '</h2><p>অনুশীলনের বিষয়ের বইটি বেছে নিন।</p></div><div class="art-shelf">'
         + SUBJECTS_BY_CLASS[filters.class].map((id) => {
           const count = entries.filter((entry) => entry.classId === filters.class && entry.subjectId === id).length;
-          return count
-            ? PB.bigCover(id, PB.bn(count) + 'টি অনুশীলন সেট', bank({ class: filters.class, subject: id }))
+          const status = PB.subjectStatus(filters.class, id, entries);
+          const lesson = PB.lessonPages[filters.class + "|" + id];
+          if (status === "ready") return PB.bigCover(id, PB.bn(count) + 'টি অনুশীলন সেট', bank({ class: filters.class, subject: id }));
+          if (lesson) return PB.bigCover(id, 'ইউনিটভিত্তিক পাঠ দেখুন', PB.href(lesson));
+          return status === "sample"
+            ? PB.bigCover(id, 'নমুনা প্রশ্ন · পূর্ণ সেট শীঘ্রই', bank({ class: filters.class, subject: id }))
             : PB.bigCover(id, 'শীঘ্রই আসছে');
         }).join("") + '</div>';
     }
@@ -134,6 +139,14 @@
           + escape(SUBJECTS[subject].name) + ' (PDF)</a></li>').join("") + '</ul></aside>' : "";
     }
 
+    // শুধু নমুনা প্রশ্ন আছে এমন বিষয়ে পরিষ্কার জানিয়ে দেওয়া
+    function sampleNotice(filters) {
+      if (!filters.class || !filters.subject || PB.subjectStatus(filters.class, filters.subject, entries) !== "sample") return "";
+      const lesson = PB.lessonPages[filters.class + "|" + filters.subject];
+      return '<p class="status-box">এই বিষয়ে এখন কয়েকটি নমুনা প্রশ্ন আছে। অধ্যায়ভিত্তিক নোট ও পূর্ণ প্রশ্নসেট তৈরি হচ্ছে, শীঘ্রই যোগ হবে।'
+        + (lesson ? ' ততক্ষণ <a href="' + escape(PB.href(lesson)) + '">ইউনিটভিত্তিক ইংরেজি পাঠ</a> দেখুন।' : '') + '</p>';
+    }
+
     function render(moveFocus = false) {
       const filters = values();
       trail.hidden = !filters.class;
@@ -169,7 +182,7 @@
       output.innerHTML = '<section class="bank-results" aria-labelledby="bankResultsHeading"><h2 id="bankResultsHeading">'
         + escape(heading) + '</h2><p class="list-status" role="status">'
         + (matches.length ? PB.bn(matches.length) + 'টি প্রশ্ন · ' + PB.bn(pages.length) + 'টি দেখানো হচ্ছে' : '০টি প্রশ্ন')
-        + '</p>' + (buttons || note || print ? '<div class="actions bank-result-tools">' + buttons + note + print + '</div>' : '')
+        + '</p>' + sampleNotice(filters) + (buttons || note || print ? '<div class="actions bank-result-tools">' + buttons + note + print + '</div>' : '')
         + (matches.length ? pages.map(renderQuestion).join("") : '<p class="status-box">' + escape(message) + '</p>')
         + (!matches.length && filters.source === "nctb" ? '<p class="bank-empty-action"><a href="'
           + escape(PB.href("textbooks.html")) + '">এনসিটিবি পাঠ্যবই দেখুন</a></p>' : '')

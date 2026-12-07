@@ -179,6 +179,17 @@ const PB = {
     return [...entries.values()];
   },
 
+  // কোনো শ্রেণির বিষয়ের অবস্থা: "ready" (নোট বা পূর্ণ সেট আছে), "sample" (শুধু কয়েকটি নমুনা প্রশ্ন), "none"
+  subjectStatus(classId, subjectId, entries = this.entries()) {
+    const own = entries.filter((entry) => entry.classId === classId && entry.subjectId === subjectId);
+    if (!own.length) return "none";
+    const questions = own.reduce((sum, entry) => sum + entry.mcq.length + entry.short.length, 0);
+    return own.some((entry) => entry.noteId) || questions >= 20 ? "ready" : "sample";
+  },
+
+  // যেসব বিষয়ের প্রশ্নব্যাংক নমুনা পর্যায়ে, কিন্তু আলাদা পূর্ণ পাঠের পাতা আছে
+  lessonPages: { "c5|english": "english-five.html", "c6|english": "english-six.html", "c7|english": "english-seven.html" },
+
   select(select, options, selected) {
     select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
     if (options.some(([value]) => value === selected)) select.value = selected;
