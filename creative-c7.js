@@ -211,3 +211,26 @@ window.CREATIVE_QUESTIONS = Object.assign(window.CREATIVE_QUESTIONS || {}, {
     ]
   }]
 });
+
+// প্রশ্নব্যাংক ও প্রশ্নপত্র তৈরির পাতায় (যেখানে এই ফাইল c7-math.js ও c7-science.js-এর পরে লোড হয়) সৃজনশীল প্রশ্নগুলো অধ্যায়ের short তালিকায় যোগ হয়।
+// নোট পাতায় ফাইলটি আগে লোড হয়, তখন অধ্যায় থাকে না, তাই সেখানে প্রশ্ন দুবার দেখায় না।
+(function addSevenCreativeToBank() {
+  if (typeof STUDY_CHAPTERS === "undefined") return;
+  const labels = ["ক", "খ", "গ", "ঘ"];
+  const criteria = [["ক · জ্ঞান", 1], ["খ · অনুধাবন", 2], ["গ · প্রয়োগ", 3], ["ঘ · উচ্চতর দক্ষতা", 4]].map(([text, marks]) => ({ text, marks }));
+  for (const [id, list] of Object.entries(window.CREATIVE_QUESTIONS)) {
+    if (!id.startsWith("c7-")) continue;
+    const chapter = STUDY_CHAPTERS.find((c) => c.id === id);
+    const bank = chapter?.short;
+    if (!bank) continue;
+    for (const item of list) {
+      if (bank.some((q) => q.kind === "creative" && q.q.startsWith(item.stem))) continue;
+      bank.push({
+        type: "short", kind: "creative", classId: "c7", subjectId: chapter.subjectId, chapter: chapter.chapter, marks: 10,
+        q: item.stem + "\n" + item.parts.map(([q], i) => labels[i] + ". " + q).join("\n"),
+        solution: item.parts.map(([, a], i) => labels[i] + ". " + a).join("\n"),
+        criteria, reference: chapter.chapter
+      });
+    }
+  }
+})();
