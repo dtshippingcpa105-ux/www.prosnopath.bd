@@ -167,3 +167,49 @@
 .mt-result .actions { margin-top: 1rem; }
 @media (max-width: 640px) { .mt-sum { grid-template-columns: repeat(2, 1fr); } .mt-bar { top: 78px; padding: .5rem .7rem; } .mt-bar > span:first-child { display: none; } }
 .mt-table thead th:not(:first-child) { text-align: center; }
+
+/* লিখিত ও ভাইভা */
+.cp-wv { padding-top: clamp(10px, 2vw, 20px); }
+.wv-tabs { display: inline-flex; gap: .3rem; background: #e6efed; border-radius: 99px; padding: .3rem; margin-bottom: 1rem; }
+.wv-tabs button { font: inherit; font-weight: 700; border: 0; border-radius: 99px; padding: .45rem 1.1rem; background: transparent; color: #0e3f3d; cursor: pointer; }
+.wv-tabs button[aria-selected="true"] { background: #0e3f3d; color: #fff; }
+.wv-tabs button:focus-visible { outline: 3px solid #f5c451; outline-offset: 2px; }
+.wv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .9rem; }
+.wv-card { background: #fff; border: 1px solid var(--line); border-top: 5px solid #0e3f3d; border-radius: 14px; padding: 1rem 1.1rem; }
+.wv-card h3 { margin: 0 0 .5rem; font-family: var(--heading); color: #0e3f3d; font-size: 1.15rem; }
+.wv-card p { margin: 0 0 .6rem; }
+.wv-card .mt-table th { text-align: start; font-weight: 600; }
+.wv-note { font-size: .9rem; color: var(--muted); }
+.wv-timer { border-top-color: #f5c451; display: grid; align-content: start; gap: .5rem; }
+.wv-clock { font-family: var(--heading); font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 700; color: #0e3f3d; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.wv-clock.wv-small { font-size: 1.6rem; margin: .3rem 0 .6rem; }
+.wv-clock.is-low { color: #c2410c; }
+.wv-clock.is-up { color: #b91c1c; }
+.wv-presets, .wv-cats { display: flex; flex-wrap: wrap; gap: .4rem; }
+.cp-chip.is-on { background: #0e3f3d; border-color: #0e3f3d; color: #fff; }
+.wv-tips { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .7rem; }
+.wv-tips li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .8rem .95rem; display: grid; gap: .25rem; }
+.wv-tips b { color: #0e3f3d; }
+.wv-lead { max-width: 70ch; margin: -.3rem 0 .8rem; }
+.wv-samples { display: grid; gap: .6rem; }
+.wv-sample { background: #fff; border: 1px solid var(--line); border-left: 5px solid #0e3f3d; border-radius: 12px; padding: .75rem 1rem; }
+.wv-sample summary { cursor: pointer; display: grid; gap: .2rem; list-style-position: outside; }
+.wv-sample summary b { color: var(--ink); font-size: 1.05rem; }
+.wv-sample summary small { color: var(--muted); }
+.wv-sample ol { margin: .7rem 0 .8rem; padding-inline-start: 1.3rem; display: grid; gap: .25rem; }
+.wv-tag { display: inline-block; justify-self: start; font-size: .8rem; font-weight: 700; color: #0e3f3d; background: #e6efed; border-radius: 99px; padding: .1rem .6rem; }
+.wv-check { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.wv-check label { display: flex; gap: .55rem; align-items: flex-start; cursor: pointer; }
+.wv-check input { margin-top: .3rem; width: 1.05rem; height: 1.05rem; accent-color: #0e3f3d; flex: none; }
+.wv-progress { font-weight: 700; color: #0e3f3d; margin: .6rem 0 0; }
+.wv-mock { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; display: grid; gap: .8rem; }
+.wv-qbox { background: #0e3f3d; color: #fff; border-radius: 12px; padding: 1rem 1.1rem; min-height: 7rem; }
+.wv-qbox .wv-tag { background: #f5c451; color: #1c2a28; }
+.wv-q { font-family: var(--heading); font-size: clamp(1.15rem, 3vw, 1.4rem); margin: .5rem 0 0; }
+.wv-qbox .wv-clock { color: #f5c451; }
+.wv-qbox .wv-clock.is-low, .wv-qbox .wv-clock.is-up { color: #fecaca; }
+.wv-qbox .btn { background: #fff; color: #0e3f3d; border-color: #fff; }
+.wv-hint { background: #ffffff1a; border-radius: 10px; padding: .6rem .8rem; margin: .5rem 0 0; }
+.wv-empty { margin: 0; opacity: .85; }
+.wv-all { display: grid; gap: .5rem; padding-inline-start: 1.3rem; margin-top: .7rem; }
+.wv-all small { display: block; color: var(--muted); margin-top: .15rem; }
