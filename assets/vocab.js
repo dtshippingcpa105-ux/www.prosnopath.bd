@@ -153,7 +153,7 @@
       speak(item.word);
       return;
     }
-    const others = shuffle(list.filter((w) => w.meaning !== item.meaning && w.word !== item.word)).slice(0, 3);
+    const others = shuffle(list.filter((w) => w.meaning !== item.meaning && w.word !== item.word && (mode !== "picture" || w.emoji !== item.emoji))).slice(0, 3); // ছবি-কুইজে একই ছবির শব্দ বিকল্পে নয়
     const options = shuffle([item, ...others]);
     const label = (w) => mode === "meaning" ? w.meaning : mode === "synonym" ? (w === item ? item.syn.split(",")[0] : w.word) : w.word;
     if (mode === "meaning") q.innerHTML = '<p><strong lang="en">' + esc(item.word) + "</strong> <small>(" + esc(item.say) + ")</small> শব্দের অর্থ কী?</p>";
