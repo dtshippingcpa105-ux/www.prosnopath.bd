@@ -10,7 +10,7 @@
   st.seen ??= {}; st.wrong ??= []; st.right ??= 0; st.total ??= 0;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* ব্যক্তিগত মোডে সংরক্ষণ না হলেও চলবে */ } };
 
-  const SUBJ = Object.fromEntries(window.CP_SUBJECTS.map(([id, name, mark]) => [id, { name, mark }]));
+  const SUBJ = Object.fromEntries(window.CP_SUBJECTS.map(([id, name]) => [id, { name }]));
   const PAT = Object.fromEntries(window.CP_PATTERNS);
   const Q = window.CP.map(([subj, pat, q, opts, why, exams]) => ({ id: hash(subj + q), subj, pat, q, opts, why, exams }));
   const LEVELS = [
@@ -41,9 +41,13 @@
       + '<div class="cp-frow"><span class="cp-flabel" id="fCnt">প্রতি সেটে</span><div role="group" aria-labelledby="fCnt">' + chip("count", 10, "১০টি") + chip("count", 20, "২০টি") + chip("count", 50, "৫০টি") + '</div></div>'
       + '</section>'
       + '<div class="cp-mixed"><div><h2>মিশ্র অনুশীলন</h2><p>বাছাই করা ফিল্টার অনুযায়ী সব বিষয় থেকে এলোমেলো প্রশ্ন। এখন পাওয়া যাচ্ছে ' + bn(pool("all").length) + 'টি।</p></div><button type="button" class="btn" data-start="all"' + (pool("all").length ? "" : " disabled") + '>শুরু করো</button></div>'
-      + '<h2 class="cp-h">বিষয় ধরে অনুশীলন</h2><ul class="cp-subjects">' + window.CP_SUBJECTS.map(([id, name, mark]) => {
+      + '<h2 class="cp-h">বিষয় ধরে অনুশীলন</h2><ul class="cp-subjects">' + window.CP_SUBJECTS.map(([id, name]) => {
         const all = Q.filter((x) => x.subj === id), n = pool(id).length, s = all.filter((x) => x.exams.length).length, seenN = all.filter((x) => st.seen[x.id]).length;
-        return '<li><button type="button" data-start="' + id + '"' + (n ? "" : " disabled") + '><span class="cp-mark" aria-hidden="true">' + esc(mark) + '</span><b>' + esc(name) + '</b><small>' + bn(all.length) + 'টি প্রশ্ন' + (s ? ' · ★ ' + bn(s) : '') + ' · দেখা ' + bn(seenN) + '</small>'
+        return '<li><button type="button" class="cp-book" data-start="' + id + '"' + (n ? "" : " disabled") + '>'
+          + '<span class="cp-book-cover"><img src="assets/cp-cover-' + id + '.jpg" width="440" height="660" alt="" loading="lazy" decoding="async">'
+          + '<span class="cp-book-title"><small>চাকরিপাঠ</small><b>' + esc(name) + '</b></span></span>'
+          + '<span class="cp-book-meta"><b>' + bn(all.length) + 'টি প্রশ্ন</b><span class="cp-book-go" aria-hidden="true">→</span></span>'
+          + '<small class="cp-book-sub">' + (s ? '★ ' + bn(s) + ' · ' : '') + 'দেখা ' + bn(seenN) + '</small>'
           + (n !== all.length ? '<small class="cp-match">ফিল্টারে মিলছে ' + bn(n) + 'টি</small>' : '') + '</button></li>';
       }).join("") + '</ul>'
       + (st.wrong.length ? '<p><button type="button" class="btn btn-secondary" data-start="wrong">ভুলগুলো আবার অনুশীলন করো (' + bn(st.wrong.length) + ')</button></p>' : '')
