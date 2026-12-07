@@ -45,7 +45,7 @@
         const all = Q.filter((x) => x.subj === id), n = pool(id).length, s = all.filter((x) => x.exams.length).length, seenN = all.filter((x) => st.seen[x.id]).length;
         return '<li><button type="button" class="cp-book" data-start="' + id + '"' + (n ? "" : " disabled") + '>'
           + '<span class="cp-book-cover"><img src="assets/cp-cover-' + id + '.jpg" width="440" height="660" alt="" loading="lazy" decoding="async">'
-          + '<span class="cp-book-title"><small>চাকরিপাঠ</small><b>' + esc(name) + '</b></span></span>'
+          + '<span class="cp-book-title"><small>ক্যারিয়ার কর্নার</small><b>' + esc(name) + '</b></span></span>'
           + '<span class="cp-book-meta"><b>' + bn(all.length) + 'টি প্রশ্ন</b><span class="cp-book-go" aria-hidden="true">→</span></span>'
           + '<small class="cp-book-sub">' + (s ? '★ ' + bn(s) + ' · ' : '') + 'দেখা ' + bn(seenN) + '</small>'
           + (n !== all.length ? '<small class="cp-match">ফিল্টারে মিলছে ' + bn(n) + 'টি</small>' : '') + '</button></li>';
