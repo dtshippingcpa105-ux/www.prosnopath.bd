@@ -68,3 +68,27 @@ function sscCreative(subjectId, sets) {
     }
   }
 }
+
+// অধ্যায়ে বাড়তি বহুনির্বাচনী যোগ: একই প্রশ্ন (ফাঁকা স্থান ও যতিচিহ্ন বাদে) আগে থাকলে বাদ যায়।
+// sets: { অধ্যায়-id: [sscM(প্রশ্ন, [ক, খ, গ, ঘ], সঠিক-সূচক, ব্যাখ্যা), …] }
+function sscMoreMcq(subjectId, sets) {
+  const norm = (text) => text.replace(/[\s?？।,]/g, "");
+  const fixedLast = /সবগুলো|সব কটি|কোনোটিই|উভয়|i, ii ও iii|All of|None of/;
+  for (const [id, items] of Object.entries(sets)) {
+    const chapter = STUDY_CHAPTERS.find((c) => c.classId === "c9" && c.subjectId === subjectId && c.id === id);
+    if (!chapter) { console.warn("sscMoreMcq: অধ্যায় পাওয়া যায়নি", id); continue; }
+    const seen = new Set(chapter.mcq.map((m) => norm(m.q)));
+    for (const item of items) {
+      if (seen.has(norm(item.q))) continue;
+      seen.add(norm(item.q));
+      if (!item.options.some((option) => fixedLast.test(option))) {
+        let hash = 0;
+        for (const char of item.q) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+        const shift = hash % 4;
+        item.options = item.options.map((_, i) => item.options[(i + shift) % 4]);
+        item.answer = (item.answer - shift + 4) % 4;
+      }
+      chapter.mcq.push(item);
+    }
+  }
+}
