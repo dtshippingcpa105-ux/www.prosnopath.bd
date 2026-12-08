@@ -31,12 +31,14 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Noto+Serif+Bengali:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Noto+Serif+Bengali:wght@700&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/tiro-bangla-hero.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/style.css?v=MxXha5q6ehX7">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
   <link rel="stylesheet" href="assets/premium.css?v=mVpv3yZyvNKG">
   <link rel="stylesheet" href="assets/shelf3d.css?v=ecUxF108Q9eU">
+  <link rel="stylesheet" href="assets/home-cards.css?v=gaDAy8tb-A5Y">
+  <script defer src="assets/home-cards.js?v=qLra1XJJqUu7"></script>
   <script defer src="assets/shelf3d.js?v=dUqknHdiyiwT"></script>
   <script defer src="data.js?v=u9FIVkaCPfPL"></script>
   <script defer src="bgs-eight-extra.js?v=FjyKC4YkJccJ"></script>
@@ -285,22 +287,63 @@
           <a href="paper-builder.html?exam=pack-britti-1">৪০০ নম্বরের প্যাক</a>
         </div>
       </article>
-      <article class="focus focus-dua">
-        <h2>শিক্ষার্থীর দোয়া</h2>
-        <p>পড়া শুরু, পরীক্ষার ভয়, ভুলে যাওয়া বা খারাপ ফলাফল: কুরআন ও সহিহ হাদিসের ১০টি দোয়া, অর্থ ও তথ্যসূত্রসহ।</p>
-        <div class="focus-links">
-          <a href="duas.html">সব দোয়া দেখো</a>
-          <a href="duas.html#dua-exam">পরীক্ষার আগে</a>
-          <a href="duas.html#dua-start">পড়া শুরুর আগে</a>
+      <article class="focus home-dua" aria-labelledby="homeDuaTitle">
+        <div class="home-dua-text">
+          <h2 id="homeDuaTitle">শিক্ষার্থীর দোয়া</h2>
+          <p>পড়া শুরু, পরীক্ষার ভয়, ভুলে যাওয়া বা খারাপ ফলাফল: কুরআন ও সহিহ হাদিসের ১০টি দোয়া, অর্থ ও তথ্যসূত্রসহ।</p>
+          <nav class="home-dua-moments" aria-label="কোন সময়ের দোয়া">
+            <a href="duas.html#dua-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.3 9.3 4.4 12 6c2.7-1.6 5.5-1.7 8-.5V19c-2.5-1.2-5.3-1.1-8 .5-2.7-1.6-5.5-1.7-8-.5Z"/><path d="M12 6v13.5"/></svg>পড়া শুরুর আগে</a>
+            <a href="duas.html#dua-exam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/></svg>পরীক্ষার আগে</a>
+            <a href="duas.html#dua-forget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>ভুলে গেলে</a>
+            <a href="duas.html" class="home-dua-all">সব দোয়া দেখো</a>
+          </nav>
         </div>
+        <figure class="home-dua-arch" data-home-dua>
+          <figcaption><span>আজকের দোয়া</span> · <span data-dua-when>পড়া শুরুর আগে</span></figcaption>
+          <p class="home-dua-ar" lang="ar" dir="rtl" data-dua-ar>رَبِّ زِدْنِي عِلْمًا</p>
+          <p class="home-dua-tr" data-dua-tr>রাব্বি যিদনী ইলমা</p>
+          <p class="home-dua-mean" data-dua-mean>হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।</p>
+          <p class="home-dua-ref" data-dua-ref>সূরা ত্বহা, আয়াত ১১৪</p>
+          <div class="home-dua-actions">
+            <button type="button" data-dua-copy>কপি করো</button>
+            <button type="button" data-dua-next>পরের দোয়া</button>
+            <span class="home-dua-status" role="status" aria-live="polite" data-dua-status></span>
+          </div>
+        </figure>
       </article>
-      <article class="focus focus-dua focus-junior">
-        <h2>খুদে পাঠশালা</h2>
-        <p>১ম–৪র্থ শ্রেণির শিশুদের জন্য খেলতে খেলতে গণিত ও ইংরেজি: গোনা, দশের ঘর, সংখ্যারেখা, ভগ্নাংশ পিৎজা, ABC, ছবিতে শব্দ আর বাক্য সাজানোর খেলা।</p>
-        <div class="focus-links">
-          <a href="junior.html">শুরু করো</a>
-          <a href="junior-math.html">মজার গণিত</a>
-          <a href="junior-english.html">মজার ইংরেজি</a>
+      <article class="focus home-kids" aria-labelledby="homeKidsTitle">
+        <div class="home-kids-letters" aria-hidden="true"><span>অ</span><span>A</span><span>৩</span><span>ক</span><span>B</span><span>৭</span><span>আ</span><span>C</span></div>
+        <div class="home-kids-text">
+          <svg class="home-kids-owl" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="112" rx="34" ry="5" fill="#00000014"/>
+            <path d="M24 46c0-24 16-36 36-36s36 12 36 36v28c0 22-16 36-36 36S24 96 24 74Z" fill="#8a5a3c"/>
+            <path d="M24 30 30 12l14 12M96 30 90 12 76 24" fill="#8a5a3c"/>
+            <path d="M38 78c0-12 10-18 22-18s22 6 22 18-10 24-22 24-22-12-22-24Z" fill="#f3d9b0"/>
+            <path d="M48 76q4 3 8 0M60 82q4 3 8 0M52 90q4 3 8 0" stroke="#d9b27c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <circle cx="44" cy="46" r="15" fill="#fff"/><circle cx="76" cy="46" r="15" fill="#fff"/>
+            <circle cx="44" cy="46" r="15" fill="none" stroke="#1f2a44" stroke-width="3.5"/><circle cx="76" cy="46" r="15" fill="none" stroke="#1f2a44" stroke-width="3.5"/>
+            <path d="M59 46h2" stroke="#1f2a44" stroke-width="3.5"/>
+            <circle class="owl-eye" cx="46" cy="47" r="6" fill="#1f2a44"/><circle class="owl-eye" cx="78" cy="47" r="6" fill="#1f2a44"/>
+            <circle cx="48" cy="45" r="2" fill="#fff"/><circle cx="80" cy="45" r="2" fill="#fff"/>
+            <path d="m56 58 4 7 4-7Z" fill="#f2a33a"/>
+            <path d="M22 70c-8 6-10 16-6 22M98 70c8 6 10 16 6 22" stroke="#6d452d" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h2 id="homeKidsTitle"><span>খু</span><span>দে</span> <span>পা</span><span>ঠ</span><span>শা</span><span>লা</span></h2>
+            <p>১ম–৪র্থ শ্রেণির শিশুদের জন্য খেলতে খেলতে গণিত ও ইংরেজি: গোনা, দশের ঘর, সংখ্যারেখা, ভগ্নাংশ পিৎজা, ABC আর বাক্য সাজানোর খেলা।</p>
+            <p class="home-kids-safe">বিজ্ঞাপন নেই · অ্যাকাউন্ট লাগে না · শিশুদের জন্য নিরাপদ</p>
+            <div class="home-kids-blocks">
+              <a href="junior.html" class="blk-red">শুরু করো</a>
+              <a href="junior-math.html" class="blk-yellow">মজার গণিত</a>
+              <a href="junior-english.html" class="blk-blue">মজার ইংরেজি</a>
+            </div>
+          </div>
+        </div>
+        <div class="home-kids-game" data-kids-game>
+          <p class="home-kids-q">গুনে বলো তো, মোট কয়টি আপেল?</p>
+          <div class="home-kids-sum" data-kids-sum aria-live="polite"></div>
+          <div class="home-kids-answers" data-kids-answers></div>
+          <p class="home-kids-msg" role="status" aria-live="polite" data-kids-msg></p>
         </div>
       </article>
     </div></section>
