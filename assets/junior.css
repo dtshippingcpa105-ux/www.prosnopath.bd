@@ -15,7 +15,7 @@
   --jr-line: #d7e6ee;
   background: linear-gradient(#d6efff, #f3fbff 380px, #f7fbf2);
   color: var(--jr-ink);
-  font-family: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  font-family: "Baloo Da 2", "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
 }
 .jr h1, .jr h2, .jr h3 { font-family: inherit; letter-spacing: 0; }
 .jr-wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }

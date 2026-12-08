@@ -1,8 +1,8 @@
 /* মানচিত্রে বাংলাদেশ: শুধু .bdm-এর ভেতরে প্রযোজ্য */
 .bdm{--bg:#fbfaf5;--card:#ffffff;--ink:#14231d;--mute:#5b6b63;--line:#e2e6df;--g:#006a4e;--g2:#e3f1ea;--r:#e8283c;--b:#2f7de1;--sea:#d9ecf3}
 .bdm *{box-sizing:border-box;min-width:0}
-.bdm{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
-.bdm h1,.bdm h2,.bdm h3{font-family:"Tiro Bangla","Hind Siliguri",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+.bdm{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Anek Bangla", "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+.bdm h1,.bdm h2,.bdm h3{font-family:"Tiro Bangla","Anek Bangla", "Hind Siliguri",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 .bdm .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .bdm .bw{max-width:1280px;margin:0 auto}
 .bdm button,.bdm input,.bdm select{font:inherit;color:inherit}

@@ -5,7 +5,7 @@
   background: linear-gradient(#e7eef0, #f4f7f5 420px); padding-bottom: 3rem;
 }
 .eft-root .wrap { max-width: 1080px; }
-.eft-root h1, .eft-root h2, .eft-root h3 { font-family: "Hind Siliguri", sans-serif; margin: 0; }
+.eft-root h1, .eft-root h2, .eft-root h3 { font-family: "Anek Bangla", "Hind Siliguri", sans-serif; margin: 0; }
 .eft-root [lang="en"] { font-family: "Nunito", "Segoe UI", system-ui, sans-serif; }
 .eft-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .eft-root button { font: inherit; cursor: pointer; }

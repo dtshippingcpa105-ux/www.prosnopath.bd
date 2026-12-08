@@ -155,7 +155,7 @@
   text-align: center;
   transform: translateZ(-1px);
 }
-.shelf-book-inside b { font: 700 1.15rem/1.3 "Noto Serif Bengali", "Hind Siliguri", serif; color: #1b2a55; }
+.shelf-book-inside b { font: 700 1.15rem/1.3 "Tiro Bangla", "Noto Serif Bengali", "Anek Bangla", "Hind Siliguri", serif; color: #1b2a55; }
 .shelf-book-inside span { font-size: .82rem; color: #6b5532; }
 .book.is-open, .book.is-open:last-child { transform: translateY(-18px) translateZ(90px) rotateY(0deg); z-index: 4; color: var(--ink); }
 .book.is-open .shelf-book-cover { transform: rotateY(-155deg); }

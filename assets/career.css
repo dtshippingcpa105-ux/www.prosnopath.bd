@@ -76,7 +76,7 @@
 .cp-hero-copy { display: grid; gap: .8rem; }
 .cp-kicker { color: #f5c451 !important; font-weight: 700; font-size: .95rem; }
 .cp-desk { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 16px 22px #04201f80); }
-.cp-desk .cd-t { font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+.cp-desk .cd-t { font-family: "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
 .cp-desk .cd-bold { font-weight: 700; }
 .cd-cone, .cd-bulb { animation: cd-glow 3.4s ease-in-out infinite alternate; }
 .cd-steam path { animation: cd-steam 3s ease-in-out infinite; }

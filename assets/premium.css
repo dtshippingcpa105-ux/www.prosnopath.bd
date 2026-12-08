@@ -63,7 +63,7 @@
 .hero-range { margin-bottom: .8rem; color: #cedbff; font-weight: 600; }
 .premium-hero h1 {
   color: white;
-  font: 400 clamp(2.5rem, 5.6vw, 5.1rem)/1.16 "Tiro Bangla Hero", "Noto Serif Bengali", serif;
+  font: 400 clamp(2.5rem, 5.6vw, 5.1rem)/1.16 "Tiro Bangla Hero", "Tiro Bangla", "Noto Serif Bengali", serif;
   font-synthesis: none;
   letter-spacing: 0;
   text-shadow: 0 2px 18px rgba(8, 12, 40, .35);
@@ -620,7 +620,7 @@
 .book-c11 { --cover: #5b3496; }
 .book-num {
   margin-top: 1.55rem;
-  font: 400 clamp(2.3rem, 4.2vw, 3.6rem)/1 "Tiro Bangla Hero", "Noto Serif Bengali", serif;
+  font: 400 clamp(2.3rem, 4.2vw, 3.6rem)/1 "Tiro Bangla Hero", "Tiro Bangla", "Noto Serif Bengali", serif;
 }
 .book-title { margin-top: auto; font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
 .book-stage { font-size: .88rem; opacity: .85; }
@@ -633,7 +633,7 @@
 .path { --accent: #12306e; padding: 1.4rem 1.3rem .6rem; border-radius: 16px; background: #fff; border: 1px solid #dde4f3; border-top: 5px solid var(--accent); }
 .path-practice { --accent: #2848a8; }
 .path-forward { --accent: #6a5ae0; }
-.path h3 { margin: 0; color: var(--accent); font: 400 clamp(1.7rem, 2.6vw, 2.15rem)/1.15 "Tiro Bangla Hero", "Noto Serif Bengali", serif; }
+.path h3 { margin: 0; color: var(--accent); font: 400 clamp(1.7rem, 2.6vw, 2.15rem)/1.15 "Tiro Bangla Hero", "Tiro Bangla", "Noto Serif Bengali", serif; }
 .path-intro { margin: .35rem 0 .7rem; color: var(--muted); font-size: .95rem; }
 .path-list { list-style: none; margin: 0; padding: 0; }
 .path-list li + li { border-top: 1px solid #e8ecf6; }
