@@ -35,9 +35,9 @@
   <link rel="stylesheet" href="assets/style.css?v=MxXha5q6ehX7">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
   <link rel="stylesheet" href="assets/premium.css?v=mVpv3yZyvNKG">
-  <link rel="stylesheet" href="assets/bangladesh-map.css?v=Uyd3FBZaMUVE">
+  <link rel="stylesheet" href="assets/bangladesh-map.css?v=8ZzIW5Ytcmk5">
   <script defer src="assets/bangladesh-map-data.js?v=KCH4ESyRWqkn"></script>
-  <script defer src="assets/bangladesh-map.js?v=iHX2PCVSx52U"></script>
+  <script defer src="assets/bangladesh-map.js?v=oeRb4kP2Not1"></script>
   <script defer src="assets/app.js?v=s62r5QTkFIfg"></script>
 </head>
 <body>
@@ -83,7 +83,7 @@
 <div class="bdm">
 <section class="band bdm-hero"><div class="bw">
  <div><h1><span class="dot"></span>মানচিত্রে বাংলাদেশ</h1>
- <p>৬৪ জেলার পূর্ণাঙ্গ তথ্যভান্ডার। যেকোনো জেলায় ক্লিক করুন: নিজস্ব মানচিত্র, উপজেলা, জনশুমারি, বয়স-পিরামিড, জিআই পণ্য, পোস্ট কোড ও আরও অনেক তথ্য। দুই জেলা পাশাপাশি তুলনাও করতে পারবেন।</p></div>
+ <p>৬৪ জেলার পূর্ণাঙ্গ তথ্যভান্ডার। যেকোনো জেলায় ক্লিক করুন: নিজস্ব মানচিত্র, উপজেলা, জনশুমারি, বয়স-পিরামিড, জিআই পণ্য, পোস্ট কোড ও আরও অনেক তথ্য। দুই জেলা পাশাপাশি তুলনা করো, আর কুইজ খেলে যাচাই করো কতগুলো জেলা চেনো।</p></div>
  <div class="kp" id="kp"><div><b>৬৪</b><span>জেলা</span></div><div><b>৮</b><span>বিভাগ</span></div><div><b>১২</b><span>সিটি কর্পোরেশন</span></div><div><b>৬৭</b><span>জিআই পণ্য</span></div></div>
 </div></section>
 
@@ -98,6 +98,7 @@
   <label class="chk"><input type="checkbox" id="lyRoad">মহাসড়ক</label>
   <label class="chk"><input type="checkbox" id="lyRail">রেলপথ</label>
   <button class="go" id="toCmp">⇄ দুই জেলা তুলনা</button>
+  <button class="go qgo" id="toQuiz">🎯 জেলা খোঁজার কুইজ</button>
  </div>
  <div class="tools" id="divs"></div>
  <div class="main">
@@ -124,6 +125,37 @@
  <div id="cbody"></div>
 </div></section>
 
+<section class="band" id="quiz"><div class="bw">
+ <button class="back" data-home>← পুরো বাংলাদেশের মানচিত্রে ফিরুন</button>
+ <h2 class="qh">🎯 মানচিত্রে জেলা খুঁজে বের করো</h2>
+ <p class="note" style="margin:0 0 14px">প্রতি খেলায় ১০টি প্রশ্ন। ভুল হলে সঠিক জেলাটি মানচিত্রে দেখিয়ে দেওয়া হবে, শেষে ভুলগুলো আবার দেখে নিতে পারবে।</p>
+ <div id="qsetup">
+  <h3 class="qs">১. খেলার ধরন বেছে নাও</h3>
+  <div class="qmodes" id="qmodes">
+   <button class="qm" data-m="find" aria-pressed="true"><b>📍 জেলা খোঁজো</b><span>জেলার নাম দেখে মানচিত্রে ক্লিক করো</span></button>
+   <button class="qm" data-m="name" aria-pressed="false"><b>🗺️ কোন জেলা?</b><span>রঙ করা জেলাটির নাম বেছে নাও</span></button>
+   <button class="qm" data-m="fame" aria-pressed="false"><b>⭐ কিসের জন্য বিখ্যাত?</b><span>খ্যাতি বা জিআই পণ্য দেখে জেলা চেনো</span></button>
+  </div>
+  <h3 class="qs">২. কোন এলাকা থেকে প্রশ্ন?</h3>
+  <div class="tools" id="qdivs"></div>
+  <button class="go" id="qstart" style="margin-top:6px">খেলা শুরু করো ▶</button>
+  <p class="note" id="qbest"></p>
+ </div>
+ <div id="qplay" hidden>
+  <div class="qbar"><span id="qnum"></span><span id="qscore"></span><span id="qtime"></span><button class="chip" id="qquit">বন্ধ করো</button></div>
+  <div class="qprog"><i id="qprog"></i></div>
+  <div class="qgrid">
+   <div class="mapbox qmapbox"><svg id="qmap" role="img" aria-label="কুইজের মানচিত্র"></svg></div>
+   <div class="qside">
+    <div class="qask" id="qask"></div>
+    <div class="qopts" id="qopts"></div>
+    <div class="qfb" id="qfb" aria-live="polite"></div>
+    <button class="go" id="qnext" hidden>পরের প্রশ্ন →</button>
+   </div>
+  </div>
+ </div>
+ <div id="qend" hidden></div>
+</div></section>
 <section class="band bdm-src"><div class="bw">
  <h3>তথ্যসূত্র ও নোট</h3>
  <ul>

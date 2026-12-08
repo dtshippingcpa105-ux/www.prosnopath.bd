@@ -210,13 +210,89 @@ function compare(a,b){
 $('#ca').addEventListener('change',()=>{location.hash='cmp-'+$('#ca').value+'-'+$('#cb').value});
 $('#cb').addEventListener('change',()=>{location.hash='cmp-'+$('#ca').value+'-'+$('#cb').value});
 $('#swap').addEventListener('click',()=>{location.hash='cmp-'+$('#cb').value+'-'+$('#ca').value});
+
+// ---------- কুইজ: মানচিত্রে জেলা খুঁজে বের করো ----------
+const QM={find:'📍 জেলা খোঁজো',name:'🗺️ কোন জেলা?',fame:'⭐ কিসের জন্য বিখ্যাত?'};
+let qMode='find',qDiv=null,Q=null,qTimer=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bestKey=()=>'bdmQuizBest:'+qMode+':'+(qDiv||'all');
+const getBest=()=>{try{return JSON.parse(localStorage.getItem(bestKey())||'null')}catch{return null}};
+const setBest=v=>{try{localStorage.setItem(bestKey(),JSON.stringify(v))}catch{}};
+function qSetup(){
+  $('#qsetup').hidden=false;$('#qplay').hidden=true;$('#qend').hidden=true;
+  $('#qdivs').innerHTML=['সারা দেশ',...DIVS].map(v=>`<button class="chip" data-v="${v}" aria-pressed="${(qDiv||'সারা দেশ')===v}">${v}${v==='সারা দেশ'?'':' বিভাগ'}</button>`).join('');
+  $$('#qmodes .qm').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===qMode));
+  const b=getBest();$('#qbest').textContent=b?`এই ধরনে তোমার সেরা স্কোর: ১০-এ ${bn(b.s)} (${bn(b.t)} সেকেন্ডে)`:'';
+}
+function viewBoxFor(list){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;list.forEach(d=>{const[x,y,w,h]=d.bbox;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+w);y1=Math.max(y1,y+h)});const p=Math.max(x1-x0,y1-y0)*.04;return `${x0-p} ${y0-p} ${x1-x0+2*p} ${y1-y0+2*p}`}
+function makeQs(){
+  const pool=D.filter(d=>!qDiv||d.div===qDiv);const qs=[];
+  if(qMode==='fame'){
+    const items=[];pool.forEach(d=>{items.push({d,t:`কোন জেলা <b>“${esc(d.tag)}”</b>-এর জন্য বিখ্যাত?`});
+      d.gi.forEach(n=>{const g=GI.find(x=>x[0]===n);if(g&&g[2].length===1)items.push({d,t:`<b>“${esc(g[1])}”</b> কোন জেলার জিআই পণ্য?`})});
+      d.places.slice(0,2).forEach(pl=>items.push({d,t:`দর্শনীয় স্থান <b>“${esc(pl)}”</b> কোন জেলায়?`}))});
+    const used=new Set();for(const it of shuffle(items)){if(used.has(it.d.key))continue;used.add(it.d.key);qs.push(it);if(qs.length===10)break}
+  } else shuffle(pool).slice(0,10).forEach(d=>qs.push({d}));
+  qs.forEach(q=>{if(qMode!=='find'){const near=shuffle(D.filter(x=>x!==q.d&&x.div===q.d.div)),far=shuffle(D.filter(x=>x!==q.d&&x.div!==q.d.div));q.opts=shuffle([q.d,...[...near,...far].slice(0,3)])}});
+  return qs;
+}
+function qStart(){
+  const qs=makeQs();Q={qs,i:0,score:0,wrong:[],t0:Date.now(),answered:false,pool:D.filter(d=>!qDiv||d.div===qDiv)};
+  $('#qsetup').hidden=true;$('#qend').hidden=true;$('#qplay').hidden=false;
+  const s=$('#qmap');s.setAttribute('viewBox',viewBoxFor(Q.pool));
+  s.innerHTML=D.map(d=>`<path class="qd${(!qDiv||d.div===qDiv)?'':' off'}" data-k="${d.s}" d="${d.d}"/>`).join('')+'<g id="qlbl"></g>';
+  clearInterval(qTimer);qTimer=setInterval(()=>{$('#qtime').textContent='⏱ '+bn(Math.round((Date.now()-Q.t0)/1000))+' সে.'},1000);
+  qShow();
+}
+function qShow(){
+  const q=Q.qs[Q.i];Q.answered=false;
+  $('#qnum').textContent=`প্রশ্ন ${bn(Q.i+1)}/${bn(Q.qs.length)}`;$('#qscore').textContent=`✅ ${bn(Q.score)}`;$('#qprog').style.width=(Q.i/Q.qs.length*100)+'%';
+  $$('#qmap .qd').forEach(p=>p.setAttribute('class','qd'+((!qDiv||byS(p.dataset.k).div===qDiv)?'':' off')));$('#qlbl').innerHTML='';
+  $('#qfb').innerHTML='';$('#qnext').hidden=true;$('#qopts').innerHTML='';
+  if(qMode==='find'){$('#qask').innerHTML=`মানচিত্রে এই জেলাটি খুঁজে ক্লিক করো:<big>${esc(q.d.bn)}</big>`}
+  else{
+    if(qMode==='name'){$(`#qmap .qd[data-k="${q.d.s}"]`).classList.add('tg');$('#qask').innerHTML='মানচিত্রে <b style="color:#f08c00">কমলা রঙের</b> জেলাটির নাম কী?'}
+    else $('#qask').innerHTML=q.t;
+    $('#qopts').innerHTML=q.opts.map(o=>`<button class="qopt" data-k="${o.s}">${esc(o.bn)}</button>`).join('');
+  }
+}
+function qLabel(d){$('#qlbl').insertAdjacentHTML('beforeend',`<text class="qlb" x="${d.cx}" y="${d.cy}">${esc(d.bn)}</text>`)}
+function qAnswer(k){
+  if(Q.answered)return;Q.answered=true;const q=Q.qs[Q.i],ok=k===q.d.s,pick=byS(k);
+  const tp=$(`#qmap .qd[data-k="${q.d.s}"]`);tp.classList.remove('tg');tp.classList.add('ok');if(!ok)tp.classList.add('show');qLabel(q.d);
+  if(!ok&&pick){$(`#qmap .qd[data-k="${k}"]`).classList.add('bad');qLabel(pick)}
+  $$('#qopts .qopt').forEach(b=>{b.disabled=true;if(b.dataset.k===q.d.s)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
+  if(ok)Q.score++;else Q.wrong.push({q,pick});
+  $('#qscore').textContent=`✅ ${bn(Q.score)}`;
+  $('#qfb').innerHTML=ok?`<b class="y">ঠিক হয়েছে! 🎉</b> ${q.d.icon} ${esc(q.d.bn)}: ${esc(q.d.tag)}`:`<b class="n">হয়নি।</b> সঠিক উত্তর <b>${esc(q.d.bn)}</b> (${esc(q.d.div)} বিভাগ)। ${q.d.icon} ${esc(q.d.tag)}`;
+  $('#qnext').hidden=false;$('#qnext').textContent=Q.i===Q.qs.length-1?'ফল দেখো →':'পরের প্রশ্ন →';$('#qnext').focus({preventScroll:true});
+}
+function qEnd(){
+  clearInterval(qTimer);const t=Math.round((Date.now()-Q.t0)/1000),s=Q.score,n=Q.qs.length;
+  const b=getBest(),nb=!b||s>b.s||(s===b.s&&t<b.t);if(nb)setBest({s,t});
+  const msg=s===n?['🏆','অসাধারণ! সব উত্তর ঠিক!']:s>=8?['🌟','দারুণ! তুমি বাংলাদেশ ভালো চেনো।']:s>=5?['👍','ভালো হয়েছে! আরেকবার চেষ্টা করলে আরও ভালো হবে।']:['📚','চর্চা চালিয়ে যাও, প্রতিবার শিখবে নতুন কিছু।'];
+  $('#qplay').hidden=true;$('#qend').hidden=false;
+  $('#qend').innerHTML=`<div class="qendc"><div class="big">${msg[0]}</div><h3>১০-এ ${bn(s)} পেয়েছ</h3><p>${msg[1]} সময় লেগেছে ${bn(t)} সেকেন্ড।${nb&&s>0?' <b>নতুন সেরা স্কোর!</b>':''}</p>
+   <div class="tools" style="justify-content:center"><button class="go" id="qagain">আবার খেলো ↻</button><button class="chip" id="qchange">অন্য ধরন বেছে নাও</button></div>
+   ${Q.wrong.length?`<div class="qrev"><h3 style="font-size:20px">যেগুলো ভুল হয়েছে, আরেকবার দেখে নাও</h3><ul>${Q.wrong.map(w=>`<li><a href="#d-${w.q.d.s}">${w.q.d.icon} ${esc(w.q.d.bn)}</a>${w.pick?` (তুমি বেছেছিলে ${esc(w.pick.bn)})`:''}: ${esc(w.q.d.tag)}</li>`).join('')}</ul></div>`:''}</div>`;
+}
+$('#toQuiz').addEventListener('click',()=>{location.hash='quiz'});
+$('#qmodes').addEventListener('click',e=>{const b=e.target.closest('.qm');if(!b)return;qMode=b.dataset.m;qSetup()});
+$('#qdivs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;qDiv=b.dataset.v==='সারা দেশ'?null:b.dataset.v;qSetup()});
+$('#qstart').addEventListener('click',qStart);
+$('#qmap').addEventListener('click',e=>{const p=e.target.closest('.qd');if(!p||qMode!=='find'||!Q||p.classList.contains('off'))return;qAnswer(p.dataset.k)});
+$('#qopts').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(b)qAnswer(b.dataset.k)});
+$('#qnext').addEventListener('click',()=>{if(Q.i<Q.qs.length-1){Q.i++;qShow()}else qEnd()});
+$('#qquit').addEventListener('click',()=>{clearInterval(qTimer);qSetup()});
+$('#qend').addEventListener('click',e=>{if(e.target.id==='qagain')qStart();if(e.target.id==='qchange')qSetup()});
 function route(){
   const h=location.hash.slice(1),d=h.startsWith('d-')&&byS(h.slice(2)),cm=h.startsWith('cmp-')&&h.split('-'),ca=cm&&byS(cm[1]),cb=cm&&byS(cm[2]);
-  const view=d?'detail':(ca&&cb?'cmp':'home');
+  const view=d?'detail':(ca&&cb?'cmp':(h==='quiz'?'quiz':'home'));
   $('#bdmHome').style.display=view==='home'?'':'none';$('#gib').style.display=view==='home'?'':'none';
-  $('#detail').style.display=view==='detail'?'block':'none';$('#cmp').style.display=view==='cmp'?'block':'none';
+  $('#detail').style.display=view==='detail'?'block':'none';$('#cmp').style.display=view==='cmp'?'block':'none';$('#quiz').style.display=view==='quiz'?'block':'none';if(view!=='quiz')clearInterval(qTimer);
   if(view==='detail'){sortK='T';sortD=-1;detail(d);$('.bdm').scrollIntoView();document.title=d.bn+' জেলা · মানচিত্রে বাংলাদেশ | প্রশ্নপাঠ'}
   else if(view==='cmp'){compare(ca,cb);$('.bdm').scrollIntoView();document.title=ca.bn+' বনাম '+cb.bn+' · মানচিত্রে বাংলাদেশ | প্রশ্নপাঠ'}
+  else if(view==='quiz'){qSetup();$('.bdm').scrollIntoView();document.title='মানচিত্রে জেলা খুঁজে বের করো: কুইজ | প্রশ্নপাঠ'}
   else document.title='মানচিত্রে বাংলাদেশ: ৬৪ জেলার তথ্য | প্রশ্নপাঠ';
 }
 addEventListener('hashchange',route);
