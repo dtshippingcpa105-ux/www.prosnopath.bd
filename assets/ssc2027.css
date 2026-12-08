@@ -1,0 +1,58 @@
+/* এসএসসি ২০২৭ রুটিন ও কাউন্টডাউন পাতা */
+.ssc27-hero { background: var(--deep); color: #fff; padding: 3.2rem 0 3rem; }
+.ssc27-hero-inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.4rem; align-items: center; }
+.ssc27-kicker { color: var(--lime); font-weight: 700; margin: 0 0 .4rem; }
+.ssc27-hero h1 { color: #fff; font-family: var(--heading); font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.2; margin: 0 0 .8rem; }
+.ssc27-lead { color: #d7e1f5; max-width: 40rem; margin: 0 0 1.4rem; }
+.ssc27-hero .btn-primary { background: var(--lime); color: var(--deep); border-color: var(--lime); }
+.ssc27-hero .btn-secondary { color: #fff; border-color: rgba(255,255,255,.45); background: transparent; }
+.ssc27-clock { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 1.6rem 1.4rem; text-align: center; display: grid; gap: .2rem; border-bottom: 8px solid var(--lime); }
+.ssc27-clock-label { color: var(--muted); font-weight: 600; }
+.ssc27-clock strong { font-family: var(--heading); font-size: clamp(4rem, 11vw, 6.5rem); line-height: 1.05; color: var(--navy); }
+.ssc27-clock-unit { font-size: 1.3rem; font-weight: 700; color: var(--green); }
+.ssc27-clock-date { margin-top: .4rem; font-size: .95rem; color: var(--muted); }
+
+.ssc27-plan, .ssc27-routine { padding: 2.6rem 0 0; }
+.ssc27-plan h2, .ssc27-routine h2 { font-family: var(--heading); font-size: 1.7rem; margin: 0 0 1rem; color: var(--navy); }
+.ssc27-phases { list-style: none; counter-reset: ph; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.ssc27-phases li { counter-increment: ph; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.2rem 1.3rem; display: grid; gap: .4rem; }
+.ssc27-phases li::before { content: counter(ph, bengali); font-family: var(--heading); font-size: 1.6rem; font-weight: 700; color: var(--green); line-height: 1; }
+.ssc27-phases b { color: var(--navy); font-size: 1.08rem; }
+.ssc27-phases span { color: var(--muted); font-size: .98rem; }
+.ssc27-note { color: var(--muted); margin: 1rem 0 0; }
+
+.ssc27-routine-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; }
+.ssc27-routine-head h2 { margin: 0; }
+.ssc27-groups { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ssc27-groups button { font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+.ssc27-groups button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.ssc27-groups button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+
+.ssc27-list { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .8rem; }
+.ssc27-day { display: grid; grid-template-columns: 11rem 1fr; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ssc27-date { background: #eef3fb; padding: 1rem 1.1rem; display: grid; align-content: start; gap: .1rem; }
+.ssc27-date b { font-family: var(--heading); font-size: 1.25rem; color: var(--navy); }
+.ssc27-date span { color: var(--muted); font-weight: 600; }
+.ssc27-date em { font-style: normal; font-size: .88rem; color: var(--green); margin-top: .35rem; }
+.ssc27-date em.is-tight { color: #b42318; font-weight: 700; }
+.ssc27-subjects { padding: .9rem 1.2rem; display: grid; gap: .8rem; }
+.ssc27-subject + .ssc27-subject { border-top: 1px dashed var(--line); padding-top: .8rem; }
+.ssc27-subject h3 { margin: 0 0 .25rem; font-size: 1.12rem; color: var(--ink); }
+.ssc27-subject p { margin: 0; color: var(--muted); font-size: .98rem; }
+.ssc27-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem !important; }
+.ssc27-links a { font-size: .9rem; font-weight: 600; padding: .2rem .7rem; border-radius: 999px; background: #e9f3e4; color: var(--green); text-decoration: none; }
+.ssc27-links a:hover, .ssc27-links a:focus-visible { background: var(--green); color: #fff; }
+.ssc27-next { font-size: .78rem; vertical-align: middle; background: var(--lime); color: var(--deep); padding: .1rem .55rem; border-radius: 999px; margin-left: .3rem; }
+.ssc27-day.is-next { border: 2px solid var(--green); }
+.ssc27-day.is-done { opacity: .5; }
+.ssc27-source { font-size: .88rem; color: var(--muted); margin: 1.4rem 0 3rem; padding: .8rem 1rem; border-left: 4px solid var(--line); background: #fff; }
+
+@media (max-width: 760px) {
+  .ssc27-hero-inner, .ssc27-phases { grid-template-columns: 1fr; }
+  .ssc27-day { grid-template-columns: 1fr; }
+  .ssc27-date { grid-template-columns: auto auto 1fr; align-items: baseline; gap: .6rem; }
+}
+@media print {
+  .ssc27-hero { background: none; color: var(--ink); }
+  .ssc27-groups, .ssc27-links, .site-header, .site-footer { display: none; }
+}
