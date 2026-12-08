@@ -10,7 +10,7 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .bdm .bdm-hero{background:var(--g);color:#fff}
 .bdm .bdm-hero .bw{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
-.bdm .bdm-hero h1{font-size:clamp(30px,4.4vw,48px)}
+.bdm .bdm-hero h1{font-size:clamp(30px,4.4vw,48px);color:#fff}
 .bdm .bdm-hero p{margin:6px 0 0;opacity:.88;max-width:60ch}
 .bdm .kp{display:flex;flex-wrap:wrap;gap:10px}
 .bdm .kp div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 14px}
@@ -126,5 +126,5 @@
 }
 .bdm .bdm-src{background:var(--g);color:#e8f3ee;font-size:14px}
 .bdm .bdm-src a{color:#fff}
-.bdm .bdm-src h3{font-size:20px;margin-bottom:8px}
+.bdm .bdm-src h3{color:#fff;font-size:20px;margin-bottom:8px}
 .bdm .bdm-src ul{margin:0;padding-inline-start:20px}
