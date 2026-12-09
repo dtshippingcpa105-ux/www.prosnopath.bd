@@ -1,0 +1,36 @@
+/* শিক্ষক নিবন্ধন প্রস্তুতি: ক্যারিয়ার কর্নারের রং ও উপাদান ধরে রেখে বাড়তি অংশ */
+.nt-hero .wrap { gap: 1rem; }
+.nt-crumb { font-size: .92rem; color: #c9e0db; }
+.nt-crumb a { color: #f5c451; font-weight: 600; }
+.nt-hub { margin-top: .6rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.nt-hub li.is-live:nth-child(2) { background: #ffd977; border-color: #ffd977; }
+.nt-hub li.is-live:nth-child(3) { background: #fbe6a6; border-color: #fbe6a6; }
+.nt-plan { background: #f4efe1; color: #1c2a28; border-radius: 6px; padding: 1.1rem 1.2rem 1rem; box-shadow: 0 14px 26px #04201f66; position: relative; transform: rotate(.6deg); }
+.nt-plan::before { content: ""; position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #d9534c; box-shadow: inset -2px -2px 0 #a83a34; }
+.nt-plan h2 { margin: 0 0 .5rem; font-family: var(--heading); font-size: 1.15rem; color: #0e3f3d; }
+.nt-plan table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.nt-plan caption { text-align: start; font-size: .9rem; color: #4b5a58; padding-bottom: .3rem; }
+.nt-plan th, .nt-plan td { padding: .3rem .2rem; border-bottom: 1px dashed #cbbf9f; text-align: start; font-weight: 500; }
+.nt-plan td { text-align: end; font-weight: 700; color: #0e3f3d; }
+.nt-plan tfoot th, .nt-plan tfoot td { border-bottom: 0; border-top: 2px solid #0e3f3d; font-weight: 700; }
+.nt-plan p { color: #33413f !important; font-size: .93rem; margin-top: .6rem !important; }
+.nt-plan .nt-warn { background: #fff6dc; border-left: 4px solid #e4b23f; padding: .45rem .6rem; border-radius: 4px; }
+.nt-plan a { color: #0e3f3d; font-weight: 700; }
+
+.nt-root { padding-block: clamp(18px, 3vw, 34px) clamp(40px, 6vw, 70px); max-width: 900px; }
+.nt-block { scroll-margin-top: 90px; }
+.nt-block + .nt-block { margin-top: 1.8rem; }
+.nt-lead { margin: -.3rem 0 .8rem; max-width: 70ch; color: var(--muted); }
+.nt-exam .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.nt-exam .actions .btn { margin-top: 0; }
+.nt-subjects { list-style: none; margin: 0 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; }
+.nt-subjects li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem; display: grid; grid-template-columns: auto 1fr; column-gap: .7rem; row-gap: .15rem; align-items: center; }
+.nt-mark { grid-row: span 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 10px; background: #e3efec; color: #0e3f3d; font-weight: 700; }
+.nt-subjects b { color: #0e3f3d; }
+.nt-subjects small { color: var(--muted); font-size: .85rem; }
+.nt-subjects .btn { grid-column: 1 / -1; margin-top: .45rem; justify-self: start; }
+.nt-neg { display: flex; gap: .55rem; align-items: center; margin-top: .9rem; font-weight: 600; color: var(--ink); cursor: pointer; }
+.nt-neg input { width: 1.15rem; height: 1.15rem; accent-color: #0e3f3d; }
+.nt-root > .muted, .nt-block > .muted { margin-top: .6rem; font-size: .9rem; }
+.nt-foot { border-top: 1px solid var(--line); padding-top: .9rem; margin-top: 2rem; }
+@media (max-width: 760px) { .nt-plan { transform: none; } }
