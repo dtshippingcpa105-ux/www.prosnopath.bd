@@ -16,7 +16,7 @@
   const ORDER = window.NT_SUBJECTS.map(([id]) => id);
   const EXAM = Object.fromEntries(window.NT_EXAMS.map(([id, name, sub]) => [id, { name, sub }]));
   const Q = {};
-  window.NT.forEach(([subj, q, opts, why, exam, n]) => { const id = hash(subj + q); Q[id] = { id, subj, q, opts, why, exam, n }; });
+  window.NT.forEach(([subj, q, opts, why, exam, n]) => { const id = hash(subj + q + (exam || "")); Q[id] = { id, subj, q, opts, why, exam, n }; });
   const ALL = Object.values(Q);
   // প্রস্তাবিত কাঠামো: চার বিষয়ে ২৫ করে ১০০ নম্বর, ১ ঘণ্টা
   const TYPES = {
