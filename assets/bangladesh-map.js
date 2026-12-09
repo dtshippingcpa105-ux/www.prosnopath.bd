@@ -89,6 +89,7 @@ $('#q').addEventListener('input',e=>{q=e.target.value;drawList()});
 $('#ind').addEventListener('change',e=>{ind=e.target.value;drawMap();drawList()});
 $('#lyRoad').addEventListener('change',e=>{lyRoad=e.target.checked;drawMap()});
 $('#lyRail').addEventListener('change',e=>{lyRail=e.target.checked;drawMap()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(!a)return;e.preventDefault();history.pushState(null,'',location.pathname);route();setTimeout(()=>$('#secb').scrollIntoView({behavior:'smooth'}),50)});
 $('#lyNat').addEventListener('change',e=>{lyNat=e.target.checked;drawMap()});
 $('#seclist').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)go(b.dataset.k)});
 $('#toCmp').addEventListener('click',()=>{location.hash='cmp-dhaka-chittagong'});
@@ -362,7 +363,7 @@ function route(){
   const h=location.hash.slice(1),d=h.startsWith('d-')&&byS(h.slice(2)),cm=h.startsWith('cmp-')&&h.split('-'),ca=cm&&byS(cm[1]),cb=cm&&byS(cm[2]);
   const um=h.startsWith('u-')&&h.split('-'),ud=um&&byS(um[1]),uu=ud&&ud.up.find(x=>slug(x.en)===um[2]);
   const view=d?'detail':(uu?'upz':(ca&&cb?'cmp':(h==='quiz'?'quiz':'home')));
-  $('#bdmHome').style.display=view==='home'?'':'none';$('#gib').style.display=view==='home'?'':'none';
+  $('#bdmHome').style.display=view==='home'?'':'none';$('#gib').style.display=view==='home'?'':'none';$('#secb').style.display=view==='home'?'':'none';
   $('#detail').style.display=view==='detail'?'block':'none';$('#cmp').style.display=view==='cmp'?'block':'none';$('#quiz').style.display=view==='quiz'?'block':'none';$('#upz').style.display=view==='upz'?'block':'none';if(view!=='quiz')clearInterval(qTimer);
   if(view==='detail'){sortK='T';sortD=-1;detail(d);$('.bdm').scrollIntoView();document.title=d.bn+' জেলা · মানচিত্রে বাংলাদেশ | প্রশ্নপাঠ'}
   else if(view==='cmp'){compare(ca,cb);$('.bdm').scrollIntoView();document.title=ca.bn+' বনাম '+cb.bn+' · মানচিত্রে বাংলাদেশ | প্রশ্নপাঠ'}
