@@ -168,3 +168,14 @@
 .bdm .qrev{text-align:start;margin-top:16px}
 .bdm .qrev li{margin:4px 0}
 .bdm .qrev a{color:var(--g)}
+
+/* উপজেলার পাতা */
+.bdm #upz{display:none}
+.bdm .un{stroke:#fff;cursor:pointer}.bdm .un:hover,.bdm .un.on{filter:brightness(1.12);stroke:#111}
+.bdm .un.on{fill:#f08c00}
+.bdm .uinfo{padding:10px 14px;font-size:15px;border-top:1px solid var(--line);background:var(--card);border-radius:0 0 18px 18px}
+.bdm .uinfo a{color:var(--g)}
+.bdm .ulist{display:flex;flex-wrap:wrap;gap:6px}.bdm .ulist .chip{min-height:36px;padding:5px 12px}
+.bdm .ulist .chip[aria-pressed=true]{background:#f08c00;color:#fff;border-color:#f08c00}
+.bdm .ulink{color:var(--g);text-decoration:none}.bdm .ulink:hover b{text-decoration:underline}
+.bdm a.lk{text-decoration:none;display:inline-flex;align-items:center}

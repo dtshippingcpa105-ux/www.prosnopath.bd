@@ -147,7 +147,7 @@ function detail(d){
    <div class="card wide"><h3>🎓 বিশ্ববিদ্যালয়</h3>${uv}</div>
   </div>
   <h3 class="h3b">উপজেলা ও থানাভিত্তিক তথ্য</h3>
-  <p class="note">কলামের নামে ক্লিক করে সাজান। সারিতে ক্লিক করলে মানচিত্রে এলাকাটি চিহ্নিত হবে। উপজেলার সংখ্যাগুলো BBS জনশুমারির উপজেলা সারণি (HDX/OCHA সংস্করণ) থেকে; এর যোগফল জেলার সরকারি মোট (${fmt(d.P)})-এর সাথে কিছুটা আলাদা হতে পারে।</p>
+  <p class="note">উপজেলার নামে বা মানচিত্রে উপজেলায় ক্লিক করলে সেই উপজেলার আলাদা মানচিত্র ও ইউনিয়নের তালিকা খুলবে। কলামের নামে ক্লিক করে সাজান। উপজেলার সংখ্যাগুলো BBS জনশুমারির উপজেলা সারণি (HDX/OCHA সংস্করণ) থেকে; এর যোগফল জেলার সরকারি মোট (${fmt(d.P)})-এর সাথে কিছুটা আলাদা হতে পারে।</p>
   <div class="tbox"><table class="stack" id="ut"></table></div>
   <h3 class="h3b">📮 পোস্ট অফিস ও পোস্ট কোড (${fmt(d.pc.length)}টি)</h3>
   <input class="pcf" id="pcf" type="search" placeholder="পোস্ট অফিস, থানা বা কোড দিয়ে খুঁজুন" aria-label="পোস্ট কোড খুঁজুন">
@@ -158,7 +158,7 @@ function detail(d){
   const dl=()=>{$('#dly').innerHTML=layerSvg(fs/9)};dl();
   $('#dRoad').addEventListener('change',e=>{lyRoad=e.target.checked;$('#lyRoad').checked=lyRoad;dl();drawMap()});
   $('#dRail').addEventListener('change',e=>{lyRail=e.target.checked;$('#lyRail').checked=lyRail;dl();drawMap()});
-  svg.addEventListener('click',e=>{const p=e.target.closest('.up');if(p)mark(p.dataset.u,true)});
+  svg.addEventListener('click',e=>{const p=e.target.closest('.up');if(p)location.hash='u-'+d.s+'-'+slug(p.dataset.u)});
   table();pcTable('');
   $('#pcf').addEventListener('input',e=>pcTable(e.target.value));
   if(pendingU?.startsWith('pc:')){$('#pcf').value=pendingU.slice(3);pcTable(pendingU.slice(3));$('#pcf').scrollIntoView({block:'center'});pendingU=null}
@@ -171,9 +171,9 @@ function table(){
   const d=cur,cols=[['bn','নাম'],['type','ধরন'],['T','জনসংখ্যা',1],['M','পুরুষ',1],['F','নারী',1],['area','আয়তন (বর্গকিমি)',1],['den','ঘনত্ব/বর্গকিমি',1],['kidp','শিশু (০–১৪)',1],['hc','স্বাস্থ্য কমপ্লেক্স',1]];
   const rows=d.up.map(u=>({...u,type:u.metro?'মেট্রো থানা':'উপজেলা',den:u.T/u.area,kidp:u.kid/u.T,hc:u.metro?null:1}));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B,'bn'):(A??-1)-(B??-1))*sortD});
-  $('#ut').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[2]?'n':''}" data-k="${c[0]}">${c[1]}${sortK===c[0]?(sortD>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(u=>`<tr data-u="${esc(u.en)}"><td><b>${esc(u.bn)}</b> <small style="color:var(--mute)">${esc(u.en)}</small></td><td>${u.metro?'<span class="pill">মেট্রো থানা</span>':'উপজেলা'}</td><td class="n">${fmt(u.T)}</td><td class="n">${fmt(u.M)}</td><td class="n">${fmt(u.F)}</td><td class="n">${fmt(u.area)}</td><td class="n">${fmt(u.den)}</td><td class="n">${pct(u.kid,u.T)}</td><td class="n">${u.metro?'—':'১'}</td></tr>`).join('')}<tr><td><b>উপজেলা সারণির যোগফল</b></td><td></td><td class="n"><b>${fmt(d.T)}</b></td><td class="n">${fmt(d.M)}</td><td class="n">${fmt(d.F)}</td><td class="n">${fmt(d.area)}</td><td class="n">${fmt(d.T/d.area)}</td><td class="n">${pct(d.kid,d.T)}</td><td class="n">${fmt(d.nUpz)}</td></tr></tbody>`;
+  $('#ut').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[2]?'n':''}" data-k="${c[0]}">${c[1]}${sortK===c[0]?(sortD>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(u=>`<tr data-u="${esc(u.en)}"><td><a class="ulink" href="#u-${d.s}-${slug(u.en)}"><b>${esc(u.bn)}</b></a> <small style="color:var(--mute)">${esc(u.en)}</small></td><td>${u.metro?'<span class="pill">মেট্রো থানা</span>':'উপজেলা'}</td><td class="n">${fmt(u.T)}</td><td class="n">${fmt(u.M)}</td><td class="n">${fmt(u.F)}</td><td class="n">${fmt(u.area)}</td><td class="n">${fmt(u.den)}</td><td class="n">${pct(u.kid,u.T)}</td><td class="n">${u.metro?'—':'১'}</td></tr>`).join('')}<tr><td><b>উপজেলা সারণির যোগফল</b></td><td></td><td class="n"><b>${fmt(d.T)}</b></td><td class="n">${fmt(d.M)}</td><td class="n">${fmt(d.F)}</td><td class="n">${fmt(d.area)}</td><td class="n">${fmt(d.T/d.area)}</td><td class="n">${pct(d.kid,d.T)}</td><td class="n">${fmt(d.nUpz)}</td></tr></tbody>`;
   $('#ut thead').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;sortD=sortK===k?-sortD:(k==='bn'||k==='type'?1:-1);sortK=k;table()});
-  $('#ut tbody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-u]');if(tr)mark(tr.dataset.u,false)});
+  $('#ut tbody').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-u]');if(tr)mark(tr.dataset.u,false)});
 }
 function mark(en,scroll){
   $$('.up.on,#ut tr.on').forEach(x=>x.classList.remove('on'));
@@ -285,13 +285,70 @@ $('#qopts').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(b)
 $('#qnext').addEventListener('click',()=>{if(Q.i<Q.qs.length-1){Q.i++;qShow()}else qEnd()});
 $('#qquit').addEventListener('click',()=>{clearInterval(qTimer);qSetup()});
 $('#qend').addEventListener('click',e=>{if(e.target.id==='qagain')qStart();if(e.target.id==='qchange')qSetup()});
+
+// ---------- উপজেলা/থানার নিজস্ব পাতা ----------
+const uLoad=ds=>new Promise((ok,no)=>{if(window.BDMAP_U?.[ds])return ok(BDMAP_U[ds]);const sc=document.createElement('script');sc.src='assets/bangladesh-map-u-'+ds+'.js';sc.onload=()=>window.BDMAP_U?.[ds]?ok(BDMAP_U[ds]):no();sc.onerror=no;document.head.appendChild(sc)});
+let uCur=null;
+async function upazila(d,u){
+  $('#ubody').innerHTML='<p style="padding:20px">উপজেলার মানচিত্র লোড হচ্ছে…</p>';
+  let X;try{X=(await uLoad(d.s))[u.en]}catch{$('#ubody').innerHTML='<p style="padding:20px">মানচিত্র লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>';return}
+  uCur={d,u,X};
+  const tmp=document.createElementNS('http://www.w3.org/2000/svg','svg');tmp.style.cssText='position:absolute;visibility:hidden';tmp.innerHTML=`<path d="${u.d}"/>`;document.body.appendChild(tmp);const bb=tmp.firstChild.getBBox();tmp.remove();
+  const pad=Math.max(bb.width,bb.height)*.05,fs=Math.max(bb.width,bb.height)/34;
+  const rank=[...d.up].sort((a,b)=>b.T-a.T).findIndex(x=>x===u)+1;
+  const pcs=d.pc.filter(q=>{const a=q[0].toLowerCase().replace(/[^a-z]/g,''),b=u.en.toLowerCase().replace(/[^a-z]/g,'');return a&&(a.includes(b)||b.includes(a))});
+  const hue=parseInt(d.col.slice(4));
+  const uns=X.un.map((n,i)=>`<path class="un" data-i="${i}" d="${n[3]}" fill="hsl(${(hue+i*37)%360} 60% ${72+(i*7)%14}%)" stroke-width="${fs/14}"><title>${esc(n[1])}</title></path>`).join('');
+  const T=u.T,old=X.am.slice(13).reduce((a,b)=>a+b,0)+X.af.slice(13).reduce((a,b)=>a+b,0);
+  $('#ubody').innerHTML=`
+  <div class="dhead"><span class="big" aria-hidden="true">${u.metro?'🏙️':'🏘️'}</span><div><h2>${esc(u.bn)} ${u.metro?'থানা':'উপজেলা'}</h2><p>${esc(d.bn)} জেলা · ${esc(d.div)} বিভাগ · ${esc(u.en)}</p></div></div>
+  <div class="grid2">
+   <div class="dmap"><svg id="usvg" viewBox="${bb.x-pad} ${bb.y-pad} ${bb.width+2*pad} ${bb.height+2*pad}" role="img" aria-label="${esc(u.bn)}-এর ইউনিয়ন মানচিত্র"><defs><clipPath id="uc"><path d="${u.d}"/></clipPath></defs><path d="${u.d}" fill="#fff" stroke="none"/>${uns}<g clip-path="url(#uc)" id="uly"></g><path d="${u.d}" fill="none" stroke="#14231d" stroke-width="${fs/7}"/><g id="unl"></g></svg>
+    <div class="tools"><label class="chk"><input type="checkbox" id="uRoad" ${lyRoad?'checked':''}>মহাসড়ক</label><label class="chk"><input type="checkbox" id="uRail" ${lyRail?'checked':''}>রেলপথ</label></div>
+    <div class="uinfo" id="uinfo">কোনো ইউনিয়নে ক্লিক করলে তার নাম ও ওয়েবসাইট এখানে দেখাবে।</div></div>
+   <div>
+    <div class="stats">
+     <div class="st"><b>${fmt(T)}</b><span>জনসংখ্যা (জনশুমারি ২০২২, আনুমানিক)</span></div>
+     <div class="st"><b>${fmt(u.area)}</b><span>আয়তন, বর্গকিমি (আনুমানিক)</span></div>
+     <div class="st"><b>${fmt(T/u.area)}</b><span>প্রতি বর্গকিমিতে জন</span></div>
+     <div class="st"><b>${fmt(X.un.length)}</b><span>ইউনিয়ন/পৌরসভা/ওয়ার্ড</span></div>
+     <div class="st"><b>${f1(u.M/u.F*100)}</b><span>পুরুষ প্রতি ১০০ নারীতে</span><div class="bar"><i style="width:${(u.M/T*100).toFixed(1)}%"></i></div><span>পুরুষ ${fmt(u.M)} · নারী ${fmt(u.F)}</span></div>
+     <div class="st"><b>${pct(u.kid,T)}</b><span>শিশু (০–১৪) · প্রবীণ (৬৫+) ${pct(old,T)}</span></div>
+     <div class="st"><b>${bn(rank)}/${bn(d.up.length)}</b><span>জেলায় জনসংখ্যার ক্রম</span></div>
+     <div class="st"><b>${u.metro?'—':'১'}</b><span>উপজেলা স্বাস্থ্য কমপ্লেক্স</span></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>🗺️ জমির মৌজা ম্যাপ ও দাগ নম্বর</h3>
+     <p style="margin:0">দাগ নম্বরসহ মৌজা ম্যাপ ও খতিয়ান সরকারের ভূমি রেকর্ড ও জরিপ অধিদপ্তরের নিজস্ব তথ্য। এগুলো সরকারি পোর্টালে মৌজা বা জেএল নম্বর দিয়ে খুঁজে দেখা যায়, আর সার্টিফাইড কপি নির্ধারিত ফি দিয়ে সংগ্রহ করতে হয়।</p>
+     <div class="tools" style="margin-top:10px"><a class="go lk" href="https://dlrms.land.gov.bd" target="_blank" rel="noopener">মৌজা ম্যাপ ও খতিয়ান (DLRMS) ↗</a>${X.portal?`<a class="chip lk" href="https://${esc(X.portal)}" target="_blank" rel="noopener">উপজেলা তথ্য বাতায়ন ↗</a>`:''}</div>
+     <p class="note">জমি কেনাবেচা বা মালিকানা যাচাইয়ে শুধু সরকারি পোর্টাল ও ভূমি অফিসের তথ্যের ওপর নির্ভর করুন।</p></div>
+   </div>
+  </div>
+  <div class="cards">
+   <div class="card"><h3>👥 বয়স ও লিঙ্গ পিরামিড</h3>${pyramid({agem:X.am,agef:X.af,T})}</div>
+   <div class="card"><h3>🏘️ ইউনিয়ন ও পৌরসভা (${fmt(X.un.length)}টি)</h3><div class="ulist">${X.un.map((n,i)=>`<button class="chip" data-i="${i}">${esc(n[1])}</button>`).join('')}</div><p class="note">নামে ক্লিক করলে মানচিত্রে দেখাবে। যেসব ইউনিয়নের বাংলা নাম পাওয়া যায়নি, সেগুলো ইংরেজিতে লেখা।</p></div>
+  </div>
+  <h3 class="h3b">📮 এই এলাকার পোস্ট অফিস (${fmt(pcs.length)}টি)</h3>
+  <div class="tbox"><table class="stack"><thead><tr><th>থানা/উপজেলা</th><th>পোস্ট অফিস</th><th class="n">পোস্ট কোড</th></tr></thead><tbody>${pcs.map(q=>`<tr><td>${esc(q[0])}</td><td>${esc(q[1])}</td><td class="n"><b>${esc(q[2])}</b></td></tr>`).join('')||'<tr><td colspan="3">এই উপজেলার নামে আলাদা পোস্ট অফিসের তালিকা পাওয়া যায়নি। জেলার পাতায় পুরো তালিকা আছে।</td></tr>'}</tbody></table></div>`;
+  const svg=$('#usvg'),gl=$('#unl');
+  svg.querySelectorAll('.un').forEach(pth=>{const b=pth.getBBox(),n=X.un[pth.dataset.i],f=Math.min(fs*.75,Math.max(fs*.4,Math.sqrt(b.width*b.height)/6));gl.insertAdjacentHTML('beforeend',`<text class="ulbl" x="${b.x+b.width/2}" y="${b.y+b.height/2}" font-size="${f}" stroke-width="${f/4}">${esc(n[1])}</text>`)});
+  const ul=()=>{$('#uly').innerHTML=layerSvg(fs/12)};ul();
+  $('#uRoad').addEventListener('change',e=>{lyRoad=e.target.checked;$('#lyRoad').checked=lyRoad;ul();drawMap()});
+  $('#uRail').addEventListener('change',e=>{lyRail=e.target.checked;$('#lyRail').checked=lyRail;ul();drawMap()});
+  const pick=i=>{$$('#usvg .un.on,.ulist .chip[aria-pressed=true]').forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-pressed')});$(`#usvg .un[data-i="${i}"]`)?.classList.add('on');$(`.ulist .chip[data-i="${i}"]`)?.setAttribute('aria-pressed','true');const n=X.un[i];
+    $('#uinfo').innerHTML=`<b>${esc(n[1])}</b> <small>(${esc(n[0])})</small>${n[2]?` · <a href="https://${esc(n[2])}" target="_blank" rel="noopener">ইউনিয়ন তথ্য বাতায়ন ↗</a>`:''}`};
+  svg.addEventListener('click',e=>{const pth=e.target.closest('.un');if(pth)pick(pth.dataset.i)});
+  $('.ulist').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){pick(b.dataset.i);$('.dmap').scrollIntoView({block:'nearest',behavior:'smooth'})}});
+  $('#uback').onclick=()=>{location.hash='d-'+d.s};$('#uback').textContent='← '+d.bn+' জেলায় ফিরুন';
+}
 function route(){
   const h=location.hash.slice(1),d=h.startsWith('d-')&&byS(h.slice(2)),cm=h.startsWith('cmp-')&&h.split('-'),ca=cm&&byS(cm[1]),cb=cm&&byS(cm[2]);
-  const view=d?'detail':(ca&&cb?'cmp':(h==='quiz'?'quiz':'home'));
+  const um=h.startsWith('u-')&&h.split('-'),ud=um&&byS(um[1]),uu=ud&&ud.up.find(x=>slug(x.en)===um[2]);
+  const view=d?'detail':(uu?'upz':(ca&&cb?'cmp':(h==='quiz'?'quiz':'home')));
   $('#bdmHome').style.display=view==='home'?'':'none';$('#gib').style.display=view==='home'?'':'none';
-  $('#detail').style.display=view==='detail'?'block':'none';$('#cmp').style.display=view==='cmp'?'block':'none';$('#quiz').style.display=view==='quiz'?'block':'none';if(view!=='quiz')clearInterval(qTimer);
+  $('#detail').style.display=view==='detail'?'block':'none';$('#cmp').style.display=view==='cmp'?'block':'none';$('#quiz').style.display=view==='quiz'?'block':'none';$('#upz').style.display=view==='upz'?'block':'none';if(view!=='quiz')clearInterval(qTimer);
   if(view==='detail'){sortK='T';sortD=-1;detail(d);$('.bdm').scrollIntoView();document.title=d.bn+' জেলা · মানচিত্রে বাংলাদেশ | প্রশ্নপাঠ'}
   else if(view==='cmp'){compare(ca,cb);$('.bdm').scrollIntoView();document.title=ca.bn+' বনাম '+cb.bn+' · মানচিত্রে বাংলাদেশ | প্রশ্নপাঠ'}
+  else if(view==='upz'){upazila(ud,uu);$('.bdm').scrollIntoView();document.title=uu.bn+', '+ud.bn+' · মানচিত্রে বাংলাদেশ | প্রশ্নপাঠ'}
   else if(view==='quiz'){qSetup();$('.bdm').scrollIntoView();document.title='মানচিত্রে জেলা খুঁজে বের করো: কুইজ | প্রশ্নপাঠ'}
   else document.title='মানচিত্রে বাংলাদেশ: ৬৪ জেলার তথ্য | প্রশ্নপাঠ';
 }
