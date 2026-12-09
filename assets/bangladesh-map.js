@@ -147,7 +147,7 @@ function detail(d){
    <div class="card wide"><h3>🎓 বিশ্ববিদ্যালয়</h3>${uv}</div>
   </div>
   <h3 class="h3b">উপজেলা ও থানাভিত্তিক তথ্য</h3>
-  <p class="note">উপজেলার নামে বা মানচিত্রে উপজেলায় ক্লিক করলে সেই উপজেলার আলাদা মানচিত্র ও ইউনিয়নের তালিকা খুলবে। কলামের নামে ক্লিক করে সাজান। উপজেলার সংখ্যাগুলো BBS জনশুমারির উপজেলা সারণি (HDX/OCHA সংস্করণ) থেকে; এর যোগফল জেলার সরকারি মোট (${fmt(d.P)})-এর সাথে কিছুটা আলাদা হতে পারে।</p>
+  <p class="note">উপজেলার নামে বা মানচিত্রে উপজেলায় ক্লিক করলে সেই উপজেলার আলাদা মানচিত্র ও ইউনিয়নের তালিকা খুলবে। কলামের নামে ক্লিক করে সাজান। জনসংখ্যা ও খানা BBS জনশুমারি ২০২২-এর জেলা প্রতিবেদনের সারণি C01 থেকে; ≈ চিহ্ন থাকলে সংখ্যাটি আনুমানিক (HDX সারণি)।</p>${d.newUp?.length?`<div class="card" style="margin:10px 0"><h3>🆕 নতুন বা আলাদা উপজেলা ও থানা</h3><p style="margin:0 0 6px">এগুলো জনশুমারি ২০২২-এ আলাদা একক, কিন্তু মানচিত্রের সীমানা (২০২০) অনুযায়ী পাশের পুরনো উপজেলা বা থানার ভেতরে পড়েছে। তাই ওপরের টেবিলে সেই পুরনো এককের জনসংখ্যা থেকে এদের অংশ বাদ গেছে।</p><div class="tags">${d.newUp.map(n=>`<span>${esc(n[0])}: ${fmt(n[1])} জন</span>`).join('')}</div></div>`:''}
   <div class="tbox"><table class="stack" id="ut"></table></div>
   <h3 class="h3b">📮 পোস্ট অফিস ও পোস্ট কোড (${fmt(d.pc.length)}টি)</h3>
   <input class="pcf" id="pcf" type="search" placeholder="পোস্ট অফিস, থানা বা কোড দিয়ে খুঁজুন" aria-label="পোস্ট কোড খুঁজুন">
@@ -168,10 +168,10 @@ function pcTable(f){const fl=f.trim().toLowerCase().replace(/[০-৯]/g,c=>BD.i
   const rows=cur.pc.filter(p=>!fl||p.some(v=>v.toLowerCase().includes(fl)));
   $('#pct').innerHTML=`<thead><tr><th>থানা/উপজেলা</th><th>পোস্ট অফিস</th><th class="n">পোস্ট কোড</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td class="n"><b>${esc(p[2])}</b></td></tr>`).join('')||'<tr><td colspan="3">কিছু পাওয়া যায়নি।</td></tr>'}</tbody>`}
 function table(){
-  const d=cur,cols=[['bn','নাম'],['type','ধরন'],['T','জনসংখ্যা',1],['M','পুরুষ',1],['F','নারী',1],['area','আয়তন (বর্গকিমি)',1],['den','ঘনত্ব/বর্গকিমি',1],['kidp','শিশু (০–১৪)',1],['hc','স্বাস্থ্য কমপ্লেক্স',1]];
-  const rows=d.up.map(u=>({...u,type:u.metro?'মেট্রো থানা':'উপজেলা',den:u.T/u.area,kidp:u.kid/u.T,hc:u.metro?null:1}));
+  const d=cur,cols=[['bn','নাম'],['type','ধরন'],['T','জনসংখ্যা',1],['hh','খানা',1],['M','পুরুষ',1],['F','নারী',1],['area','আয়তন (বর্গকিমি)',1],['den','ঘনত্ব/বর্গকিমি',1],['kidp','শিশু (০–১৪)',1],['hc','স্বাস্থ্য কমপ্লেক্স',1]];
+  const rows=d.up.map(u=>({...u,type:u.metro?'মেট্রো থানা':'উপজেলা',den:u.T/u.area,kidp:u.kid/u.T,hc:u.metro?null:1,hh:u.hh||null}));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B,'bn'):(A??-1)-(B??-1))*sortD});
-  $('#ut').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[2]?'n':''}" data-k="${c[0]}">${c[1]}${sortK===c[0]?(sortD>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(u=>`<tr data-u="${esc(u.en)}"><td><a class="ulink" href="#u-${d.s}-${slug(u.en)}"><b>${esc(u.bn)}</b></a> <small style="color:var(--mute)">${esc(u.en)}</small></td><td>${u.metro?'<span class="pill">মেট্রো থানা</span>':'উপজেলা'}</td><td class="n">${fmt(u.T)}</td><td class="n">${fmt(u.M)}</td><td class="n">${fmt(u.F)}</td><td class="n">${fmt(u.area)}</td><td class="n">${fmt(u.den)}</td><td class="n">${pct(u.kid,u.T)}</td><td class="n">${u.metro?'—':'১'}</td></tr>`).join('')}<tr><td><b>উপজেলা সারণির যোগফল</b></td><td></td><td class="n"><b>${fmt(d.T)}</b></td><td class="n">${fmt(d.M)}</td><td class="n">${fmt(d.F)}</td><td class="n">${fmt(d.area)}</td><td class="n">${fmt(d.T/d.area)}</td><td class="n">${pct(d.kid,d.T)}</td><td class="n">${fmt(d.nUpz)}</td></tr></tbody>`;
+  $('#ut').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[2]?'n':''}" data-k="${c[0]}">${c[1]}${sortK===c[0]?(sortD>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(u=>`<tr data-u="${esc(u.en)}"><td><a class="ulink" href="#u-${d.s}-${slug(u.en)}"><b>${esc(u.bn)}</b></a> <small style="color:var(--mute)">${esc(u.en)}</small></td><td>${u.metro?'<span class="pill">মেট্রো থানা</span>':'উপজেলা'}</td><td class="n">${u.o?'':'≈'}${fmt(u.T)}</td><td class="n">${fmt(u.hh)}</td><td class="n">${fmt(u.M)}</td><td class="n">${fmt(u.F)}</td><td class="n">${fmt(u.area)}</td><td class="n">${fmt(u.den)}</td><td class="n">${pct(u.kid,u.T)}</td><td class="n">${u.metro?'—':'১'}</td></tr>`).join('')}<tr><td><b>মানচিত্রের এককগুলোর যোগফল</b></td><td></td><td class="n"><b>${fmt(d.T)}</b></td><td class="n">${fmt(d.up.reduce((a,u)=>a+(u.hh||0),0))}</td><td class="n">${fmt(d.M)}</td><td class="n">${fmt(d.F)}</td><td class="n">${fmt(d.area)}</td><td class="n">${fmt(d.T/d.area)}</td><td class="n">${pct(d.kid,d.T)}</td><td class="n">${fmt(d.nUpz)}</td></tr></tbody>`;
   $('#ut thead').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;sortD=sortK===k?-sortD:(k==='bn'||k==='type'?1:-1);sortK=k;table()});
   $('#ut tbody').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-u]');if(tr)mark(tr.dataset.u,false)});
 }
@@ -308,7 +308,7 @@ async function upazila(d,u){
     <div class="uinfo" id="uinfo">কোনো ইউনিয়নে ক্লিক করলে তার নাম ও ওয়েবসাইট এখানে দেখাবে।</div></div>
    <div>
     <div class="stats">
-     <div class="st"><b>${fmt(T)}</b><span>জনসংখ্যা (জনশুমারি ২০২২, আনুমানিক)</span></div>
+     <div class="st"><b>${fmt(T)}</b><span>জনসংখ্যা (জনশুমারি ২০২২${u.o?'':', আনুমানিক'})</span></div><div class="st"><b>${fmt(u.hh)}</b><span>খানা (পরিবার)${u.hh?' · গড় '+f1(T/u.hh,2)+' জন':''}</span></div>
      <div class="st"><b>${fmt(u.area)}</b><span>আয়তন, বর্গকিমি (আনুমানিক)</span></div>
      <div class="st"><b>${fmt(T/u.area)}</b><span>প্রতি বর্গকিমিতে জন</span></div>
      <div class="st"><b>${fmt(X.un.length)}</b><span>ইউনিয়ন/পৌরসভা/ওয়ার্ড</span></div>
@@ -324,9 +324,10 @@ async function upazila(d,u){
    </div>
   </div>
   <div class="cards">
-   <div class="card"><h3>👥 বয়স ও লিঙ্গ পিরামিড</h3>${pyramid({agem:X.am,agef:X.af,T})}</div>
+   <div class="card"><h3>👥 বয়স ও লিঙ্গ পিরামিড</h3>${pyramid({agem:X.am,agef:X.af,T:X.am.reduce((a,b)=>a+b,0)+X.af.reduce((a,b)=>a+b,0)})}<p class="note">বয়সভিত্তিক ভাগ HDX সারণি থেকে, তাই আনুমানিক।</p></div>
    <div class="card"><h3>🏘️ ইউনিয়ন ও পৌরসভা (${fmt(X.un.length)}টি)</h3><div class="ulist">${X.un.map((n,i)=>`<button class="chip" data-i="${i}">${esc(n[1])}</button>`).join('')}</div><p class="note">নামে ক্লিক করলে মানচিত্রে দেখাবে। যেসব ইউনিয়নের বাংলা নাম পাওয়া যায়নি, সেগুলো ইংরেজিতে লেখা।</p></div>
   </div>
+  ${X.ou.length?`<h3 class="h3b">🏘️ ইউনিয়ন, পৌরসভা ও ওয়ার্ডভিত্তিক জনসংখ্যা (জনশুমারি ২০২২)</h3><div class="tbox"><table class="stack"><thead><tr><th>নাম</th><th>ধরন</th><th class="n">খানা</th><th class="n">জনসংখ্যা</th><th class="n">পুরুষ</th><th class="n">নারী</th></tr></thead><tbody>${[...X.ou].sort((a,b)=>b[4]-a[4]).map(x=>`<tr><td><b>${esc(x[1])}</b>${x[1]!==x[0]?` <small style="color:var(--mute)">${esc(x[0])}</small>`:''}</td><td>${x[2]==='p'?'পৌরসভা':x[2]==='w'?'ওয়ার্ড':'ইউনিয়ন'}</td><td class="n">${fmt(x[3])}</td><td class="n">${fmt(x[4])}</td><td class="n">${fmt(x[5])}</td><td class="n">${fmt(x[6])}</td></tr>`).join('')}</tbody></table></div><p class="note">উৎস: BBS জনশুমারি ২০২২, জেলা প্রতিবেদনের সারণি C01। মানচিত্রের সীমানা ২০২০ সালের, তাই পরে ভাগ হওয়া ইউনিয়ন মানচিত্রে আলাদা দেখা না-ও যেতে পারে।</p>`:''}
   <h3 class="h3b">📮 এই এলাকার পোস্ট অফিস (${fmt(pcs.length)}টি)</h3>
   <div class="tbox"><table class="stack"><thead><tr><th>থানা/উপজেলা</th><th>পোস্ট অফিস</th><th class="n">পোস্ট কোড</th></tr></thead><tbody>${pcs.map(q=>`<tr><td>${esc(q[0])}</td><td>${esc(q[1])}</td><td class="n"><b>${esc(q[2])}</b></td></tr>`).join('')||'<tr><td colspan="3">এই উপজেলার নামে আলাদা পোস্ট অফিসের তালিকা পাওয়া যায়নি। জেলার পাতায় পুরো তালিকা আছে।</td></tr>'}</tbody></table></div>`;
   const svg=$('#usvg'),gl=$('#unl');
@@ -335,7 +336,7 @@ async function upazila(d,u){
   $('#uRoad').addEventListener('change',e=>{lyRoad=e.target.checked;$('#lyRoad').checked=lyRoad;ul();drawMap()});
   $('#uRail').addEventListener('change',e=>{lyRail=e.target.checked;$('#lyRail').checked=lyRail;ul();drawMap()});
   const pick=i=>{$$('#usvg .un.on,.ulist .chip[aria-pressed=true]').forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-pressed')});$(`#usvg .un[data-i="${i}"]`)?.classList.add('on');$(`.ulist .chip[data-i="${i}"]`)?.setAttribute('aria-pressed','true');const n=X.un[i];
-    $('#uinfo').innerHTML=`<b>${esc(n[1])}</b> <small>(${esc(n[0])})</small>${n[2]?` · <a href="https://${esc(n[2])}" target="_blank" rel="noopener">ইউনিয়ন তথ্য বাতায়ন ↗</a>`:''}`};
+    const op=X.ou.find(x=>x[7]===n[0]);$('#uinfo').innerHTML=`<b>${esc(n[1])}</b> <small>(${esc(n[0])})</small>${op?` · জনসংখ্যা ${fmt(op[4])}, খানা ${fmt(op[3])}`:''}${n[2]?` · <a href="https://${esc(n[2])}" target="_blank" rel="noopener">ইউনিয়ন তথ্য বাতায়ন ↗</a>`:''}`};
   svg.addEventListener('click',e=>{const pth=e.target.closest('.un');if(pth)pick(pth.dataset.i)});
   $('.ulist').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){pick(b.dataset.i);$('.dmap').scrollIntoView({block:'nearest',behavior:'smooth'})}});
   $('#uback').onclick=()=>{location.hash='d-'+d.s};$('#uback').textContent='← '+d.bn+' জেলায় ফিরুন';
