@@ -10,18 +10,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const slug=k=>k.toLowerCase().replace(/[^a-z]/g,'');
 const DIVS=['ঢাকা','চট্টগ্রাম','রাজশাহী','খুলনা','বরিশাল','সিলেট','রংপুর','ময়মনসিংহ'];
 const DH={'ঢাকা':150,'চট্টগ্রাম':200,'রাজশাহী':30,'খুলনা':95,'বরিশাল':260,'সিলেট':320,'রংপুর':55,'ময়মনসিংহ':0};
-let D=[],GI=[],LY={},div=null,ind='',q='',lyRoad=false,lyRail=false,pendingU=null,sortK='T',sortD=-1,cur=null;
+let D=[],GI=[],LY={},div=null,ind='',q='',lyRoad=false,lyRail=false,lyNat=false,NAT=[],SEC={},pendingU=null,sortK='T',sortD=-1,cur=null;
 const IND={den:['জনসংখ্যার ঘনত্ব',d=>d.P/d.area,v=>fmt(v)+'/বর্গকিমি'],T:['মোট জনসংখ্যা',d=>d.P,v=>fmt(v)],
  lit:['সাক্ষরতার হার',d=>d.cen?.lit,v=>f1(v)+'%'],urb:['শহুরে জনসংখ্যা',d=>d.cen?.urb,v=>f1(v)+'%'],
  gr:['জনসংখ্যা বৃদ্ধি ২০১১–২২',d=>d.cen?.p11?(d.P/d.cen.p11-1)*100:null,v=>f1(v)+'%'],
  hhs:['গড় খানার আকার',d=>d.hhs,v=>f1(v,2)+' জন'],kidp:['শিশু (০–১৪)',d=>d.kid/d.T*100,v=>f1(v)+'%'],
- sr:['লিঙ্গ অনুপাত',d=>d.M/d.F*100,v=>f1(v)+' (পুরুষ/১০০ নারী)'],ngi:['জিআই পণ্য',d=>d.gi.length,v=>fmt(v)+'টি']};
+ sr:['লিঙ্গ অনুপাত',d=>d.M/d.F*100,v=>f1(v)+' (পুরুষ/১০০ নারী)'],ngi:['জিআই পণ্য',d=>d.gi.length,v=>fmt(v)+'টি'],sec:['মুক্তিযুদ্ধের সেক্টর',d=>d.sec[0],v=>'সেক্টর '+bn(v)]};
+const SECCOL=[,'#e8590c','#2f9e44','#1971c2','#ae3ec9','#f08c00','#0ca678','#c2255c','#5c940d','#3b5bdb','#868e96','#e03131'];
+const NATT={m:['🐅','ম্যানগ্রোভ বন'],h:['🌊','হাওর, বিল ও হ্রদ'],f:['🌳','বন ও সংরক্ষিত এলাকা'],i:['🏝️','দ্বীপ']};
+const secTxt=d=>`সেক্টর ${bn(d.sec[0])}${d.sec.length>1?` (আংশিক ${d.sec.slice(1).map(bn).join(', ')})`:''}`;
 const colorOf=(d,i)=>{const h=(DH[d.div]+((i*47)%70)-35+360)%360;return `hsl(${h} ${58+(i*13)%22}% ${62+(i*7)%16}%)`};
 const scale=(v,mn,mx)=>{if(v==null)return '#cfd5d2';const t=Math.max(0,Math.min(1,(v-mn)/(mx-mn||1)));return `hsl(150 ${45+t*40}% ${90-t*68}%)`};
 const byS=s=>D.find(x=>x.s===s);
 
 async function load(){
-  const J=window.BDMAP;if(!J)throw new Error('data missing');D=J.districts;GI=J.gi;LY=J.layers;
+  const J=window.BDMAP;if(!J)throw new Error('data missing');D=J.districts;GI=J.gi;LY=J.layers;NAT=J.nat||[];SEC=J.sectors||{};
   D.forEach((d,i)=>{d.col=colorOf(d,i);d.s=slug(d.key);d.P=d.cen?.p22||d.T;d.hhs=d.cen?.hhs||(d.cen?.hh?d.P/d.cen.hh:null)});
   const T=D.reduce((a,d)=>a+d.P,0),U=D.reduce((a,d)=>a+d.up.length,0);
   $('#kp').insertAdjacentHTML('afterbegin',`<div><b>${bn((T/1e7).toFixed(2))} কোটি</b><span>জনসংখ্যা (২০২২)</span></div>`);
@@ -30,17 +33,23 @@ async function load(){
   const opts=[...D].sort((a,b)=>a.bn.localeCompare(b.bn,'bn')).map(d=>`<option value="${d.s}">${esc(d.bn)}</option>`).join('');
   $('#ca').innerHTML=opts;$('#cb').innerHTML=opts;
   $('#gilist').innerHTML=GI.map(g=>`<div class="gi"><b>${bn(g[0])}</b>${esc(g[1])}<br>${g[2][0]==='*'?'<small style="color:var(--mute)">সারা দেশ</small>':g[2].map(k=>{const d=D.find(x=>x.key===k);return `<button data-k="${d.s}">${esc(d.bn)}</button>`}).join('')}</div>`).join('');
+  $('#seclist').innerHTML=Object.entries(SEC).map(([k,v])=>`<div class="sec"><h3><b style="background:${SECCOL[k]}">${bn(k)}</b> সেক্টর ${bn(k)}</h3><p>${esc(v[0])}</p><p><small>অধিনায়ক:</small> ${esc(v[1].join('; '))}${v[2]?`<br><small>সদর দপ্তর:</small> ${esc(v[2])}`:''}</p><div>${D.filter(d=>d.sec.includes(+k)).sort((a,b)=>a.bn.localeCompare(b.bn,'bn')).map(d=>`<button data-k="${d.s}"${d.sec[0]==+k?'':' class="part"'}>${esc(d.bn)}</button>`).join('')}</div></div>`).join('');
   drawMap();drawList();route();
 }
-function layerSvg(w){return (lyRoad?`<path class="road" d="${LY.prim}" stroke-width="${w*.45}" opacity=".55"/><path class="road" d="${LY.trunk}" stroke-width="${w*.8}"/><path class="road" d="${LY.mot}" stroke-width="${w*1.3}" stroke="#a61e4d"/>`:'')+(lyRail?`<path class="rail" d="${LY.rail}" stroke-width="${w*.9}"/>`:'')}
+function layerSvg(w,noNat){return (lyRoad?`<path class="road" d="${LY.prim}" stroke-width="${w*.45}" opacity=".55"/><path class="road" d="${LY.trunk}" stroke-width="${w*.8}"/><path class="road" d="${LY.mot}" stroke-width="${w*1.3}" stroke="#a61e4d"/>`:'')+(lyRail?`<path class="rail" d="${LY.rail}" stroke-width="${w*.9}"/>`:'')+(lyNat?`<path class="lake" d="${LY.lake}" stroke-width="${w*.4}"/><path class="riv" d="${LY.riv}" stroke-width="${w*2}"/>`+LY.rlab.map(r=>`<text class="rlab" x="${r[1]}" y="${r[2]}" font-size="${w*8}" stroke-width="${w*2}">${esc(r[0])}</text>`).join('')+(noNat?'':natSvg(w)):'')}
+const natSvg=w=>NAT.map((n,i)=>`<g class="nat" data-n="${i}" tabindex="0" role="button" aria-label="${esc(n[0])}"><circle cx="${n[2]}" cy="${n[3]}" r="${w*6.5}" stroke-width="${w*.6}"/><text x="${n[2]}" y="${n[3]}" font-size="${w*8}">${NATT[n[1]][0]}</text><title>${esc(n[0])}</title></g>`).join('');
+function natShow(i){const n=NAT[i],d=D.find(x=>x.key===n[4]),b=$('#natpop');b.innerHTML=`<button class="x" aria-label="বন্ধ করুন">✕</button><b>${NATT[n[1]][0]} ${esc(n[0])}</b><small>${NATT[n[1]][1]} · ${esc(d.bn)} জেলা</small><p>${esc(n[5])}</p><a href="#d-${d.s}">${esc(d.bn)} জেলার পাতা →</a>`;b.hidden=false}
+document.addEventListener('click',e=>{const g=e.target.closest('.nat');if(g){e.stopPropagation();natShow(+g.dataset.n);return}if(e.target.closest('#natpop .x')||(e.target.closest('#natpop a')))$('#natpop').hidden=true},true);
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.nat');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();natShow(+g.dataset.n)}if(e.key==='Escape')$('#natpop').hidden=true},true);
 function drawMap(){
   const s=$('#map');let maxY=0;D.forEach(d=>{maxY=Math.max(maxY,d.bbox[1]+d.bbox[3])});s.setAttribute('viewBox',`-8 -8 1016 ${Math.ceil(maxY)+16}`);
   let fill=d=>d.col,leg='';
-  if(ind){const g=IND[ind][1],v=D.map(g).filter(x=>x!=null),mn=Math.min(...v),mx=Math.max(...v);fill=d=>scale(g(d),mn,mx);
+  if(ind==='sec'){fill=d=>SECCOL[d.sec[0]];leg='<span>মুক্তিযুদ্ধের সেক্টর (জেলাভিত্তিক, আনুমানিক):</span>'+[1,2,3,4,5,6,7,8,9,11].map(k=>`<span class="sk"><b style="background:${SECCOL[k]}"></b>${bn(k)}</span>`).join('')}
+  else if(ind){const g=IND[ind][1],v=D.map(g).filter(x=>x!=null),mn=Math.min(...v),mx=Math.max(...v);fill=d=>scale(g(d),mn,mx);
     leg=`<span>${IND[ind][0]}: ${IND[ind][2](mn)}</span><i></i><span>${IND[ind][2](mx)}</span>`}
-  if(lyRoad)leg+=`<span><s></s> মহাসড়ক</span>`;if(lyRail)leg+=`<span><u></u> রেলপথ</span>`;
-  s.innerHTML=D.map(d=>`<path class="dist" tabindex="0" role="button" aria-label="${esc(d.bn)}" data-k="${d.s}" d="${d.d}" fill="${fill(d)}"/>`).join('')+layerSvg(1.4)+
-   D.map(d=>`<text class="sym" x="${d.cx}" y="${d.cy-7}">${d.icon}</text><text class="lbl" x="${d.cx}" y="${d.cy+9}">${esc(d.bn)}</text>`).join('');
+  if(lyRoad)leg+=`<span><s></s> মহাসড়ক</span>`;if(lyRail)leg+=`<span><u></u> রেলপথ</span>`;if(lyNat)leg+=`<span><q></q> প্রধান নদী</span>`+Object.values(NATT).map(t=>`<span>${t[0]} ${t[1]}</span>`).join('');
+  s.innerHTML=D.map(d=>`<path class="dist" tabindex="0" role="button" aria-label="${esc(d.bn)}" data-k="${d.s}" d="${d.d}" fill="${fill(d)}"/>`).join('')+layerSvg(1.4,true)+
+   D.map(d=>`${lyNat?'':`<text class="sym" x="${d.cx}" y="${d.cy-7}">${d.icon}</text>`}<text class="lbl" x="${d.cx}" y="${d.cy+(lyNat?0:9)}">${esc(d.bn)}</text>`).join('')+(lyNat?natSvg(1.4):'');
   $('#leg').innerHTML=leg;$('#leg').hidden=!leg;filter();
 }
 function drawList(){
@@ -54,7 +63,9 @@ function drawList(){
      +(hits.length+ph.length?'':'<p style="padding:10px">কিছু পাওয়া যায়নি। অন্য বানানে চেষ্টা করুন।</p>');
   } else {
     let items=D.filter(d=>!div||d.div===div);
-    if(ind){const g=IND[ind][1],mx=Math.max(...D.map(g).filter(x=>x!=null));items.sort((a,b)=>(g(b)??-1)-(g(a)??-1));
+    if(ind==='sec'){items.sort((a,b)=>a.sec[0]-b.sec[0]||a.bn.localeCompare(b.bn,'bn'));
+      html=`<h3>মুক্তিযুদ্ধের সেক্টর অনুযায়ী জেলা</h3>`+items.map(d=>`<button class="row" data-k="${d.s}"><span class="sw" style="background:${SECCOL[d.sec[0]]}">${d.icon}</span><span>${esc(d.bn)}<small>${esc(SEC[d.sec[0]][2]?'সদর দপ্তর: '+SEC[d.sec[0]][2]:SEC[d.sec[0]][1][0])}</small></span><em>${secTxt(d)}</em></button>`).join('');
+    } else if(ind){const g=IND[ind][1],mx=Math.max(...D.map(g).filter(x=>x!=null));items.sort((a,b)=>(g(b)??-1)-(g(a)??-1));
       html=`<h3>${IND[ind][0]} অনুযায়ী ক্রম</h3>`+items.map((d,i)=>`<button class="row" data-k="${d.s}"><span class="sw" style="background:${d.col}">${d.icon}</span><span>${bn(i+1)}. ${esc(d.bn)}<small>${esc(d.div)} বিভাগ</small></span><em>${IND[ind][2](g(d))}<i style="width:${g(d)==null?0:Math.max(4,g(d)/mx*80)}px"></i></em></button>`).join('');
     } else {items.sort((a,b)=>a.bn.localeCompare(b.bn,'bn'));
       html=`<h3>${div?div+' বিভাগ':'সব জেলা'} (${fmt(items.length)}টি)</h3>`+items.map(d=>`<button class="row" data-k="${d.s}"><span class="sw" style="background:${d.col}">${d.icon}</span><span>${esc(d.bn)}<small>${esc(d.tag)}</small></span><em>${fmt(d.P)} জন</em></button>`).join('');}
@@ -78,6 +89,8 @@ $('#q').addEventListener('input',e=>{q=e.target.value;drawList()});
 $('#ind').addEventListener('change',e=>{ind=e.target.value;drawMap();drawList()});
 $('#lyRoad').addEventListener('change',e=>{lyRoad=e.target.checked;drawMap()});
 $('#lyRail').addEventListener('change',e=>{lyRail=e.target.checked;drawMap()});
+$('#lyNat').addEventListener('change',e=>{lyNat=e.target.checked;drawMap()});
+$('#seclist').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)go(b.dataset.k)});
 $('#toCmp').addEventListener('click',()=>{location.hash='cmp-dhaka-chittagong'});
 $$('[data-home]').forEach(b=>b.addEventListener('click',()=>{location.hash=''}));
 $('#dCmp').addEventListener('click',()=>{location.hash='cmp-'+cur.s+'-'+(cur.s==='dhaka'?'chittagong':'dhaka')});
@@ -116,7 +129,7 @@ function detail(d){
   <div class="dhead"><span class="big" aria-hidden="true">${d.icon}</span><div><h2>${esc(d.bn)} জেলা</h2><p>${esc(d.div)} বিভাগ · ${esc(d.tag)}</p></div></div>
   <div class="grid2">
    <div class="dmap"><svg viewBox="${x-pad} ${y-pad} ${w+2*pad} ${h+2*pad}" role="img" aria-label="${esc(d.bn)} জেলার উপজেলা মানচিত্র"><defs><clipPath id="dc"><path d="${d.d}"/></clipPath></defs>${upPaths}<g clip-path="url(#dc)" id="dly"></g><g id="ul"></g></svg>
-    <div class="tools"><label class="chk"><input type="checkbox" id="dRoad" ${lyRoad?'checked':''}>মহাসড়ক</label><label class="chk"><input type="checkbox" id="dRail" ${lyRail?'checked':''}>রেলপথ</label></div></div>
+    <div class="tools"><label class="chk"><input type="checkbox" id="dRoad" ${lyRoad?'checked':''}>মহাসড়ক</label><label class="chk"><input type="checkbox" id="dRail" ${lyRail?'checked':''}>রেলপথ</label><label class="chk"><input type="checkbox" id="dNat" ${lyNat?'checked':''}>নদী-হাওর-বন</label></div></div>
    <div>
     <div class="stats">
      <div class="st"><b>${fmt(d.P)}</b><span>মোট জনসংখ্যা (জনশুমারি ২০২২)</span></div>
@@ -144,6 +157,8 @@ function detail(d){
    <div class="card"><h3>🏙️ সিটি কর্পোরেশন</h3>${cc}</div>
    <div class="card"><h3>👤 উল্লেখযোগ্য ব্যক্তিত্ব</h3>${d.people.join('')==='—'?'<p style="margin:0">—</p>':L(d.people)}</div>
    <div class="card"><h3>🌊 প্রধান নদী</h3>${L(d.rivers)}</div>
+   ${(()=>{const ns=NAT.map((n,i)=>[n,i]).filter(([n])=>n[4]===d.key);return ns.length?`<div class="card"><h3>🌿 প্রকৃতি ও সংরক্ষিত এলাকা</h3><ul class="natl">${ns.map(([n,i])=>`<li><button data-n="${i}" class="lk nat">${NATT[n[1]][0]} ${esc(n[0])}</button> — ${esc(n[5])}</li>`).join('')}</ul></div>`:''})()}
+   <div class="card"><h3>🎖️ মুক্তিযুদ্ধ ১৯৭১</h3><p style="margin:0 0 6px"><b>${secTxt(d)}</b>-এর আওতায় ছিল।</p><ul>${d.sec.map(k=>`<li><b>সেক্টর ${bn(k)}:</b> ${esc(SEC[k][1].join('; '))}${SEC[k][2]?` · সদর দপ্তর ${esc(SEC[k][2])}`:''}</li>`).join('')}</ul><p class="note">১৯৭১ সালের সেক্টর তখনকার জেলা ও সীমান্ত ধরে ভাগ করা হয়েছিল; এখনকার জেলার সাথে মিল আনুমানিক। <a class="lk" href="#secb" data-sec>১১টি সেক্টরের তালিকা</a></p></div>
    <div class="card wide"><h3>🎓 বিশ্ববিদ্যালয়</h3>${uv}</div>
   </div>
   <h3 class="h3b">উপজেলা ও থানাভিত্তিক তথ্য</h3>
@@ -158,6 +173,7 @@ function detail(d){
   const dl=()=>{$('#dly').innerHTML=layerSvg(fs/9)};dl();
   $('#dRoad').addEventListener('change',e=>{lyRoad=e.target.checked;$('#lyRoad').checked=lyRoad;dl();drawMap()});
   $('#dRail').addEventListener('change',e=>{lyRail=e.target.checked;$('#lyRail').checked=lyRail;dl();drawMap()});
+  $('#dNat').addEventListener('change',e=>{lyNat=e.target.checked;$('#lyNat').checked=lyNat;dl();drawMap()});
   svg.addEventListener('click',e=>{const p=e.target.closest('.up');if(p)location.hash='u-'+d.s+'-'+slug(p.dataset.u)});
   table();pcTable('');
   $('#pcf').addEventListener('input',e=>pcTable(e.target.value));
@@ -304,7 +320,7 @@ async function upazila(d,u){
   <div class="dhead"><span class="big" aria-hidden="true">${u.metro?'🏙️':'🏘️'}</span><div><h2>${esc(u.bn)} ${u.metro?'থানা':'উপজেলা'}</h2><p>${esc(d.bn)} জেলা · ${esc(d.div)} বিভাগ · ${esc(u.en)}</p></div></div>
   <div class="grid2">
    <div class="dmap"><svg id="usvg" viewBox="${bb.x-pad} ${bb.y-pad} ${bb.width+2*pad} ${bb.height+2*pad}" role="img" aria-label="${esc(u.bn)}-এর ইউনিয়ন মানচিত্র"><defs><clipPath id="uc"><path d="${u.d}"/></clipPath></defs><path d="${u.d}" fill="#fff" stroke="none"/>${uns}<g clip-path="url(#uc)" id="uly"></g><path d="${u.d}" fill="none" stroke="#14231d" stroke-width="${fs/7}"/><g id="unl"></g></svg>
-    <div class="tools"><label class="chk"><input type="checkbox" id="uRoad" ${lyRoad?'checked':''}>মহাসড়ক</label><label class="chk"><input type="checkbox" id="uRail" ${lyRail?'checked':''}>রেলপথ</label></div>
+    <div class="tools"><label class="chk"><input type="checkbox" id="uRoad" ${lyRoad?'checked':''}>মহাসড়ক</label><label class="chk"><input type="checkbox" id="uRail" ${lyRail?'checked':''}>রেলপথ</label><label class="chk"><input type="checkbox" id="uNat" ${lyNat?'checked':''}>নদী-হাওর-বন</label></div>
     <div class="uinfo" id="uinfo">কোনো ইউনিয়নে ক্লিক করলে তার নাম ও ওয়েবসাইট এখানে দেখাবে।</div></div>
    <div>
     <div class="stats">
@@ -335,6 +351,7 @@ async function upazila(d,u){
   const ul=()=>{$('#uly').innerHTML=layerSvg(fs/12)};ul();
   $('#uRoad').addEventListener('change',e=>{lyRoad=e.target.checked;$('#lyRoad').checked=lyRoad;ul();drawMap()});
   $('#uRail').addEventListener('change',e=>{lyRail=e.target.checked;$('#lyRail').checked=lyRail;ul();drawMap()});
+  $('#uNat').addEventListener('change',e=>{lyNat=e.target.checked;$('#lyNat').checked=lyNat;ul();drawMap()});
   const pick=i=>{$$('#usvg .un.on,.ulist .chip[aria-pressed=true]').forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-pressed')});$(`#usvg .un[data-i="${i}"]`)?.classList.add('on');$(`.ulist .chip[data-i="${i}"]`)?.setAttribute('aria-pressed','true');const n=X.un[i];
     const op=X.ou.find(x=>x[7]===n[0]);$('#uinfo').innerHTML=`<b>${esc(n[1])}</b> <small>(${esc(n[0])})</small>${op?` · জনসংখ্যা ${fmt(op[4])}, খানা ${fmt(op[3])}`:''}${n[2]?` · <a href="https://${esc(n[2])}" target="_blank" rel="noopener">ইউনিয়ন তথ্য বাতায়ন ↗</a>`:''}`};
   svg.addEventListener('click',e=>{const pth=e.target.closest('.un');if(pth)pick(pth.dataset.i)});

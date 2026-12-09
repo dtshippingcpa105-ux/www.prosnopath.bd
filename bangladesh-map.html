@@ -35,9 +35,9 @@
   <link rel="stylesheet" href="assets/style.css?v=lq4STcckOcjX">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
   <link rel="stylesheet" href="assets/premium.css?v=sqxl_3MXDB9M">
-  <link rel="stylesheet" href="assets/bangladesh-map.css?v=Sq1wuwBimM4C">
-  <script defer src="assets/bangladesh-map-data.js?v=I-xzlCn8k7yC"></script>
-  <script defer src="assets/bangladesh-map.js?v=LPeQmQADVLjR"></script>
+  <link rel="stylesheet" href="assets/bangladesh-map.css?v=NXMWy0hgCAmP">
+  <script defer src="assets/bangladesh-map-data.js?v=t5RPgowVwKDj"></script>
+  <script defer src="assets/bangladesh-map.js?v=_DJ-dba-AlK5"></script>
   <script defer src="assets/app.js?v=s62r5QTkFIfg"></script>
 </head>
 <body>
@@ -93,10 +93,11 @@
   <select class="sel" id="ind" aria-label="মানচিত্রের রঙ">
    <option value="">রঙ: জেলাভিত্তিক</option><option value="den">জনসংখ্যার ঘনত্ব</option><option value="T">মোট জনসংখ্যা</option>
    <option value="lit">সাক্ষরতার হার</option><option value="urb">শহুরে জনসংখ্যা (%)</option><option value="gr">জনসংখ্যা বৃদ্ধি ২০১১–২২</option>
-   <option value="hhs">গড় খানার আকার</option><option value="kidp">শিশু (০–১৪) %</option><option value="sr">লিঙ্গ অনুপাত</option><option value="ngi">জিআই পণ্যের সংখ্যা</option>
+   <option value="hhs">গড় খানার আকার</option><option value="kidp">শিশু (০–১৪) %</option><option value="sr">লিঙ্গ অনুপাত</option><option value="ngi">জিআই পণ্যের সংখ্যা</option><option value="sec">মুক্তিযুদ্ধের সেক্টর (১৯৭১)</option>
   </select>
   <label class="chk"><input type="checkbox" id="lyRoad">মহাসড়ক</label>
   <label class="chk"><input type="checkbox" id="lyRail">রেলপথ</label>
+  <label class="chk"><input type="checkbox" id="lyNat">নদী-হাওর-বন</label>
   <button class="go" id="toCmp">⇄ দুই জেলা তুলনা</button>
   <button class="go qgo" id="toQuiz">🎯 জেলা খোঁজার কুইজ</button>
  </div>
@@ -111,6 +112,12 @@
  <h2>🏅 বাংলাদেশের জিআই (ভৌগোলিক নির্দেশক) পণ্য</h2>
  <p style="margin:0;color:var(--mute)">পেটেন্ট, শিল্প-নকশা ও ট্রেডমার্কস অধিদপ্তরের (DPDT) সরকারি তালিকা অনুযায়ী ৬৭টি পণ্য। জেলার নামে ক্লিক করলে সেই জেলার পাতা খুলবে।</p>
  <div class="gig" id="gilist"></div>
+</div></section>
+
+<section class="band" id="secb"><div class="bw">
+ <h2>🎖️ মুক্তিযুদ্ধের ১১টি সেক্টর (১৯৭১)</h2>
+ <p style="margin:0;color:var(--mute)">১০–১৭ জুলাই ১৯৭১-এর সেক্টর কমান্ডারদের সম্মেলনে যুদ্ধক্ষেত্রকে ১১টি সেক্টরে ভাগ করা হয়। প্রধান সেনাপতি ছিলেন কর্নেল এম এ জি ওসমানী। জেলার নামে ক্লিক করলে সেই জেলার পাতা খুলবে; হালকা রঙের নাম মানে জেলার একাংশ ওই সেক্টরে ছিল। পরে জেড ফোর্স, কে ফোর্স ও এস ফোর্স নামে তিনটি ব্রিগেডও গঠিত হয়।</p>
+ <div class="secg" id="seclist"></div>
 </div></section>
 
 <section class="band" id="detail"><div class="bw">
@@ -172,11 +179,13 @@
   <li>মাধ্যমিক বিদ্যালয়, কলেজ ও মাদ্রাসা: BANBEIS, Bangladesh Education Statistics 2023। বিশ্ববিদ্যালয়: উইকিপিডিয়ার তালিকা অনুযায়ী, সম্পূর্ণ নাও হতে পারে।</li>
   <li>স্বাস্থ্য: সরকারি কাঠামো অনুযায়ী প্রতিটি উপজেলায় একটি উপজেলা স্বাস্থ্য কমপ্লেক্স ও প্রতিটি জেলায় একটি জেলা হাসপাতাল।</li>
   <li>খ্যাতি, পণ্য, দর্শনীয় স্থান ও ব্যক্তিত্ব: সাধারণ জ্ঞান ও প্রচলিত তথ্য অবলম্বনে সংকলিত সংক্ষিপ্ত পরিচিতি।</li>
+  <li>নদী ও হ্রদের রেখা: <a href="https://www.naturalearthdata.com">Natural Earth</a> (পাবলিক ডোমেইন), প্রধান নদীগুলোর সরলীকৃত রূপ; ছোট নদী ও খাল দেখানো হয়নি। হাওর, বন ও সংরক্ষিত এলাকার অবস্থান আনুমানিক কেন্দ্রবিন্দু।</li>
+  <li>মুক্তিযুদ্ধের সেক্টর: সেক্টর কমান্ডারদের সম্মেলন (জুলাই ১৯৭১)-এর বিভাজন, <a href="https://en.wikipedia.org/wiki/List_of_sectors_in_the_Bangladesh_Liberation_War">সেক্টরের তালিকা</a> ও বাংলাপিডিয়া অনুসারে। এখনকার জেলার সাথে মেলানোটি আনুমানিক।</li>
  </ul>
 </div></section>
-
+<div class="natpop" id="natpop" hidden role="dialog" aria-live="polite"></div>
 </div>
-  </main>
+</main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-about">
