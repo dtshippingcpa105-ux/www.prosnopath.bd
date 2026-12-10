@@ -1,4 +1,5 @@
-// ক্যারিয়ার কর্নার · শিক্ষক নিবন্ধন প্রস্তুতি: বিগত প্রশ্ন সমাধান, বিষয়ভিত্তিক অনুশীলন ও মডেল টেস্ট।
+// ক্যারিয়ার কর্নার · নিয়োগ/নিবন্ধন প্রস্তুতির সাধারণ ইঞ্জিন: বিগত প্রশ্ন সমাধান, বিষয়ভিত্তিক অনুশীলন ও মডেল টেস্ট।
+// পাতাভেদে লেখা ও নিয়ম window.NT_PAGE থেকে আসে (না থাকলে শিক্ষক নিবন্ধনের মান)।
 (() => {
   const root = document.querySelector("[data-nt]");
   if (!root || !window.NT) return;
@@ -7,7 +8,8 @@
   const num = (v) => (v < 0 ? "−" : "") + bn(String(Math.round(Math.abs(v) * 100) / 100));
   const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const KEY = "proshnopath-ntrca-v1";
+  const CFG = window.NT_PAGE || {};
+  const KEY = CFG.key || "proshnopath-ntrca-v1";
   const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } })();
   st.hist ??= []; st.seen ??= {}; st.wrong ??= []; st.neg ??= false;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* সংরক্ষণ না হলেও চলবে */ } };
@@ -19,10 +21,11 @@
   window.NT.forEach(([subj, q, opts, why, exam, n]) => { const id = hash(subj + q + (exam || "")); Q[id] = { id, subj, q, opts, why, exam, n }; });
   const ALL = Object.values(Q);
   // প্রস্তাবিত কাঠামো: চার বিষয়ে ২৫ করে ১০০ নম্বর, ১ ঘণ্টা
-  const TYPES = {
+  const TYPES = CFG.types || {
     full: { name: "পূর্ণ মডেল টেস্ট", per: 25, minutes: 60, note: "প্রিলিমিনারির প্রস্তাবিত কাঠামোয়: চার বিষয়ে ২৫টি করে প্রশ্ন।" },
     mini: { name: "মিনি টেস্ট", per: 5, minutes: 12, note: "হাতে সময় কম থাকলে: প্রতি বিষয়ে ৫টি প্রশ্ন।" }
   };
+  const PASS = CFG.passPct === undefined ? 40 : CFG.passPct;
   const PENALTY = 0.25;
   let run = null, tick = null;
 
@@ -39,14 +42,14 @@
     const cur = st.cur;
     const seenN = ALL.filter((x) => st.seen[x.id]).length;
     root.innerHTML = (cur ? '<div class="mt-resume"><p><b>' + esc(cur.title) + '</b> অসমাপ্ত আছে: ' + bn(Object.keys(cur.ans).length) + '/' + bn(cur.ids.length) + 'টির উত্তর দেওয়া, বাকি সময় ' + clock(cur.end - Date.now()) + '।</p><div class="actions"><button type="button" class="btn btn-primary" data-resume>পরীক্ষায় ফিরে যাও</button><button type="button" class="btn btn-secondary" data-discard>বাতিল করো</button></div></div>' : '')
-      + '<section class="nt-block" id="nt-past" aria-labelledby="ntPastH"><h2 class="cp-h" id="ntPastH">বিগত পরীক্ষার প্রশ্ন ও সমাধান</h2>'
+      + (!window.NT_EXAMS.length ? '' : '<section class="nt-block" id="nt-past" aria-labelledby="ntPastH"><h2 class="cp-h" id="ntPastH">বিগত পরীক্ষার প্রশ্ন ও সমাধান</h2>'
       + '<p class="nt-lead">আসল প্রশ্নপত্র ধরে অনুশীলন করো, অথবা সময় ধরে পুরো সেটের পরীক্ষা দাও। প্রতিটি উত্তরের সঙ্গে ব্যাখ্যা আছে।</p><div class="mt-types">'
       + window.NT_EXAMS.map(([id, name, sub]) => {
         const n = byExam(id).length, mins = Math.max(10, Math.round(n * 0.6));
         return '<article class="mt-type nt-exam"><h3>' + esc(name) + '</h3><p class="muted">' + esc(sub) + '</p><p><b>' + bn(n) + 'টি প্রশ্ন</b> · পরীক্ষায় ' + bn(mins) + ' মিনিট</p>'
           + '<div class="actions"><button type="button" class="btn btn-primary" data-practice="exam:' + id + '">অনুশীলন করো</button><button type="button" class="btn btn-secondary" data-begin="exam:' + id + '"' + (cur ? " disabled" : "") + '>সময় ধরে পরীক্ষা</button></div></article>';
-      }).join("") + '</div><p class="muted">আরও বছরের প্রশ্ন ধাপে ধাপে যোগ হচ্ছে।</p></section>'
-      + '<section class="nt-block" id="nt-subjects" aria-labelledby="ntSubH"><h2 class="cp-h" id="ntSubH">বিষয়ভিত্তিক অনুশীলন</h2><ul class="nt-subjects">'
+      }).join("") + '</div><p class="muted">আরও বছরের প্রশ্ন ধাপে ধাপে যোগ হচ্ছে।</p></section>')
+      + '<section class="nt-block" id="nt-subjects" aria-labelledby="ntSubH"><h2 class="cp-h" id="ntSubH">' + esc(CFG.subjTitle || "বিষয়ভিত্তিক অনুশীলন") + '</h2>' + (CFG.subjLead ? '<p class="nt-lead">' + esc(CFG.subjLead) + '</p>' : '') + '<ul class="nt-subjects">'
       + ORDER.map((s) => {
         const all = ALL.filter((x) => x.subj === s), seen = all.filter((x) => st.seen[x.id]).length;
         return '<li><span class="nt-mark" aria-hidden="true">' + esc(SUBJ[s].mark) + '</span><b>' + esc(SUBJ[s].name) + '</b><small>' + bn(all.length) + 'টি প্রশ্ন · দেখা হয়েছে ' + bn(seen) + 'টি</small><button type="button" class="btn btn-secondary" data-practice="subj:' + s + '"' + (all.length ? "" : " disabled") + '>২০টির সেট শুরু</button></li>';
@@ -55,14 +58,14 @@
       + (st.wrong.length ? '<button type="button" class="btn btn-secondary" data-practice="wrong">ভুলগুলো আবার (' + bn(st.wrong.length) + ')</button>' : '') + '</div>'
       + '<p class="muted">মোট ' + bn(ALL.length) + 'টি প্রশ্নের মধ্যে তুমি ' + bn(seenN) + 'টি দেখেছ।</p></section>'
       + '<section class="nt-block" id="nt-test" aria-labelledby="ntTestH"><h2 class="cp-h" id="ntTestH">মডেল টেস্ট</h2>'
-      + '<p class="nt-lead">বিষয়ভিত্তিক নম্বর বণ্টন মেনে ভান্ডার থেকে এলোমেলো প্রশ্ন আসে, প্রতিবার নতুন সেট।</p><div class="mt-types">'
+      + '<p class="nt-lead">' + esc(CFG.testLead || "বিষয়ভিত্তিক নম্বর বণ্টন মেনে ভান্ডার থেকে এলোমেলো প্রশ্ন আসে, প্রতিবার নতুন সেট।") + '</p><div class="mt-types">'
       + Object.entries(TYPES).map(([k, t]) => '<article class="mt-type"><h3>' + esc(t.name) + '</h3><p><b>' + bn(ORDER.reduce((sum, s) => sum + Math.min(t.per, ALL.filter((x) => x.subj === s).length), 0)) + 'টি প্রশ্ন</b> · ' + bn(t.minutes) + ' মিনিট</p><p class="muted">' + esc(t.note) + '</p>'
         + '<button type="button" class="btn ' + (k === "full" ? "btn-primary" : "btn-secondary") + '" data-begin="model:' + k + '"' + (cur ? " disabled" : "") + '>শুরু করো</button></article>').join("")
       + '</div><label class="nt-neg"><input type="checkbox" data-neg' + (st.neg ? " checked" : "") + '> প্রতি ভুল উত্তরে ০.২৫ নম্বর কাটো (নেগেটিভ মার্কিং)</label>'
-      + '<p class="muted">১৯তম নিবন্ধনে নেগেটিভ মার্কিং থাকবে কি না, তা এখনো চূড়ান্ত হয়নি। দুই নিয়মেই অনুশীলন করে রাখো।</p>'
+      + '<p class="muted">' + esc(CFG.negNote || "১৯তম নিবন্ধনে নেগেটিভ মার্কিং থাকবে কি না, তা এখনো চূড়ান্ত হয়নি। দুই নিয়মেই অনুশীলন করে রাখো।") + '</p>'
       + (st.hist.length ? '<section class="mt-hist" aria-labelledby="ntHist"><h3 id="ntHist">তোমার আগের ফল</h3><ol>' + st.hist.slice(0, 5).map((h) => '<li><span>' + esc(h.date) + ' · ' + esc(h.title) + '</span><b>' + num(h.score) + ' / ' + bn(h.total) + '</b></li>').join("") + '</ol></section>' : '')
       + '</section>'
-      + '<p class="muted nt-foot">বিগত পরীক্ষার প্রশ্ন পরীক্ষায় যেমন ছিল তেমন রাখা হয়েছে; প্রতিটি উত্তর প্রশ্নপাঠ নিজে যাচাই করেছে, ব্যাখ্যাগুলো আমাদের নিজের লেখা। যে প্রশ্নের মূল লেখা অসম্পূর্ণ পাওয়া গেছে, সেটি বাদ রাখা হয়েছে। শেষ হালনাগাদ: ' + esc(window.NT_UPDATED) + '। ভুল চোখে পড়লে <a href="contact.html">জানাও</a>।</p>';
+      + '<p class="muted nt-foot">' + esc(CFG.foot || "বিগত পরীক্ষার প্রশ্ন পরীক্ষায় যেমন ছিল তেমন রাখা হয়েছে; প্রতিটি উত্তর প্রশ্নপাঠ নিজে যাচাই করেছে, ব্যাখ্যাগুলো আমাদের নিজের লেখা। যে প্রশ্নের মূল লেখা অসম্পূর্ণ পাওয়া গেছে, সেটি বাদ রাখা হয়েছে।") + ' শেষ হালনাগাদ: ' + esc(window.NT_UPDATED) + '। ভুল চোখে পড়লে <a href="contact.html">জানাও</a>।</p>';
     if (focusSel) root.querySelector(focusSel)?.focus();
   }
 
@@ -179,10 +182,10 @@
     st.hist.unshift({ date: bn(d.getDate()) + "/" + bn(d.getMonth() + 1) + "/" + bn(d.getFullYear()), title: c.title, score, total: n });
     st.hist = st.hist.slice(0, 20);
     delete st.cur; save();
-    const pass = score >= n * 0.4;
+    const pass = PASS ? score >= n * PASS / 100 : score >= n * 0.6;
     root.innerHTML = '<div class="mt-result"><p class="mt-meta">' + (timeUp ? "সময় শেষ, পরীক্ষা নিজে থেকে জমা হয়েছে" : esc(c.title) + " জমা হয়েছে") + '</p>'
       + '<h3 tabindex="-1">তোমার নম্বর ' + num(score) + ' / ' + bn(n) + '</h3>'
-      + '<p class="mt-advice">' + (pass ? "পাস নম্বর (৪০%) পেরিয়েছ। এবার মেধাতালিকায় এগিয়ে থাকতে নম্বর আরও বাড়াও।" : "পাস নম্বর ৪০%। দুর্বল বিষয়গুলো অনুশীলন করে আবার চেষ্টা করো।") + '</p>'
+      + '<p class="mt-advice">' + (PASS ? (pass ? "পাস নম্বর (" + bn(PASS) + "%) পেরিয়েছ। এবার মেধাতালিকায় এগিয়ে থাকতে নম্বর আরও বাড়াও।" : "পাস নম্বর " + bn(PASS) + "%। দুর্বল বিষয়গুলো অনুশীলন করে আবার চেষ্টা করো।") : (pass ? "ভালো ফল! নিয়োগ পরীক্ষায় প্রতিযোগিতা বেশি, তাই ৮০%-এর উপরে রাখার চেষ্টা করো।" : "৬০%-এর নিচে আছ। নিচের ভুলগুলো দেখে দুর্বল অধ্যায়গুলো আবার অনুশীলন করো।")) + '</p>'
       + '<ul class="mt-sum"><li><b>' + bn(right) + '</b><span>সঠিক</span></li><li><b>' + bn(wrong) + '</b><span>ভুল' + (pen ? ' (−' + num(wrong * pen) + ')' : '') + '</span></li><li><b>' + bn(skip) + '</b><span>উত্তর দাওনি</span></li><li><b>' + clock(used) + '</b><span>সময় লেগেছে</span></li></ul>'
       + '<table class="mt-table"><thead><tr><th scope="col">বিষয়</th><th scope="col">প্রশ্ন</th><th scope="col">সঠিক</th><th scope="col">ভুল</th><th scope="col">নম্বর</th></tr></thead><tbody>'
       + ORDER.filter((s) => per[s]).map((s) => { const p = per[s]; return '<tr><th scope="row">' + esc(SUBJ[s].name) + '</th><td>' + bn(p.n) + '</td><td>' + bn(p.r) + '</td><td>' + bn(p.w) + '</td><td>' + num(p.r - p.w * pen) + '</td></tr>'; }).join("")
