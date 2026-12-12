@@ -1,0 +1,116 @@
+/* অধ্যায়ভিত্তিক পটভূমি — বিষয় অনুযায়ী জগৎ, শ্রেণি অনুযায়ী সুর */
+.ct-on { position: relative; isolation: isolate; }
+.ct-on #study-area { position: relative; }
+
+/* বাংলা: আলপনার পাড় আর ধানক্ষেতের আভাস */
+main.ct-on.ct-bangla {
+  --ct-ink: #7a3d12;
+  --ct-accent: #c0562a;
+  --ct-soft: #fbefd9;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='26'%3E%3Cpath d='M0 13q16-13 32 0t32 0' fill='none' stroke='%23c0562a' stroke-width='2' opacity='.55'/%3E%3Ccircle cx='32' cy='13' r='3.2' fill='%23e3a33a'/%3E%3Ccircle cx='0' cy='13' r='3.2' fill='%23e3a33a'/%3E%3Ccircle cx='64' cy='13' r='3.2' fill='%23e3a33a'/%3E%3C/svg%3E") repeat-x 0 0 / 64px 26px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='60'%3E%3Cpath d='M20 60q-2-26 0-44M20 26q8-8 13-5M20 36q-8-8-13-5' fill='none' stroke='%2396b85a' stroke-width='2' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E") repeat-x 0 100% / 40px 60px,
+    linear-gradient(#fdf6e8, #f8ecd2);
+}
+main.ct-on.ct-bangla.ct-tone-junior { background-color: #fff4dc; }
+
+/* গণিত: ছক কাগজ, পাশে শ্রেণির সূত্র */
+main.ct-on.ct-math {
+  --ct-ink: #1f4a3c;
+  --ct-accent: #2f7d62;
+  --ct-soft: #eef6f1;
+  background:
+    linear-gradient(#2f7d6214 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #2f7d6214 1px, transparent 1px) 0 0 / 24px 24px,
+    #f6faf7;
+}
+.ct-formulas { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ct-formulas span {
+  position: absolute;
+  top: calc(8% + var(--i) * 7.5%);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  color: #2f7d62;
+  opacity: .16;
+  white-space: nowrap;
+  transform: rotate(-6deg);
+}
+.ct-formulas span:nth-child(odd) { left: 1.2%; }
+.ct-formulas span:nth-child(even) { right: 1.2%; transform: rotate(5deg); }
+@media (max-width: 1180px) { .ct-formulas { display: none; } }
+
+/* ইংরেজি: কথার বুদবুদের হালকা নকশা */
+main.ct-on.ct-english {
+  --ct-ink: #1f4c8f;
+  --ct-accent: #3a7bd5;
+  --ct-soft: #eaf2fd;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='96'%3E%3Cpath d='M14 14h40a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30l-10 8v-8h-6a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z' fill='none' stroke='%233a7bd5' stroke-width='2' opacity='.08'/%3E%3Cpath d='M74 56h30a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7h-4v7l-9-7H74a7 7 0 0 1-7-7V63a7 7 0 0 1 7-7z' fill='none' stroke='%23e2557a' stroke-width='2' opacity='.08'/%3E%3C/svg%3E") 0 0 / 120px 96px,
+    #f4f8fe;
+}
+main.ct-on.ct-english.ct-tone-junior { background-color: #fff8ee; }
+
+/* বিজ্ঞান: পরীক্ষাগারের ডট */
+main.ct-on.ct-science {
+  --ct-ink: #24564b;
+  --ct-accent: #2f8a72;
+  --ct-soft: #e6f4ef;
+  background: radial-gradient(#2f8a7222 1.6px, transparent 1.7px) 0 0 / 22px 22px, #f2f9f6;
+}
+
+/* বয়স অনুযায়ী সুর */
+.ct-tone-junior .study-note { border-radius: 22px; border: 3px solid var(--ct-accent); }
+.ct-tone-junior .study-note > h1 { color: var(--ct-accent); }
+.ct-tone-middle .study-note { border-top: 6px solid var(--ct-accent); }
+.ct-tone-senior .study-note { border-top: 3px solid var(--ct-ink); }
+.ct-on .study-note > h1 { color: var(--ct-ink); }
+.ct-on .note-section h2 { color: var(--ct-ink); }
+
+/* অধ্যায়ের দৃশ্য */
+.ct-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.1rem;
+  align-items: center;
+  margin: .9rem 0 1.2rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--ct-soft);
+}
+.ct-place { margin: 0; color: var(--ct-accent); font-weight: 800; font-size: 1.05rem; }
+.ct-line { margin: .35rem 0 0; color: #3d3a35; }
+.ct-scene { margin: 0; }
+.ct-scene svg { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 22px #00000018; }
+.ct-tone-junior .ct-scene svg { border: 3px solid var(--ct-accent); }
+
+.ct-talk { display: grid; gap: .5rem; margin-top: .75rem; }
+.ct-bubble {
+  position: relative;
+  text-align: start;
+  font: inherit;
+  font-family: system-ui, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  padding: .55rem .8rem .55rem .8rem;
+  border-radius: 16px;
+  border: 2px solid #1f4c8f33;
+  background: #fff;
+  color: #17345e;
+  cursor: pointer;
+  min-height: 44px;
+}
+.ct-bubble.ct-girl { border-color: #e2557a; margin-inline-end: 1.6rem; border-bottom-left-radius: 4px; }
+.ct-bubble.ct-boy { border-color: #3a7bd5; margin-inline-start: 1.6rem; border-bottom-right-radius: 4px; }
+.ct-who { display: block; font-size: .78rem; font-weight: 800; color: #6b7a90; }
+.ct-ear { margin-inline-start: .35rem; }
+.ct-bubble:hover, .ct-bubble:focus-visible { background: #fffbe9; }
+.ct-bubble:focus-visible { outline: 3px solid #f4b23e; outline-offset: 2px; }
+.ct-bubble.is-speaking { background: #fff3c4; }
+.ct-hint { margin: .2rem 0 0; font-size: .9rem; color: #5a6475; }
+
+.ct-english .ct-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 720px) {
+  .ct-hero, .ct-english .ct-hero { grid-template-columns: 1fr; padding: .75rem; }
+  .ct-scene { order: -1; }
+}
+@media print { .ct-hero, .ct-formulas { display: none !important; } .ct-on { background: #fff !important; } }

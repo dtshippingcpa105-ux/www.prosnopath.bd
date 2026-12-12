@@ -231,6 +231,7 @@
       + (current.source?.pages ? '<span>পাঠ্যবইয়ের পৃষ্ঠা ' + escape(current.source.pages) + '</span>' : '') + '</p>'
       + '<p class="question-feedback"><a href="' + escape(PB.feedbackHref(PB.href("notes.html", { note: current.id })))
       + '">এই নোটে ভুল জানান</a></p>';
+    window.ChapterTheme?.apply(current, detail);
     wireDiagram(current);
     if (hasPollinationLesson) {
       const lesson = PB.id("pollinationLesson").content.cloneNode(true);
