@@ -260,6 +260,7 @@
 .jr-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; padding-bottom: 1.5rem; }
 .jr-door { --tint: #ef5b3b; display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; padding: 1.3rem 1.4rem; border-radius: 28px; color: var(--jr-ink); text-decoration: none; background: #fff; box-shadow: 0 7px 0 color-mix(in srgb, var(--tint) 55%, #fff); border: 3px solid color-mix(in srgb, var(--tint) 30%, #fff); }
 .jr-door + .jr-door { --tint: #3fa7e0; }
+.jr-door.jr-door-books { --tint: #2f9e62; }
 .jr-door:hover, .jr-door:focus-visible { border-color: var(--tint); transform: translateY(-3px); }
 .jr-door .jr-tile-ico { grid-row: span 3; }
 .jr-door h2 { margin: 0; font-size: 1.7rem; font-weight: 800; }
