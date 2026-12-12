@@ -434,13 +434,21 @@
   border-radius: 50%;
 }
 
+/* "আরও" মেনু: সব লিংক দুই কলামে, পর্দার উচ্চতার মধ্যে থাকে; বেশি হলে ভেতরে স্ক্রল হয় */
+.nav-more-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .2rem; overscroll-behavior: contain; }
+.nav-more-links a { min-height: 44px; align-items: center; }
 @media (min-width: 981px) {
-  .nav-more-links { position: absolute; top: 100%; right: 0; }
+  .nav-more-links { position: absolute; top: 100%; right: 0; width: min(30rem, calc(100vw - 2rem)); max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem); overflow-y: auto; }
 }
 @media (max-width: 980px) {
   .nav-more { flex-basis: 100%; }
   .nav-more-links { box-shadow: none; }
   .main-nav .nav-account { margin-inline-start: 0; }
+  /* স্টিকি হেডারের খোলা মেনু পর্দার বাইরে চলে গেলে শেষের লিংকে পৌঁছানো যেত না */
+  .main-nav:not([hidden]) { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 360px) {
+  .nav-more-links { grid-template-columns: 1fr; }
 }
 @media (max-width: 740px) {
   .premium-hero-grid { grid-template-columns: 1fr; gap: .6rem; min-height: 0; padding-block: 2.35rem 2.9rem; }
