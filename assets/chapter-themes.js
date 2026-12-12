@@ -106,7 +106,7 @@
   </g>`;
 
   const libraryScene = (label) => `
-<svg viewBox="0 0 480 300" role="img" aria-label="লাইব্রেরিতে দুই শিশু বই হাতে কথা বলছে, পেছনে রঙিন বইয়ের তাক">
+<svg viewBox="0 0 480 300" role="img" aria-label="লাইব্রেরিতে দুই মেয়ে বই হাতে কথা বলছে, পেছনে রঙিন বইয়ের তাক">
   <rect width="480" height="300" fill="#fdf3e4"/>
   <rect x="0" y="244" width="480" height="56" fill="#e3c9a0"/>
   <g>
@@ -121,7 +121,7 @@
   <rect x="20" y="254" width="210" height="34" rx="10" fill="#fff" stroke="#3a7bd5" stroke-width="2"/>
   <text x="34" y="277" font-size="17" font-weight="700" fill="#1f4c8f">${label}</text>
   <g transform="translate(30 -46) scale(1.25)">${kid(0, "#e2557a", true)}</g>
-  <g transform="translate(150 -46) scale(1.25)">${kid(0, "#3a7bd5", false)}</g>
+  <g transform="translate(150 -46) scale(1.25)">${kid(0, "#3a7bd5", true)}</g>
   <path d="M96 150q10-14 26-10" stroke="#e2557a" stroke-width="3" fill="none" stroke-dasharray="4 5"/>
 </svg>`;
 
@@ -151,13 +151,14 @@
     },
     "c5-english-1": {
       name: "Library Corner",
-      line: "লাইব্রেরিতে দুই নতুন বন্ধুর পরিচয়। বুদবুদে চাপ দিলে ইংরেজি উচ্চারণ শুনতে পাবে।",
+      line: "লাইব্রেরিতে রিনার সাথে নতুন মেয়ে রুপার পরিচয়। বুদবুদে চাপ দিলে ইংরেজি উচ্চারণ শুনতে পাবে।",
       svg: () => libraryScene("At the Library"),
       talk: [
         ["girl", "Hello! I'm Rina. What's your name?"],
-        ["boy", "Hi, Rina! I'm Omar. Nice to meet you."],
+        ["boy", "Hi! I'm Rupa. My family just moved here."],
         ["girl", "What kind of books do you like?"],
-        ["boy", "I like adventure stories. And you?"],
+        ["boy", "I love storybooks. And you?"],
+        ["girl", "I like science fiction!"],
       ],
     },
   };
@@ -201,7 +202,7 @@
     const talk = scene.talk && fam === "english"
       ? '<div class="ct-talk" role="list" aria-label="কথোপকথন">' + scene.talk.map(([who, line]) =>
         '<button type="button" role="listitem" class="ct-bubble ct-' + who + '" data-say="' + esc(line) + '">'
-        + '<span class="ct-who">' + (who === "girl" ? "Rina" : "Omar") + "</span>" + esc(line)
+        + '<span class="ct-who">' + (who === "girl" ? "Rina" : "Rupa") + "</span>" + esc(line)
         + '<span class="ct-ear" aria-hidden="true">🔊</span></button>').join("")
         + '<p class="ct-hint">🔊 বুদবুদে চাপ দাও, শোনো, তারপর নিজে বলো।</p></div>'
       : "";
