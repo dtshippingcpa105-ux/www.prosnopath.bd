@@ -275,3 +275,7 @@ main.jb-th-c4en .jb-hero svg { border-color: var(--c4); }
 .jbm-card.is-done { border-color: var(--jr-leaf, #2f9e62); background: #e7f7ec; }
 @media (max-width: 700px) { .jbs-page { grid-template-columns: 1fr; } .jbm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .jbm-card { transition: none; } .jbs-dots i.on { transform: none; } }
+
+/* ছবির মলাট */
+.jb-cover.has-img { padding: 0; overflow: hidden; background: var(--c); }
+.jb-cover.has-img img { display: block; width: 100%; height: 100%; object-fit: cover; }

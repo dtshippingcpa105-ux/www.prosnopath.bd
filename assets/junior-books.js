@@ -124,11 +124,11 @@
     c4: {
       name: "৪র্থ শ্রেণি",
       math: {
-        title: "প্রাথমিক গণিত", color: "#8f6cf0",
+        title: "প্রাথমিক গণিত", color: "#8f6cf0", cover: "assets/cover-c4-math.jpg?v=1",
         chapters: ["সংখ্যা ও স্থানীয় মান", "যোগ ও বিয়োগ", "গুণ", "ভাগ", "গাণিতিক বাক্য", "গুণিতক ও গুণনীয়ক", "সাধারণ ভগ্নাংশ", "দশমিক ভগ্নাংশ", "পরিমাপ", "জ্যামিতি", "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ"],
       },
       english: {
-        title: "English for Today", color: "#1f8a7d",
+        title: "English for Today", color: "#1f8a7d", cover: "assets/cover-c4-english.jpg?v=1",
         chapters: ["Introducing One Another", "Have a Great Day", "My School Assembly", "Enjoying Annual Sports", "The Little Doctor", "Sounds and Numbers",
           "Telling the Time", "My Family", "Gardening", "A Letter to a Friend", "A Holiday Trip", "Making Friends", "Planning to Visit the Book Fair",
           "Poem: Tears of the Earth", "Environment Pollution", "Talking with a Nepalese Boy", "The Land of Mountains", "Caring for Others"],
@@ -216,7 +216,7 @@
         const book = c[s];
         const title = book?.title ?? (s === "math" ? "প্রাথমিক গণিত" : "English for Today");
         const color = book?.color ?? (s === "math" ? "#ef5b3b" : "#3fa7e0");
-        const inner = `<span class="jb-cover" style="--c:${color}"><b>${esc(title)}</b><small>${c.name}</small><i aria-hidden="true">${s === "math" ? "১ ২ ৩" : "A B C"}</i></span>`;
+        const inner = coverHtml(book, title, c.name, color, s);
         return book
           ? `<a class="jb-book" href="${href({ b: cid + "-" + s })}">${inner}<span class="jb-count">${bn(book.chapters.length)}টি ${s === "math" ? "অধ্যায়" : "ইউনিট"}</span></a>`
           : `<div class="jb-book is-soon">${inner}<span class="jb-count">শিগগিরই আসছে</span></div>`;
@@ -226,12 +226,17 @@
     draw(BOOKS[want] ? want : "c1");
   }
 
+  function coverHtml(book, title, cname, color, subj) {
+    if (book?.cover) return `<span class="jb-cover has-img" style="--c:${color}"><img src="${book.cover}" alt="${esc(title)} — ${cname}" width="480" height="640" decoding="async"></span>`;
+    return `<span class="jb-cover" style="--c:${color}"><b>${esc(title)}</b><small>${cname}</small><i aria-hidden="true">${subj === "math" ? "১ ২ ৩" : "A B C"}</i></span>`;
+  }
+
   function toc(cid, subj) {
     const c = BOOKS[cid], book = c?.[subj];
     if (!book) return shelf();
     const done = store.get("book-done", {});
     root.innerHTML = crumb([["আমার বই", href({ class: cid })], [c.name + " · " + book.title]])
-      + `<div class="jb-tochead" style="--c:${book.color}"><span class="jb-cover"><b>${esc(book.title)}</b><small>${c.name}</small><i aria-hidden="true">${subj === "math" ? "১ ২ ৩" : "A B C"}</i></span>`
+      + `<div class="jb-tochead" style="--c:${book.color}">${coverHtml(book, book.title, c.name, book.color, subj)}`
       + `<div><h1>${esc(book.title)}</h1><p>${c.name} · ${bn(book.chapters.length)}টি ${subj === "math" ? "অধ্যায়" : "ইউনিট"}</p></div></div>`
       + '<ol class="jb-toc">' + book.chapters.map((t, i) => {
         const id = `${cid}-${subj}-${i + 1}`, ready = Boolean(LESSONS[id] || RICH[id]);
