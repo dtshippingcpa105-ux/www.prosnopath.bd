@@ -111,6 +111,7 @@
 
   function render(ctx) {
     const { root, esc, say, tone, store, award, head, foot, lessonId } = ctx;
+    const PLAY = (window.JB_PLAY || {})[lessonId];
     document.querySelector("main")?.classList.add("jb-th-c4en");
     const mcq = (q, opts, name, why) => {
       const order = shuffle(opts.map((o, i) => [o, i === 0]));
@@ -123,7 +124,7 @@
     const steps = ["আগে যাচাই", "1 Listen & say", "2 Read", "3 Greetings", "4 He/She", "5 My intro", "Final test"];
 
     let html = head
-      + `<nav class="jb-path" aria-label="ইউনিটের ধাপ">${steps.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}</nav>`
+      + `<nav class="jb-path" aria-label="ইউনিটের ধাপ">${steps.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}${PLAY ? '<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a>' : ""}</nav>`
       + `<section class="jb-sec jb-outcomes"><h2>এই ইউনিট শেষে আমি পারব</h2><ol>${OUTCOMES.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`
       + `<p class="jb-meta"><span>⏱ মোট ৪ দিন, রোজ ২০–২৫ মিনিট</span><span>🔊 সব ইংরেজি লাইনে ছুঁলে শোনা যাবে — শুনে জোরে বলো</span></p></section>`
       + `<section class="jb-sec jb-video" id="video"><h2>🎬 ভিডিও পাঠ: Hello, Class Four!</h2><p class="jb-note">পুরো ইউনিটের সারকথা। ভিডিওর সাথে জোরে জোরে বলো, আর "তোমার পালা" এলে থামিয়ে নিজে চেষ্টা করো।</p><video controls preload="none" playsinline poster="assets/c4-english-1-poster.jpg" width="960" height="540"><source src="assets/video/c4-english-1.mp4?v=voice2" type="video/mp4"></video></section>`
@@ -172,6 +173,8 @@
         <div class="jb-pair2"><div class="jb-box jb-out"><h3>Me</h3><div data-me></div></div><div class="jb-box jb-out"><h3>My friend says about me</h3><div data-fr></div></div></div>
         <div class="jb-box"><h3>জোড়ায় কাজ</h3><p>১) পাশের বন্ধুকে নিজের পরিচয় দাও। ২) বন্ধুর কথা মন দিয়ে শোনো। ৩) এবার পুরো ক্লাসকে বলো: <b>“Hello, everyone. Meet my friend … . He/She likes to … .”</b> ৪) খাতায় দুজনের ছবি এঁকে নিচে দুটি পরিচয় লেখো।</p></div></section>`
 
+      + (PLAY ? `<section class="jb-sec jb-story" id="story"><p class="jb-step">গল্প</p><h2>📖 Story: The New Girl</h2><p class="jb-note">নতুন মেয়ে তানিয়ার স্কুলের প্রথম দিন — সকাল, বিকেল, সন্ধ্যা আর রাত। 🔊 চেপে শোনো, “বাংলায় বুঝি” খুলে মিলিয়ে নাও, তারপর প্রশ্নের উত্তর দিলে পরের পাতা খুলবে।</p><div data-story></div></section>`
+        + `<section class="jb-sec jb-arena" id="games"><p class="jb-step">খেলার মাঠ</p><h2>🎮 খেলতে খেলতে অনুশীলন</h2><div data-arena></div></section>` : "")
       /* ভুল */
       + `<section class="jb-sec"><h2>যে ভুলগুলো সাবধানে এড়াব</h2><div class="jb-mgrid">${MISTAKES.map(([t, d]) => `<article><h3>⚠️ ${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div></section>`
 
@@ -306,6 +309,10 @@
       }));
     }
     showFinal();
+    if (PLAY && window.JBX) {
+      window.JBX.story(root.querySelector("[data-story]"), { ctx, id: lessonId + "-story", pages: PLAY.story, lang: PLAY.lang || "bn", endHtml: PLAY.storyEnd });
+      window.JBX.arena(root.querySelector("[data-arena]"), PLAY.games(ctx, window.JBX));
+    }
 
     const canKey = "can:" + lessonId, canState = store.get(canKey, []);
     root.querySelectorAll("[data-can-i]").forEach((c) => {

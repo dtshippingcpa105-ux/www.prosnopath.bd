@@ -103,6 +103,7 @@
   /* ---------- রেন্ডার ---------- */
   function render(ctx) {
     const { root, esc, say, tone, store, award, head, foot, lessonId } = ctx;
+    const PLAY = (window.JB_PLAY || {})[lessonId];
     const mcq = (q, opts, name, why) => {
       const order = shuffle(opts.map((o, i) => [o, i === 0]));
       return `<div class="jb-mcq" data-mcq="${name}"><p class="jb-q">${esc(q)}</p><div class="jb-opts">`
@@ -112,7 +113,7 @@
     const pathSteps = ["আগে যাচাই", "পাঠ ১", "পাঠ ২", "পাঠ ৩", "পাঠ ৪", "পাঠ ৫", "পাঠ ৬", "চূড়ান্ত যাচাই"];
 
     let html = head
-      + `<nav class="jb-path" aria-label="অধ্যায়ের ধাপ">${pathSteps.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}</nav>`
+      + `<nav class="jb-path" aria-label="অধ্যায়ের ধাপ">${pathSteps.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}${PLAY ? '<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a>' : ""}</nav>`
       + `<section class="jb-sec jb-outcomes"><h2>এই অধ্যায় শেষে আমি পারব</h2><ol>${OUTCOMES.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`
       + `<p class="jb-meta"><span>⏱ মোট ৫ দিন, রোজ ২০–২৫ মিনিট</span><span>📌 আগে জানা দরকার: ৩য় শ্রেণির অযুত পর্যন্ত স্থানীয় মান</span></p></section>`
 
@@ -174,6 +175,8 @@
         <div class="jb-pat" data-pat></div>
       </section>`
 
+      + (PLAY ? `<section class="jb-sec jb-story" id="story"><p class="jb-step">গল্প</p><h2>📖 স্টেশনের সংখ্যা-গোয়েন্দা</h2><p class="jb-note">মিতু আর রনির রেলস্টেশন-অভিযান। প্রতিটি পাতা পড়ে প্রশ্নের উত্তর দিলে পরের পাতা খুলবে — গল্পের ভেতরে এই অধ্যায়ের সব পাঠ লুকিয়ে আছে!</p><div data-story></div></section>`
+        + `<section class="jb-sec jb-arena" id="games"><p class="jb-step">খেলার মাঠ</p><h2>🎮 খেলতে খেলতে অনুশীলন</h2><div data-arena></div></section>` : "")
       + `<section class="jb-sec jb-mistakes"><h2>যে ভুলগুলো সাবধানে এড়াব</h2><div class="jb-mgrid">${MISTAKES.map(([t, d]) => `<div><h3>⚠️ ${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div></section>`
 
       + `<section class="jb-sec jb-game" id="s7"><h2>চূড়ান্ত যাচাই: ${bn(FINAL.length)}টি প্রশ্ন</h2><p class="jb-note">সহজ → মাঝারি → চ্যালেঞ্জ। প্রতিটির পর ব্যাখ্যা দেখাবে। ১০টি বা বেশি ঠিক হলে স্টিকার!</p><div data-final></div></section>`
@@ -364,6 +367,10 @@
       }));
     }
     showFinal();
+    if (PLAY && window.JBX) {
+      window.JBX.story(root.querySelector("[data-story]"), { ctx, id: lessonId + "-story", pages: PLAY.story, lang: PLAY.lang || "bn", endHtml: PLAY.storyEnd });
+      window.JBX.arena(root.querySelector("[data-arena]"), PLAY.games(ctx, window.JBX));
+    }
 
     /* আমি পারি */
     const canKey = "can:" + lessonId, canState = store.get(canKey, []);
