@@ -116,7 +116,7 @@
       + `<section class="jb-sec jb-outcomes"><h2>এই অধ্যায় শেষে আমি পারব</h2><ol>${OUTCOMES.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`
       + `<p class="jb-meta"><span>⏱ মোট ৫ দিন, রোজ ২০–২৫ মিনিট</span><span>📌 আগে জানা দরকার: ৩য় শ্রেণির অযুত পর্যন্ত স্থানীয় মান</span></p></section>`
 
-      + `<section class="jb-sec jb-video" id="video"><h2>🎬 ভিডিও পাঠ: সংখ্যার রেলগাড়ি (৫ মিনিট)</h2><p class="jb-note">পুরো অধ্যায়ের সারকথা। "আগে ভাবো" আর "নিজে করো" এলে ভিডিও থামিয়ে খাতায় চেষ্টা করো।</p><video controls preload="none" playsinline poster="assets/c4-math-1-poster.jpg" width="960" height="540"><source src="assets/video/c4-math-1.mp4" type="video/mp4"></video></section>`
+      + `<section class="jb-sec jb-video" id="video"><h2>🎬 ভিডিও পাঠ: সংখ্যার রেলগাড়ি (৫ মিনিট)</h2><p class="jb-note">পুরো অধ্যায়ের সারকথা। "আগে ভাবো" আর "নিজে করো" এলে ভিডিও থামিয়ে খাতায় চেষ্টা করো।</p><video controls preload="none" playsinline poster="assets/c4-math-1-poster.jpg" width="960" height="540"><source src="assets/video/c4-math-1.mp4?v=voice1" type="video/mp4"></video></section>`
       + `<section class="jb-sec" id="s0"><h2>আগে যাচাই করি</h2><p class="jb-note">পাঠ শুরুর আগে দেখে নিই, আগের শ্রেণির কথা মনে আছে কি না।</p>`
       + WARMUP.map((w, i) => mcq(w[0], w[1], "w" + i)).join("") + `<p class="jb-result" data-warm-result hidden></p></section>`
 
