@@ -120,7 +120,14 @@
         chapters: ["Greetings and Farewells", "Alphabet and Numbers", "Classroom Instructions", "Questions and Answers", "Rhymes and Sounds"],
       },
     },
-    c2: { name: "২য় শ্রেণি" }, c3: { name: "৩য় শ্রেণি" }, c4: { name: "৪র্থ শ্রেণি" },
+    c2: { name: "২য় শ্রেণি" }, c3: { name: "৩য় শ্রেণি" },
+    c4: {
+      name: "৪র্থ শ্রেণি",
+      math: {
+        title: "প্রাথমিক গণিত", color: "#8f6cf0",
+        chapters: ["সংখ্যা ও স্থানীয় মান", "যোগ ও বিয়োগ", "গুণ", "ভাগ", "গাণিতিক বাক্য", "গুণিতক ও গুণনীয়ক", "সাধারণ ভগ্নাংশ", "দশমিক ভগ্নাংশ", "পরিমাপ", "জ্যামিতি", "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ"],
+      },
+    },
   };
 
   /* ---------- পাঠ ---------- */
@@ -170,6 +177,16 @@
     },
   };
 
+  const RICH = window.JB_LESSONS || {};
+  function award(id, right, total, need) {
+    const done = store.get("book-done", {}); const first = !done[id];
+    done[id] = new Date().toISOString().slice(0, 10); store.set("book-done", done);
+    if (!first || right < need) return "";
+    const book2 = store.get("stickers", []); const pool = ["🦁", "🐘", "🦒", "🐢", "🦋", "🐬", "🦉", "🐝", "🦚", "🐙", "🦊", "🐼"];
+    const sticker = pool[book2.length % pool.length]; book2.push(sticker); store.set("stickers", book2);
+    return sticker;
+  }
+
   /* ---------- রেন্ডার ---------- */
   const params = new URLSearchParams(location.search);
   const bookId = params.get("b");
@@ -211,7 +228,7 @@
       + `<div class="jb-tochead" style="--c:${book.color}"><span class="jb-cover"><b>${esc(book.title)}</b><small>${c.name}</small><i aria-hidden="true">${subj === "math" ? "১ ২ ৩" : "A B C"}</i></span>`
       + `<div><h1>${esc(book.title)}</h1><p>${c.name} · ${bn(book.chapters.length)}টি ${subj === "math" ? "অধ্যায়" : "ইউনিট"}</p></div></div>`
       + '<ol class="jb-toc">' + book.chapters.map((t, i) => {
-        const id = `${cid}-${subj}-${i + 1}`, ready = Boolean(LESSONS[id]);
+        const id = `${cid}-${subj}-${i + 1}`, ready = Boolean(LESSONS[id] || RICH[id]);
         const label = (subj === "math" ? "অধ্যায় " + bn(i + 1) : "Unit " + (i + 1));
         const body = `<span class="jb-n">${subj === "math" ? bn(i + 1) : i + 1}</span><span class="jb-t"><small>${label}</small>${esc(t)}</span>`
           + (ready ? `<span class="jb-go">${done[id] ? "✓ শেষ" : "পড়ি →"}</span>` : '<span class="jb-wait">শিগগিরই</span>');
@@ -223,6 +240,20 @@
 
   function lesson(cid, subj, n) {
     const id = `${cid}-${subj}-${n}`, L = LESSONS[id], c = BOOKS[cid], book = c?.[subj];
+    const R = RICH[id];
+    if (R && book) {
+      const en = subj === "english", unit = en ? "Unit " + n : "অধ্যায় " + bn(n);
+      document.title = book.chapters[n - 1] + " — " + c.name + " " + book.title + " | খুদে পাঠশালা";
+      const head = crumb([["আমার বই", href({ class: cid })], [c.name + " · " + book.title, href({ b: cid + "-" + subj })], [unit]])
+        + `<section class="jb-hero" style="--c:${book.color}"><div><p class="jb-kicker">${c.name} · ${esc(book.title)} · ${unit}</p>`
+        + `<h1>${esc(book.chapters[n - 1])}</h1><p class="jb-hello">${esc(R.hero.hello)}</p></div><figure>${R.hero.scene}</figure></section>`;
+      const nextOk = LESSONS[`${cid}-${subj}-${n + 1}`] || RICH[`${cid}-${subj}-${n + 1}`];
+      const foot = `<nav class="jb-nav"><a class="jr-pill" href="${href({ b: cid + "-" + subj })}">← সূচিপত্র</a>`
+        + (nextOk ? `<a class="jr-pill" href="${href({ b: cid + "-" + subj, ch: n + 1 })}">পরের ${en ? "ইউনিট" : "অধ্যায়"} →</a>` : "") + "</nav>"
+        + '<p class="jb-source">অধ্যায়ের বিষয় ও ক্রম: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ২০২৬ শিক্ষাবর্ষের পাঠ্যবই। ব্যাখ্যা, উদাহরণ, ছবি, খেলা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব।</p>';
+      root.classList.add("jb-rich");
+      return R.render({ root, esc, say, tone, store, award, head, foot, lessonId: id });
+    }
     if (!L || !book) return toc(cid, subj);
     const en = subj === "english";
     document.title = book.chapters[n - 1] + " — " + c.name + " " + book.title + " | খুদে পাঠশালা";
