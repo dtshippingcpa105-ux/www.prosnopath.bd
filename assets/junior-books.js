@@ -252,7 +252,9 @@
         + (nextOk ? `<a class="jr-pill" href="${href({ b: cid + "-" + subj, ch: n + 1 })}">পরের ${en ? "ইউনিট" : "অধ্যায়"} →</a>` : "") + "</nav>"
         + '<p class="jb-source">অধ্যায়ের বিষয় ও ক্রম: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ২০২৬ শিক্ষাবর্ষের পাঠ্যবই। ব্যাখ্যা, উদাহরণ, ছবি, খেলা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব।</p>';
       root.classList.add("jb-rich");
-      return R.render({ root, esc, say, tone, store, award, head, foot, lessonId: id });
+      const out = R.render({ root, esc, say, tone, store, award, head, foot, lessonId: id });
+      if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+      return out;
     }
     if (!L || !book) return toc(cid, subj);
     const en = subj === "english";
