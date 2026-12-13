@@ -188,3 +188,53 @@ button.jb-chip[data-say] { cursor: pointer; }
 .jb-think summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
 .jb-think p { margin: .6rem 0 0; font-size: 1.1rem; }
 .jb-video video { width: 100%; height: auto; border-radius: 18px; background: #2b2b3a; display: block; }
+
+/* ===== ৪র্থ শ্রেণি ইংরেজি: "ক্লাস ফোরের খাতা" থিম ===== */
+main.jr.jb-th-c4en {
+  --c4: #1f8a7d; --c4-tape: #ffd257; --c4-pink: #ff8fa3;
+  background-color: #eef7f4;
+  background-image:
+    radial-gradient(circle at 12px 12px, #cfe7e0 2px, transparent 2.5px),
+    linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 340px);
+  background-size: 26px 26px, 100% 100%;
+}
+main.jb-th-c4en .jb-sec {
+  position: relative; border: 2px solid #d7ebe5; box-shadow: 0 6px 0 #cfe4dd;
+  background-image: repeating-linear-gradient(180deg, transparent 0 33px, #edf3f8 33px 34px);
+  background-color: #fff;
+}
+main.jb-th-c4en .jb-sec::before {
+  content: ""; position: absolute; top: -12px; left: 28px; width: 92px; height: 24px;
+  background: color-mix(in srgb, var(--c4-tape) 85%, transparent); transform: rotate(-3deg); border-radius: 3px;
+}
+main.jb-th-c4en .jb-sec:nth-of-type(3n)::before { background: color-mix(in srgb, var(--c4-pink) 70%, transparent); transform: rotate(2deg); left: auto; right: 34px; }
+main.jb-th-c4en .jb-sec h2 { color: #17645b; }
+main.jb-th-c4en .jb-step { background: var(--c4); color: #fff; display: inline-block; padding: .15rem .8rem; border-radius: 999px; font-weight: 800; }
+main.jb-th-c4en .jb-path a { border-color: var(--c4); }
+main.jb-th-c4en .jb-hero svg { border-color: var(--c4); }
+
+.jb-box { background: #f4fbf9; border: 2px dashed #9fd3c8; border-radius: 18px; padding: .8rem 1rem; margin: .8rem 0; }
+.jb-box h3 { margin: 0 0 .4rem; }
+.jb-box .jb-line { display: block; margin: .35rem 0; }
+.jb-pair2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem; }
+.jb-ids { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.jb-id { --k: #1f8a7d; background: #fff; border: 3px solid var(--k); border-radius: 20px; padding: 0 0 .7rem; overflow: hidden; }
+.jb-id .jb-line { display: block; margin: .35rem .7rem; max-width: none; border-color: color-mix(in srgb, var(--k) 60%, #fff); background: color-mix(in srgb, var(--k) 8%, #fff); }
+.jb-id-tag { margin: 0 0 .5rem; background: var(--k); color: #fff; text-align: center; font: 700 .85rem system-ui, sans-serif; letter-spacing: .08em; padding: .5rem; }
+.jb-id-tag b { display: block; font-size: 1.8rem; letter-spacing: 0; background: #fff; color: var(--jr-ink); margin: .35rem 1rem 0; border-radius: 10px; font-family: "Comic Sans MS", "Baloo Da 2", system-ui, sans-serif; }
+.jb-role { margin: 1rem 0; padding: .8rem 1rem; border-radius: 18px; background: #fff7e0; border: 2px solid #f6d27d; }
+.jb-role-t { font-size: 1.2rem; }
+.jb-hide { filter: blur(7px); user-select: none; transition: filter .3s; font-family: system-ui, sans-serif; }
+.jb-hide.is-shown { filter: none; }
+.jb-clock .jr-levels { flex-wrap: wrap; }
+.jb-sky { display: block; width: min(100%, 26rem); margin: .8rem auto .4rem; }
+.jb-greet-out { text-align: center; }
+.jb-greet-out .jb-chip { font-size: 1.6rem; padding: .4rem 1.4rem; }
+.jb-builder { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; margin: .8rem 0; }
+.jb-builder label { display: flex; flex-direction: column; font-weight: 700; gap: .2rem; }
+.jb-builder select { font: inherit; padding: .45rem .6rem; border-radius: 12px; border: 2px solid #9fd3c8; min-height: 44px; background: #fff; }
+.jb-out .jb-line { display: block; margin: .3rem 0; }
+.jb-game-box { margin: .6rem 0; }
+.jb-th-c4en .jb-opt, .jb-th-c4en .jb-line, .jb-th-c4en .jb-bubble { font-family: system-ui, "Hind Siliguri", sans-serif; }
+@media (prefers-reduced-motion: reduce) { .jb-hide { transition: none; } }
+@media print { main.jb-th-c4en .jb-sec::before { display: none; } }

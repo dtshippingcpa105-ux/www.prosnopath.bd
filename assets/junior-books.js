@@ -127,6 +127,12 @@
         title: "প্রাথমিক গণিত", color: "#8f6cf0",
         chapters: ["সংখ্যা ও স্থানীয় মান", "যোগ ও বিয়োগ", "গুণ", "ভাগ", "গাণিতিক বাক্য", "গুণিতক ও গুণনীয়ক", "সাধারণ ভগ্নাংশ", "দশমিক ভগ্নাংশ", "পরিমাপ", "জ্যামিতি", "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ"],
       },
+      english: {
+        title: "English for Today", color: "#1f8a7d",
+        chapters: ["Introducing One Another", "Have a Great Day", "My School Assembly", "Enjoying Annual Sports", "The Little Doctor", "Sounds and Numbers",
+          "Telling the Time", "My Family", "Gardening", "A Letter to a Friend", "A Holiday Trip", "Making Friends", "Planning to Visit the Book Fair",
+          "Poem: Tears of the Earth", "Environment Pollution", "Talking with a Nepalese Boy", "The Land of Mountains", "Caring for Others"],
+      },
     },
   };
 
