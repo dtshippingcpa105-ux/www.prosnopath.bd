@@ -184,3 +184,6 @@ button.jb-chip[data-say] { cursor: pointer; }
   .jb-slots span { width: 2.5rem; }
   .jb-table > div { grid-template-columns: 1fr; gap: .2rem; }
 }
+.jb-think { margin: .2rem 0 1rem; padding: .7rem 1rem; border-radius: 16px; background: #fff6d6; border: 2px solid #f6d27d; }
+.jb-think summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
+.jb-think p { margin: .6rem 0 0; font-size: 1.1rem; }
