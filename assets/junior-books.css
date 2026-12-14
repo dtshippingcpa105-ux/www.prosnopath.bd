@@ -279,3 +279,163 @@ main.jb-th-c4en .jb-hero svg { border-color: var(--c4); }
 /* ছবির মলাট */
 .jb-cover.has-img { padding: 0; overflow: hidden; background: var(--c); }
 .jb-cover.has-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== নতুন পাঠের সাধারণ অংশ ===== */
+.jb-terms { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin: .8rem 0; font-size: 1.15rem; font-weight: 800; }
+.jb-terms span:not(:nth-child(even)) { display: grid; text-align: center; padding: .45rem .9rem; border-radius: 14px; background: #fff; border: 2px dashed var(--th, #8f6cf0); }
+.jb-terms b { font-size: .85rem; color: var(--th, #8f6cf0); }
+.jb-board { padding: 1rem; border-radius: 20px; background: #fff; border: 2px solid #e5dccb; overflow-x: auto; }
+.jb-colw-sum { text-align: center; font: 800 clamp(1.2rem, 3.6vw, 1.6rem) "Baloo Da 2", system-ui, sans-serif; margin: 0 0 .6rem; }
+.jb-colw-sum b { color: var(--th, #8f6cf0); }
+.jb-colw { display: grid; grid-template-columns: 2.2rem repeat(calc(var(--n) - 1), minmax(2.4rem, 3.2rem)); justify-content: center; gap: .15rem .25rem; font: 800 1.7rem "Baloo Da 2", system-ui, sans-serif; }
+.jb-colw span { display: grid; place-items: center; min-height: 2.6rem; border-radius: 8px; }
+.jb-colw-h { font: 700 .72rem "Hind Siliguri", system-ui, sans-serif; color: #7a6a55; min-height: 1.4rem !important; }
+.jb-colw-c { font-size: 1.05rem; color: #d62828; min-height: 1.5rem !important; }
+.jb-colw-op { color: #7a6a55; }
+.jb-colw-line { grid-column: 1 / -1; height: 3px; background: #3b3024; border-radius: 2px; }
+.jb-colw .is-now { background: #fff1c2; }
+.jb-colw .is-done.jb-colw-r { color: var(--th, #8f6cf0); }
+.jb-colw-say { min-height: 3.2em; margin: .7rem 0 .3rem; padding: .6rem .9rem; border-radius: 14px; background: #fff8e6; font-weight: 700; font-size: 1.05rem; }
+.jb-colw-bar { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.jb-own { margin-top: .6rem; }
+.jb-own summary { cursor: pointer; font-weight: 800; }
+.jb-own input, .jb-qa-in input { font: inherit; font-weight: 800; font-size: 1.25rem; width: 9ch; padding: .3rem .6rem; border-radius: 12px; border: 3px solid #d9cbb0; text-align: center; }
+.jb-qa { padding: .9rem 1rem; border-radius: 18px; background: #fbfaf6; border: 2px solid #ece3d0; }
+.jb-qa-big { text-align: center; font: 800 clamp(1.3rem, 4vw, 1.8rem) "Baloo Da 2", system-ui, sans-serif; margin: .2rem 0 .6rem; }
+.jb-qa-story { font-size: 1.15rem; font-weight: 700; line-height: 1.7; }
+.jb-qa-in { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; }
+.jb-qa-in input { width: 12ch; }
+.jb-qa-in input.is-right { border-color: var(--jr-leaf); background: #e7f7ec; }
+.jb-qa-in input.is-wrong { border-color: var(--jr-tomato); background: #fff0ec; }
+.jb-steps ol { margin: .4rem 0; padding-inline-start: 1.3rem; display: grid; gap: .2rem; font-weight: 600; }
+.jb-ledger { display: inline-block; padding: .2rem .7rem; border-radius: 8px; background: #fffdf6; border: 2px solid #e57373; font-family: "Baloo Da 2", system-ui, sans-serif; }
+.jb-barfig { margin: .8rem 0; text-align: center; }
+.jb-barfig svg { width: min(100%, 30rem); height: auto; }
+.jb-barfig figcaption { font-weight: 700; }
+.jb-sheet { display: grid; gap: .45rem; padding-inline-start: 2rem; font-size: 1.15rem; font-weight: 700; }
+.jb-sheet.is-en { font-family: system-ui, "Hind Siliguri", sans-serif; font-weight: 600; }
+.jb-sheet li { padding: .45rem .7rem; border-bottom: 2px dotted #d8cfbd; }
+.jb-sheet-a { display: block; margin-top: .25rem; color: #1f7a45; font-weight: 800; }
+.jb-sheet-a::before { content: "উত্তর: "; color: #7a6a55; font-weight: 700; }
+.jb-sheet-bar { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+.jb-sheet-lv { margin-bottom: .6rem; }
+@media print {
+  body.jb-printing * { visibility: hidden; }
+  body.jb-printing .jb-print-me, body.jb-printing .jb-print-me * { visibility: visible; }
+  body.jb-printing .jb-print-me { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  body.jb-printing .jb-sheet-bar, body.jb-printing .jb-sheet-lv { display: none; }
+}
+/* গুণের কাজ */
+.jb-mwork { display: grid; justify-content: center; gap: .1rem; font: 800 1.7rem "Baloo Da 2", system-ui, sans-serif; }
+.jb-mrow { display: grid; grid-template-columns: repeat(var(--n), 2.4rem); }
+.jb-mrow span { display: grid; place-items: center; min-height: 2.5rem; border-radius: 8px; }
+.jb-mrow.is-now span:not(:empty) { background: #fff1c2; }
+.jb-mrow.is-ans { color: var(--th, #2f8a4a); }
+.jb-mrow.is-blank span { min-height: 2.5rem; }
+.jb-mrow-op { position: relative; height: 0; }
+.jb-mrow-op::before { content: "×"; position: absolute; left: -.2rem; top: .2rem; color: #7a6a55; }
+.jb-mline { height: 3px; background: #3b3024; border-radius: 2px; margin: .1rem 0; }
+.jb-zero { padding: 1rem; border-radius: 20px; background: #f6fbef; border: 3px dashed #b8dca0; }
+.jb-zero .jr-levels { flex-wrap: wrap; }
+.jb-zero-row { grid-template-columns: repeat(7, minmax(0, 1fr)); margin: .8rem 0; }
+.jb-zero-row span { background: #fff !important; color: var(--jr-ink) !important; border: 2px solid #cfe3bf; }
+.jb-zero-row span b { font-size: 1.5rem; }
+.jb-zero-row span.is-zero { background: #ffe9a6 !important; border-color: #f0b429; }
+.jb-zero-row span.is-empty { opacity: .45; }
+.jb-zero-out { text-align: center; font: 800 1.5rem "Baloo Da 2", system-ui, sans-serif; margin: .3rem 0 .7rem; }
+.jb-zero-out b { color: #c27a00; }
+.jb-rulegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; }
+.jb-rulegrid > div { padding: .8rem 1rem; border-radius: 18px; background: #f6fbef; border: 2px solid #d4e9c4; }
+.jb-rulegrid h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+.jb-rulegrid .jb-big { font-size: 1.25rem; }
+.jb-dots { display: grid; grid-template-columns: repeat(6, 1.5rem); gap: .1rem; font-size: 1.2rem; }
+.jb-area-in { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; font-weight: 800; }
+.jb-area-in select { font: inherit; font-size: 1.15rem; padding: .3rem .5rem; border-radius: 12px; border: 2px solid #9ccf86; min-height: 44px; }
+.jb-area { display: grid; grid-template-columns: 4rem repeat(var(--c), minmax(4.5rem, 1fr)); gap: .3rem; margin: .8rem auto; max-width: 36rem; }
+.jb-area-h { display: grid; place-items: center; font: 800 1.15rem "Baloo Da 2", system-ui, sans-serif; color: #1f5a2f; }
+.jb-area-cell { --h: 0; display: grid; place-items: center; gap: .1rem; padding: .6rem .3rem; border-radius: 12px; text-align: center; background: hsl(calc(90 + var(--h) * 25) 60% 88%); border: 2px solid hsl(calc(90 + var(--h) * 25) 45% 70%); }
+.jb-area-cell small { font-size: .85rem; font-weight: 700; color: #3c5530; }
+.jb-area-cell b { font: 800 1.35rem "Baloo Da 2", system-ui, sans-serif; }
+.jb-area-sum { text-align: center; font: 800 1.3rem "Baloo Da 2", system-ui, sans-serif; }
+.jb-area-sum b { color: #c27a00; }
+/* ইংরেজির নতুন অংশ */
+.jb-song { display: grid; gap: .45rem; }
+.jb-song-l { text-align: start; font-size: 1.2rem !important; }
+.jb-swap .jr-levels { flex-wrap: wrap; }
+.jb-swap-out { text-align: center; margin: .7rem 0 0; }
+.jb-feel-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; }
+.jb-feel-faces button { font: inherit; display: grid; place-items: center; gap: .1rem; padding: .5rem .2rem; border-radius: 16px; border: 3px solid #f3d9a6; background: #fff; cursor: pointer; }
+.jb-feel-faces button span { font-size: 2rem; }
+.jb-feel-faces button small { font-size: .8rem; font-weight: 700; }
+.jb-feel-faces button[aria-pressed="true"] { border-color: #e8890c; background: #fff3d6; }
+.jb-wishcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem; }
+.jb-wishcards article { padding: .7rem .9rem; border-radius: 16px; background: #fffaf0; border: 2px solid #f6d79a; }
+.jb-wishcards .jb-chip { font-size: 1.05rem; margin: .3rem 0; }
+.jb-gmcard { display: grid; place-items: center; margin: .8rem 0; }
+.jb-gmcard-in { position: relative; width: min(100%, 26rem); padding: 1.4rem 1.2rem 1rem; border-radius: 22px; background: linear-gradient(160deg, #fff8e1, #ffe3b3); border: 3px solid #f2b44c; box-shadow: 0 6px 0 #f0cf8e; display: grid; gap: .3rem; }
+.jb-gmcard-in .jb-line { display: block; max-width: none; text-align: start; }
+.jb-gmcard-in .jb-line.is-plain { background: transparent; border-color: transparent; font-weight: 800; }
+.jb-gmsun { position: absolute; top: -1.2rem; right: -.6rem; font-size: 2.4rem; }
+.jb-read .jb-line { display: block; max-width: none; text-align: start; margin: .4rem 0; line-height: 1.6; }
+.jb-vocab { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; }
+.jb-vcard, .jb-cmd { font: inherit; display: grid; gap: .15rem; place-items: center; text-align: center; padding: .6rem .4rem; border-radius: 16px; border: 3px solid #bfe0cf; background: #fff; cursor: pointer; }
+.jb-vcard span, .jb-cmd span { font-size: 1.6rem; }
+.jb-vcard b, .jb-cmd b { font-family: system-ui, sans-serif; font-size: 1.05rem; }
+.jb-vcard small, .jb-cmd small { font-size: .9rem; color: var(--jr-soft); }
+.jb-vcard.is-on, .jb-cmd.is-on { border-color: #006a4e; background: #e8f6ef; }
+.jb-cmds { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+.jb-seq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; margin: .6rem 0 1rem; }
+.jb-seq span { padding: .4rem .9rem; border-radius: 999px; background: #006a4e; color: #fff; font: 800 1.1rem system-ui, sans-serif; }
+.jb-seq span:last-of-type { background: #f42a41; }
+.jb-seq i { font-style: normal; font-weight: 800; color: #006a4e; }
+.jb-built { display: grid; gap: .3rem; margin: .8rem 0 0; }
+.jb-built .jb-line { display: block; max-width: none; text-align: start; }
+.jb-order .jb-tile small { font-family: "Hind Siliguri", system-ui, sans-serif; font-size: .85rem; color: var(--jr-soft); font-weight: 600; }
+.is-en { font-family: system-ui, "Hind Siliguri", sans-serif; }
+@media (max-width: 720px) { .jb-feel-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jb-colw { font-size: 1.3rem; grid-template-columns: 1.6rem repeat(calc(var(--n) - 1), minmax(1.9rem, 2.4rem)); } .jb-mwork { font-size: 1.3rem; } .jb-mrow { grid-template-columns: repeat(var(--n), 1.9rem); } .jb-area { grid-template-columns: 3rem repeat(var(--c), minmax(3.6rem, 1fr)); } }
+
+/* ===== থিম: গণিত ২ “হাটের হিসাবখাতা” ===== */
+main.jr.jb-th-c4m2 { --th: #c4561a; background-color: #fbf3e4; background-image: linear-gradient(90deg, rgba(196,86,26,.06) 1px, transparent 1px), linear-gradient(rgba(196,86,26,.06) 1px, transparent 1px); background-size: 28px 28px; }
+main.jb-th-c4m2 .jb-sec { position: relative; background: #fffdf7 repeating-linear-gradient(180deg, transparent 0 31px, #e9eef6 31px 32px); border: 2px solid #ecdcc0; box-shadow: 0 6px 0 #e7d3b1; padding-inline-start: 2.6rem; }
+main.jb-th-c4m2 .jb-sec::before { content: ""; position: absolute; top: 0; bottom: 0; left: 1.5rem; width: 2px; background: #e57373; opacity: .7; }
+main.jb-th-c4m2 .jb-sec h2 { color: #8a3a0b; }
+main.jb-th-c4m2 .jb-step { background: #c4561a; }
+main.jb-th-c4m2 .jb-path a { background: #fde8d4; }
+main.jb-th-c4m2 .jb-path a:hover, main.jb-th-c4m2 .jb-path a:focus-visible { background: #c4561a; color: #fff; }
+main.jb-th-c4m2 .jb-hero svg { border-color: #c4561a; }
+/* ===== থিম: গণিত ৩ “আমবাগানের সারি” ===== */
+main.jr.jb-th-c4m3 { --th: #2f8a4a; background-color: #eef8e6; background-image: radial-gradient(circle at 20px 20px, rgba(255,197,49,.35) 4px, transparent 4.5px), radial-gradient(circle at 60px 50px, rgba(47,138,74,.12) 10px, transparent 10.5px); background-size: 80px 80px; }
+main.jb-th-c4m3 .jb-sec { background: #fff; border: 2px solid #d4e9c4; box-shadow: 0 6px 0 #c6e0b1; border-radius: 26px 26px 26px 8px; }
+main.jb-th-c4m3 .jb-sec h2 { color: #1f5a2f; }
+main.jb-th-c4m3 .jb-sec h2::before { content: "🥭 "; }
+main.jb-th-c4m3 .jb-step { background: #2f8a4a; }
+main.jb-th-c4m3 .jb-path a { background: #e3f3d6; }
+main.jb-th-c4m3 .jb-path a:hover, main.jb-th-c4m3 .jb-path a:focus-visible { background: #2f8a4a; color: #fff; }
+main.jb-th-c4m3 .jb-hero svg { border-color: #2f8a4a; }
+main.jb-th-c4m3 .jb-board { border-color: #d4e9c4; }
+/* ===== থিম: ইংরেজি ২ “সোনালি সকাল” ===== */
+main.jr.jb-th-c4e2 { --th: #e8890c; background: linear-gradient(180deg, #ffe7b0 0, #fff6e0 420px, #fffaf0 100%); }
+main.jb-th-c4e2 .jb-sec { background: #fff; border: 2px solid #f7dca5; box-shadow: 0 6px 0 #f6d28a; border-top: 8px solid #ffb627; }
+main.jb-th-c4e2 .jb-sec h2 { color: #a85a00; }
+main.jb-th-c4e2 .jb-step { background: #e8890c; }
+main.jb-th-c4e2 .jb-path a { background: #fff0c9; }
+main.jb-th-c4e2 .jb-path a:hover, main.jb-th-c4e2 .jb-path a:focus-visible { background: #e8890c; color: #fff; }
+main.jb-th-c4e2 .jb-hero svg { border-color: #ffb627; }
+main.jb-th-c4e2 .jb-box { background: #fff8e6; border-color: #f2c46a; }
+.jb-th-c4e2 .jb-opt, .jb-th-c4e2 .jb-line, .jb-th-c4e2 .jb-bubble, .jb-th-c4e3 .jb-opt, .jb-th-c4e3 .jb-line, .jb-th-c4e3 .jb-bubble { font-family: system-ui, "Hind Siliguri", sans-serif; }
+/* ===== থিম: ইংরেজি ৩ “সকালের মাঠ ও পতাকা” ===== */
+main.jr.jb-th-c4e3 { --th: #006a4e; background-color: #e9f6ee; background-image: repeating-linear-gradient(115deg, rgba(0,106,78,.05) 0 40px, transparent 40px 80px); }
+main.jb-th-c4e3 .jb-sec { background: #fff; border: 2px solid #cfe8da; box-shadow: 0 6px 0 #bcdfcb; border-left: 10px solid #006a4e; }
+main.jb-th-c4e3 .jb-sec:nth-of-type(even) { border-left-color: #f42a41; }
+main.jb-th-c4e3 .jb-sec h2 { color: #00563f; }
+main.jb-th-c4e3 .jb-step { background: #006a4e; }
+main.jb-th-c4e3 .jb-path a { background: #dff1e7; }
+main.jb-th-c4e3 .jb-path a:hover, main.jb-th-c4e3 .jb-path a:focus-visible { background: #006a4e; color: #fff; }
+main.jb-th-c4e3 .jb-hero svg { border-color: #006a4e; }
+main.jb-th-c4e3 .jb-box { background: #effaf4; border-color: #8fd0ad; }
+@media print { main.jb-th-c4m2 .jb-sec::before { display: none; } }
+.jb-colw span.jb-colw-line { min-height: 0; height: 3px; align-self: center; }
+.jb-mrow-op { height: 0; line-height: 2.5rem; margin-left: -1.8rem; color: #7a6a55; overflow: visible; }
+.jb-mrow-op::before { content: none; }
+.jb-dots span { display: grid; place-items: center; }
+.jb-two + .jb-note, .jb-two + p { margin-top: .9rem; }
