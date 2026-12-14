@@ -17,7 +17,7 @@ window.WRITING = [
     ],
     tips: ["সম্বোধন বদলাও: বাবা-মাকে ‘শ্রদ্ধেয়’, বন্ধুকে ‘প্রিয়’, ছোটকে ‘স্নেহের’।", "মূল কথায় একই কথা ঘুরিয়ে বারবার লিখো না।", "পরীক্ষায় নিজের আসল নাম-ঠিকানা না দিয়ে প্রশ্নে দেওয়া নাম (যেমন ক, খ) ব্যবহার করো।"],
     samples: [
-      { title: "ছোট ভাইকে নিয়মিত পড়াশোনার উপদেশ দিয়ে পত্র", levels: ["c5", "c68"], text: [
+      { title: "ছোট ভাইকে নিয়মিত পড়াশোনার উপদেশ দিয়ে পত্র", levels: ["c5"], text: [
         "রংপুর\n৪ ডিসেম্বর ২০২৬",
         "স্নেহের তানিম,",
         "আমার দোয়া ও ভালোবাসা নিয়ো। আশা করি ভালো আছ। আমিও ভালো আছি।",
@@ -25,11 +25,12 @@ window.WRITING = [
         "আব্বা-আম্মাকে আমার সালাম দিয়ো। নিজের যত্ন নিয়ো।",
         "ইতি\nতোমার বড় ভাই\nফাহিম"
       ] },
-      { title: "বন্ধুকে বিজয় দিবস উদ্‌যাপনের অভিজ্ঞতা জানিয়ে পত্র", levels: ["c68", "c910"], text: [
+      { title: "বন্ধুকে বিজয় দিবস উদ্‌যাপনের অভিজ্ঞতা জানিয়ে পত্র", levels: ["c910"], text: [
         "নীলফামারী\n১৮ ডিসেম্বর ২০২৬",
         "প্রিয় নাদিয়া,",
         "শুভেচ্ছা নিয়ো। তোমার চিঠি পেয়ে খুব খুশি হয়েছি। এবার আমাদের বিদ্যালয়ে বিজয় দিবস কীভাবে উদ্‌যাপন হলো, সেটাই তোমাকে জানাচ্ছি।",
         "ভোরবেলা আমরা সবাই শহীদ মিনারে ফুল দিতে গেলাম। তারপর মাঠে জাতীয় পতাকা উত্তোলন আর কুচকাওয়াজ। আমাদের শ্রেণি দেশাত্মবোধক গান পরিবেশন করেছে, আমি প্রথম সারিতে ছিলাম। দুপুরে একজন বীর মুক্তিযোদ্ধা আমাদের সাথে কথা বললেন। যুদ্ধের দিনের কথা শুনে অনেকের চোখে পানি এসে গিয়েছিল।",
+        "বিকেলে বিদ্যালয়ের মাঠে রচনা, চিত্রাঙ্কন আর কুইজ প্রতিযোগিতার পুরস্কার বিতরণ হলো। আমার আঁকা ‘মুক্তিযুদ্ধের গ্রাম’ ছবিটি দ্বিতীয় পুরস্কার পেয়েছে। সন্ধ্যায় পুরো বিদ্যালয় আলোকসজ্জায় সাজানো হয়েছিল, দূর থেকে দেখতে খুব সুন্দর লাগছিল।",
         "সেদিন মনে হলো, স্বাধীনতা শুধু একটা দিনের অনুষ্ঠান নয়; প্রতিদিন সৎ থেকে আর দেশের জন্য কিছু করে সেই সম্মান রাখতে হয়। তোমাদের ওখানে দিনটা কেমন কাটল, লিখে জানিয়ো।",
         "খালাম্মাকে আমার সালাম দিয়ো।",
         "ইতি\nতোমার বন্ধু\nমিম"
@@ -56,7 +57,7 @@ window.WRITING = [
     ],
     tips: ["‘বিষয়’ লাইনটা পড়েই যেন বোঝা যায় কী চাও।", "আবেগ নয়, তথ্য দাও: কোন তারিখ থেকে কোন তারিখ, কত টাকা, কেন।", "পরীক্ষায় নাম-রোলের জায়গায় প্রশ্নে দেওয়া তথ্য বা ‘ক’ লেখো।"],
     samples: [
-      { title: "অসুস্থতার জন্য ছুটির আবেদন", levels: ["c5", "c68"], text: [
+      { title: "অসুস্থতার জন্য ছুটির আবেদন", levels: ["c5"], text: [
         "তারিখ: ৪ ডিসেম্বর ২০২৬",
         "বরাবর\nপ্রধান শিক্ষক\nশাপলা সরকারি প্রাথমিক বিদ্যালয়\nনীলফামারী",
         "বিষয়: অসুস্থতার কারণে তিন দিনের ছুটির আবেদন।",
@@ -65,7 +66,7 @@ window.WRITING = [
         "অতএব, মহোদয়ের নিকট প্রার্থনা, আমাকে উক্ত তিন দিনের ছুটি মঞ্জুর করে বাধিত করবেন।",
         "বিনীত\nআপনার একান্ত অনুগত ছাত্র\nনাম: আরিফ হোসেন\nশ্রেণি: ৫ম, রোল: ১২"
       ] },
-      { title: "বিদ্যালয়ে বিজ্ঞান ক্লাব গঠনের অনুমতি চেয়ে আবেদন", levels: ["c68", "c910"], text: [
+      { title: "বিদ্যালয়ে বিজ্ঞান ক্লাব গঠনের অনুমতি চেয়ে আবেদন", levels: ["c68"], text: [
         "তারিখ: ৪ ডিসেম্বর ২০২৬",
         "বরাবর\nপ্রধান শিক্ষক\nআদর্শ উচ্চ বিদ্যালয়\nনীলফামারী",
         "বিষয়: বিদ্যালয়ে একটি বিজ্ঞান ক্লাব গঠনের অনুমতি প্রসঙ্গে।",
@@ -96,7 +97,7 @@ window.WRITING = [
     ],
     tips: ["প্রতিটি অনুচ্ছেদের ওপরে শিরোনাম দাও—পরীক্ষককে খুঁজতে হয় না।", "একটা তথ্য বা উদাহরণ (নিজের এলাকার) দিলে লেখা বিশ্বাসযোগ্য হয়।", "শেষ অনুচ্ছেদে নতুন তথ্য দিয়ো না, মূল কথাটা গুছিয়ে বলো।"],
     samples: [
-      { title: "আমার প্রিয় শিক্ষক", levels: ["c5", "c68"], text: [
+      { title: "আমার প্রিয় শিক্ষক", levels: ["c5"], text: [
         "ভূমিকা: মা-বাবার পরে যিনি আমাদের সবচেয়ে বেশি পথ দেখান, তিনি শিক্ষক। আমার বিদ্যালয়ের অনেক শিক্ষকের মধ্যে গণিতের শিক্ষক রহিমা আপা আমার সবচেয়ে প্রিয়।",
         "পরিচয়: তিনি পনেরো বছর ধরে আমাদের বিদ্যালয়ে পড়াচ্ছেন। সবসময় পরিপাটি পোশাকে, সময়মতো ক্লাসে আসেন।",
         "পড়ানোর ধরন: কঠিন অঙ্ক তিনি গল্পের মতো করে বোঝান—বাজারের হিসাব, খেলার মাঠের মাপ দিয়ে। কেউ না বুঝলে বিরক্ত না হয়ে আবার বুঝিয়ে দেন।",
@@ -104,13 +105,21 @@ window.WRITING = [
         "কেন প্রিয়: আগে আমি অঙ্ক ভয় পেতাম। তাঁর উৎসাহে এখন অঙ্কই আমার প্রিয় বিষয়।",
         "উপসংহার: রহিমা আপার মতো মানুষ হতে পারলে নিজেকে সার্থক মনে করব। আমি তাঁর দীর্ঘ ও সুস্থ জীবন কামনা করি।"
       ] },
-      { title: "মোবাইল ফোন: আশীর্বাদ না অভিশাপ", levels: ["c68", "c910"], text: [
+      { title: "মোবাইল ফোন: আশীর্বাদ না অভিশাপ", levels: ["c910"], text: [
         "ভূমিকা: একসময় যা ছিল শুধু কথা বলার যন্ত্র, আজ তা হাতের মুঠোয় পুরো একটা জগৎ। মোবাইল ফোন আমাদের জীবনকে সহজ করেছে, আবার নতুন কিছু সমস্যাও এনেছে।",
         "যোগাযোগে বিপ্লব: দূরে থাকা আত্মীয়, প্রবাসী বাবা-মা—সবার সাথে মুহূর্তে কথা বলা ও ভিডিওতে দেখা সম্ভব হয়েছে।",
         "শিক্ষায় ব্যবহার: অনলাইন ক্লাস, অভিধান, শিক্ষামূলক ভিডিও আর অনুশীলনের সাইট এখন শিক্ষার্থীর হাতের কাছে। গ্রামের শিক্ষার্থীও শহরের মতো সুযোগ পাচ্ছে।",
+        "তথ্য ও জ্ঞানের ভান্ডার: আগে কোনো তথ্য জানতে গ্রন্থাগারে যেতে হতো বা অনেক দিন অপেক্ষা করতে হতো। এখন মোবাইলে কয়েক সেকেন্ডেই দেশ-বিদেশের খবর, আবহাওয়া, পরীক্ষার ফল কিংবা সরকারি সেবার তথ্য পাওয়া যায়। ভূমির খাজনা দেওয়া, জন্মনিবন্ধনের আবেদন বা ভর্তির ফরম পূরণের মতো অনেক কাজ এখন ঘরে বসেই করা যায়।",
         "দৈনন্দিন সুবিধা: মোবাইল ব্যাংকিংয়ে টাকা পাঠানো, বিল দেওয়া, ট্রেনের টিকিট কাটা, আবহাওয়ার খবর জানা—সবই এখন সহজ।",
+        "অর্থনীতিতে ভূমিকা: গ্রামের কৃষক মোবাইলে বাজারদর জেনে ন্যায্য দামে ফসল বিক্রি করছেন, ছোট ব্যবসায়ীরা অনলাইনে পণ্য বেচছেন, আর তরুণেরা ঘরে বসেই ফ্রিল্যান্সিং করে আয় করছেন। মোবাইল আর্থিক সেবা লাখো মানুষকে ব্যাংকিং সুবিধার আওতায় এনেছে।",
+        "স্বাস্থ্য ও জরুরি সেবা: মোবাইলে চিকিৎসকের পরামর্শ নেওয়া, জরুরি নম্বরে ফোন করে অ্যাম্বুলেন্স বা পুলিশ ডাকা, দুর্যোগের আগাম সতর্কবার্তা পাওয়া—এসব সুবিধা মানুষের জীবন বাঁচাচ্ছে। ঘূর্ণিঝড়ের সময় উপকূলের মানুষ মোবাইলের বার্তা পেয়েই আশ্রয়কেন্দ্রে যেতে পারছে।",
+        "বিনোদন ও সৃজনশীলতা: গান শোনা, ছবি তোলা, ভিডিও বানানো কিংবা ছবি আঁকার নানা অ্যাপ মানুষের সৃজনশীলতা প্রকাশের সুযোগ বাড়িয়েছে। অনেক তরুণ মোবাইলে তোলা ছবি বা তৈরি ভিডিও দিয়ে দেশের প্রকৃতি ও সংস্কৃতি বিশ্বের সামনে তুলে ধরছে।",
         "ক্ষতিকর দিক: অতিরিক্ত ব্যবহারে চোখ ও ঘুমের ক্ষতি হয়, পড়ায় মনোযোগ কমে। গেম ও সামাজিক মাধ্যমে আসক্তি, ভুয়া খবর আর অনলাইন প্রতারণাও বড় সমস্যা।",
+        "সামাজিক প্রভাব: পরিবারের সবাই এক ঘরে বসেও যার যার ফোনে ডুবে থাকলে পারস্পরিক কথাবার্তা কমে যায়, সম্পর্ক দুর্বল হয়। সড়কে চলার সময় বা গাড়ি চালাতে চালাতে ফোন ব্যবহারে দুর্ঘটনাও ঘটছে। আবার পরীক্ষায় অসদুপায় আর ব্যক্তিগত তথ্য চুরির মতো অপরাধেও মোবাইল ব্যবহার হচ্ছে।",
+        "শিক্ষার্থীর জন্য ঝুঁকি: কিশোর বয়সে মন সহজে আকৃষ্ট হয়। ঘণ্টার পর ঘণ্টা ভিডিও দেখা বা গেম খেলায় পড়ার সময় নষ্ট হয়, রাত জেগে ফোন ব্যবহারে সকালে ক্লাসে মন বসে না। অনেক শিক্ষার্থী অচেনা মানুষের সঙ্গে অনলাইনে সম্পর্কে জড়িয়ে বিপদে পড়ে।",
         "সঠিক ব্যবহারের উপায়: পড়ার সময় ফোন দূরে রাখা, দিনে নির্দিষ্ট সময় ঠিক করা, যাচাই না করে কোনো খবর শেয়ার না করা, আর অপরিচিত লিংকে ক্লিক না করা।",
+        "পরিবার ও বিদ্যালয়ের দায়িত্ব: মা-বাবা সন্তানের সঙ্গে বন্ধুর মতো কথা বলে ফোন ব্যবহারের নিয়ম ঠিক করে দিতে পারেন এবং নিজেরাও পরিমিত ব্যবহারের উদাহরণ তৈরি করতে পারেন। বিদ্যালয়ে ডিজিটাল নিরাপত্তা ও সাইবার আচরণ নিয়ে নিয়মিত আলোচনা হলে শিক্ষার্থীরা সচেতন হবে।",
+        "নিয়ন্ত্রণ ও আইন: মোবাইলের অপব্যবহার রোধে দেশে সাইবার অপরাধ দমনের আইন আছে। ভুয়া খবর ছড়ানো, অন্যকে হয়রানি করা বা প্রতারণা শাস্তিযোগ্য অপরাধ। কোনো অনলাইন হয়রানির শিকার হলে চুপ না থেকে মা-বাবা, শিক্ষক বা আইনশৃঙ্খলা বাহিনীর সাহায্য নেওয়া উচিত।",
         "উপসংহার: মোবাইল ফোন একটি যন্ত্র মাত্র; একে আশীর্বাদ না অভিশাপ বানাব, তা নির্ভর করে আমাদের ব্যবহারের ওপর। পরিমিত ও সচেতন ব্যবহারেই এর আসল সুফল।"
       ] }
     ],
@@ -133,16 +142,16 @@ window.WRITING = [
     ],
     tips: ["পঙ্‌ক্তিটি আবার হুবহু লিখে শুরু কোরো না; নিজের ভাষায় মূলভাব বলো।", "‘আমি’ দিয়ে লিখো না; সাধারণ মানুষের কথা বলো।", "উদাহরণ নিজের পরিচিত জগৎ থেকে দিলে লেখা প্রাণবন্ত হয়।"],
     samples: [
-      { title: "দশে মিলি করি কাজ, হারি জিতি নাহি লাজ।", levels: ["c5", "c68"], text: [
+      { title: "দশে মিলি করি কাজ, হারি জিতি নাহি লাজ।", levels: ["c5"], text: [
         "মূলভাব: সবাই মিলে কোনো কাজ করলে সফল না হলেও লজ্জার কিছু থাকে না, কারণ একতাই আসল শক্তি।",
         "একজন মানুষের শক্তি সীমিত। কিন্তু অনেকে একসাথে হলে কঠিন কাজও সহজ হয়ে যায়। গ্রামে বন্যার বাঁধ ভাঙলে কেউ একা তা মেরামত করতে পারে না; সবাই মাটি-বস্তা নিয়ে এগিয়ে এলে অল্প সময়েই বাঁধ রক্ষা পায়।",
         "আবার সম্মিলিত চেষ্টায় সবসময় জয় আসবে, এমন নয়। কিন্তু সবাই মিলে চেষ্টা করলে হারের দায় কারও একার ঘাড়ে পড়ে না; সবাই অভিজ্ঞতা ভাগ করে নেয়, পরেরবার আরও ভালো করার সাহস পায়।",
         "সুতরাং, ব্যক্তিগত অহংকার ভুলে একসাথে কাজ করাই সাফল্যের পথ, আর সেই চেষ্টায় হার-জিত দুটোই সম্মানের।"
       ] },
-      { title: "পরিশ্রম সৌভাগ্যের প্রসূতি।", levels: ["c68", "c910"], text: [
+      { title: "পরিশ্রম সৌভাগ্যের প্রসূতি।", levels: ["c910"], text: [
         "মূলভাব: সৌভাগ্য আকাশ থেকে পড়ে না; পরিশ্রমই সৌভাগ্যের জন্ম দেয়।",
         "অনেকে মনে করে, ভাগ্য ভালো হলেই জীবনে সাফল্য আসে। কিন্তু প্রসূতি যেমন সন্তানের জন্ম দেয়, তেমনি পরিশ্রম জন্ম দেয় সাফল্যের। যে কৃষক রোদ-বৃষ্টি উপেক্ষা করে জমিতে খাটেন, তাঁর গোলাই সোনার ধানে ভরে ওঠে। যে শিক্ষার্থী সারা বছর নিয়মিত পড়ে, পরীক্ষার ফল দেখে মানুষ তাকে ‘ভাগ্যবান’ বলে; অথচ সেই ভাগ্যের পেছনে আছে অসংখ্য রাতের পরিশ্রম।",
-        "বিশ্বের সফল মানুষদের জীবনী পড়লেও দেখা যায়, তাঁরা ব্যর্থতার পর ব্যর্থতা সয়ে বারবার চেষ্টা করেছেন। অন্যদিকে, যে অলস মানুষ শুধু ভাগ্যের আশায় বসে থাকে, সুযোগ এলেও সে তা কাজে লাগাতে পারে না।",
+        "বিশ্বের সফল মানুষদের জীবনী পড়লেও দেখা যায়, তাঁরা ব্যর্থতার পর ব্যর্থতা সয়ে বারবার চেষ্টা করেছেন। অন্যদিকে, যে অলস মানুষ শুধু ভাগ্যের আশায় বসে থাকে, সুযোগ এলেও সে তা কাজে লাগাতে পারে না। সে নিজের ব্যর্থতার জন্য ভাগ্যকে দোষ দেয়, কিন্তু নিজের আলস্যের দিকে তাকায় না। একটি জাতির ক্ষেত্রেও একই কথা সত্য; যে জাতি পরিশ্রমী, সে অল্প সম্পদ নিয়েও উন্নতির শিখরে পৌঁছায়। প্রাকৃতিক সম্পদে দরিদ্র অনেক দেশ শুধু মানুষের নিরলস শ্রমে আজ বিশ্বের ধনী দেশের তালিকায় স্থান করে নিয়েছে। আবার পরিশ্রম মানে শুধু কায়িক খাটুনি নয়; মনোযোগ, ধৈর্য আর সঠিক পরিকল্পনাও পরিশ্রমের অংশ। লক্ষ্য ঠিক করে ধাপে ধাপে কাজ করলে পরিশ্রম সবচেয়ে বেশি ফল দেয়। ব্যর্থতা এলে হাল ছেড়ে না দিয়ে ভুল থেকে শেখাও পরিশ্রমী মানুষের গুণ।",
         "সুতরাং, জীবনে উন্নতি চাইলে ভাগ্যের দোহাই না দিয়ে নিষ্ঠার সাথে পরিশ্রম করতে হবে; তাহলেই সৌভাগ্য নিজে এসে ধরা দেবে।"
       ] }
     ],
@@ -163,7 +172,7 @@ window.WRITING = [
     ],
     tips: ["অনুচ্ছেদের মাঝে লাইন ভেঙো না।", "একই বিষয় থেকে সরে যেয়ো না।", "বাক্যগুলোর মধ্যে ‘তবে’, ‘এছাড়া’, ‘ফলে’ দিয়ে যোগসূত্র রাখো।"],
     samples: [
-      { title: "শীতের সকাল", levels: ["c5", "c68", "c910"], text: [
+      { title: "শীতের সকাল", levels: ["c68"], text: [
         "শীতের সকাল বাংলার প্রকৃতির এক অপরূপ রূপ। ভোরে চারদিক ঘন কুয়াশায় ঢাকা থাকে, কয়েক হাত দূরের জিনিসও দেখা যায় না। ঘাসের ডগায় শিশিরবিন্দু মুক্তার মতো ঝিকমিক করে। বেলা বাড়লে সূর্যের মিষ্টি রোদ কুয়াশা সরিয়ে দেয়, আর মানুষ উঠানে বসে রোদ পোহায়। গ্রামে এ সময় খেজুরের রস, ভাপা আর চিতই পিঠার ধুম পড়ে যায়। তবে গরিব মানুষের জন্য শীতের সকাল কষ্টেরও; গরম কাপড়ের অভাবে তারা খুব কষ্ট পায়। তাই শীতের সৌন্দর্য উপভোগের পাশাপাশি অসহায় মানুষের পাশে দাঁড়ানোও আমাদের দায়িত্ব।"
       ] }
     ],
@@ -186,7 +195,7 @@ window.WRITING = [
     ],
     tips: ["Use contractions (I'm, don't) — informal letters can be friendly.", "Answer every point the question asks for; examiners count them.", "Keep tenses consistent: past for events, present for feelings now."],
     samples: [
-      { title: "A letter to a friend about your village", levels: ["c5", "c68"], text: [
+      { title: "A letter to a friend about your village", levels: ["c5"], text: [
         "Nilphamari\n4 December 2026",
         "Dear Nadia,",
         "Thank you for your letter. I am fine and I hope you are well too. You wanted to know about my village, so here it is.",
@@ -195,12 +204,12 @@ window.WRITING = [
         "Give my salam to your parents.",
         "Your friend,\nMim"
       ] },
-      { title: "An email to your cousin about preparing for exams", levels: ["c68", "c910"], text: [
+      { title: "An email to your cousin about preparing for exams", levels: ["c910"], text: [
         "Subject: Some tips for your final exam",
         "Dear Tanvir,",
         "I hope you're doing well. Aunt told me that you're worried about your final exam next month, so I'm writing to share a few things that helped me last year.",
         "First, make a simple routine and stick to it. I studied the hardest subject in the morning, when my mind was fresh, and revised easy topics in the evening. Second, don't just read — practise. Write answers, solve old questions and check them yourself. Third, take short breaks. A ten-minute walk every hour kept me from feeling tired.",
-        "Most importantly, sleep well the night before each exam. A tired mind forgets even easy answers. I'm sure you'll do great.",
+        "Most importantly, sleep well the night before each exam. A tired mind forgets even easy answers. On the exam day, reach the centre early, read every question carefully and answer the ones you know best first. Don't panic if one question is hard; just move on and come back to it later. I'm sure you'll do great.",
         "Best wishes,\nRaisa"
       ] }
     ],
@@ -225,7 +234,7 @@ window.WRITING = [
     ],
     tips: ["Formal language only: no contractions.", "Give exact dates, amounts or items.", "In exams, use the name given in the question or write ‘Sabbir/Sabrina’ as instructed."],
     samples: [
-      { title: "Application for leave of absence", levels: ["c5", "c68"], text: [
+      { title: "Application for leave of absence", levels: ["c68"], text: [
         "Date: 4 December 2026",
         "To\nThe Headmaster\nShapla High School\nRangpur",
         "Subject: Prayer for three days' leave.",
@@ -234,7 +243,7 @@ window.WRITING = [
         "I, therefore, pray and hope that you would be kind enough to grant me leave for those three days.",
         "Yours obediently,\nArif Hossain\nClass: Six, Roll: 12"
       ] },
-      { title: "Application for setting up a school library corner", levels: ["c68", "c910"], text: [
+      { title: "Application for setting up a school library corner", levels: ["c68"], text: [
         "Date: 4 December 2026",
         "To\nThe Headmaster\nAdarsha High School\nNilphamari",
         "Subject: Prayer for a reading corner in our classroom.",
@@ -261,11 +270,11 @@ window.WRITING = [
     ],
     tips: ["Don't break the paragraph into lines.", "Answer every hint question in order.", "Use linking words: also, besides, however, so, finally."],
     samples: [
-      { title: "My Daily Routine", levels: ["c5", "c68"], text: [
+      { title: "My Daily Routine", levels: ["c5"], text: [
         "I follow a daily routine to use my time well. I get up at six o'clock in the morning and say my prayers. Then I wash and take a short walk. I have breakfast at seven and study for an hour. At half past eight I go to school, where I stay till two. After lunch I take some rest. In the afternoon I play football with my friends. In the evening I do my homework and revise my lessons. After dinner I watch the news on TV for a while and go to bed at ten. Following this routine keeps me healthy and helps me do well in my studies."
       ] },
-      { title: "Load Shedding", levels: ["c68", "c910"], text: [
-        "Load shedding means a planned power cut when the supply of electricity is lower than the demand. It is a common problem in Bangladesh, especially in summer. When the power goes off, fans and lights stop, and students cannot study properly in the evening. Factories lose production, hospitals face risks, and businesses suffer losses. Water pumps also stop working, so people in cities face a shortage of water. The main causes are old power plants, a shortage of fuel and a rapid rise in demand. The government is trying to solve the problem by building new power plants and using solar energy. We can also help by switching off lights and fans when we do not need them. If everyone saves electricity, load shedding can be reduced a lot."
+      { title: "Load Shedding", levels: ["c910"], text: [
+        "Load shedding means a planned power cut when the supply of electricity is lower than the demand. It is a common problem in Bangladesh, especially in summer. When the power goes off, fans and lights stop, and students cannot study properly in the evening. Factories lose production, hospitals face risks, and businesses suffer losses. Water pumps also stop working, so people in cities face a shortage of water. The main causes are old power plants, a shortage of fuel and a rapid rise in demand. The government is trying to solve the problem by building new power plants and using solar energy. Many villages now use solar home systems, which give light even when the national grid fails. Using energy-saving LED bulbs and efficient fans can also lower the demand for electricity. We can also help by switching off lights and fans when we do not need them. If everyone saves electricity, load shedding can be reduced a lot."
       ] }
     ],
     practice: [
@@ -288,13 +297,16 @@ window.WRITING = [
     ],
     tips: ["Give each paragraph a short heading in exams.", "Use your own examples from Bangladesh.", "Avoid memorised long quotations; clear simple sentences score better."],
     samples: [
-      { title: "The Importance of Reading Books", levels: ["c68", "c910"], text: [
+      { title: "The Importance of Reading Books", levels: ["c910"], text: [
         "Introduction: Reading books is one of the best habits a person can have. A good book opens a window to a world we have never seen.",
         "Reading for knowledge: Books give us information about science, history, people and places. A student who reads regularly understands lessons more easily and writes better answers.",
         "Reading for pleasure: Stories, poems and adventure books entertain us. After a busy day, a good storybook relaxes the mind better than hours on a mobile phone.",
         "Building character: When we read about honest, brave and kind people, we learn to respect these qualities and try to follow them.",
         "Improving language: Readers learn new words and correct sentence patterns naturally. This helps them speak and write confidently in both Bangla and English.",
         "How to build the habit: We can start with short books on topics we like, visit the school library every week and read for at least twenty minutes before bed.",
+        "Books and the internet: Some people think that the internet has made books unnecessary. It is true that we can find information online very quickly, but a lot of it is short, incomplete or even false. A good book is carefully written and checked, and it helps us think deeply about a subject rather than just skim through it.",
+        "Reading and imagination: When we read a story, we create the scenes, the faces and the voices in our own minds. This builds imagination and creativity, which are important for writers, scientists and inventors alike.",
+        "Reading in Bangladesh: Every February, the Ekushey Boi Mela in Dhaka attracts thousands of readers, and many towns now hold their own book fairs. Many schools have libraries and reading programmes too. If students make full use of these opportunities, they can enjoy hundreds of books before they finish school. Parents can help by giving books as gifts instead of toys or sweets. Even reading one book a month adds up to more than fifty books by the time a student finishes school.",
         "Conclusion: Books are friends that never leave us. If we make reading a daily habit, it will make us wiser, kinder and more successful."
       ] }
     ],
