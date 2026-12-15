@@ -9,6 +9,8 @@
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const sh = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const cb = (n) => { const s = String(n); if (s.length <= 3) return bn(s); const last = s.slice(-3); let r = s.slice(0, -3); const g = []; while (r.length > 2) { g.unshift(r.slice(-2)); r = r.slice(0, -2); } if (r) g.unshift(r); return bn(g.join(",") + "," + last); };
+  // গুণকের এককের ঘরে ০ হলে প্রথম আংশিক গুণফল পুরোটা শূন্য হয়ে যায়, তাই কলামের গুণে এমন গুণক বাদ
+  const rndMul = (lo, hi) => { let b; do b = rnd(lo, hi); while (b % 10 === 0); return b; };
   const randN = (len) => { let s = String(rnd(1, 9)); while (s.length < len) s += rnd(0, 9); return Number(s); };
   const PL = ["একক", "দশক", "শতক", "হাজার", "অযুত", "লক্ষ", "নিযুত"];
 
@@ -228,18 +230,18 @@
     };
     drawZero();
     area(root.querySelector("[data-area]"), ctx);
-    mboard(root.querySelector("[data-m2]"), ctx, () => [randN(3), rnd(12, 98)], { own: true });
-    mboard(root.querySelector("[data-m3]"), ctx, () => [Math.random() < 0.5 ? randN(3) : randN(4), rnd(102, 498)]);
+    mboard(root.querySelector("[data-m2]"), ctx, () => [randN(3), rndMul(12, 98)], { own: true });
+    mboard(root.querySelector("[data-m3]"), ctx, () => [Math.random() < 0.5 ? randN(3) : randN(4), rndMul(102, 498)]);
     const qaMul = (fa, fb) => () => { const a = fa(), b = fb(), w = mwork(a, b); return { q: `<p class="jb-qa-big">${cb(a)} × ${cb(b)} = ?</p>`, a: a * b, steps: `<ol>${w.say.map((x) => `<li>${x}</li>`).join("")}</ol>` }; };
-    J.answerBox(root.querySelector("[data-qa4]"), ctx, qaMul(() => randN(3), () => rnd(12, 98)));
-    J.answerBox(root.querySelector("[data-qa5]"), ctx, qaMul(() => (Math.random() < 0.5 ? randN(3) : randN(4)), () => rnd(102, 345)));
+    J.answerBox(root.querySelector("[data-qa4]"), ctx, qaMul(() => randN(3), () => rndMul(12, 98)));
+    J.answerBox(root.querySelector("[data-qa5]"), ctx, qaMul(() => (Math.random() < 0.5 ? randN(3) : randN(4)), () => rndMul(102, 345)));
     J.answerBox(root.querySelector("[data-qa6]"), ctx, () => { const [q, a, why] = WORDP[rnd(0, WORDP.length - 1)](); return { q: `<p class="jb-qa-story">${q}</p>`, a, steps: why }; });
 
     J.sheet(root.querySelector("[data-sheet]"), ctx, (lv) => {
       if (lv === 1) { const t = rnd(0, 2); if (t === 0) { const a = randN(rnd(2, 3)), m = [10, 100, 1000][rnd(0, 2)]; return { q: `${cb(a)} × ${cb(m)} = ☐`, a: cb(a * m) }; } if (t === 1) { const a = rnd(2, 9) * 10 ** rnd(1, 2), b = rnd(2, 9) * 10 ** rnd(1, 2); return { q: `${cb(a)} × ${cb(b)} = ☐`, a: cb(a * b) }; } const a = randN(3), b = rnd(2, 9); return { q: `${cb(a)} × ${bn(b)} = ☐`, a: cb(a * b) }; }
-      if (lv === 2) { const a = randN(3), b = rnd(12, 98); return { q: `${cb(a)} × ${bn(b)} = ☐`, a: cb(a * b) }; }
+      if (lv === 2) { const a = randN(3), b = rndMul(12, 98); return { q: `${cb(a)} × ${bn(b)} = ☐`, a: cb(a * b) }; }
       if (Math.random() < 0.3) { const [q, a] = WORDP[rnd(0, WORDP.length - 1)](); return { q, a: cb(a) }; }
-      const a = Math.random() < 0.5 ? randN(3) : randN(4), b = rnd(102, 498); return { q: `${cb(a)} × ${cb(b)} = ☐`, a: cb(a * b) };
+      const a = Math.random() < 0.5 ? randN(3) : randN(4), b = rndMul(102, 498); return { q: `${cb(a)} × ${cb(b)} = ☐`, a: cb(a * b) };
     });
 
     J.finalTest(root.querySelector("[data-final]"), ctx, FINAL, 10);

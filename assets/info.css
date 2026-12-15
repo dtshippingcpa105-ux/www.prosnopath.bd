@@ -1,0 +1,48 @@
+/* তথ্যকেন্দ্র ও দাখিল কর্নার */
+.theme-info { --theme-surface: #f4f7fb; }
+.theme-dakhil { --theme-surface: #f3f8f3; --theme-accent: #1e5a3c; }
+.info-hero, .dk-hero { padding: 2.2rem 0 1.4rem; }
+.info-hero h1, .dk-hero h1 { margin: 0 0 .4rem; color: var(--navy); }
+.info-hero p, .dk-hero p { max-width: 62ch; }
+.info-checked { font-weight: 600; color: var(--green); }
+.aud-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.aud-tabs button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.aud-tabs button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.notice-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.notice-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.notice-card h3 { margin: 0; font-size: 1.12rem; color: var(--navy); line-height: 1.4; }
+.notice-card p { margin: 0; }
+.notice-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .92rem; color: var(--muted); }
+.notice-cat { background: var(--lime); color: #1d3d30; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.notice-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: .9rem; color: var(--muted); margin-top: auto !important; }
+.notice-card .btn { align-self: flex-start; min-height: 44px; }
+.notice-card.is-old { opacity: .8; }
+.notice-old { grid-column: 1 / -1; margin-top: 8px; }
+.notice-old summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.notice-old .notice-card { margin-top: 12px; }
+.info-disclaimer { margin-top: 18px; font-size: .95rem; color: var(--muted); max-width: 80ch; }
+.info-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.info-links-group { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.info-links-group h3 { margin: 0 0 8px; color: var(--navy); }
+.info-links-group ul { list-style: none; margin: 0; padding: 0; }
+.info-links-group li { padding: 10px 0; border-top: 1px solid #edf0f4; display: flex; flex-direction: column; gap: 2px; }
+.info-links-group li:first-child { border-top: 0; }
+.info-links-group li a { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; min-height: 32px; }
+.info-host { font-size: .85rem; color: var(--muted); direction: ltr; }
+.info-links-group li > span { font-size: .93rem; color: var(--muted); }
+.dk-eyebrow { color: var(--green); font-weight: 700; margin: 0; }
+.dk-chips { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.dk-chips li { background: #fff; border: 1px solid #cfe3d4; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+.dk-note { background: #fff8e6; border: 1px solid #f2d79a; border-radius: 14px; padding: 14px 18px; }
+.dk-note p { margin: 0 0 6px; }
+.dk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.dk-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.dk-card h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--navy); }
+.dk-code { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.dk-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.dk-links a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 10px; background: #eef5ef; color: #1e5a3c; font-weight: 600; text-decoration: none; }
+.dk-links a:hover, .dk-links a:focus-visible { background: #1e5a3c; color: #fff; }
+.dk-plan { display: grid; gap: 10px; padding-left: 1.4rem; max-width: 80ch; }
+.dk-soon { background: #1e5a3c; color: #fff; border-radius: 18px; padding: 20px 24px; }
+.dk-soon h2 { color: #fff; margin-top: 0; }
+.dk-soon a { color: #d8ecaa; }
