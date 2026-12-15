@@ -376,3 +376,74 @@ if (document.querySelector("base[href]") && location.pathname !== "/") {
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
+
+// আমার অগ্রগতি: সাইটের যেকোনো অনুশীলন বা টেস্টের ফল। লগইন থাকলে অ্যাকাউন্টে, না থাকলে এই ফোনেই জমা থাকে;
+// পরে অ্যাকাউন্ট খুললে বা লগইন করলে ফোনে জমা ফল অ্যাকাউন্টে চলে যায়।
+PB.progress = {
+  key: "pp-guest-results",
+  available() { return !!document.getElementById("studentNavLink") || /(^|\.)prosnopath\.com$/.test(location.hostname); },
+  queue() { try { const list = JSON.parse(localStorage.getItem(this.key)); return Array.isArray(list) ? list : []; } catch { return []; } },
+  store(list) { try { localStorage.setItem(this.key, JSON.stringify(list.slice(-150))); } catch { /* জায়গা না থাকলেও পাতা চলবে */ } },
+  async signedIn() {
+    if (this.session === undefined) {
+      try { this.session = !!(await PB.studentRequest("/session")).student; } catch { this.session = null; }
+    }
+    return this.session;
+  },
+  // result: { source, itemId, title, subject?, classId?, link?, total, correct, skipped?, seconds?, mistakes?: [{q, options, answer, choice, explain}] }
+  async record(result) {
+    if (!this.available() || !result || !(result.total > 0)) return;
+    const cut = (v, n) => String(v ?? "").slice(0, n);
+    const entry = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
+      completedAt: Date.now(), source: result.source, itemId: cut(result.itemId, 120), title: cut(result.title, 120),
+      subject: cut(result.subject, 60), classId: cut(result.classId, 12),
+      link: result.link && result.link.length <= 210 ? result.link : (result.link || "").split("?")[0],
+      total: result.total, correct: result.correct, skipped: result.skipped || 0, seconds: Math.round(result.seconds || 0),
+      mistakes: (result.mistakes || []).slice(0, 20).map((m) => ({
+        q: cut(m.q, 600), options: m.options.map((o) => cut(o, 300)), answer: m.answer, choice: m.choice ?? null, explain: cut(m.explain, 400)
+      }))
+    };
+    if (await this.signedIn()) {
+      try { await PB.studentRequest("/results", { result: entry }); this.toast("saved"); return; } catch { /* না গেলে ফোনে রেখে পরে পাঠানো হবে */ }
+    }
+    this.store([...this.queue(), entry]);
+    this.toast(this.session ? "later" : "guest");
+  },
+  async importGuest() {
+    let list = this.queue();
+    let saved = 0;
+    while (list.length) {
+      const batch = list.slice(0, 20);
+      const data = await PB.studentRequest("/results/import", { results: batch });
+      saved += data.saved || 0;
+      list = list.slice(batch.length);
+      this.store(list);
+    }
+    return saved;
+  },
+  toast(kind) {
+    if (kind === "guest") {
+      try {
+        const today = new Date().toDateString();
+        if (localStorage.getItem("pp-guest-nudge") === today) return;
+        localStorage.setItem("pp-guest-nudge", today);
+      } catch { /* উপেক্ষা */ }
+    }
+    document.querySelector(".pp-toast")?.remove();
+    const box = document.createElement("div");
+    box.className = "pp-toast";
+    box.setAttribute("role", "status");
+    const n = this.queue().length;
+    box.innerHTML = kind === "saved"
+      ? '<p>ফলটি তোমার <a href="student.html">আমার অগ্রগতি</a>-তে জমা হয়েছে।</p>'
+      : kind === "later"
+        ? '<p>এখন সংযোগ নেই, ফলটি এই ফোনে রাখা হলো। পরে আমার অগ্রগতি খুললে জমা হবে।</p>'
+        : '<p><strong>ফলটি এই ফোনে জমা হলো</strong>' + (n > 1 ? ' (মোট ' + PB.bn(n) + 'টি)' : '') + '। অ্যাকাউন্ট খুললে সব অগ্রগতি সংরক্ষিত থাকবে, যেকোনো ফোন থেকে দেখা যাবে।</p>'
+          + '<p class="pp-toast-actions"><a class="btn btn-primary" href="student.html#join">অ্যাকাউন্ট খোলো</a><button type="button" class="text-button" data-close>পরে</button></p>';
+    if (kind !== "guest") box.insertAdjacentHTML("beforeend", '<button type="button" class="pp-toast-x" data-close aria-label="বন্ধ করো">×</button>');
+    box.addEventListener("click", (event) => { if (event.target.closest("[data-close]")) box.remove(); });
+    document.body.append(box);
+    if (kind !== "guest") setTimeout(() => box.remove(), 6000);
+  }
+};

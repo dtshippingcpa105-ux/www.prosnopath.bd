@@ -24,7 +24,7 @@
   const modelTest = !studentQuiz && params.get("mode") === "model";
   const showAnswersAtEnd = studentQuiz || modelTest;
   const studentStatus = get("quizStudentStatus");
-  let selected, items, answers, index, duration, deadline, timer, attemptId;
+  let selected, items, answers, index, duration, deadline, timer, attemptId, startedAt;
   let active = false;
   let busy = false;
 
@@ -118,6 +118,7 @@
     }
     answers = [];
     index = 0;
+    startedAt = Date.now();
     duration = Number(get("quizTime").value);
     active = true;
     showScreen(run);
@@ -221,6 +222,14 @@
     }
     const correct = items.filter((item, i) => item.answer === answers[i]).length;
     const skipped = answers.filter((answer) => answer === null).length;
+    // আমার অগ্রগতিতে জমা (লগইন না থাকলে এই ফোনে)
+    PB.progress?.record({
+      source: modelTest ? "exam" : "quiz", itemId: selected.classId + "|" + selected.subjectId + "|" + selected.chapter,
+      title: selected.chapter, subject: SUBJECTS[selected.subjectId]?.name, classId: selected.classId,
+      link: PB.href("quiz.html", { class: selected.classId, subject: selected.subjectId, chapter: selected.chapter, ...(modelTest ? { mode: "model" } : {}) }),
+      total: items.length, correct, skipped, seconds: (Date.now() - startedAt) / 1000,
+      mistakes: items.map((item, i) => ({ ...item, choice: answers[i] })).filter((item) => item.choice !== item.answer)
+    });
     renderResult({ correct, skipped, total: items.length, wrong: items.length - correct - skipped },
       items.map((item, i) => ({ ...item, choice: answers[i] })));
   }

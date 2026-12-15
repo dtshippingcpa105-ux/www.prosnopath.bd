@@ -21,12 +21,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&amp;family=Tiro+Bangla&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=lq4STcckOcjX">
+  <link rel="stylesheet" href="assets/style.css?v=66EK7jTRBC-X">
   <link rel="stylesheet" href="assets/premium.css?v=ANS9w0B0rH2V">
-  <link rel="stylesheet" href="assets/student.css?v=keL5DOfDrzl-">
-  <script defer src="assets/app.js?v=s62r5QTkFIfg"></script>
+  <link rel="stylesheet" href="assets/student.css?v=eN-oPUcT0wsf">
+  <script defer src="assets/app.js?v=2W48s49dQCh7"></script>
   <script defer src="assets/student-report.js?v=8KW1J70jLG81"></script>
-  <script defer src="assets/student.js?v=qctdlcjqNgxR"></script>
+  <script defer src="assets/student.js?v=ZiIjZeaKG_IW"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -53,15 +53,16 @@
   <main id="main" tabindex="-1" class="student-main">
     <div class="wrap student-wrap">
       <header class="student-heading">
-        <p class="student-class">অষ্টম শ্রেণি</p>
-        <h1>আমার অগ্রগতি</h1>
-        <p>বিষয় ধরে কুইজ দিন, আগের স্কোর দেখুন এবং ভুল প্রশ্নগুলো আবার পড়ুন।</p>
+        <p class="student-class" id="studentClassLabel" hidden></p>
+        <h1 id="studentHello">আমার অগ্রগতি</h1>
+        <p id="studentLead">কুইজ, মডেল টেস্ট আর চাকরি প্রস্তুতির সব ফল এক জায়গায়। কোথায় দুর্বল, এরপর কী পড়বে, সব এখানে দেখবে।</p>
       </header>
       <p class="status-box" id="studentStatus" role="status">শিক্ষার্থী ড্যাশবোর্ড লোড হচ্ছে…</p>
       <noscript><p class="status-box">শিক্ষার্থী ড্যাশবোর্ড ব্যবহার করতে জাভাস্ক্রিপ্ট চালু করুন।</p></noscript>
       <section class="recovery-box panel" id="recoveryBox" aria-labelledby="recoveryTitle" hidden>
         <h2 id="recoveryTitle" tabindex="-1">🔑 তোমার রিকভারি কোড</h2>
         <p>পাসওয়ার্ড ভুলে গেলে এই কোড দিয়ে নতুন পাসওয়ার্ড দেওয়া যাবে। কোডটা <strong>খাতায় লিখে রাখো</strong> বা নিরাপদ জায়গায় রাখো। এটা আর দেখানো হবে না।</p>
+        <p class="recovery-id" id="recoveryIdLine" hidden>তোমার আইডি: <strong id="recoveryId" dir="ltr"></strong> (মোবাইল নম্বর দিয়েও লগইন করা যাবে)</p>
         <p class="recovery-code" id="recoveryCode" dir="ltr"></p>
         <div class="actions">
           <button type="button" class="btn btn-secondary" id="recoveryCopy">কোড কপি করো</button>
@@ -69,41 +70,53 @@
         </div>
       </section>
       <section class="student-card panel" id="studentAccess" aria-labelledby="accessTitle" hidden>
-        <div>
-          <h2 id="accessTitle" tabindex="-1">শিক্ষার্থী আইডি</h2>
-          <p>প্রথমবার হলে পরীক্ষামূলক আইডি তৈরি করুন। বাস্তব নাম, ফোন বা ইমেইল দেওয়ার দরকার নেই।</p>
+        <div class="access-tabs" role="group" aria-label="লগইন বা নতুন অ্যাকাউন্ট">
+          <button type="button" id="accessLoginTab" aria-pressed="true">লগইন</button>
+          <button type="button" id="accessJoinTab" aria-pressed="false">নতুন অ্যাকাউন্ট</button>
         </div>
-        <form id="studentAuth" class="feedback-form" method="post">
-          <label for="studentUsername">আইডি</label>
-          <input id="studentUsername" name="username" required minlength="4" maxlength="24" pattern="[A-Za-z][A-Za-z0-9\-]{3,23}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="studentIdHelp" placeholder="learner-08" dir="ltr" lang="en">
-          <p class="muted" id="studentIdHelp">৪–২৪টি ইংরেজি অক্ষর, সংখ্যা বা হাইফেন। শুরুতে একটি অক্ষর দিন।</p>
+        <div>
+          <h2 id="accessTitle" tabindex="-1">লগইন করো</h2>
+          <p id="accessIntro">মোবাইল নম্বর বা আইডি আর পাসওয়ার্ড দিয়ে ঢোকো।</p>
+          <p class="guest-note" id="guestNote" hidden></p>
+        </div>
+        <form id="studentAuth" class="feedback-form" method="post" novalidate>
+          <div data-join hidden>
+            <label for="studentName">তোমার নাম</label>
+            <input id="studentName" name="name" maxlength="40" autocomplete="nickname" placeholder="যেমন: রাফি">
+            <label for="studentClassId">শ্রেণি</label>
+            <select id="studentClassId" name="classId">
+              <option value="">বেছে নাও</option>
+              <option value="c6">৬ষ্ঠ শ্রেণি</option><option value="c7">৭ম শ্রেণি</option><option value="c8">৮ম শ্রেণি</option>
+              <option value="c9">৯ম শ্রেণি</option><option value="c10">১০ম শ্রেণি</option><option value="dakhil">দাখিল</option>
+              <option value="hsc">এইচএসসি</option><option value="job">চাকরিপ্রার্থী</option><option value="other">অন্যান্য</option>
+            </select>
+          </div>
+          <label for="studentLogin">মোবাইল নম্বর বা আইডি</label>
+          <input id="studentLogin" name="login" required maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="text" dir="ltr" aria-describedby="studentLoginHelp" placeholder="01XXXXXXXXX">
+          <p class="muted" id="studentLoginHelp">মোবাইল নম্বর (০১ দিয়ে শুরু, ১১ অঙ্ক) অথবা ইংরেজিতে আইডি।</p>
           <label for="studentPassword">পাসওয়ার্ড</label>
-          <input id="studentPassword" name="password" type="password" required minlength="10" maxlength="128" autocomplete="current-password" aria-describedby="studentPasswordHelp">
-          <p class="muted" id="studentPasswordHelp">অন্তত ১০ অক্ষর।</p>
-          <div id="studentInvite" hidden>
-            <label for="studentInviteCode">আমন্ত্রণ কোড</label>
-            <input id="studentInviteCode" name="invite" autocomplete="off" maxlength="64" autocapitalize="none" spellcheck="false" dir="ltr" aria-describedby="studentInviteHelp">
-            <p class="muted" id="studentInviteHelp">শুধু নতুন আইডি খুলতে কোড লাগবে।</p>
-          </div>
+          <input id="studentPassword" name="password" type="password" required maxlength="128" autocomplete="current-password" aria-describedby="studentPasswordHelp">
+          <p class="muted" id="studentPasswordHelp" hidden>অন্তত ৮ অক্ষর। এমন কিছু দাও যা মনে থাকবে, কিন্তু অন্যরা আন্দাজ করতে পারবে না।</p>
+          <div class="hp-field" aria-hidden="true"><label for="studentWebsite">ওয়েবসাইট</label><input id="studentWebsite" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="actions">
-            <button class="btn btn-primary" type="submit" value="login">লগইন করুন</button>
-            <button class="btn btn-secondary" type="submit" value="register">নতুন আইডি তৈরি করুন</button>
+            <button class="btn btn-primary" type="submit" id="studentSubmit">লগইন করো</button>
           </div>
-          <p><button type="button" class="text-button" id="studentForgot">পাসওয়ার্ড ভুলে গেছি?</button></p>
+          <p class="muted" data-join hidden>নম্বরে কোনো SMS বা বিজ্ঞাপন পাঠানো হয় না। নম্বরটি গোপন সংকেত আকারে রাখা হয়, কেউ পড়তে পারে না। একটি নম্বরে ভাইবোন মিলে ৩টি পর্যন্ত অ্যাকাউন্ট খোলা যায়।</p>
+          <p data-login><button type="button" class="text-button" id="studentForgot">পাসওয়ার্ড ভুলে গেছি?</button></p>
         </form>
         <form id="studentReset" class="feedback-form account-reset" hidden>
-          <h3>পাসওয়ার্ড নতুন করে দিন</h3>
-          <p class="muted">আইডি খোলার সময় পাওয়া <strong>রিকভারি কোড</strong>, অথবা প্রশ্নপাঠের কাছ থেকে নেওয়া <strong>রিসেট কোড</strong> দিন। কোড হারালে মতামত পেজ থেকে WhatsApp-এ আইডি জানিয়ে রিসেট কোড চান।</p>
-          <label for="resetUsername">আইডি</label>
-          <input id="resetUsername" required minlength="4" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" lang="en">
+          <h3>পাসওয়ার্ড নতুন করে দাও</h3>
+          <p class="muted">অ্যাকাউন্ট খোলার সময় পাওয়া <strong>রিকভারি কোড</strong>, অথবা প্রশ্নপাঠের কাছ থেকে নেওয়া <strong>রিসেট কোড</strong> দাও। কোড হারালে মতামত পাতা থেকে WhatsApp-এ জানিয়ে রিসেট কোড চাও।</p>
+          <label for="resetLogin">মোবাইল নম্বর বা আইডি</label>
+          <input id="resetLogin" required maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr">
           <label for="resetCode">রিকভারি বা রিসেট কোড</label>
           <input id="resetCode" required maxlength="20" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="XXXX-XXXX-XXXX">
           <label for="resetPassword">নতুন পাসওয়ার্ড</label>
-          <input id="resetPassword" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
-          <p class="muted">অন্তত ১০ অক্ষর।</p>
+          <input id="resetPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+          <p class="muted">অন্তত ৮ অক্ষর।</p>
           <div class="actions">
-            <button class="btn btn-primary" type="submit">পাসওয়ার্ড বদলান</button>
-            <button class="text-button" type="button" id="studentResetBack">লগইনে ফিরুন</button>
+            <button class="btn btn-primary" type="submit">পাসওয়ার্ড বদলাও</button>
+            <button class="text-button" type="button" id="studentResetBack">লগইনে ফেরো</button>
           </div>
         </form>
       </section>
@@ -116,6 +129,66 @@
           <div class="dash-top">
             <h2 id="dashTitle">ড্যাশবোর্ড</h2>
             <p class="dash-xp" title="প্রতিটি সঠিক উত্তরে ১০ ও প্রতিটি সম্পন্ন কুইজে ৫ পয়েন্ট"><span aria-hidden="true">★</span> <strong id="dashXp">০</strong> পয়েন্ট</p>
+          </div>
+          <div class="dh-grid">
+            <section class="dh-card dh-goal panel" aria-labelledby="dhGoalTitle">
+              <svg class="dh-ring" viewBox="0 0 96 96" role="img" id="dhGoalRing" aria-label="আজকের লক্ষ্য">
+                <circle cx="48" cy="48" r="38" class="dh-ring-bg"></circle>
+                <circle cx="48" cy="48" r="38" class="dh-ring-fg" id="dhGoalArc" stroke-dasharray="0 239" transform="rotate(-90 48 48)"></circle>
+                <text x="48" y="55" text-anchor="middle" id="dhGoalText">০/১০</text>
+              </svg>
+              <div>
+                <h2 id="dhGoalTitle">আজকের লক্ষ্য</h2>
+                <p id="dhGoalNote">আজ ১০টি প্রশ্নের উত্তর দাও।</p>
+                <a class="btn btn-primary" id="dhGoalLink" href="quiz.html">অনুশীলন শুরু করো</a>
+              </div>
+            </section>
+            <section class="dh-card panel" aria-labelledby="dhStreakTitle">
+              <h2 id="dhStreakTitle">টানা পড়া</h2>
+              <p class="dh-big"><strong id="dhStreak">০</strong> দিন</p>
+              <ol class="dh-week" id="dhWeekDots" aria-label="এই সপ্তাহে কোন দিন পড়েছ"></ol>
+              <p class="muted" id="dhStreakNote"></p>
+            </section>
+            <section class="dh-card panel" aria-labelledby="dhWeekTitle">
+              <h2 id="dhWeekTitle">এই সপ্তাহে</h2>
+              <dl class="dh-stats">
+                <div><dt>প্রশ্ন</dt><dd id="dhWeekQ">০</dd></div>
+                <div><dt>সঠিক</dt><dd id="dhWeekAcc">—</dd></div>
+                <div><dt>সময়</dt><dd id="dhWeekTime">০ মি</dd></div>
+              </dl>
+              <p class="dh-trend" id="dhWeekTrend"></p>
+            </section>
+          </div>
+          <section class="dh-next" id="dhNext" aria-labelledby="dhNextTitle">
+            <div>
+              <p class="dh-eyebrow">এরপর কী পড়বে</p>
+              <h2 id="dhNextTitle"></h2>
+              <p id="dhNextWhy"></p>
+            </div>
+            <div class="actions"><a class="btn dh-next-go" id="dhNextGo" href="quiz.html">১০ মিনিটের অনুশীলন</a></div>
+          </section>
+          <div class="dh-cols">
+            <div class="dh-main">
+              <section class="dh-card panel" aria-labelledby="dhSubjectsTitle">
+                <h2 id="dhSubjectsTitle">বিষয়ভিত্তিক অগ্রগতি</h2>
+                <div id="dhSubjects" class="dh-bars"></div>
+              </section>
+              <section class="dh-card panel" aria-labelledby="dhRecentTitle">
+                <h2 id="dhRecentTitle">সাম্প্রতিক টেস্ট</h2>
+                <div id="dhRecent"></div>
+              </section>
+            </div>
+            <aside class="dh-side">
+              <section class="dh-card panel" aria-labelledby="dhWeakTitle">
+                <h2 id="dhWeakTitle">দুর্বল অধ্যায়</h2>
+                <div id="dhWeak"></div>
+              </section>
+              <section class="dh-card dh-mistake-cta" aria-labelledby="dhMistakeTitle">
+                <h2 id="dhMistakeTitle">ভুলের খাতা</h2>
+                <p id="dhMistakeNote"></p>
+                <a class="btn btn-primary" href="#studentMistakes">ভুলগুলো আবার করি</a>
+              </section>
+            </aside>
           </div>
           <div class="dash-row">
             <nav class="dash-tiles panel" aria-label="দ্রুত যান">
@@ -185,13 +258,29 @@
           <details class="account-settings panel" id="accountSettings">
             <summary><span>⚙️ অ্যাকাউন্ট সেটিংস</span><span class="account-flag" id="accountFlag" hidden>রিকভারি কোড নেই</span></summary>
             <div class="account-grid">
+              <form id="accountProfile" class="feedback-form">
+                <h3>নাম, শ্রেণি ও মোবাইল নম্বর</h3>
+                <label for="profileName">নাম</label>
+                <input id="profileName" required maxlength="40">
+                <label for="profileClass">শ্রেণি</label>
+                <select id="profileClass">
+                  <option value="c6">৬ষ্ঠ শ্রেণি</option><option value="c7">৭ম শ্রেণি</option><option value="c8">৮ম শ্রেণি</option>
+                  <option value="c9">৯ম শ্রেণি</option><option value="c10">১০ম শ্রেণি</option><option value="dakhil">দাখিল</option>
+                  <option value="hsc">এইচএসসি</option><option value="job">চাকরিপ্রার্থী</option><option value="other">অন্যান্য</option>
+                </select>
+                <label for="profilePhone">মোবাইল নম্বর <span class="muted" id="profilePhoneState"></span></label>
+                <input id="profilePhone" inputmode="tel" maxlength="16" dir="ltr" placeholder="নতুন নম্বর দিতে বা বদলাতে লেখো" autocomplete="tel">
+                <label for="profileCurrent">বর্তমান পাসওয়ার্ড <span class="muted">(শুধু নম্বর বদলালে)</span></label>
+                <input id="profileCurrent" type="password" maxlength="128" autocomplete="current-password">
+                <button class="btn btn-secondary" type="submit">সংরক্ষণ করো</button>
+              </form>
               <form id="accountPassword" class="feedback-form">
                 <h3>পাসওয়ার্ড বদলাও</h3>
                 <label for="accountCurrent">বর্তমান পাসওয়ার্ড</label>
                 <input id="accountCurrent" type="password" required maxlength="128" autocomplete="current-password">
                 <label for="accountNext">নতুন পাসওয়ার্ড</label>
-                <input id="accountNext" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
-                <p class="muted">অন্তত ১০ অক্ষর। বদলালে অন্য ডিভাইস থেকে লগআউট হয়ে যাবে।</p>
+                <input id="accountNext" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+                <p class="muted">অন্তত ৮ অক্ষর। বদলালে অন্য ডিভাইস থেকে লগআউট হয়ে যাবে।</p>
                 <button class="btn btn-secondary" type="submit">পাসওয়ার্ড বদলাও</button>
               </form>
               <form id="accountRecovery" class="feedback-form">
@@ -231,7 +320,7 @@
             <div id="dashMistakeList"></div>
           </section>
         </section>
-        <h2 id="studentSubject" tabindex="-1">বিষয়ভিত্তিক অগ্রগতি</h2>
+        <h2 id="studentSubject" tabindex="-1">অষ্টম শ্রেণির পরীক্ষামূলক কুইজ</h2>
         <div class="student-subjects" id="studentSubjects"></div>
         <section class="student-card panel student-history" id="studentModel" aria-labelledby="studentModelTitle" hidden>
           <h2 id="studentModelTitle">সময়বদ্ধ মডেল টেস্ট</h2>

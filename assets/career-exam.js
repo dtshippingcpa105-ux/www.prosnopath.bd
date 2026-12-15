@@ -101,6 +101,11 @@
     st.hist.unshift({ date: bn(d.getDate()) + "/" + bn(d.getMonth() + 1) + "/" + bn(d.getFullYear()), type: c.type, score, total: n });
     st.hist = st.hist.slice(0, 20);
     delete st.cur; save();
+    PB.progress?.record({
+      source: "career-model", itemId: "bcs-" + c.type, title: "বিসিএস প্রিলি · " + TYPES[c.type].name, subject: "চাকরি প্রস্তুতি", classId: "job",
+      link: "career.html", total: n, correct: right, skipped: skip, seconds: used / 1000,
+      mistakes: review.slice(0, 20).map((id) => ({ q: Q[id].q, options: Q[id].opts, answer: 0, choice: c.ans[id] ?? null, explain: Q[id].why }))
+    });
 
     root.innerHTML = '<div class="mt-result"><p class="mt-meta">' + (timeUp ? "সময় শেষ, পরীক্ষা নিজে থেকে জমা হয়েছে" : esc(TYPES[c.type].name) + " জমা হয়েছে") + '</p>'
       + '<h3 tabindex="-1">তোমার নম্বর ' + num(score) + ' / ' + bn(n) + '</h3>'

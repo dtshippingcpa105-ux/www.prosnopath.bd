@@ -70,8 +70,8 @@ test("subject results stay separate, private, and available across logins and re
   }
 
   const password = randomBytes(18).toString("base64url");
-  const first = { username: "learner-one", password };
-  const second = { username: "learner-two", password: randomBytes(18).toString("base64url") };
+  const first = { username: "learner-one", password, name: "রাফি", classId: "c8" };
+  const second = { username: "learner-two", password: randomBytes(18).toString("base64url"), name: "মিতু", classId: "c8" };
   const a = await client("/register", { body: first, status: 201 });
   const b = await client("/register", { body: second, status: 201 });
   assert.notEqual(a.data.student.id, b.data.student.id);
@@ -403,10 +403,9 @@ test("subject results stay separate, private, and available across logins and re
   await open({ dbPath: stagedDb, publicOrigin, inviteCode });
   const stage = { host: "pilot.example", submittedOrigin: publicOrigin };
   await client("/session", { status: 403 });
-  assert.deepEqual((await client("/session", stage)).data, { student: null, inviteRequired: true });
-  await client("/register", { ...stage, body: first, status: 403 });
-  await client("/register", { ...stage, submittedOrigin: origin, body: { ...first, invite: inviteCode }, status: 403 });
-  const stagedAccount = await client("/register", { ...stage, body: { ...first, invite: inviteCode }, status: 201 });
+  assert.deepEqual((await client("/session", stage)).data, { student: null, inviteRequired: false });
+  await client("/register", { ...stage, submittedOrigin: origin, body: first, status: 403 });
+  const stagedAccount = await client("/register", { ...stage, body: first, status: 201 });
   assert.match(stagedAccount.session, /^__Host-prosnopath_student=.*; Secure$/);
   const stagedCookie = stagedAccount.session.split(";")[0];
   assert.deepEqual((await client("/dashboard", { ...stage, cookie: stagedCookie })).data.attempts, []);

@@ -856,3 +856,15 @@ button.art-book { padding: 0; border: 0; font: inherit; text-align: left; cursor
 .home-art-shelf { margin-bottom: 1rem; }
 .note-art-shelf button.art-book, .note-art-shelf button.art-book[aria-pressed] { background: var(--book); color: #fff; border: 0; }
 .note-video video { width: 100%; display: block; border-radius: 14px; background: #1d3f5c; aspect-ratio: 16 / 9; }
+
+/* আমার অগ্রগতি: ফল জমার বার্তা */
+.pp-toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; width: min(92vw, 460px); box-sizing: border-box;
+  background: #fff; color: var(--ink); border: 1px solid var(--line); border-left: 0; border-radius: 16px; padding: 14px 44px 14px 16px;
+  box-shadow: 0 12px 32px rgba(16, 35, 68, .18); font-size: 15px; line-height: 1.5; }
+.pp-toast p { margin: 0; }
+.pp-toast-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px !important; }
+.pp-toast-actions .btn { min-height: 44px; }
+.pp-toast-actions .text-button { min-height: 44px; }
+.pp-toast:has(.pp-toast-actions) { padding-right: 16px; }
+.pp-toast-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; background: none; font-size: 22px; color: var(--muted); cursor: pointer; border-radius: 50%; }
+@media print { .pp-toast { display: none; } }

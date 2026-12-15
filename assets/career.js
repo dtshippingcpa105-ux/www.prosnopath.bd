@@ -63,7 +63,7 @@
     if (which === "wrong") { items = shuffle(Q.filter((x) => st.wrong.includes(x.id))).slice(0, filter.count); title = "ভুলগুলো আবার"; }
     else { items = shuffle(pool(which)).slice(0, filter.count); title = which === "all" ? "মিশ্র অনুশীলন" : SUBJ[which].name; }
     if (!items.length) return;
-    run = { which, title, items: items.map((x) => ({ ...x, order: shuffle([0, 1, 2, 3]) })), i: 0, score: 0, answered: false };
+    run = { which, title, items: items.map((x) => ({ ...x, order: shuffle([0, 1, 2, 3]) })), i: 0, score: 0, answered: false, misses: [], startedAt: Date.now() };
     question();
   }
 
@@ -90,6 +90,7 @@
     st.seen[x.id] = 1; st.total++;
     if (ok) { st.right++; run.score++; if (run.which === "wrong") st.wrong = st.wrong.filter((id) => id !== x.id); }
     else if (!st.wrong.includes(x.id)) st.wrong.push(x.id);
+    if (!ok) run.misses.push({ q: x.q, options: x.opts, answer: 0, choice: o, explain: x.why });
     save();
     root.querySelectorAll(".cp-opts button").forEach((b) => {
       const v = Number(b.dataset.opt); b.disabled = true;
@@ -103,6 +104,10 @@
 
   function finish() {
     const n = run.items.length, pct = Math.round(run.score / n * 100);
+    PB.progress?.record({
+      source: "career", itemId: "bcs-" + run.which, title: "চাকরি প্রস্তুতি · " + run.title, subject: "চাকরি প্রস্তুতি", classId: "job",
+      link: "career.html", total: n, correct: run.score, seconds: (Date.now() - run.startedAt) / 1000, mistakes: run.misses
+    });
     const neg = run.score - (n - run.score) * 0.5;
     root.innerHTML = '<div class="cp-result"><h2 tabindex="-1">' + bn(n) + 'টির মধ্যে ' + bn(run.score) + 'টি ঠিক (' + bn(pct) + '%)</h2>'
       + '<p>বিসিএস প্রিলির নিয়মে (প্রতি ভুলে ০.৫০ কাটা) তোমার নম্বর হতো <b>' + bn(String(neg)) + '</b>।</p>'

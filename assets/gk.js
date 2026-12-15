@@ -47,7 +47,7 @@
     if (mode === "today") { items = shuffle(Q, rng(seedOf(today))).slice(0, 10); title = "আজকের ১০ প্রশ্ন"; }
     else if (mode === "cat") { items = shuffle(Q.filter((x) => x.cat === cat)).slice(0, 10); title = CATS.find((c) => c[0] === cat)[1] + " · অনুশীলন"; }
     else { items = shuffle(Q.filter((x) => st.wrong.includes(x.id))).slice(0, 10); title = "ভুলগুলো আবার"; }
-    run = { mode, cat, title, items: items.map((x) => ({ ...x, order: shuffle([0, 1, 2, 3]) })), i: 0, score: 0, answered: false };
+    run = { mode, cat, title, items: items.map((x) => ({ ...x, order: shuffle([0, 1, 2, 3]) })), i: 0, score: 0, answered: false, misses: [], startedAt: Date.now() };
     question();
   }
 
@@ -69,6 +69,7 @@
     st.seen[x.id] = 1;
     if (ok) { run.score++; if (run.mode === "wrong") st.wrong = st.wrong.filter((id) => id !== x.id); }
     else if (!st.wrong.includes(x.id)) st.wrong.push(x.id);
+    if (!ok) run.misses.push({ q: x.q, options: x.opts, answer: x.ans, choice: o, explain: x.why || "" });
     save();
     root.querySelectorAll(".gk-opts button").forEach((b) => {
       const v = Number(b.dataset.opt); b.disabled = true;
@@ -82,6 +83,10 @@
   }
 
   function finish() {
+    PB.progress?.record({
+      source: "gk", itemId: run.mode + (run.cat ? ":" + run.cat : ""), title: "সাধারণ জ্ঞান · " + run.title, subject: "সাধারণ জ্ঞান", link: "gk.html",
+      total: run.items.length, correct: run.score, seconds: (Date.now() - run.startedAt) / 1000, mistakes: run.misses
+    });
     if (run.mode === "today") { st.days[today] = Math.max(st.days[today] ?? 0, run.score); save(); }
     const n = run.items.length, pct = run.score / n;
     root.innerHTML = '<div class="gk-result"><p class="gk-big">' + (pct >= .8 ? "🏆" : pct >= .5 ? "👏" : "💪") + '</p><h2 tabindex="-1">' + bn(n) + 'টির মধ্যে ' + bn(run.score) + 'টি ঠিক</h2>'

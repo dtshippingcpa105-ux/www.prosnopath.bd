@@ -6,6 +6,34 @@
   const review = get("studentReview");
   const status = get("studentStatus");
   const buttons = form.querySelectorAll("button[type=submit]");
+  let joining = false;
+  let currentStudent = null;
+
+  // লগইন ও নতুন অ্যাকাউন্টের দুই ট্যাব
+  function setMode(join) {
+    joining = join;
+    get("accessLoginTab").setAttribute("aria-pressed", String(!join));
+    get("accessJoinTab").setAttribute("aria-pressed", String(join));
+    for (const el of form.querySelectorAll("[data-join]")) el.hidden = !join;
+    for (const el of form.querySelectorAll("[data-login]")) el.hidden = join;
+    get("accessTitle").textContent = join ? "নতুন অ্যাকাউন্ট খোলো" : "লগইন করো";
+    get("accessIntro").textContent = join
+      ? "নাম, শ্রেণি, মোবাইল নম্বর (বা নিজের পছন্দের আইডি) আর একটি পাসওয়ার্ড দিলেই হবে। কোনো ফি নেই।"
+      : "মোবাইল নম্বর বা আইডি আর পাসওয়ার্ড দিয়ে ঢোকো।";
+    get("studentSubmit").textContent = join ? "অ্যাকাউন্ট খোলো" : "লগইন করো";
+    get("studentPassword").autocomplete = join ? "new-password" : "current-password";
+    get("studentPasswordHelp").hidden = !join;
+    get("studentReset").hidden = true;
+    form.hidden = false;
+  }
+  get("accessLoginTab").addEventListener("click", () => setMode(false));
+  get("accessJoinTab").addEventListener("click", () => { setMode(true); get("studentName").focus(); });
+  function showGuestNote() {
+    const count = PB.progress?.queue().length || 0;
+    const note = get("guestNote");
+    note.hidden = !count;
+    note.textContent = count ? "এই ফোনে তোমার " + PB.bn(count) + "টি ফল জমা আছে। লগইন করলে বা অ্যাকাউন্ট খুললে সেগুলো অ্যাকাউন্টে চলে যাবে।" : "";
+  }
   const date = new Intl.DateTimeFormat("bn-BD", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" });
   const attemptId = PB.params().get("attempt");
   const score = (attempt) => PB.bn(attempt.correct) + " / " + PB.bn(attempt.total);
@@ -16,6 +44,8 @@
   }
 
   function showAccess() {
+    setMode(location.hash === "#join");
+    showGuestNote();
     records.hidden = true;
     review.hidden = true;
     get("studentDashboard").hidden = true;
@@ -175,6 +205,101 @@
         + ' <span class="dash-badge">' + PB.bn(group.items.length) + '</span></p>' + link + '</summary>'
         + PB.quizReview(group.items.map((item, index) => ({ ...item, position: index + 1 }))) + '</details>';
     }).join("");
+  }
+
+  // ---- নকশা অনুযায়ী উপরের অংশ: লক্ষ্য, টানা পড়া, সপ্তাহ, এরপর কী পড়বে, বিষয়, সাম্প্রতিক, দুর্বল ----
+  const weekdays = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"];
+  const sourceNames = { quiz: "অধ্যায়ভিত্তিক কুইজ", exam: "পরীক্ষার ধাঁচে কুইজ", model: "মডেল টেস্ট", career: "চাকরি প্রস্তুতি",
+    "career-model": "বিসিএস মডেল টেস্ট", ntrca: "শিক্ষক নিবন্ধন", "ntrca-model": "নিবন্ধন মডেল টেস্ট", health: "স্বাস্থ্য অধিদপ্তর",
+    "health-model": "স্বাস্থ্য মডেল টেস্ট", english: "ইংরেজি পাঠ", gk: "সাধারণ জ্ঞান", vocab: "শব্দভান্ডার" };
+  const ago = (ts) => {
+    const days = Math.floor((Date.now() - ts) / 86_400_000);
+    return days <= 0 ? "আজ" : days === 1 ? "গতকাল" : PB.bn(days) + " দিন আগে";
+  };
+  const pctColor = (p) => p < 55 ? "low" : p < 70 ? "mid" : "high";
+  function greeting() {
+    const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Dhaka" }).format(new Date()));
+    return h < 12 ? "শুভ সকাল" : h < 17 ? "শুভ দুপুর" : "শুভ সন্ধ্যা";
+  }
+  function renderHero(student, data) {
+    const name = student.name || student.username;
+    get("studentHello").textContent = greeting() + ", " + name;
+    get("studentHello").tabIndex = -1;
+    const label = get("studentClassLabel");
+    label.textContent = student.className || "";
+    label.hidden = !student.className;
+    get("studentLead").textContent = data?.totalQuizzes
+      ? "সব কুইজ ও টেস্টের ফল এক জায়গায়। নিচে দেখো কোথায় ভালো করছ আর কোথায় একটু বেশি সময় দেওয়া দরকার।"
+      : "প্রথম কুইজ বা টেস্ট দিলেই এখানে তোমার অগ্রগতি দেখা যাবে। শুরু করতে নিচের “অনুশীলন শুরু করো” চাপো।";
+    if (!data) return;
+    const goal = data.goal || { target: 10, done: 0 };
+    const done = Math.min(goal.done, goal.target);
+    get("dhGoalArc").setAttribute("stroke-dasharray", (done / goal.target * 239).toFixed(1) + " 239");
+    get("dhGoalText").textContent = PB.bn(goal.done) + "/" + PB.bn(goal.target);
+    get("dhGoalRing").setAttribute("aria-label", "আজকের লক্ষ্য: " + PB.bn(goal.target) + "টির মধ্যে " + PB.bn(goal.done) + "টি প্রশ্ন");
+    const left = goal.target - goal.done;
+    get("dhGoalNote").textContent = left > 0
+      ? (goal.done ? "আর মাত্র " + PB.bn(left) + "টি প্রশ্ন বাকি।" : "আজ " + PB.bn(goal.target) + "টি প্রশ্নের উত্তর দাও।")
+      : "আজকের লক্ষ্য পূরণ হয়েছে! চাইলে আরও অনুশীলন করো।";
+    const goalLink = get("dhGoalLink");
+    goalLink.href = data.next?.link || (student.classId === "job" ? "career.html" : "quiz.html");
+    goalLink.textContent = left > 0 && goal.done ? "বাকি " + PB.bn(left) + "টি করি" : left > 0 ? "অনুশীলন শুরু করো" : "আরও অনুশীলন";
+    get("studentDashboard").querySelector(".dh-goal").dataset.done = String(left <= 0);
+
+    get("dhStreak").textContent = PB.bn(data.streak);
+    const last7 = data.days.slice(-7);
+    get("dhWeekDots").innerHTML = last7.map((d, i) => {
+      const on = d.quizzes > 0;
+      const isToday = i === last7.length - 1;
+      const day = weekdays[new Date(d.date + "T00:00:00Z").getUTCDay()];
+      return '<li data-on="' + on + '"' + (isToday ? ' data-today="true"' : "") + '><span>' + (isToday ? "আজ" : day) + '</span><span class="sr-only">'
+        + (on ? " পড়েছ" : " পড়োনি") + '</span></li>';
+    }).join("");
+    get("dhStreakNote").textContent = data.practicedToday
+      ? "আজকের অনুশীলন হয়ে গেছে।" + (data.bestStreak > 1 ? " সেরা: " + PB.bn(data.bestStreak) + " দিন।" : "")
+      : data.streak ? "আজ একটি কুইজ দিলে হবে " + PB.bn(data.streak + 1) + " দিন।" : "আজই শুরু করো, কাল থেকে গোনা বাড়বে।";
+
+    const week = data.week || {};
+    get("dhWeekQ").textContent = PB.bn(week.questions || 0);
+    get("dhWeekAcc").textContent = week.accuracy === null || week.accuracy === undefined ? "—" : PB.bn(week.accuracy) + "%";
+    get("dhWeekTime").textContent = formatMinutes(week.seconds || 0).replace(" মিনিট", " মি").replace(" ঘণ্টা", " ঘ");
+    const trend = get("dhWeekTrend");
+    if (week.accuracy !== null && week.lastAccuracy !== null && week.accuracy !== undefined && week.lastAccuracy !== undefined) {
+      const diff = week.accuracy - week.lastAccuracy;
+      trend.textContent = diff > 0 ? "গত সপ্তাহের চেয়ে সঠিক উত্তর " + PB.bn(diff) + "% বেশি" : diff < 0 ? "গত সপ্তাহের চেয়ে " + PB.bn(-diff) + "% কম; ভুলগুলো আবার দেখো" : "গত সপ্তাহের মতোই";
+      trend.dataset.dir = diff > 0 ? "up" : diff < 0 ? "down" : "same";
+    } else trend.textContent = "";
+
+    const next = data.next;
+    get("dhNext").hidden = !next;
+    if (next) {
+      get("dhNextTitle").textContent = (next.subject ? next.subject + " · " : "") + next.title;
+      get("dhNextWhy").textContent = "সাম্প্রতিক অনুশীলনে এখানে " + PB.bn(next.pct) + "% ঠিক হয়েছে। আরেকবার অনুশীলন করলে দ্রুত উন্নতি হবে।";
+      get("dhNextGo").href = next.link || "quiz.html";
+    }
+
+    const subjects = data.subjects || [];
+    get("dhSubjects").innerHTML = subjects.length ? subjects.map((s) =>
+      '<div class="dh-bar-row" data-level="' + pctColor(s.pct) + '"><span>' + PB.escape(s.name) + '</span><span class="dh-bar" aria-hidden="true"><span style="width:' + Math.max(3, s.pct) + '%"></span></span><b>' + PB.bn(s.pct) + '%</b></div>'
+    ).join("") : '<p class="muted">কয়েকটি কুইজ দিলে প্রতিটি বিষয়ে কত শতাংশ ঠিক হচ্ছে তা এখানে দেখা যাবে।</p>';
+
+    const recent = data.recent || [];
+    get("dhRecent").innerHTML = recent.length ? recent.map((r) => {
+      const pct = r.total ? r.correct / r.total * 100 : 0;
+      return '<div class="dh-row"><div><p class="dh-row-title">' + PB.escape(r.title) + '</p><p class="muted">' + PB.escape(sourceNames[r.source] || "অনুশীলন") + ' · '
+        + PB.bn(r.total) + 'টি প্রশ্ন · ' + ago(r.at) + '</p></div><b data-level="' + pctColor(pct) + '">' + PB.bn(r.correct) + '/' + PB.bn(r.total) + '</b>'
+        + (r.link ? '<a href="' + PB.escape(r.link) + '">আবার দাও</a>' : "") + '</div>';
+    }).join("") : '<p class="muted">এখনো কোনো টেস্ট দেওয়া হয়নি।</p>';
+
+    const weak = data.weak || [];
+    get("dhWeak").innerHTML = weak.length ? weak.map((w) =>
+      '<div class="dh-row"><div><p class="dh-row-title">' + PB.escape(w.title) + '</p><p class="muted">' + PB.escape(w.subject || sourceNames[w.source] || "") + '</p></div>'
+      + '<span class="dh-pill">' + PB.bn(w.pct) + '%</span>' + (w.link ? '<a href="' + PB.escape(w.link) + '" aria-label="' + PB.escape(w.title) + ' আবার অনুশীলন">অনুশীলন</a>' : "") + '</div>'
+    ).join("") : '<p class="muted">' + (data.totalQuizzes ? "এখন কোনো দুর্বল অধ্যায় নেই। চমৎকার!" : "অন্তত ৫টি প্রশ্নের উত্তর দেওয়া অধ্যায়ে ৭০%-এর কম ঠিক হলে এখানে দেখাবে।") + '</p>';
+    get("dhMistakeNote").textContent = data.mistakeCount
+      ? PB.bn(data.mistakeCount) + "টি প্রশ্ন আবার দেখার অপেক্ষায়। ঠিক করলে খাতা থেকে সরে যাবে।"
+      : "খাতা খালি। ভুল করা প্রশ্ন এখানে জমা হবে।";
+    get("studentDashboard").querySelector(".dh-mistake-cta").hidden = !data.mistakeCount;
   }
 
   let overviewQuizIds = new Set();
@@ -342,6 +467,9 @@
   // ---- রিকভারি কোড, পাসওয়ার্ড রিসেট ও বদল ----
   function showRecovery(code) {
     get("recoveryCode").textContent = code;
+    const autoId = currentStudent?.username?.startsWith("pp-");
+    get("recoveryIdLine").hidden = !autoId;
+    get("recoveryId").textContent = autoId ? currentStudent.username : "";
     get("recoveryBox").hidden = false;
     get("recoveryTitle").focus();
     get("recoveryBox").scrollIntoView({ block: "start" });
@@ -359,8 +487,8 @@
   get("studentForgot").addEventListener("click", () => {
     form.hidden = true;
     resetForm.hidden = false;
-    get("resetUsername").value = form.elements.username.value;
-    get("resetUsername").focus();
+    get("resetLogin").value = form.elements.login.value;
+    get("resetLogin").focus();
   });
   get("studentResetBack").addEventListener("click", () => { resetForm.hidden = true; form.hidden = false; });
   resetForm.addEventListener("submit", async (event) => {
@@ -370,7 +498,7 @@
     announce("যাচাই হচ্ছে…");
     try {
       const result = await PB.studentRequest("/reset-password", {
-        username: get("resetUsername").value, code: get("resetCode").value, password: get("resetPassword").value
+        login: get("resetLogin").value, code: get("resetCode").value, password: get("resetPassword").value
       });
       resetForm.reset();
       resetForm.hidden = true;
@@ -387,7 +515,12 @@
   function accountMessage(text) { const box = get("accountStatus"); box.textContent = text; box.hidden = !text; }
   async function loadAccount() {
     try {
-      const { hasRecovery } = await PB.studentRequest("/account");
+      const { hasRecovery, student } = await PB.studentRequest("/account");
+      if (student) {
+        get("profileName").value = student.name || "";
+        get("profileClass").value = student.classId;
+        get("profilePhoneState").textContent = student.hasPhone ? "(একটি নম্বর যুক্ত আছে)" : "(এখনো যুক্ত নেই)";
+      }
       get("accountFlag").hidden = hasRecovery;
       get("accountRecoveryInfo").textContent = hasRecovery
         ? "তোমার রিকভারি কোড আছে। হারিয়ে ফেললে নতুন কোড নাও; আগেরটা আর কাজ করবে না।"
@@ -396,6 +529,19 @@
       if (!hasRecovery) get("accountSettings").open = true;
     } catch { /* অ্যাকাউন্ট তথ্য না এলে বাকি ড্যাশবোর্ড চলবে */ }
   }
+  get("accountProfile").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const phone = get("profilePhone").value.trim();
+    try {
+      const body = { name: get("profileName").value, classId: get("profileClass").value };
+      if (phone) Object.assign(body, { phone, current: get("profileCurrent").value });
+      await PB.studentRequest("/profile", body);
+      get("profilePhone").value = "";
+      get("profileCurrent").value = "";
+      accountMessage(phone ? "সংরক্ষণ হয়েছে। এখন এই মোবাইল নম্বর দিয়েও লগইন করা যাবে।" : "সংরক্ষণ হয়েছে।");
+      await loadDashboard();
+    } catch (error) { accountMessage(error.message); }
+  });
   get("accountPassword").addEventListener("submit", async (event) => {
     event.preventDefault();
     try {
@@ -415,7 +561,16 @@
   });
 
   async function loadDashboard() {
+    // অতিথি অবস্থায় এই ফোনে জমা ফল আগে অ্যাকাউন্টে পাঠানো হয়
+    let imported = 0;
+    if (PB.progress?.queue().length) {
+      try { imported = await PB.progress.importGuest(); } catch { /* পরের বার আবার চেষ্টা হবে */ }
+    }
     const { student, subjects, chapterQuizzes, attempts, attemptCount, best, modelTest, overview } = await PB.studentRequest("/dashboard");
+    currentStudent = student;
+    renderHero(student, overview);
+    const pilotClass = student.classId === "c8";
+    for (const id of ["studentSubject", "studentSubjects", "dashWeak"]) get(id).hidden = !pilotClass;
     const reports = chapterQuizzes ?? subjects ?? [{
       quizId: "plant-reproduction", subjectId: "science", subjectName: "বিজ্ঞান", chapter: "উদ্ভিদের বংশবৃদ্ধি",
       attempts, attemptCount, best
@@ -432,7 +587,7 @@
     renderWeak(reports);
     loadParentLink();
     loadAccount();
-    get("studentModel").hidden = !modelTest;
+    get("studentModel").hidden = !modelTest || !pilotClass;
     if (modelTest) {
       get("studentModelInfo").textContent = modelTest.title + " · " + PB.bn(modelTest.total) + "টি প্রশ্ন · " + PB.bn(modelTest.minutes) + " মিনিট";
       get("studentModelCount").textContent = PB.bn(modelTest.attemptCount);
@@ -443,7 +598,7 @@
     }
     access.hidden = true;
     records.hidden = false;
-    announce("");
+    announce(imported ? "এই ফোনে জমা থাকা " + PB.bn(imported) + "টি ফল তোমার অ্যাকাউন্টে যোগ হয়েছে।" : "");
     if (!attemptId) return;
 
     try {
@@ -467,18 +622,25 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (buttons[0].disabled) return;
-    const action = event.submitter?.value === "register" ? "/register" : "/login";
+    const login = form.elements.login.value.trim();
+    const password = form.elements.password.value;
+    if (!login || !password) { announce("মোবাইল নম্বর বা আইডি এবং পাসওয়ার্ড দাও।"); return; }
+    if (joining && (form.elements.name.value.trim().length < 2 || !form.elements.classId.value)) {
+      announce("তোমার নাম আর শ্রেণি দাও।");
+      (form.elements.name.value.trim().length < 2 ? form.elements.name : form.elements.classId).focus();
+      return;
+    }
     for (const button of buttons) button.disabled = true;
-    announce("যাচাই হচ্ছে…");
+    announce(joining ? "অ্যাকাউন্ট খোলা হচ্ছে…" : "যাচাই হচ্ছে…");
     try {
-      const result = await PB.studentRequest(action, {
-        username: form.elements.username.value, password: form.elements.password.value,
-        invite: action === "/register" ? form.elements.invite.value : undefined
-      });
+      const result = await PB.studentRequest(joining ? "/register" : "/login", joining
+        ? { login, password, name: form.elements.name.value, classId: form.elements.classId.value, website: form.elements.website.value }
+        : { login, password });
       form.reset();
+      if (PB.progress) PB.progress.session = true;
       await loadDashboard();
       if (result.recoveryCode) { showRecovery(result.recoveryCode); return; }
-      if (review.hidden) get("studentSubject").focus();
+      if (review.hidden) get("studentHello").focus();
     } catch (error) {
       announce(error.message);
     } finally {
@@ -505,8 +667,7 @@
 
   async function initialize() {
     try {
-      const { student, inviteRequired } = await PB.studentRequest("/session");
-      get("studentInvite").hidden = !inviteRequired;
+      const { student } = await PB.studentRequest("/session");
       if (student) {
         await loadDashboard();
       } else {

@@ -78,7 +78,7 @@
     else if (kind === "wrong") { items = shuffle(ALL.filter((x) => st.wrong.includes(x.id))).slice(0, 20); title = "ভুলগুলো আবার"; }
     else { items = shuffle(ALL).slice(0, 20); title = "মিশ্র অনুশীলন"; }
     if (!items.length) return;
-    run = { which, title, items: items.map((x) => ({ ...x, order: shuffle([0, 1, 2, 3]) })), i: 0, score: 0, answered: false };
+    run = { which, title, items: items.map((x) => ({ ...x, order: shuffle([0, 1, 2, 3]) })), i: 0, score: 0, answered: false, misses: [], startedAt: Date.now() };
     question();
     root.scrollIntoView({ block: "start" });
   }
@@ -100,6 +100,7 @@
     st.seen[x.id] = 1;
     if (ok) { run.score++; st.wrong = st.wrong.filter((id) => id !== x.id); }
     else if (!st.wrong.includes(x.id)) st.wrong.push(x.id);
+    if (!ok) run.misses.push({ q: x.q, options: x.opts, answer: 0, choice: o, explain: x.why });
     save();
     root.querySelectorAll(".cp-opts button").forEach((b) => {
       const v = Number(b.dataset.opt); b.disabled = true;
@@ -111,8 +112,16 @@
     root.querySelector("[data-next]").focus();
   }
 
+  // এই ইঞ্জিন দুই পাতায় চলে: শিক্ষক নিবন্ধন আর স্বাস্থ্য অধিদপ্তর
+  const SRC = CFG.key ? "health" : "ntrca";
+  const SRC_NAME = CFG.key ? "স্বাস্থ্য অধিদপ্তর" : "শিক্ষক নিবন্ধন";
+  const SRC_LINK = CFG.key ? "health-jobs.html" : "ntrca.html";
   function practiceDone() {
     const n = run.items.length, pct = Math.round(run.score / n * 100);
+    PB.progress?.record({
+      source: SRC, itemId: run.which, title: SRC_NAME + " · " + run.title, subject: SRC_NAME, classId: "job", link: SRC_LINK,
+      total: n, correct: run.score, seconds: (Date.now() - run.startedAt) / 1000, mistakes: run.misses
+    });
     root.innerHTML = '<div class="cp-result"><h2 tabindex="-1">' + bn(n) + 'টির মধ্যে ' + bn(run.score) + 'টি ঠিক (' + bn(pct) + '%)</h2>'
       + '<p>' + (pct >= 80 ? "চমৎকার! এবার সময় ধরে পরীক্ষা দিয়ে গতি যাচাই করো।" : pct >= 50 ? "ভালো চলছে। ভুলগুলো আরেকবার দেখে নাও।" : "ঘাবড়ানোর কিছু নেই; ভুলগুলোই তোমার পড়ার তালিকা।") + '</p>'
       + '<div class="actions">' + (st.wrong.length ? '<button type="button" class="btn btn-secondary" data-practice="wrong">ভুলগুলো আবার</button>' : '')
@@ -182,6 +191,11 @@
     st.hist.unshift({ date: bn(d.getDate()) + "/" + bn(d.getMonth() + 1) + "/" + bn(d.getFullYear()), title: c.title, score, total: n });
     st.hist = st.hist.slice(0, 20);
     delete st.cur; save();
+    PB.progress?.record({
+      source: SRC + "-model", itemId: String(c.which || "model"), title: SRC_NAME + " · " + c.title, subject: SRC_NAME, classId: "job", link: SRC_LINK,
+      total: n, correct: right, skipped: skip, seconds: used / 1000,
+      mistakes: review.slice(0, 20).map((id) => ({ q: Q[id].q, options: Q[id].opts, answer: 0, choice: c.ans[id] ?? null, explain: Q[id].why }))
+    });
     const pass = PASS ? score >= n * PASS / 100 : score >= n * 0.6;
     root.innerHTML = '<div class="mt-result"><p class="mt-meta">' + (timeUp ? "সময় শেষ, পরীক্ষা নিজে থেকে জমা হয়েছে" : esc(c.title) + " জমা হয়েছে") + '</p>'
       + '<h3 tabindex="-1">তোমার নম্বর ' + num(score) + ' / ' + bn(n) + '</h3>'

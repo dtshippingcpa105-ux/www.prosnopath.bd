@@ -68,6 +68,13 @@
   const save = () => { try { localStorage.setItem(key, JSON.stringify(progress)); } catch { /* ব্যক্তিগত মোডে সংরক্ষণ না হলেও চলবে */ } };
 
   function stamp(id, score, total) {
+    const activity = (ALL_STAMPS.find(([k]) => k === id) || [id, id])[1];
+    PB.progress?.record({
+      source: "english", itemId: (BOOK.key || "eft5") + ":u" + unitNo + ":" + id,
+      title: CLS + " ইংরেজি · " + UL + " " + bnDigits(unitNo) + ": " + U.title + " · " + activity, subject: "ইংরেজি",
+      classId: "c" + ((BOOK.key || "eft5").match(/\d+/) || ["5"])[0],
+      link: (location.pathname.split("/").pop() || "english-five.html") + "?unit=" + unitNo, total, correct: score
+    });
     const prev = progress[id];
     const stars = score === total ? 3 : score >= total * 0.6 ? 2 : 1;
     if (!prev || stars > prev) { progress[id] = stars; save(); }

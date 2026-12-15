@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
 import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -38,7 +38,7 @@ function json(response, status, body, headers = {}) {
   }).end(JSON.stringify(body));
 }
 
-async function readBody(request) {
+async function readBody(request, limit = maxBodyBytes) {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers["content-type"] || "")) {
     throw new RequestError(415, "অনুরোধের ধরনটি গ্রহণযোগ্য নয়।");
   }
@@ -46,7 +46,7 @@ async function readBody(request) {
   let size = 0;
   for await (const chunk of request.iterator({ destroyOnReturn: false })) {
     size += chunk.length;
-    if (size > maxBodyBytes) {
+    if (size > limit) {
       request.resume();
       throw new RequestError(413, "অনুরোধটি অনেক বড়।");
     }
@@ -65,8 +65,26 @@ function sha256(value) {
   return createHash("sha256").update(value).digest();
 }
 
+const studentClasses = new Map([
+  ["c6", "৬ষ্ঠ শ্রেণি"], ["c7", "৭ম শ্রেণি"], ["c8", "৮ম শ্রেণি"], ["c9", "৯ম শ্রেণি"], ["c10", "১০ম শ্রেণি"],
+  ["dakhil", "দাখিল"], ["hsc", "এইচএসসি"], ["job", "চাকরিপ্রার্থী"], ["other", "অন্যান্য"]
+]);
 function publicStudent(row) {
-  return { id: row.id, username: row.username, classId: "c8" };
+  const classId = studentClasses.has(row.class_id) ? row.class_id : "c8";
+  return {
+    id: row.id, username: row.username, classId, className: studentClasses.get(classId),
+    name: row.display_name || "", hasPhone: !!row.phone_hmac
+  };
+}
+// বাংলাদেশি মোবাইল নম্বর: ০১৭… / +৮৮০১৭… / ৮৮০১৭… সব একই রূপে (01XXXXXXXXX)
+const bnDigits = "০১২৩৪৫৬৭৮৯";
+export function normalizePhone(value) {
+  if (typeof value !== "string") return "";
+  let digits = value.replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d))).replace(/[\s\-()+.]/g, "");
+  if (!/^\d+$/.test(digits)) return "";
+  if (digits.startsWith("880")) digits = digits.slice(2);
+  else if (digits.startsWith("80") && digits.length === 12) digits = digits.slice(1);
+  return /^01[3-9]\d{8}$/.test(digits) ? digits : "";
 }
 
 function summary(row) {
@@ -108,11 +126,12 @@ const sameHex = (a, b) => typeof a === "string" && typeof b === "string" && a.le
 
 export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, inviteCode, adminPassword }) {
   const hosted = publicOrigin ? new URL(publicOrigin) : null;
-  if (hosted && (hosted.protocol !== "https:" || hosted.origin !== publicOrigin
-    || !/^[A-Za-z0-9-]{16,64}$/.test(inviteCode || ""))) {
-    throw new Error("The hosted pilot needs an exact HTTPS origin and a 16–64-character invite code.");
+  if (hosted && (hosted.protocol !== "https:" || hosted.origin !== publicOrigin)) {
+    throw new Error("The hosted student service needs an exact HTTPS origin.");
   }
-  const inviteHash = hosted ? sha256(inviteCode) : null;
+  // ডিসেম্বর ২০২৬ থেকে নিবন্ধন সবার জন্য খোলা; আমন্ত্রণ কোড আর লাগে না।
+  void inviteCode;
+  const inviteHash = null;
   const adminHash = typeof adminPassword === "string" && adminPassword.length >= 12 ? sha256(adminPassword) : null;
   const adminCookieName = hosted ? "__Host-prosnopath_admin" : "prosnopath_admin";
   const adminSessions = new Map();
@@ -253,6 +272,39 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
   const studentColumns = new Set(db.prepare("PRAGMA table_info(students)").all().map((c) => c.name));
   if (!studentColumns.has("recovery_hash")) db.exec("ALTER TABLE students ADD COLUMN recovery_hash TEXT");
   if (!studentColumns.has("created_at")) db.exec("ALTER TABLE students ADD COLUMN created_at INTEGER");
+  if (!studentColumns.has("display_name")) db.exec("ALTER TABLE students ADD COLUMN display_name TEXT");
+  if (!studentColumns.has("class_id")) db.exec("ALTER TABLE students ADD COLUMN class_id TEXT");
+  if (!studentColumns.has("phone_hmac")) db.exec("ALTER TABLE students ADD COLUMN phone_hmac TEXT");
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS students_phone ON students(phone_hmac) WHERE phone_hmac IS NOT NULL;
+    CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
+    CREATE TABLE IF NOT EXISTS results (
+      student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      id TEXT NOT NULL,
+      source TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      subject TEXT NOT NULL DEFAULT '',
+      class_id TEXT NOT NULL DEFAULT '',
+      link TEXT NOT NULL DEFAULT '',
+      total INTEGER NOT NULL,
+      correct INTEGER NOT NULL,
+      skipped INTEGER NOT NULL,
+      seconds INTEGER NOT NULL,
+      completed_at INTEGER NOT NULL,
+      mistakes_json TEXT NOT NULL DEFAULT '[]',
+      PRIMARY KEY (student_id, id)
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS results_history ON results(student_id, completed_at DESC);
+  `);
+  // মোবাইল নম্বর সরাসরি রাখা হয় না: সার্ভারের নিজস্ব গোপন চাবি দিয়ে HMAC করে রাখা হয়।
+  let phoneKey = db.prepare("SELECT value FROM meta WHERE key = 'phone_key'").get()?.value;
+  if (!phoneKey) {
+    phoneKey = randomBytes(32).toString("hex");
+    db.prepare("INSERT INTO meta VALUES ('phone_key', ?) ON CONFLICT(key) DO NOTHING").run(phoneKey);
+    phoneKey = db.prepare("SELECT value FROM meta WHERE key = 'phone_key'").get().value;
+  }
+  const phoneHash = (phone) => createHmac("sha256", Buffer.from(phoneKey, "hex")).update(phone).digest("hex");
   // সাইট পরিসংখ্যান: কুকি, আইপি বা ব্যক্তিগত কোনো তথ্য রাখা হয় না; শুধু দিনভিত্তিক পাতার গণনা।
   const sitePages = new Set((await readdir(new URL(".", contentRoot))).filter((f) => /^[a-z0-9-]+\.html$/.test(f)).map((f) => f.slice(0, -5)));
   let hitWindow = 0, hitCount = 0;
@@ -289,7 +341,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       (SELECT count(*) FROM quiz_attempts WHERE completed_at IS NOT NULL) AS quizzes,
       (SELECT count(*) FROM quiz_attempts WHERE completed_at >= ?) AS quizzes7,
       (SELECT count(*) FROM parent_links) AS parent_links`),
-    findSession: db.prepare("SELECT students.id, username FROM students JOIN sessions ON students.id = sessions.student_id WHERE token_hash = ? AND expires_at > ?"),
+    findSession: db.prepare("SELECT students.id, username, display_name, class_id, phone_hmac FROM students JOIN sessions ON students.id = sessions.student_id WHERE token_hash = ? AND expires_at > ?"),
     addSession: db.prepare("INSERT INTO sessions VALUES (?, ?, ?)"),
     endSession: db.prepare("DELETE FROM sessions WHERE token_hash = ?"),
     clearExpiredSessions: db.prepare("DELETE FROM sessions WHERE expires_at <= ?"),
@@ -310,6 +362,12 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     recentAttempts: db.prepare("SELECT quiz_id, chapter, completed_at, total, correct, skipped FROM quiz_attempts WHERE student_id = ? AND completed_at IS NOT NULL ORDER BY completed_at DESC, rowid DESC LIMIT 8"),
     resolutions: db.prepare("SELECT source, q, resolved_at FROM mistake_resolutions WHERE student_id = ?"),
     resolve: db.prepare("INSERT INTO mistake_resolutions VALUES (?, ?, ?, ?) ON CONFLICT(student_id, source, q) DO UPDATE SET resolved_at = excluded.resolved_at"),
+    studentsByPhone: db.prepare("SELECT * FROM students WHERE phone_hmac = ? ORDER BY created_at"),
+    setProfile: db.prepare("UPDATE students SET display_name = ?, class_id = ? WHERE id = ?"),
+    setPhone: db.prepare("UPDATE students SET phone_hmac = ? WHERE id = ?"),
+    addResult: db.prepare(`INSERT INTO results(student_id, id, source, item_id, title, subject, class_id, link, total, correct, skipped, seconds, completed_at, mistakes_json)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(student_id, id) DO NOTHING`),
+    resultsAll: db.prepare("SELECT * FROM results WHERE student_id = ? ORDER BY completed_at ASC LIMIT 3000"),
     completedAll: db.prepare("SELECT quiz_id, chapter, started_at, completed_at, total, correct, skipped, questions_json, answers_json FROM quiz_attempts WHERE student_id = ? AND completed_at IS NOT NULL ORDER BY completed_at ASC, rowid ASC LIMIT 1000")
   };
 
@@ -365,6 +423,61 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
         });
       });
     }
+    // সাইটের অন্য সব অনুশীলন ও টেস্টের ফল (results টেবিল)
+    const items = new Map(); // অধ্যায়/সেট ধরে হিসাব: দুর্বল অধ্যায় ও বিষয়ের অগ্রগতি
+    const subjectsSeen = new Map();
+    const recent = [];
+    const answeredOf = (total, skipped) => Math.max(0, total - skipped);
+    function tally(key, info, total, correct, skipped, at) {
+      if (!items.has(key)) items.set(key, { ...info, total: 0, correct: 0, answered: 0, attempts: 0, lastAt: 0 });
+      const entry = items.get(key);
+      if (now - at <= 60 * dayMs) {
+        entry.total += total; entry.correct += correct; entry.answered += answeredOf(total, skipped);
+      }
+      entry.attempts += 1; entry.lastAt = Math.max(entry.lastAt, at);
+      if (info.subject && now - at <= 90 * dayMs) {
+        const sub = subjectsSeen.get(info.subject) ?? { name: info.subject, total: 0, correct: 0 };
+        sub.total += total; sub.correct += correct;
+        subjectsSeen.set(info.subject, sub);
+      }
+    }
+    for (const row of rows) {
+      const isModel = row.quiz_id === modelId;
+      const subject = isModel ? "" : quizzes.get(row.quiz_id)?.subjectName ?? "";
+      const link = isModel ? "student-model.html" : "quiz.html?student=" + encodeURIComponent(row.quiz_id) + "#quizWorkspace";
+      if (!isModel) tally("pilot:" + row.quiz_id, { title: row.chapter, subject, link, source: "quiz" }, row.total, row.correct, row.skipped, row.completed_at);
+      recent.push({ title: isModel ? modelTitle : row.chapter, subject, source: isModel ? "model" : "quiz", total: row.total, correct: row.correct, skipped: row.skipped, at: row.completed_at, link: isModel ? "student-model.html" : link });
+    }
+    for (const row of sql.resultsAll.all(studentId)) {
+      const day = dhakaDay(row.completed_at);
+      active.add(day);
+      totalCorrect += row.correct;
+      const bucket = days.get(day);
+      if (bucket) {
+        bucket.quizzes += 1;
+        bucket.correct += row.correct;
+        bucket.skipped += row.skipped;
+        bucket.wrong += row.total - row.correct - row.skipped;
+        bucket.seconds += Math.min(row.seconds, maxStudyMs / 1000);
+      }
+      tally(row.source + ":" + row.item_id, { title: row.title, subject: row.subject, link: row.link, source: row.source },
+        row.total, row.correct, row.skipped, row.completed_at);
+      recent.push({ title: row.title, subject: row.subject, source: row.source, total: row.total, correct: row.correct, skipped: row.skipped, at: row.completed_at, link: row.link });
+      if (now - row.completed_at > 120 * dayMs) continue;
+      let list = [];
+      try { list = JSON.parse(row.mistakes_json); } catch { list = []; }
+      const source = "r:" + row.source + ":" + row.item_id;
+      for (const item of list) {
+        const key = source + "\0" + item.q;
+        const previous = mistakes.get(key);
+        mistakes.delete(key);
+        mistakes.set(key, {
+          q: item.q, options: item.options, answer: item.answer, explain: item.explain || "", choice: item.choice ?? null,
+          source, quizId: null, chapter: row.title, subjectName: row.subject,
+          misses: (previous?.misses ?? 0) + 1, lastSeen: row.completed_at
+        });
+      }
+    }
     // অনুশীলনে সঠিক করা প্রশ্ন খাতা থেকে বাদ, যদি তার পরে আবার ভুল না হয়ে থাকে
     const resolved = new Map(sql.resolutions.all(studentId).map((r) => [r.source + "\0" + r.q, r.resolved_at]));
     const open = [...mistakes.entries()].filter(([key, item]) => !(resolved.get(key) >= item.lastSeen)).map(([, item]) => item);
@@ -383,9 +496,27 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       best = Math.max(best, run);
       previousDay = day;
     }
+    const dayList = [...days.values()];
+    const sumDays = (list, key) => list.reduce((t, d) => t + d[key], 0);
+    const week = dayList.slice(-7), lastWeek = dayList.slice(-14, -7);
+    const answeredIn = (list) => sumDays(list, "correct") + sumDays(list, "wrong");
+    const accuracyIn = (list) => { const a = answeredIn(list) + sumDays(list, "skipped"); return a ? Math.round(sumDays(list, "correct") / a * 100) : null; };
+    const todayBucket = days.get(today);
+    const chapterList = [...items.values()].filter((e) => e.total > 0);
+    const weak = chapterList.filter((e) => e.answered >= 5 && e.correct / e.total < 0.7)
+      .sort((a, b) => a.correct / a.total - b.correct / b.total).slice(0, 5)
+      .map((e) => ({ title: e.title, subject: e.subject, link: e.link, source: e.source, pct: Math.round(e.correct / e.total * 100), answered: e.answered }));
+    const subjectList = [...subjectsSeen.values()].filter((e) => e.total >= 5)
+      .map((e) => ({ name: e.name, pct: Math.round(e.correct / e.total * 100), questions: e.total }))
+      .sort((a, b) => b.questions - a.questions).slice(0, 8);
+    const resultCount = recent.length;
     return {
-      today, days: [...days.values()], streak, bestStreak: best, practicedToday: active.has(today),
-      xp: totalCorrect * 10 + rows.length * 5, totalQuizzes: rows.length,
+      today, days: dayList, streak, bestStreak: best, practicedToday: active.has(today),
+      goal: { target: 10, done: todayBucket ? todayBucket.correct + todayBucket.wrong : 0 },
+      week: { questions: answeredIn(week) + sumDays(week, "skipped"), accuracy: accuracyIn(week), seconds: sumDays(week, "seconds"), lastAccuracy: accuracyIn(lastWeek) },
+      weak, subjects: subjectList, next: weak[0] ?? null,
+      recent: recent.sort((a, b) => b.at - a.at).slice(0, 8),
+      xp: totalCorrect * 10 + resultCount * 5, totalQuizzes: resultCount,
       mistakeCount: open.length, mistakes: open.reverse().slice(0, 60)
     };
   }
@@ -540,33 +671,132 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     sql.setRecovery.run(codeHash(code), studentId);
     return code;
   }
-  const validPassword = (p) => typeof p === "string" && p.length >= 10 && Buffer.byteLength(p) <= 256;
+  const validPassword = (p) => typeof p === "string" && p.length >= 8 && Buffer.byteLength(p) <= 256;
+  const cleanName = (v) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 40) : "";
+  const usernamePattern = /^[a-z][a-z0-9-]{3,23}$/;
+  // নিবন্ধন সবার জন্য খোলা; স্প্যাম ঠেকাতে একই জায়গা থেকে ঘণ্টায় ৫টি ও সব মিলিয়ে ঘণ্টায় ১৫০টির বেশি নয়।
+  // আইপি ঠিকানা কোথাও লেখা হয় না, শুধু এই এক ঘণ্টার গণনার জন্য মেমোরিতে হ্যাশ আকারে থাকে।
+  const signupHits = new Map();
+  let signupWindow = 0, signupTotal = 0;
+  function checkSignupRate(request) {
+    const now = Date.now();
+    if (now >= signupWindow) { signupWindow = now + 3_600_000; signupTotal = 0; signupHits.clear(); }
+    const ip = String(request.headers["x-forwarded-for"] || "").split(",")[0].trim() || request.socket.remoteAddress || "";
+    const key = sha256(ip + phoneKey).toString("hex").slice(0, 24);
+    const count = (signupHits.get(key) ?? 0) + 1;
+    signupHits.set(key, count);
+    if (count > 5 || ++signupTotal > 150) throw new RequestError(429, "এই মুহূর্তে অনেক অ্যাকাউন্ট খোলা হচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+  }
+  function randomUsername() {
+    for (let i = 0; i < 20; i += 1) {
+      const name = "pp-" + Array.from({ length: 6 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[randomInt(31)]).join("");
+      if (!sql.findStudent.get(name)) return name;
+    }
+    throw new RequestError(500, "আইডি তৈরি করা যায়নি। আবার চেষ্টা করুন।");
+  }
+  // লগইনের ঘরে আইডি বা মোবাইল নম্বর দুটোই চলে
+  function readLogin(body) {
+    const raw = typeof body.login === "string" ? body.login : typeof body.username === "string" ? body.username : "";
+    const phone = normalizePhone(raw);
+    if (phone) return { phone };
+    const username = raw.trim().toLowerCase();
+    return usernamePattern.test(username) ? { username } : {};
+  }
+  async function findByPassword(candidates, password) {
+    const matches = [];
+    for (const row of candidates) if (await verifyPassword(row, password)) matches.push(row);
+    if (!candidates.length) await verifyPassword(null, password); // সময় দেখে অনুমান ঠেকাতে
+    return matches;
+  }
   async function authenticate(request, response, register) {
     checkAuthRate();
     const body = await readBody(request);
-    const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
     const password = typeof body.password === "string" ? body.password : "";
-    if (!/^[a-z][a-z0-9-]{3,23}$/.test(username) || password.length < 10 || Buffer.byteLength(password) > 256) {
-      throw new RequestError(400, "আইডি ৪–২৪ অক্ষরের হবে এবং পাসওয়ার্ড অন্তত ১০ অক্ষরের হবে।");
-    }
     if (register) {
-      const suppliedInvite = typeof body.invite === "string" ? body.invite.trim() : "";
-      if (inviteHash && !timingSafeEqual(sha256(suppliedInvite), inviteHash)) {
-        throw new RequestError(403, "পরীক্ষামূলক আইডি খুলতে সঠিক আমন্ত্রণ কোড দিন।");
+      if (typeof body.website === "string" && body.website) throw new RequestError(400, "অনুরোধটি গ্রহণ করা যায়নি।");
+      const { phone, username: givenName } = readLogin(body);
+      if (!phone && !givenName) {
+        throw new RequestError(400, "মোবাইল নম্বর (০১ দিয়ে শুরু, ১১ অঙ্ক) অথবা ইংরেজিতে ৪–২৪ অক্ষরের একটি আইডি দিন।");
       }
+      if (!validPassword(password)) throw new RequestError(400, "পাসওয়ার্ড অন্তত ৮ অক্ষরের হবে।");
+      const name = cleanName(body.name);
+      const classId = studentClasses.has(body.classId) ? body.classId : null;
+      if ([...name].length < 2) throw new RequestError(400, "তোমার নাম লেখো (অন্তত ২ অক্ষর)।");
+      if (!classId) throw new RequestError(400, "শ্রেণি বা ধরন বেছে নাও।");
+      checkSignupRate(request);
+      const phoneKeyHash = phone ? phoneHash(phone) : null;
+      if (phone && sql.studentsByPhone.all(phoneKeyHash).length >= 3) {
+        throw new RequestError(409, "এই নম্বরে আগেই ৩টি অ্যাকাউন্ট খোলা হয়েছে। লগইন করো, অথবা আইডি দিয়ে নতুন অ্যাকাউন্ট খোলো।");
+      }
+      const username = givenName || randomUsername();
       const id = randomUUID();
       const salt = randomBytes(16).toString("hex");
       const hash = await deriveKey(password, salt, 64);
       if (!sql.addStudent.run(id, username, salt, hash.toString("hex"), Date.now()).changes) {
         throw new RequestError(409, "এই আইডিটি ব্যবহৃত হচ্ছে। অন্য একটি আইডি বেছে নিন।");
       }
-      return signIn(request, response, { id, username }, 201, { recoveryCode: newRecoveryCode(id) });
+      sql.setProfile.run(name, classId, id);
+      if (phoneKeyHash) sql.setPhone.run(phoneKeyHash, id);
+      return signIn(request, response, sql.findStudentById.get(id), 201, { recoveryCode: newRecoveryCode(id) });
     }
-    const student = sql.findStudent.get(username);
-    const candidate = await deriveKey(password, student?.salt ?? dummySalt, 64);
-    const matches = timingSafeEqual(candidate, student ? Buffer.from(student.password_hash, "hex") : dummyHash);
-    if (!student || !matches) throw new RequestError(401, "আইডি বা পাসওয়ার্ড মেলেনি।");
-    signIn(request, response, student, 200);
+    const { phone, username } = readLogin(body);
+    if ((!phone && !username) || !password || Buffer.byteLength(password) > 256) {
+      throw new RequestError(400, "আইডি বা মোবাইল নম্বর এবং পাসওয়ার্ড দিন।");
+    }
+    const candidates = phone ? sql.studentsByPhone.all(phoneHash(phone)) : [sql.findStudent.get(username)].filter(Boolean);
+    const matches = await findByPassword(candidates, password);
+    if (!matches.length) throw new RequestError(401, phone ? "মোবাইল নম্বর বা পাসওয়ার্ড মেলেনি।" : "আইডি বা পাসওয়ার্ড মেলেনি।");
+    if (matches.length > 1) throw new RequestError(409, "এই নম্বরের একাধিক অ্যাকাউন্টে একই পাসওয়ার্ড। নিজের আইডি দিয়ে লগইন করো।");
+    signIn(request, response, matches[0], 200);
+  }
+
+  // সাইটের যেকোনো অনুশীলন বা টেস্টের ফল। প্রশ্ন যাচাই পাতাতেই হয়; এখানে শুধু নিজের অগ্রগতির জন্য সংরক্ষণ।
+  const resultSources = new Set(["quiz", "exam", "career", "career-model", "ntrca", "ntrca-model", "health", "health-model", "english", "gk", "vocab"]);
+  const resultRate = new Map();
+  const str = (v, max) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "";
+  function cleanResult(raw, now, imported) {
+    if (!raw || typeof raw !== "object") return null;
+    const source = resultSources.has(raw.source) ? raw.source : null;
+    const id = typeof raw.id === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(raw.id) ? raw.id : null;
+    const itemId = str(raw.itemId, 120).replace(/\s+/g, "-");
+    const title = str(raw.title, 120);
+    const { total, correct, skipped = 0 } = raw;
+    if (!source || !id || !itemId || !title) return null;
+    if (![total, correct, skipped].every(Number.isInteger) || total < 1 || total > 300 || correct < 0 || skipped < 0 || correct + skipped > total) return null;
+    const seconds = Number.isInteger(raw.seconds) ? Math.min(Math.max(raw.seconds, 0), 4 * 3600) : 0;
+    let at = now;
+    if (imported) {
+      if (!Number.isInteger(raw.completedAt) || raw.completedAt > now + 5 * 60_000 || raw.completedAt < now - 180 * dayMs) return null;
+      at = raw.completedAt;
+    }
+    const link = typeof raw.link === "string" && /^[a-z0-9-]+\.html(?:[?#][^\s"'<>]{0,200})?$/.test(raw.link) ? raw.link : "";
+    const mistakes = (Array.isArray(raw.mistakes) ? raw.mistakes : []).slice(0, 30).flatMap((m) => {
+      if (!m || typeof m.q !== "string" || !Array.isArray(m.options) || m.options.length < 2 || m.options.length > 6) return [];
+      const options = m.options.map((o) => str(o, 300));
+      if (!Number.isInteger(m.answer) || m.answer < 0 || m.answer >= options.length) return [];
+      const choice = Number.isInteger(m.choice) && m.choice >= 0 && m.choice < options.length ? m.choice : null;
+      return [{ q: str(m.q, 600), options, answer: m.answer, choice, explain: str(m.explain, 600) }];
+    }).filter((m) => m.q);
+    return [id, source, itemId, title, str(raw.subject, 60), str(raw.classId, 12), link, total, correct, skipped, seconds, at, JSON.stringify(mistakes)];
+  }
+  async function saveResults(request, response, path, studentId) {
+    const imported = path === "/results/import";
+    const body = await readBody(request, imported ? 196_608 : 65_536);
+    const list = imported ? body.results : [body.result];
+    if (!Array.isArray(list) || !list.length || list.length > 25) throw new RequestError(400, "ফলের তথ্য বোঝা যায়নি।");
+    const now = Date.now();
+    const bucket = resultRate.get(studentId);
+    const window = bucket && bucket.until > now ? bucket : { until: now + 60_000, n: 0 };
+    window.n += list.length;
+    resultRate.set(studentId, window);
+    if (resultRate.size > 5000) resultRate.clear();
+    if (window.n > 120) throw new RequestError(429, "অল্প সময়ে অনেক ফল জমা হচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+    let saved = 0;
+    for (const raw of list) {
+      const values = cleanResult(raw, now, imported);
+      if (values && sql.addResult.run(studentId, ...values).changes) saved += 1;
+    }
+    return json(response, 201, { saved, received: list.length });
   }
 
   function adminToken(request) {
@@ -722,22 +952,23 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     if (method === "POST" && path === "/reset-password") {
       checkAuthRate();
       const body = await readBody(request);
-      const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
+      const { phone, username } = readLogin(body);
       const code = normalizeCode(body.code);
-      if (!/^[a-z][a-z0-9-]{3,23}$/.test(username) || code.length < 8 || code.length > 20) {
-        throw new RequestError(400, "আইডি ও কোড ঠিকভাবে লিখুন।");
+      if ((!phone && !username) || code.length < 8 || code.length > 20) {
+        throw new RequestError(400, "আইডি বা মোবাইল নম্বর এবং কোড ঠিকভাবে লিখুন।");
       }
-      if (!validPassword(body.password)) throw new RequestError(400, "নতুন পাসওয়ার্ড অন্তত ১০ অক্ষরের হবে।");
-      const target = sql.findStudent.get(username);
+      if (!validPassword(body.password)) throw new RequestError(400, "নতুন পাসওয়ার্ড অন্তত ৮ অক্ষরের হবে।");
       const given = codeHash(code);
-      const reset = target && sql.resetCode.get(target.id);
-      const byRecovery = !!target && sameHex(target.recovery_hash, given);
-      const byAdmin = !!reset && reset.expires_at > Date.now() && sameHex(reset.code_hash, given);
-      if (!byRecovery && !byAdmin) throw new RequestError(401, "আইডি বা কোড মেলেনি। কোডের মেয়াদ শেষ হলে নতুন কোড নিন।");
+      const candidates = phone ? sql.studentsByPhone.all(phoneHash(phone)) : [sql.findStudent.get(username)].filter(Boolean);
+      const target = candidates.find((row) => {
+        const reset = sql.resetCode.get(row.id);
+        return sameHex(row.recovery_hash, given) || (!!reset && reset.expires_at > Date.now() && sameHex(reset.code_hash, given));
+      });
+      if (!target) throw new RequestError(401, "আইডি/নম্বর বা কোড মেলেনি। কোডের মেয়াদ শেষ হলে নতুন কোড নিন।");
       await storePassword(target.id, body.password);
       sql.endAllSessions.run(target.id);
       sql.deleteResetCode.run(target.id);
-      return signIn(request, response, target, 200, { recoveryCode: newRecoveryCode(target.id) });
+      return signIn(request, response, sql.findStudentById.get(target.id), 200, { recoveryCode: newRecoveryCode(target.id) });
     }
     if (path.startsWith("/admin/")) return handleAdmin(request, response, path, method);
     if (method === "GET" && path === "/community") return teacherHub.handlePublic(request, response);
@@ -766,7 +997,34 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     }
     if (!student) throw new RequestError(401, "এই অংশটি দেখতে শিক্ষার্থী আইডিতে ঢুকুন।");
     if (method === "GET" && path === "/account") {
-      return json(response, 200, { hasRecovery: !!sql.findStudentById.get(student.id)?.recovery_hash });
+      const row = sql.findStudentById.get(student.id);
+      return json(response, 200, { hasRecovery: !!row?.recovery_hash, student: publicStudent(row) });
+    }
+    if (method === "POST" && path === "/profile") {
+      const body = await readBody(request);
+      const row = sql.findStudentById.get(student.id);
+      const name = cleanName(body.name);
+      const classId = studentClasses.has(body.classId) ? body.classId : null;
+      if ([...name].length < 2 || !classId) throw new RequestError(400, "নাম (অন্তত ২ অক্ষর) ও শ্রেণি দাও।");
+      if (body.phone !== undefined) {
+        checkAuthRate();
+        if (!(await verifyPassword(row, body.current))) throw new RequestError(401, "মোবাইল নম্বর বদলাতে বর্তমান পাসওয়ার্ড ঠিকভাবে দাও।");
+        if (body.phone === "") sql.setPhone.run(null, student.id);
+        else {
+          const phone = normalizePhone(body.phone);
+          if (!phone) throw new RequestError(400, "মোবাইল নম্বরটি ঠিক নয় (০১ দিয়ে শুরু, ১১ অঙ্ক)।");
+          const hash = phoneHash(phone);
+          if (sql.studentsByPhone.all(hash).filter((r) => r.id !== student.id).length >= 3) {
+            throw new RequestError(409, "এই নম্বরে আগেই ৩টি অ্যাকাউন্ট আছে।");
+          }
+          sql.setPhone.run(hash, student.id);
+        }
+      }
+      sql.setProfile.run(name, classId, student.id);
+      return json(response, 200, { student: publicStudent(sql.findStudentById.get(student.id)) });
+    }
+    if (method === "POST" && (path === "/results" || path === "/results/import")) {
+      return saveResults(request, response, path, student.id);
     }
     if (method === "POST" && (path === "/change-password" || path === "/recovery-code")) {
       checkAuthRate();
@@ -774,7 +1032,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       const row = sql.findStudentById.get(student.id);
       if (!(await verifyPassword(row, body.current))) throw new RequestError(401, "বর্তমান পাসওয়ার্ড মেলেনি।");
       if (path === "/recovery-code") return json(response, 200, { recoveryCode: newRecoveryCode(student.id) });
-      if (!validPassword(body.next)) throw new RequestError(400, "নতুন পাসওয়ার্ড অন্তত ১০ অক্ষরের হবে।");
+      if (!validPassword(body.next)) throw new RequestError(400, "নতুন পাসওয়ার্ড অন্তত ৮ অক্ষরের হবে।");
       await storePassword(student.id, body.next);
       sql.endOtherSessions.run(student.id, tokenHash);
       return json(response, 200, { ok: true });
@@ -826,7 +1084,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     }
     if (method === "POST" && path === "/mistakes/resolve") {
       const { source, q } = await readBody(request);
-      const known = typeof source === "string" && (source === modelId || quizzes.has(source));
+      const known = typeof source === "string" && (source === modelId || quizzes.has(source) || /^r:[a-z-]{2,20}:[^\s]{1,120}$/.test(source));
       if (!known || typeof q !== "string" || !q || q.length > 600) {
         throw new RequestError(400, "প্রশ্নটি চেনা যায়নি।");
       }
