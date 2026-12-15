@@ -34,11 +34,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&amp;family=Tiro+Bangla&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=66EK7jTRBC-X">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
-  <link rel="stylesheet" href="assets/info.css?v=pqBAhGXYvnpU">
-  <link rel="stylesheet" href="assets/premium.css?v=ANS9w0B0rH2V">
+  <link rel="stylesheet" href="assets/info.css?v=T5JpLVZ0Vzf4">
+  <link rel="stylesheet" href="assets/premium.css?v=BqDvmvuhrNGy">
   <script defer src="assets/app.js?v=2W48s49dQCh7"></script>
-  <script defer src="assets/info-data.js?v=McSQYUGwjrRG"></script>
-  <script defer src="assets/info.js?v=Hq1LtR-hk5pW"></script>
+  <script defer src="assets/info-data.js?v=WiaffcEj8-m3"></script>
+  <script defer src="assets/info.js?v=hjruR9kPIHtO"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -67,6 +67,8 @@
             <a href="kothapakhi.html">KothaPakhi: Speak English</a>
             <a href="writing.html">লেখার স্মার্ট ফরম্যাট</a>
             <a href="gk.html">সাধারণ জ্ঞান</a><a href="bangladesh-map.html">মানচিত্রে বাংলাদেশ</a>
+            <a href="dakhil.html">দাখিল ২০২৭ (মাদ্রাসা)</a>
+            <a href="info.html">তথ্যকেন্দ্র ও নোটিশ</a>
             <a href="career.html">ক্যারিয়ার কর্নার</a>
             <a href="textbooks.html">পাঠ্যবই</a>
             <a href="teachers.html">শিক্ষক কর্নার</a>
@@ -80,14 +82,34 @@
     </div>
   </header>
   <main id="main" tabindex="-1" class="theme-page theme-info">
+    <div class="info-ticker" data-ticker hidden>
+      <div class="wrap info-ticker-in">
+        <span class="info-ticker-label">সর্বশেষ নোটিশ</span>
+        <div class="info-ticker-view"><div class="info-ticker-track" data-ticker-track></div></div>
+      </div>
+    </div>
     <section class="page-hero info-hero">
-      <div class="wrap">
-        <h1>তথ্যকেন্দ্র ও নোটিশ বোর্ড</h1>
-        <p>শিক্ষা বোর্ড, অধিদপ্তর আর মন্ত্রণালয়ের দরকারি নোটিশ সহজ ভাষায়, আর প্রয়োজনীয় সরকারি সাইট এক জায়গায়। প্রতিটি নোটিশের নিচে মূল সরকারি বিজ্ঞপ্তির লিংক আছে।</p>
-        <p class="info-checked">সর্বশেষ যাচাই: <span data-checked></span></p>
+      <div class="wrap info-hero-grid">
+        <div>
+          <h1>তথ্যকেন্দ্র ও নোটিশ বোর্ড</h1>
+          <p>শিক্ষা বোর্ড, অধিদপ্তর আর মন্ত্রণালয়ের দরকারি নোটিশ সহজ ভাষায়। প্রতিটির সঙ্গে মূল সরকারি বিজ্ঞপ্তির লিংক, আর কোন তারিখ কাছে আসছে, তা এক নজরে।</p>
+          <p class="info-checked">সর্বশেষ যাচাই: <span data-checked></span></p>
+        </div>
+        <div class="info-stamp-box" data-stamp aria-hidden="true"></div>
       </div>
     </section>
-    <section class="section" aria-labelledby="noticeTitle">
+    <section class="section info-ahead" aria-labelledby="aheadTitle" data-ahead hidden>
+      <div class="wrap info-ahead-grid">
+        <div class="info-tl-card">
+          <h2 id="aheadTitle">সামনে কী আসছে</h2>
+          <p class="info-tl-sub">লাল বিন্দু আজকের দিন।</p>
+          <div class="info-tl" data-tl aria-hidden="true"></div>
+          <ol class="info-tl-list" data-tl-list></ol>
+        </div>
+        <div class="info-count" data-count hidden></div>
+      </div>
+    </section>
+    <section class="section" id="notices" aria-labelledby="noticeTitle">
       <div class="wrap">
         <div class="section-head"><h2 id="noticeTitle">নোটিশ বোর্ড</h2><p>কার জন্য দরকার, বেছে নাও।</p></div>
         <div class="aud-tabs" role="group" aria-label="কার জন্য নোটিশ" data-aud-tabs>

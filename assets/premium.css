@@ -667,6 +667,12 @@
 .focus-ssc .focus-links a:is(:hover, :focus-visible) { background: #f5b335; color: #1b1405; border-color: #f5b335; }
 .focus-britti .focus-links a { background: #fff; color: #7a5310; border: 1px solid #e8cf8f; }
 .focus-britti .focus-links a:is(:hover, :focus-visible) { background: #e0a325; color: #2b1d04; }
+.focus-grid .focus-britti { grid-column: 1 / -1; }
+.focus-dakhil { background: #eef6ef; border: 1px solid #c9e0cf; }
+.focus-dakhil h2 { color: #1e5a3c; }
+.focus-dakhil p { color: #2f4a3a; }
+.focus-dakhil .focus-links a { background: #fff; color: #1e5a3c; border: 1px solid #b9d6c1; }
+.focus-dakhil .focus-links a:is(:hover, :focus-visible) { background: #1e5a3c; color: #fff; }
 .focus-dua { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem 1.5rem; background: #fbf4ee; border: 1px solid #ecd9c8; }
 .focus-dua h2 { color: #6e1c2a; }
 .focus-dua p { color: #5a4636; margin-bottom: 0; }
