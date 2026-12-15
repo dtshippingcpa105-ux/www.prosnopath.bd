@@ -448,7 +448,14 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       if (!isModel) tally("pilot:" + row.quiz_id, { title: row.chapter, subject, link, source: "quiz" }, row.total, row.correct, row.skipped, row.completed_at);
       recent.push({ title: isModel ? modelTitle : row.chapter, subject, source: isModel ? "model" : "quiz", total: row.total, correct: row.correct, skipped: row.skipped, at: row.completed_at, link: isModel ? "student-model.html" : link });
     }
+    const practiced = new Map(); // "শ্রেণি|বিষয়" ধরে কয়টি আলাদা অধ্যায়ের কুইজ দেওয়া হয়েছে (দাখিল কর্নারের পথচলা)
     for (const row of sql.resultsAll.all(studentId)) {
+      const parts = String(row.item_id).split("|");
+      if ((row.source === "quiz" || row.source === "exam") && parts.length === 3) {
+        const key = parts[0] + "|" + parts[1];
+        if (!practiced.has(key)) practiced.set(key, new Set());
+        if (practiced.get(key).size < 50) practiced.get(key).add(parts[2]);
+      }
       const day = dhakaDay(row.completed_at);
       active.add(day);
       totalCorrect += row.correct;
@@ -515,6 +522,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
       goal: { target: 10, done: todayBucket ? todayBucket.correct + todayBucket.wrong : 0 },
       week: { questions: answeredIn(week) + sumDays(week, "skipped"), accuracy: accuracyIn(week), seconds: sumDays(week, "seconds"), lastAccuracy: accuracyIn(lastWeek) },
       weak, subjects: subjectList, next: weak[0] ?? null,
+      practiced: Object.fromEntries([...practiced].slice(0, 80).map(([key, set]) => [key, set.size])),
       recent: recent.sort((a, b) => b.at - a.at).slice(0, 8),
       xp: totalCorrect * 10 + resultCount * 5, totalQuizzes: resultCount,
       mistakeCount: open.length, mistakes: open.reverse().slice(0, 60)
