@@ -868,3 +868,27 @@ button.art-book { padding: 0; border: 0; font: inherit; text-align: left; cursor
 .pp-toast:has(.pp-toast-actions) { padding-right: 16px; }
 .pp-toast-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; background: none; font-size: 22px; color: var(--muted); cursor: pointer; border-radius: 50%; }
 @media print { .pp-toast { display: none; } }
+
+/* সূত্র সহজ করে বুঝি (উচ্চতর গণিতসহ) */
+.note-hook { background: #fff8e6; border: 1px solid #efd9a0; border-radius: 14px; padding: 12px 16px; line-height: 1.7; }
+.formula-cards { display: grid; gap: 16px; }
+.fc-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: grid; gap: 10px; }
+.fc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.fc-name { font-weight: 700; color: var(--navy); font-size: 1.08rem; }
+.fc-badge { font-size: .82rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.fc-must { background: #fde7e7; color: #8f1d24; }
+.fc-derive { background: #e6f2ea; color: #1e5a3c; }
+.fc-formula { margin: 0; font-size: 1.15rem; font-weight: 600; color: #152f61; background: #f3f6fb; border-radius: 10px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
+.fc-figure { margin: 0; display: flex; justify-content: center; }
+.fc-figure svg { width: 100%; max-width: 340px; height: auto; font-family: inherit; }
+.fc-parts { margin: 0; display: grid; gap: 8px; }
+.fc-parts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; }
+.fc-parts dt { font-weight: 700; color: var(--muted); }
+.fc-parts dd { margin: 0; line-height: 1.65; }
+.fc-trick dd { background: #fff8e6; border-radius: 8px; padding: 6px 10px; }
+@media (max-width: 560px) { .fc-parts div { grid-template-columns: 1fr; gap: 2px; } .fc-formula { white-space: normal; } }
+.fc-recall { background: #f6f8fb; border: 1px dashed #c7d1de; border-radius: 16px; padding: 14px 18px; }
+.fc-recall h3 { margin: 0 0 4px; color: var(--navy); }
+.fc-recall details { border-top: 1px solid #e2e7ee; padding: 6px 0; }
+.fc-recall summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
+.fc-recall .fc-formula { margin-top: 6px; }

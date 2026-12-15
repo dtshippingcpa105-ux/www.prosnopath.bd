@@ -110,6 +110,26 @@
     }
   }
 
+  // সূত্র সহজ করে বুঝি: সহজ কথায়, কেন সত্য, মনে রাখার কৌশল, মুখস্থ নাকি বের করে নেওয়া যায়
+  function formulaCards(note) {
+    const cards = note.formulaCards;
+    if (!cards?.length) return "";
+    const badge = (c) => c.memorize === "must"
+      ? '<span class="fc-badge fc-must">মুখস্থ রাখো</span>'
+      : '<span class="fc-badge fc-derive">ভুলে গেলে বের করে নাও</span>';
+    return '<section class="note-section formula-cards" aria-labelledby="fcTitle"><h2 id="fcTitle">সূত্র সহজ করে বুঝি</h2>'
+      + '<p class="muted">প্রতিটি সূত্র আগে বুঝে নাও, তারপর মনে রাখো। "মুখস্থ রাখো" চিহ্নের সূত্রগুলো পরীক্ষায় সরাসরি লাগে; বাকিগুলো বুঝলে নিজেই বের করে নেওয়া যায়।</p>'
+      + cards.map((c, i) => '<article class="fc-card"><div class="fc-head"><span class="fc-name">' + PB.bn(i + 1) + '. ' + escape(c.name) + '</span>' + badge(c) + '</div>'
+        + '<p class="fc-formula">' + escape(c.f) + '</p>'
+        + (c.svg ? '<figure class="fc-figure">' + c.svg + '</figure>' : '')
+        + '<dl class="fc-parts"><div><dt>সহজ কথায়</dt><dd>' + escape(c.plain) + '</dd></div>'
+        + '<div><dt>কেন সত্য</dt><dd>' + escape(c.why) + '</dd></div>'
+        + '<div class="fc-trick"><dt>মনে রাখার কৌশল</dt><dd>' + escape(c.trick) + '</dd></div></dl></article>').join("")
+      + '<div class="fc-recall"><h3>নিজেকে যাচাই: সূত্রটা মনে আছে?</h3><p class="muted">নাম দেখে খাতায় সূত্রটা লেখো, তারপর খুলে মিলিয়ে নাও।</p>'
+      + cards.map((c) => '<details><summary>' + escape(c.name) + '</summary><p class="fc-formula">' + escape(c.f) + '</p></details>').join("")
+      + '</div></section>';
+  }
+
   // অধ্যায়ভিত্তিক সৃজনশীল প্রশ্ন: উদ্দীপক, চার অংশ, প্রতিটির উত্তর ভাঁজ করা থাকে।
   function creative(note) {
     const set = (window.CREATIVE_QUESTIONS || {})[note.id];
@@ -198,6 +218,7 @@
       + '</nav>' : '';
     detail.innerHTML = '<p class="note-subject">' + escape(PB.classById(current.classId).name) + ' · ' + escape(subjectName(current)) + '</p>'
       + '<h1>' + escape(current.chapter) + '</h1><p><strong>শিখনলক্ষ্য</strong> ' + escape(current.goal) + '</p>'
+      + (current.hook ? '<p class="note-hook"><strong>কেন শিখব?</strong> ' + escape(current.hook) + '</p>' : '')
       + '<p class="muted">প্রশ্নপাঠের নিজস্ব অনুশীলনী। বিষয়শিক্ষকের পর্যালোচনার জন্য প্রস্তুত।</p>'
       + '<div class="note-tools"><span>⏱ প্রায় ' + PB.bn(readingMinutes(current)) + ' মিনিট · ' + PB.bn(current.keyPoints.length) + 'টি মূল ধারণা</span>'
       + '<button type="button" class="btn btn-secondary" id="noteRead" aria-pressed="false">✓ পড়া শেষ চিহ্ন দিন</button>'
@@ -206,6 +227,7 @@
       + (visual ? '<p><a href="#science-visual">চিত্রসহ বাস্তব উদাহরণ দেখো</a></p>' : '')
       + lessonVideo(current)
       + '<section class="note-section"><h2>মূল ধারণা</h2>' + keyPointList(current) + '</section>'
+      + formulaCards(current)
       + diagram(current)
       + (visual ? visualExample(visual) : '')
       + (current.tables ?? []).map(comparison).join("")

@@ -11,6 +11,7 @@
   const ICON = {
     pen: "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
     book: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14",
+    sigma: "M18 5H6l6 7-6 7h12",
     ruler: "M4 20L20 4v16zM9 20v-2M13 20v-3M17 20v-2M14 14h3v3",
     bolt: "M13 3L5 14h6l-1 7 8-11h-6z",
     flask: "M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9",
@@ -23,10 +24,10 @@
   // বোর্ডের ক্রম অনুযায়ী ১৩টি অভিন্ন বিষয়; id না থাকলে এখনো তৈরি হয়নি
   const SUBJ = [
     ["bangla2", "বাংলা ২য় পত্র", "১০২", "pen"], ["english1", "ইংরেজি ১ম পত্র", "১০৭", "book"], ["english2", "ইংরেজি ২য় পত্র", "১০৮", "book"],
-    ["math", "গণিত", "১০৯", "ruler"], [null, "উচ্চতর গণিত"], ["physics", "পদার্থবিজ্ঞান", "১৩৬", "bolt"], ["chemistry", "রসায়ন", "১৩৭", "flask"],
+    ["math", "গণিত", "১০৯", "ruler"], ["highermath", "উচ্চতর গণিত", "১২৬", "sigma", "প্রথম অধ্যায় তৈরি, বাকিগুলো ধাপে ধাপে আসছে।"], ["physics", "পদার্থবিজ্ঞান", "১৩৬", "bolt"], ["chemistry", "রসায়ন", "১৩৭", "flask"],
     ["biology", "জীববিজ্ঞান", "১৩৮", "leaf"], ["ict", "তথ্য ও যোগাযোগ প্রযুক্তি", "১৫৪", "monitor"], ["bgs", "বাংলাদেশ ও বিশ্বপরিচয়", "১৫০", "globe"],
     [null, "পৌরনীতি ও নাগরিকতা"], [null, "কৃষিশিক্ষা"], [null, "গার্হস্থ্যবিজ্ঞান"]
-  ].map(([id, name, code, icon]) => ({ id, name, code, icon }));
+  ].map(([id, name, code, icon, note]) => ({ id, name, code, icon, note }));
   const DONE_AT = 3; // কোনো বিষয়ের এতগুলো আলাদা অধ্যায়ের কুইজ দিলে ধাপ সবুজ
   const ready = SUBJ.filter((s) => s.id);
   const link = (page, id) => page + "?class=c9&subject=" + id;
@@ -128,7 +129,7 @@
     const s = SUBJ[i], ch = chaptersOf(s);
     const status = done[i] ? "শেষ করেছ, চাইলে আবার অনুশীলন করো" : !s.id ? "শিগগির আসছে" : i === next ? "তোমার পরের ধাপ" : ch ? bn(ch) + "টি অধ্যায়ের কুইজ দেওয়া হয়েছে" : "অনুশীলনের জন্য তৈরি";
     panel.innerHTML = '<button type="button" class="dk-panel-close" data-close aria-label="বন্ধ করো">×</button>'
-      + '<div class="dk-panel-head"><p>' + status + "</p><h3>" + esc(s.name) + (s.code ? ' <span class="dk-code">কোড ' + s.code + "</span>" : "") + "</h3></div>"
+      + '<div class="dk-panel-head"><p>' + status + (s.note ? " · " + esc(s.note) : "") + "</p><h3>" + esc(s.name) + (s.code ? ' <span class="dk-code">কোড ' + s.code + "</span>" : "") + "</h3></div>"
       + (s.id
         ? '<div class="dk-panel-links"><a class="dk-btn-green" href="' + link("quiz.html", s.id) + '">কুইজ</a><a href="' + link("notes.html", s.id) + '">নোট</a><a href="' + link("question-bank.html", s.id) + '">প্রশ্নব্যাংক</a></div>'
         : '<p class="dk-panel-note">এই বিষয়ের অধ্যায় তৈরি হচ্ছে। আগে চাইলে <a href="contact.html">আমাদের জানাও</a>, তালিকায় এগিয়ে আনব।</p>');
