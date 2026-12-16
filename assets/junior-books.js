@@ -110,25 +110,34 @@
     c1: {
       name: "১ম শ্রেণি",
       math: {
-        title: "প্রাথমিক গণিত", color: "#ef5b3b",
+        title: "প্রাথমিক গণিত", color: "#ef5b3b", cover: "assets/cover-c1-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1V5eBwsQYrG-6qajVZUwwetml5Oezl10r/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/UhraLRRxdBynh1U" },
         chapters: ["তুলনা করি", "গণনা", "সংখ্যা (১ থেকে ১০)", "যোগের ধারণা", "বিয়োগের ধারণা", "সংখ্যা (১১ থেকে ২০)", "যোগ (১১ থেকে ২০)",
           "বিয়োগ (১১ থেকে ২০)", "সংখ্যা (২১ থেকে ৪০)", "স্থানীয় মান", "নিজে করি", "জ্যামিতি", "প্যাটার্ন", "সংখ্যা (৪১ থেকে ১০০)", "যোগ", "বিয়োগ",
           "বাংলাদেশি মুদ্রা", "নিজে করি (পুনরালোচনা)"],
       },
       english: {
-        title: "English for Today", color: "#3fa7e0",
+        title: "English for Today", color: "#3fa7e0", cover: "assets/cover-c1-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1UX9fbOBUKrf3mMh6E0I-Gw2emoQV-XWy/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/CW6nYiJRMJE8trb" },
         chapters: ["Greetings and Farewells", "Alphabet and Numbers", "Classroom Instructions", "Questions and Answers", "Rhymes and Sounds"],
       },
     },
-    c2: { name: "২য় শ্রেণি" }, c3: { name: "৩য় শ্রেণি" },
+    c2: {
+      name: "২য় শ্রেণি",
+      math: { title: "প্রাথমিক গণিত", color: "#e0a019", cover: "assets/cover-c2-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1QY1URkKhpoAqVTuPRaLHgBJZ7_3lGpyq/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/VeBQB1ZuzSZPRBJ" }, chapters: [] },
+      english: { title: "English for Today", color: "#5a9e2f", cover: "assets/cover-c2-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1timM9_-X87oqE-C5yCsV5kYf2JKydzEK/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/Qg7pzPPvzl1AnPS" }, chapters: [] },
+    },
+    c3: {
+      name: "৩য় শ্রেণি",
+      math: { title: "প্রাথমিক গণিত", color: "#137a80", cover: "assets/cover-c3-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1sd7ebdMkuU6Wv0BUgccqYV4UxpwUmTyC/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/c97udcl4dlxev8s" }, chapters: [] },
+      english: { title: "English for Today", color: "#d6337f", cover: "assets/cover-c3-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1gy7q4njDpOKGULXzGQVvhq2ZGpZMOfif/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/uBJQBKhwhLdCGSp" }, chapters: [] },
+    },
     c4: {
       name: "৪র্থ শ্রেণি",
       math: {
-        title: "প্রাথমিক গণিত", color: "#8f6cf0", cover: "assets/cover-c4-math.jpg?v=1",
+        title: "প্রাথমিক গণিত", color: "#8f6cf0", cover: "assets/cover-c4-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1xF9mIw5rJce8_5D-lC6kepBms-ZwLxp6/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/UNNwYpHO9KeZiCU" },
         chapters: ["সংখ্যা ও স্থানীয় মান", "যোগ ও বিয়োগ", "গুণ", "ভাগ", "গাণিতিক বাক্য", "গুণিতক ও গুণনীয়ক", "সাধারণ ভগ্নাংশ", "দশমিক ভগ্নাংশ", "পরিমাপ", "জ্যামিতি", "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ"],
       },
       english: {
-        title: "English for Today", color: "#1f8a7d", cover: "assets/cover-c4-english.jpg?v=1",
+        title: "English for Today", color: "#1f8a7d", cover: "assets/cover-c4-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1uDrBEoEo2DNbVnTIrMTTqr4pTsaGml-4/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/5UGmR1vSkxM0dU0" },
         chapters: ["Introducing One Another", "Have a Great Day", "My School Assembly", "Enjoying Annual Sports", "The Little Doctor", "Sounds and Numbers",
           "Telling the Time", "My Family", "Gardening", "A Letter to a Friend", "A Holiday Trip", "Making Friends", "Planning to Visit the Book Fair",
           "Poem: Tears of the Earth", "Environment Pollution", "Talking with a Nepalese Boy", "The Land of Mountains", "Caring for Others"],
@@ -218,7 +227,7 @@
         const color = book?.color ?? (s === "math" ? "#ef5b3b" : "#3fa7e0");
         const inner = coverHtml(book, title, c.name, color, s);
         return book
-          ? `<a class="jb-book" href="${href({ b: cid + "-" + s })}">${inner}<span class="jb-count">${bn(book.chapters.length)}টি ${s === "math" ? "অধ্যায়" : "ইউনিট"}</span></a>`
+          ? `<a class="jb-book" href="${href({ b: cid + "-" + s })}">${inner}<span class="jb-count">${book.chapters.length ? bn(book.chapters.length) + "টি " + (s === "math" ? "অধ্যায়" : "ইউনিট") : "পাঠ্যবই · অধ্যায় শীঘ্রই"}</span></a>`
           : `<div class="jb-book is-soon">${inner}<span class="jb-count">শিগগিরই আসছে</span></div>`;
       }).join("");
     };
@@ -231,13 +240,23 @@
     return `<span class="jb-cover" style="--c:${color}"><b>${esc(title)}</b><small>${cname}</small><i aria-hidden="true">${subj === "math" ? "১ ২ ৩" : "A B C"}</i></span>`;
   }
 
+  // এনসিটিবির সরকারি লিংক থেকে পাঠ্যবই (PDF)
+  function pdfLinks(book) {
+    if (!book.pdf) return "";
+    return '<div class="jb-pdf"><span>পাঠ্যবই (PDF):</span>'
+      + `<a href="${book.pdf.gd}" target="_blank" rel="noopener">ডাউনলোড ১</a>`
+      + `<a href="${book.pdf.gov}" target="_blank" rel="noopener">ডাউনলোড ২ (সরকারি ক্লাউড)</a>`
+      + '<small>এনসিটিবির ২০২৬ শিক্ষাবর্ষের সরকারি লিংক। নতুন বছরের বই প্রকাশ হলে লিংক হালনাগাদ হবে।</small></div>';
+  }
+
   function toc(cid, subj) {
     const c = BOOKS[cid], book = c?.[subj];
     if (!book) return shelf();
     const done = store.get("book-done", {});
     root.innerHTML = crumb([["আমার বই", href({ class: cid })], [c.name + " · " + book.title]])
       + `<div class="jb-tochead" style="--c:${book.color}">${coverHtml(book, book.title, c.name, book.color, subj)}`
-      + `<div><h1>${esc(book.title)}</h1><p>${c.name} · ${bn(book.chapters.length)}টি ${subj === "math" ? "অধ্যায়" : "ইউনিট"}</p></div></div>`
+      + `<div><h1>${esc(book.title)}</h1><p>${c.name}${book.chapters.length ? " · " + bn(book.chapters.length) + "টি " + (subj === "math" ? "অধ্যায়" : "ইউনিট") : ""}</p>${pdfLinks(book)}</div></div>`
+      + (book.chapters.length ? "" : '<p class="jb-soonnote"><b>অধ্যায়ের কাজ শীঘ্রই যুক্ত হবে।</b> ছবি, খেলা আর শব্দে সাজানো পাঠ তৈরি হচ্ছে। ততক্ষণ ওপরের লিংক থেকে পাঠ্যবইটি নামিয়ে পড়তে পারো।</p>')
       + '<ol class="jb-toc">' + book.chapters.map((t, i) => {
         const id = `${cid}-${subj}-${i + 1}`, ready = Boolean(LESSONS[id] || RICH[id]);
         const label = (subj === "math" ? "অধ্যায় " + bn(i + 1) : "Unit " + (i + 1));

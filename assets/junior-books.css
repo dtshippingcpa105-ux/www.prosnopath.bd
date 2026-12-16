@@ -439,3 +439,10 @@ main.jb-th-c4e3 .jb-box { background: #effaf4; border-color: #8fd0ad; }
 .jb-mrow-op::before { content: none; }
 .jb-dots span { display: grid; place-items: center; }
 .jb-two + .jb-note, .jb-two + p { margin-top: .9rem; }
+
+/* পাঠ্যবই (PDF) লিংক ও "অধ্যায় শীঘ্রই" নোট */
+.jb-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; font-weight: 700; }
+.jb-pdf a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; border: 2px solid var(--c, #3fa7e0); color: #17324d; text-decoration: none; }
+.jb-pdf a:hover, .jb-pdf a:focus-visible { background: var(--c, #3fa7e0); color: #fff; }
+.jb-pdf small { flex-basis: 100%; font-weight: 500; color: #4c5c71; }
+.jb-soonnote { margin: 18px 0; padding: 16px 18px; border-radius: 18px; background: #fff7e0; border: 2px dashed #e7b84a; font-size: 1.05rem; line-height: 1.7; }
