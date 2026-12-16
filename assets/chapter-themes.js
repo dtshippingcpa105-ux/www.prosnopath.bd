@@ -23,6 +23,10 @@
     c9: ["sin²θ + cos²θ = 1", "x = (−b ± √(b² − 4ac)) / 2a", "logₐ(xy) = logₐx + logₐy", "aⁿ · aᵐ = aⁿ⁺ᵐ", "A ∩ B", "πr²h"],
   };
 
+  // অধ্যায়ের নিজস্ব সূত্র: আগে "সূত্র সহজ করে বুঝি" কার্ড, তারপর অধ্যায়ের তালিকা, না থাকলে শ্রেণির সাধারণ সূত্র
+  const formulasFor = (note) => (note.formulaCards?.length ? note.formulaCards.map((c) => c.f)
+    : window.CHAPTER_FORMULAS?.[note.id] ?? FORMULAS[note.classId] ?? FORMULAS.c9).slice(0, 8);
+
   /* ---------- দৃশ্যগুলো ---------- */
   const villageScene = (label) => `
 <svg viewBox="0 0 480 300" role="img" aria-label="গ্রামবাংলার দৃশ্য: নদীতে পালতোলা নৌকা, পাড়ে খড়ের ঘর, তালগাছ আর ধানক্ষেতে কৃষক">
@@ -144,11 +148,6 @@
       line: "নদী, ধানক্ষেত, খড়ের ঘর আর নানা পেশার মানুষ — এই দেশ এই মানুষকে চিনে নিই।",
       svg: () => villageScene("এই দেশ · এই মানুষ"),
     },
-    "c7-math-1": {
-      name: "সংখ্যারেখার চকবোর্ড",
-      line: "কোন সংখ্যা p/q আকারে লেখা যায় আর কোনটা যায় না — সংখ্যারেখায় বসিয়ে দেখি।",
-      svg: () => chalkboardScene(["p/q, q ≠ ০ → মূলদ", "√২, π → অমূলদ", "০.৩৩৩… = ⅓", "√৪৯ = ৭"], "মূলদ না অমূলদ?"),
-    },
     "c5-english-1": {
       name: "Library Corner",
       line: "লাইব্রেরিতে রিনার সাথে নতুন মেয়ে রুপার পরিচয়। বুদবুদে চাপ দিলে ইংরেজি উচ্চারণ শুনতে পাবে।",
@@ -165,7 +164,7 @@
 
   const DEFAULTS = {
     bangla: (note) => ({ name: "গ্রামবাংলার পাঠ", line: "নদী, মাঠ আর মানুষের গল্পের ভেতর দিয়ে বাংলা শিখি।", svg: () => villageScene(note.chapter.slice(0, 18)) }),
-    math: (note) => ({ name: "চকবোর্ড", line: "এই শ্রেণির সূত্রগুলো চকবোর্ডে — নোট পড়ার আগে একবার চোখ বুলিয়ে নাও।", svg: () => chalkboardScene((FORMULAS[note.classId] ?? FORMULAS.c9).slice(0, 4), note.chapter.slice(0, 22)) }),
+    math: (note) => ({ name: "চকবোর্ড", line: "এই অধ্যায়ের মূল সূত্রগুলো একটি একটি করে বোর্ডে লেখা হচ্ছে। থামাতে বোর্ডে চাপ দাও, তীর দিয়ে আগে-পরে যাও।", board: formulasFor(note) }),
     english: (note) => ({ name: "English Corner", line: "ছোট ছোট কথোপকথনে ইংরেজি শিখি।", svg: () => libraryScene(note.chapter.replace(/^Unit \d+:\s*/, "").slice(0, 20)) }),
     science: (note) => ({ name: "বিজ্ঞানের টেবিল", line: "দেখি, করি, তারপর বুঝি।", svg: () => labScene(note.chapter.slice(0, 20)) }),
   };
@@ -187,9 +186,56 @@
 
   function decor(note, fam) {
     if (fam !== "math") return "";
-    const list = FORMULAS[note.classId] ?? FORMULAS.c9;
+    const list = formulasFor(note).slice(0, 6);
     return '<div class="ct-formulas" aria-hidden="true">' + list.concat(list).map((f, i) =>
       '<span style="--i:' + i + '">' + esc(f) + "</span>").join("") + "</div>";
+  }
+
+  // লাইভ চকবোর্ড: সূত্র একটি একটি করে চক দিয়ে লেখা হয়, নিউজফিডের মতো পালা করে আসে।
+  function boardHtml(note, list) {
+    return '<div class="cb" data-cb><div class="cb-slate">'
+      + '<p class="cb-title">' + esc(note.chapter) + '</p>'
+      + '<ol class="cb-list" aria-label="এই অধ্যায়ের সূত্র">' + list.map((f, i) => '<li class="cb-f' + (i === 0 ? ' is-on' : '') + '"><span>' + esc(keep(f)) + '</span></li>').join("") + '</ol>'
+      + '<div class="cb-bar"><button type="button" class="cb-btn" data-cb-prev aria-label="আগের সূত্র">‹</button>'
+      + '<span class="cb-dots" aria-hidden="true">' + list.map((_, i) => '<i' + (i === 0 ? ' class="is-on"' : '') + '></i>').join("") + '</span>'
+      + '<span class="cb-count" aria-live="polite">' + PBn(1) + '/' + PBn(list.length) + '</span>'
+      + '<button type="button" class="cb-btn" data-cb-pause aria-pressed="false" aria-label="থামাও">❚❚</button>'
+      + '<button type="button" class="cb-btn" data-cb-next aria-label="পরের সূত্র">›</button>'
+      + '<button type="button" class="cb-all" data-cb-all aria-pressed="false">সব সূত্র একসঙ্গে</button></div>'
+      + '</div><div class="cb-tray" aria-hidden="true"><i class="cb-chalk"></i><i class="cb-chalk cb-chalk2"></i><i class="cb-duster"></i></div></div>';
+  }
+  // ছোট বন্ধনীর ভেতরের অংশ (যেমন n(A ∩ B)) লাইনের মাঝে ভাঙবে না
+  const keep = (f) => f.replace(/\([^()]{1,14}\)/g, (m) => m.replace(/ /g, "\u00a0"));
+  const PBn = (n) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+
+  function runBoard(root) {
+    const items = [...root.querySelectorAll(".cb-f")], dots = [...root.querySelectorAll(".cb-dots i")];
+    const count = root.querySelector(".cb-count"), pauseBtn = root.querySelector("[data-cb-pause]"), allBtn = root.querySelector("[data-cb-all]");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let i = 0, timer = 0, paused = still, hover = false;
+    const show = (n) => {
+      i = (n + items.length) % items.length;
+      items.forEach((el, k) => el.classList.toggle("is-on", k === i));
+      dots.forEach((el, k) => el.classList.toggle("is-on", k === i));
+      count.textContent = PBn(i + 1) + "/" + PBn(items.length);
+    };
+    const tick = () => { clearTimeout(timer); if (!paused && !hover && items.length > 1) timer = setTimeout(() => { show(i + 1); tick(); }, 4200); };
+    const setPause = (v) => { paused = v; pauseBtn.setAttribute("aria-pressed", String(v)); pauseBtn.textContent = v ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", v ? "চালাও" : "থামাও"); tick(); };
+    root.querySelector("[data-cb-prev]").addEventListener("click", () => { show(i - 1); setPause(true); });
+    root.querySelector("[data-cb-next]").addEventListener("click", () => { show(i + 1); setPause(true); });
+    pauseBtn.addEventListener("click", () => setPause(!paused));
+    root.querySelector(".cb-list").addEventListener("click", () => setPause(!paused));
+    allBtn.addEventListener("click", () => {
+      const on = !root.classList.contains("is-all");
+      root.classList.toggle("is-all", on); allBtn.setAttribute("aria-pressed", String(on));
+      allBtn.textContent = on ? "একটি একটি করে" : "সব সূত্র একসঙ্গে"; setPause(on || still);
+    });
+    root.addEventListener("mouseenter", () => { hover = true; tick(); });
+    root.addEventListener("mouseleave", () => { hover = false; tick(); });
+    root.addEventListener("focusin", () => { hover = true; tick(); });
+    root.addEventListener("focusout", () => { hover = false; tick(); });
+    if (still) { pauseBtn.textContent = "▶"; pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.setAttribute("aria-label", "চালাও"); }
+    tick();
   }
 
   function apply(note, detail) {
@@ -211,9 +257,12 @@
     hero.setAttribute("aria-label", "অধ্যায়ের দৃশ্য");
     hero.innerHTML = '<div class="ct-copy"><p class="ct-place">' + esc(scene.name) + "</p>"
       + '<p class="ct-line">' + esc(scene.line) + "</p>" + talk + "</div>"
-      + '<figure class="ct-scene">' + scene.svg() + "</figure>";
+      + (scene.board ? boardHtml(note, scene.board) : '<figure class="ct-scene">' + scene.svg() + "</figure>");
+    if (scene.board) hero.classList.add("ct-hero-board");
     const h1 = detail.querySelector("h1");
     (h1 ? h1.nextElementSibling : detail.firstChild)?.before(hero);
+    const board = hero.querySelector("[data-cb]");
+    if (board) runBoard(board);
     if (fam === "math" && !main.querySelector(".ct-formulas")) main.insertAdjacentHTML("afterbegin", decor(note, fam));
     hero.addEventListener("click", (event) => {
       const b = event.target.closest(".ct-bubble");
