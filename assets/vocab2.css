@@ -63,3 +63,12 @@
   .vw-art { min-height: 120px; }
 }
 @media (max-width: 420px) { .vw-sheet { grid-template-areas: "art art" "head head" "mean mean" "fam fam" "ex ex" "syn syn" "ant ant"; } }
+
+/* বিষয়ের দল */
+.vocab-topics { display: grid; gap: .6rem; }
+.vocab-topics > button { justify-self: start; }
+.vocab-group { border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe; }
+.vocab-group > summary { cursor: pointer; padding: .7rem 1rem; font-weight: 700; color: var(--navy); list-style-position: inside; }
+.vocab-group > summary small { font-weight: 500; color: var(--muted); margin-left: .3rem; }
+.vocab-group-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0 1rem 1rem; }
+.vq-fill { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin: .3rem 0; }

@@ -3,7 +3,7 @@
   const get = PB.id;
   const esc = (v) => PB.escape(v ?? "");
   const storageKey = "proshnopath-vocab-v1";
-  const posName = { n: "বিশেষ্য (Noun)", v: "ক্রিয়া (Verb)", adj: "বিশেষণ (Adjective)", adv: "ক্রিয়াবিশেষণ (Adverb)" };
+  const posName = { n: "বিশেষ্য (Noun)", v: "ক্রিয়া (Verb)", adj: "বিশেষণ (Adjective)", adv: "ক্রিয়াবিশেষণ (Adverb)", conj: "সংযোজক (Conjunction)", prep: "পদান্বয়ী অব্যয় (Preposition)", phr: "বাগধারা (Idiom)" };
   const gaps = [0, 1, 3, 7, 14, 30]; // বাক্স অনুযায়ী কত দিন পর আবার আসবে
   const dayMs = 86_400_000;
   const today = () => Math.floor((Date.now() + 6 * 3_600_000) / dayMs); // বাংলাদেশ সময়ে দিনের নম্বর
@@ -29,7 +29,7 @@
   const shuffle = (list) => { const c = [...list]; for (let i = c.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
   const chips = (text) => (text || "").split(/,\s*/).filter(Boolean).map((s) => '<span lang="en">' + esc(s) + "</span>").join("");
   const familyHtml = (f) => (f || "").split(/;\s*/).filter(Boolean).map((part) => {
-    const m = part.match(/^(.+?)\s*\((n|v|adj|adv)\)\s*(.*)$/);
+    const m = part.match(/^(.+?)\s*\((n|v|adj|adv|conj|prep|phr)\)\s*(.*)$/);
     return m ? '<li><b lang="en">' + esc(m[1]) + '</b> <small>(' + m[2] + ')</small> — ' + esc(m[3]) + "</li>" : "<li>" + esc(part) + "</li>";
   }).join("");
   const sayBtn = (text, label) => '<button type="button" class="vw-say" data-say="' + esc(text) + '" aria-label="' + esc(label) + '">🔊</button>';
@@ -78,11 +78,23 @@
       .map(([label, n]) => "<div><strong>" + PB.bn(n) + "</strong><span>" + label + "</span></div>").join("");
   }
 
+  // বিষয়গুলো দলে দলে (VOCAB_GROUPS); দলে না থাকা বিষয় শেষে "অন্যান্য" দলে
   function renderTopics() {
     const count = (id) => words.filter((w) => w.topic === id && learned(w)).length;
-    get("vocabTopics").innerHTML = [["", "📚", "সব বিষয়", words.length, words.filter(learned).length], ...VOCAB_TOPICS.map((t) => [t.id, t.icon, t.name, t.words.length, count(t.id)])]
-      .map(([id, icon, name, total, done]) => '<button type="button" data-topic="' + id + '" aria-pressed="' + (topic === id) + '"><span aria-hidden="true">' + icon + "</span> " + esc(name)
-        + ' <small>' + PB.bn(done) + "/" + PB.bn(total) + "</small></button>").join("");
+    const btn = ([id, icon, name, total, done]) => '<button type="button" data-topic="' + id + '" aria-pressed="' + (topic === id) + '"><span aria-hidden="true">' + icon + "</span> " + esc(name)
+      + ' <small>' + PB.bn(done) + "/" + PB.bn(total) + "</small></button>";
+    const row = (t) => [t.id, t.icon, t.name, t.words.length, count(t.id)];
+    const groups = window.VOCAB_GROUPS || [];
+    const grouped = new Set(groups.flatMap((g) => g[1]));
+    const rest = VOCAB_TOPICS.filter((t) => !grouped.has(t.id));
+    const sections = [...groups.map(([name, ids]) => [name, ids.map((id) => VOCAB_TOPICS.find((t) => t.id === id)).filter(Boolean)]), ...(rest.length ? [["অন্যান্য", rest]] : [])];
+    get("vocabTopics").innerHTML = btn(["", "📚", "সব বিষয়", words.length, words.filter(learned).length])
+      + sections.map(([name, list]) => {
+        const total = list.reduce((a, t) => a + t.words.length, 0), done = list.reduce((a, t) => a + count(t.id), 0);
+        const open = list.some((t) => t.id === topic);
+        return '<details class="vocab-group"' + (open || !topic ? " open" : "") + '><summary>' + esc(name) + ' <small>' + PB.bn(list.length) + "টি বিষয় · " + PB.bn(done) + "/" + PB.bn(total) + " আয়ত্তে</small></summary>"
+          + '<div class="vocab-group-list">' + list.map((t) => btn(row(t))).join("") + "</div></details>";
+      }).join("");
   }
 
   // ── ফ্ল্যাশকার্ড: আগে যেগুলোর সময় হয়েছে, তারপর নতুন শব্দ (সর্বোচ্চ ১০টি) ──
@@ -129,8 +141,11 @@
     nextCard();
   }
 
-  // ── কুইজ: পাঁচ ধরন ──
-  const MODES = [["mix", "🎲 মিশ্র"], ["meaning", "অর্থ বলো"], ["reverse", "ইংরেজি বলো"], ["picture", "🖼️ ছবি দেখে"], ["synonym", "সমার্থক"], ["spell", "🔊 শুনে বানান"]];
+  // ── কুইজ: সাত ধরন ──
+  const MODES = [["mix", "🎲 মিশ্র"], ["meaning", "অর্থ বলো"], ["reverse", "ইংরেজি বলো"], ["picture", "🖼️ ছবি দেখে"], ["fill", "✍️ শূন্যস্থান"], ["synonym", "সমার্থক"], ["antonym", "বিপরীত"], ["spell", "🔊 শুনে বানান"]];
+  // উদাহরণ বাক্যে শব্দটি ঠিক যেমন আছে তেমন থাকলে শূন্যস্থান-প্রশ্ন বানানো যায়
+  const blankRe = (w) => new RegExp("\\b" + w.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+  const canFill = (w) => blankRe(w).test(w.example);
   function renderModes() {
     get("vqModes").innerHTML = MODES.map(([id, label]) => '<button type="button" data-mode="' + id + '" aria-pressed="' + (quizMode === id) + '">' + label + "</button>").join("");
   }
@@ -143,6 +158,16 @@
       item = withSyn[Math.floor(Math.random() * withSyn.length)] || item;
       if (!item.syn) mode = "meaning";
     }
+    if (mode === "antonym") {
+      const withAnt = list.filter((w) => w.ant);
+      item = withAnt[Math.floor(Math.random() * withAnt.length)] || item;
+      if (!item.ant) mode = "meaning";
+    }
+    if (mode === "fill") {
+      const fillable = list.filter(canFill);
+      item = fillable[Math.floor(Math.random() * fillable.length)] || item;
+      if (!canFill(item)) mode = "meaning";
+    }
     quiz = { ...quiz, item, mode, locked: false };
     const fb = get("vocabQuizFeedback");
     fb.textContent = ""; fb.className = "";
@@ -153,13 +178,15 @@
       speak(item.word);
       return;
     }
-    const others = shuffle(list.filter((w) => w.meaning !== item.meaning && w.word !== item.word && (mode !== "picture" || w.emoji !== item.emoji))).slice(0, 3); // ছবি-কুইজে একই ছবির শব্দ বিকল্পে নয়
+    const others = shuffle(list.filter((w) => w.meaning !== item.meaning && w.word !== item.word && (mode !== "picture" || w.emoji !== item.emoji) && !(mode === "synonym" && w.word.toLowerCase() === item.syn.split(",")[0].trim().toLowerCase()) && !(mode === "antonym" && w.word.toLowerCase() === item.ant.split(",")[0].trim().toLowerCase()))).slice(0, 3); // ছবি-কুইজে একই ছবির শব্দ বিকল্পে নয়
     const options = shuffle([item, ...others]);
-    const label = (w) => mode === "meaning" ? w.meaning : mode === "synonym" ? (w === item ? item.syn.split(",")[0] : w.word) : w.word;
+    const label = (w) => mode === "meaning" ? w.meaning : mode === "synonym" ? (w === item ? item.syn.split(",")[0] : w.word) : mode === "antonym" ? (w === item ? item.ant.split(",")[0] : w.word) : w.word;
     if (mode === "meaning") q.innerHTML = '<p><strong lang="en">' + esc(item.word) + "</strong> <small>(" + esc(item.say) + ")</small> শব্দের অর্থ কী?</p>";
     if (mode === "reverse") q.innerHTML = "<p>“<strong>" + esc(item.meaning) + "</strong>”-এর ইংরেজি কোনটি?</p>";
     if (mode === "picture") q.innerHTML = '<p class="vq-pic" aria-hidden="true">' + esc(item.emoji) + "</p><p>ছবির সাথে কোন শব্দ মেলে?</p>";
     if (mode === "synonym") q.innerHTML = '<p><strong lang="en">' + esc(item.word) + "</strong> শব্দের সমার্থক কোনটি?</p>";
+    if (mode === "antonym") q.innerHTML = '<p><strong lang="en">' + esc(item.word) + "</strong> শব্দের বিপরীত কোনটি?</p>";
+    if (mode === "fill") q.innerHTML = '<p>শূন্যস্থানে কোন শব্দ বসবে?</p><p class="vq-fill" lang="en">' + esc(item.example.replace(blankRe(item), "_____")) + '</p><p class="muted">' + esc(item.exbn) + "</p>";
     opts.innerHTML = options.map((w) => '<button type="button" data-key="' + esc(w.key) + '"' + (mode === "meaning" ? "" : ' lang="en"') + ">" + esc(label(w)) + "</button>").join("");
   }
   function finish(right, shown) {
