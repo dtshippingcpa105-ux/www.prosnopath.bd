@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://prosnopath.com/teacher-hub.html">
   <meta property="og:url" content="https://prosnopath.com/teacher-hub.html">
-  <title>শিক্ষক হাব | প্রশ্নপাঠ</title>
+  <title>শিক্ষক হাব ও ড্যাশবোর্ড | প্রশ্নপাঠ</title>
   <meta name="description" content="শিক্ষকরা প্রশ্ন ও ক্লাস রিসোর্স জমা দেন; যাচাইয়ের পর শিক্ষকের নামসহ প্রশ্নপাঠে প্রকাশ হয়।">
   <link rel="icon" href="assets/favicon.png?v=bpfhBBfwCnGH" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3250BxUQ-YSI">
@@ -23,11 +23,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&amp;family=Tiro+Bangla&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=cSSg7rXZZ-mp">
   <link rel="stylesheet" href="assets/premium.css?v=BqDvmvuhrNGy">
+  <link rel="stylesheet" href="assets/exam.css?v=Xx0yl3Dy04Ay">
   <link rel="stylesheet" href="assets/student.css?v=eN-oPUcT0wsf">
   <meta name="referrer" content="no-referrer">
   <script defer src="data.js?v=u9FIVkaCPfPL"></script>
   <script defer src="assets/app.js?v=2W48s49dQCh7"></script>
-    <script defer src="assets/teacher-hub.js?v=yGIiZoAsv6RK"></script>
+    <script defer src="assets/teacher-hub.js?v=Cgu1F4fcGvYx"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -52,7 +53,7 @@
       <header class="student-heading">
         <p class="student-class">শিক্ষকদের জন্য</p>
         <h1>শিক্ষক হাব</h1>
-        <p>নিজের প্রশ্ন আর ক্লাস রিসোর্স জমা দিন। প্রশ্নপাঠ টিম যাচাই করে আপনার নামসহ প্রকাশ করবে, হাজারো শিক্ষার্থী উপকৃত হবে।</p>
+        <p>আপনার ড্যাশবোর্ড: লাইভ পরীক্ষা নিন, নিজের প্রশ্ন আর ক্লাস রিসোর্স জমা দিন। প্রশ্নপাঠ টিম যাচাই করে আপনার নামসহ প্রকাশ করবে, হাজারো শিক্ষার্থী উপকৃত হবে।</p>
       </header>
       <p class="status-box" id="teacherStatus" role="status">লোড হচ্ছে…</p>
       <noscript><p class="status-box">এই পাতা ব্যবহার করতে জাভাস্ক্রিপ্ট চালু করুন।</p></noscript>
@@ -93,13 +94,32 @@
         </div>
         <p class="status-box teacher-pending" id="tPendingNote" hidden>আপনার শিক্ষক আইডি এখন যাচাইয়ের অপেক্ষায়। অনুমোদন পেলে প্রশ্ন ও রিসোর্স জমা দিতে পারবেন। দ্রুত করতে প্রশ্নপাঠের WhatsApp-এ আইডি জানান।</p>
         <div class="teacher-tabs" role="tablist" aria-label="শিক্ষক হাব">
-          <button type="button" role="tab" aria-selected="true" data-tab="question">প্রশ্ন যোগ</button>
+          <button type="button" role="tab" aria-selected="true" data-tab="home">ড্যাশবোর্ড</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="question">প্রশ্ন যোগ</button>
           <button type="button" role="tab" aria-selected="false" data-tab="resource">রিসোর্স শেয়ার</button>
           <button type="button" role="tab" aria-selected="false" data-tab="mine">আমার জমা <span id="tMineCount"></span></button>
           <button type="button" role="tab" aria-selected="false" data-tab="profile">প্রোফাইল</button>
         </div>
 
-        <form class="panel teacher-pane feedback-form" data-pane="question" id="tQuestionForm">
+        <section class="panel teacher-pane td-home" data-pane="home">
+          <h2>আমার ড্যাশবোর্ড</h2>
+          <div class="td-stats">
+            <p><b id="tdExams">০</b>লাইভ পরীক্ষা নিয়েছেন</p>
+            <p><b id="tdStudents">০</b>বার শিক্ষার্থীরা অংশ নিয়েছে</p>
+            <p><b id="tdQuestions">০</b>টি প্রশ্ন জমা দিয়েছেন</p>
+            <p><b id="tdPublished">০</b>টি প্রকাশিত হয়েছে</p>
+          </div>
+          <div class="td-actions">
+            <a class="td-action td-live" href="exam-host.html"><span aria-hidden="true">📝</span><b>লাইভ পরীক্ষা নিন</b><small>প্রশ্ন বেছে রুম খুলুন, শিক্ষার্থীরা ফোনে কোড দিয়ে যোগ দেবে</small></a>
+            <a class="td-action" href="classroom.html"><span aria-hidden="true">🔔</span><b>ক্লাসে দেখান</b><small>প্রজেক্টরে একটি করে প্রশ্ন</small></a>
+            <a class="td-action" href="paper-builder.html"><span aria-hidden="true">📄</span><b>প্রশ্নপত্র তৈরি</b><small>প্রিন্টের জন্য প্রশ্নপত্র ও উত্তরমালা</small></a>
+            <a class="td-action" href="teachers.html#tc-feedback"><span aria-hidden="true">🖍️</span><b>খাতা দেখার মন্তব্য</b><small>লাল কলমের মন্তব্যের ভান্ডার</small></a>
+          </div>
+          <h3>সাম্প্রতিক পরীক্ষা</h3>
+          <ul class="td-recent" id="tdRecent"></ul>
+        </section>
+
+        <form class="panel teacher-pane feedback-form" data-pane="question" id="tQuestionForm" hidden>
           <h2>নতুন প্রশ্ন</h2>
           <div class="filter-grid">
             <label>শ্রেণি<select id="tqClass" required></select></label>

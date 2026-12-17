@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>পরীক্ষায় যোগ দাও | প্রশ্নপাঠ</title>
+  <meta name="description" content="শিক্ষকের দেওয়া ৬ অঙ্কের কোড দিয়ে প্রশ্নপাঠে লাইভ পরীক্ষায় যোগ দাও।">
+  <link rel="canonical" href="https://prosnopath.com/exam.html">
+  <link rel="icon" href="assets/favicon.png?v=bpfhBBfwCnGH" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3250BxUQ-YSI">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&amp;family=Tiro+Bangla&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=cSSg7rXZZ-mp">
+  <link rel="stylesheet" href="assets/exam.css?v=Xx0yl3Dy04Ay">
+  <meta name="referrer" content="no-referrer">
+  <script defer src="assets/app.js?v=2W48s49dQCh7"></script>
+  <script defer src="assets/exam.js?v=Wu2rvAieW7up"></script>
+</head>
+<body class="ex-body">
+  <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
+  <header class="ex-top">
+    <a class="ex-brand" href="index.html" aria-label="প্রশ্নপাঠ হোম"><img src="assets/logo-horizontal.png?v=9iNmK2YW_nPA" alt="প্রশ্নপাঠ" width="613" height="160"></a>
+    <p class="ex-timer" data-ex-timer hidden></p>
+  </header>
+  <main id="main" tabindex="-1" class="ex-main">
+    <p class="ex-status" data-ex-status role="status" hidden></p>
+    <noscript><p class="ex-status">পরীক্ষা দিতে ব্রাউজারে জাভাস্ক্রিপ্ট চালু করো।</p></noscript>
+
+    <form class="ex-card ex-join" data-ex-view="join" hidden>
+      <h1>লাইভ পরীক্ষায় যোগ দাও</h1>
+      <p>শিক্ষক বোর্ডে যে ৬ অঙ্কের কোড দিয়েছেন, সেটি লেখো। অ্যাকাউন্ট লাগবে না।</p>
+      <label>রুম কোড<input data-ex-code inputmode="numeric" autocomplete="off" required maxlength="7" placeholder="যেমন: 482 915" dir="ltr"></label>
+      <label>তোমার নাম<input data-ex-name required maxlength="40" autocomplete="name" placeholder="পুরো নাম"></label>
+      <label>রোল নম্বর<input data-ex-roll required maxlength="12" inputmode="numeric" autocomplete="off"></label>
+      <button class="ex-btn" type="submit">যোগ দাও</button>
+      <p class="ex-small">শুধু তোমার নাম আর রোল শিক্ষকের কাছে যাবে। ফল ৬০ দিন পর মুছে যায়।</p>
+    </form>
+
+    <section class="ex-card ex-wait" data-ex-view="wait" hidden>
+      <p class="ex-pulse" aria-hidden="true">⏳</p>
+      <h1 data-ex-title></h1>
+      <p><b data-ex-me></b>, তুমি যোগ দিয়েছ।</p>
+      <p>শিক্ষক “শুরু” চাপলেই এখানে প্রশ্ন আসবে। পাতাটি খোলা রাখো।</p>
+    </section>
+
+    <section data-ex-view="exam" hidden>
+      <div class="ex-head">
+        <h1 data-ex-title></h1>
+        <p><span data-ex-progress></span> · <span data-ex-saved>উত্তর দেওয়ার সাথে সাথে জমা হয়ে যায়</span></p>
+      </div>
+      <ol class="ex-questions" data-ex-questions></ol>
+      <div class="ex-card ex-finish">
+        <p>সব উত্তর দেখে নাও। সময় শেষ হলে নিজে থেকেই জমা হবে।</p>
+        <button class="ex-btn" type="button" data-ex-submit>উত্তর জমা দাও</button>
+      </div>
+    </section>
+
+    <section class="ex-card ex-sent" data-ex-view="sent" hidden>
+      <p class="ex-big" aria-hidden="true">✅</p>
+      <h1>উত্তর জমা হয়েছে</h1>
+      <p>পরীক্ষা শেষ হলে এই পাতাতেই তোমার নম্বর আসবে। পাতাটি খোলা রাখতে পারো।</p>
+    </section>
+
+    <section data-ex-view="result" hidden>
+      <div class="ex-card ex-score">
+        <h1 data-ex-title></h1>
+        <p><b data-ex-me></b></p>
+        <p class="ex-big"><span data-ex-score></span></p>
+        <p data-ex-msg></p>
+        <button class="ex-link" type="button" data-ex-leave>অন্য পরীক্ষায় যোগ দাও</button>
+      </div>
+      <ol class="ex-review" data-ex-review></ol>
+    </section>
+  </main>
+</body>
+</html>

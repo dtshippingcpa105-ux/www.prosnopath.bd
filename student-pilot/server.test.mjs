@@ -371,6 +371,66 @@ test("subject results stay separate, private, and available across logins and re
   const queue = (await client("/admin/teachers", { cookie: adminAgain })).data;
   assert.equal(queue.teachers[0].status, "pending");
   await client("/admin/teacher-status", { cookie: adminAgain, body: { username: "teacher-rahim", status: "approved" } });
+
+  // লাইভ পরীক্ষা: রুম খোলা, যোগ দেওয়া, ক্রম আলাদা, উত্তর লুকানো, শেষে ফল ও ভুলের হিসাব
+  await client("/teacher/exams", { status: 401 });
+  const examQuestions = [
+    { q: "২ + ২ = ?", options: ["৩", "৪", "৫", "৬"], answer: 1, explain: "দুই আর দুই মিলে চার।" },
+    { q: "৩ × ৩ = ?", options: ["৬", "৯", "১২", "৩৩"], answer: 1, explain: "তিন তিনবার।" },
+    { q: "১০ − ৪ = ?", options: ["৬", "৫", "৭", "১৪"], answer: 0, explain: "" }
+  ];
+  await client("/teacher/exams", { cookie: teacherCookie, body: { title: "সাপ্তাহিক", minutes: 10, questions: [] }, status: 400 });
+  const examRoom = (await client("/teacher/exams", { cookie: teacherCookie, body: { title: "সাপ্তাহিক পরীক্ষা", minutes: 10, questions: examQuestions }, status: 201 })).data;
+  assert.match(examRoom.code, /^\d{6}$/);
+  await client("/teacher/exams/" + examRoom.id, { cookie: cookieA, status: 401 });
+  await client("/exam/join", { body: { code: "000000", name: "রাফি", roll: "১" }, status: 404 });
+  const joinA = (await client("/exam/join", { body: { code: examRoom.code, name: "রাফি", roll: "১" } })).data;
+  assert.equal(joinA.state.status, "waiting");
+  assert.equal(joinA.state.questions, undefined);
+  await client("/exam/join", { body: { code: examRoom.code, name: "রাফি", roll: "১" }, status: 409 });
+  const joinB = (await client("/exam/join", { body: { code: examRoom.code, name: "মিতু", roll: "২" } })).data;
+  await client("/exam/answer", { body: { token: joinA.token, index: 0, choice: 1 }, status: 409 });
+  const started = (await client("/teacher/exams/" + examRoom.id + "/start", { cookie: teacherCookie, body: {} })).data;
+  assert.equal(started.room.status, "live");
+  const liveA = (await client("/exam/state", { body: { token: joinA.token } })).data.state;
+  assert.equal(liveA.questions.length, 3);
+  assert.ok(liveA.questions.every((item) => !("answer" in item) && !("explain" in item)));
+  // শিক্ষার্থী A সব ঠিক উত্তর দেয় (নিজের প্রদর্শন-ক্রম থেকে খুঁজে)
+  for (const [index, item] of liveA.questions.entries()) {
+    const original = examQuestions.find((x) => x.q === item.q);
+    await client("/exam/answer", { body: { token: joinA.token, index, choice: item.options.indexOf(original.options[original.answer]) } });
+  }
+  // শিক্ষার্থী B প্রথম প্রশ্নে "৫" বেছে নেয়
+  const liveB = (await client("/exam/state", { body: { token: joinB.token } })).data.state;
+  const bIndex = liveB.questions.findIndex((item) => item.q === "২ + ২ = ?");
+  await client("/exam/answer", { body: { token: joinB.token, index: bIndex, choice: liveB.questions[bIndex].options.indexOf("৫") } });
+  await client("/exam/answer", { body: { token: joinB.token, index: 0, choice: 9 }, status: 400 });
+  await client("/exam/away", { body: { token: joinB.token } });
+  const submitted = (await client("/exam/submit", { body: { token: joinA.token } })).data.state;
+  assert.equal(submitted.submitted, true);
+  assert.equal(submitted.review, undefined);
+  await client("/exam/answer", { body: { token: joinA.token, index: 0, choice: 0 }, status: 409 });
+  const watch = (await client("/teacher/exams/" + examRoom.id, { cookie: teacherCookie })).data;
+  assert.deepEqual(watch.entries.map((e) => [e.name, e.score, e.answered, e.away, !!e.submittedAt]), [["রাফি", 3, 3, 0, true], ["মিতু", 0, 1, 1, false]]);
+  assert.deepEqual(watch.questions[0].picks, [0, 1, 1, 0]);
+  assert.equal(watch.questions[2].blank, 1);
+  // টোকেন হারালে শিক্ষক আবার ঢোকার অনুমতি দেন; উত্তর থেকে যায়
+  const mituId = watch.entries[1].id;
+  await client("/teacher/exams/" + examRoom.id + "/release", { cookie: teacherCookie, body: { entryId: mituId } });
+  await client("/exam/state", { body: { token: joinB.token }, status: 401 });
+  const rejoinB = (await client("/exam/join", { body: { code: examRoom.code, name: "মিতু", roll: "২" } })).data;
+  assert.equal(rejoinB.state.questions.filter((item) => item.choice !== null).length, 1);
+  await client("/teacher/exams/" + examRoom.id + "/end", { cookie: teacherCookie, body: {} });
+  await client("/exam/join", { body: { code: examRoom.code, name: "নতুন", roll: "৩" }, status: 404 });
+  const endedB = (await client("/exam/state", { body: { token: rejoinB.token } })).data.state;
+  assert.equal(endedB.status, "ended");
+  assert.equal(endedB.score, 0);
+  assert.equal(endedB.review.length, 3);
+  assert.ok(endedB.review.every((item) => Number.isInteger(item.answer)));
+  const examList = (await client("/teacher/exams", { cookie: teacherCookie })).data.exams;
+  assert.deepEqual(examList.map((e) => [e.status, e.total, e.entries]), [["ended", 3, 2]]);
+  await client("/teacher/exams/" + examRoom.id + "/delete", { cookie: teacherCookie, body: {} });
+  assert.equal((await client("/teacher/exams", { cookie: teacherCookie })).data.exams.length, 0);
   await client("/teacher/questions", { cookie: teacherCookie, body: { ...mcq, classId: "c10" }, status: 400 });
   await client("/teacher/questions", { cookie: teacherCookie, body: { ...mcq, options: ["a", "a", "b", "c"] }, status: 400 });
   const qId = (await client("/teacher/questions", { cookie: teacherCookie, body: mcq, status: 201 })).data.id;

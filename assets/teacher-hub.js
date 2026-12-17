@@ -61,9 +61,26 @@
       .sort((a, b) => b.createdAt - a.createdAt);
     const approved = all.filter((i) => i.status === "approved").length;
     get("tMineCount").textContent = all.length ? "(" + PB.bn(all.length) + ")" : "";
+    get("tdQuestions").textContent = PB.bn(data.questions.length);
+    get("tdPublished").textContent = PB.bn(data.questions.filter((q) => q.status === "approved").length);
+    loadExams();
     get("tMine").innerHTML = (all.length ? '<p class="muted">মোট ' + PB.bn(all.length) + 'টি জমা, প্রকাশিত ' + PB.bn(approved) + 'টি। ফেরত দেওয়া কনটেন্ট মন্তব্য দেখে ঠিক করে আবার জমা দিতে পারেন।</p>' : "")
       + (all.map((i) => itemMarkup(i, i.kind)).join("") || '<p class="muted">এখনো কিছু জমা দেননি।</p>');
     say("");
+  }
+
+  const examStatus = { waiting: "শুরুর অপেক্ষায়", live: "চলছে", ended: "শেষ" };
+  async function loadExams() {
+    try {
+      const { exams } = await PB.studentRequest("/teacher/exams");
+      get("tdExams").textContent = PB.bn(exams.length);
+      get("tdStudents").textContent = PB.bn(exams.reduce((sum, x) => sum + x.entries, 0));
+      get("tdRecent").innerHTML = exams.slice(0, 5).map((x) => '<li><a href="exam-host.html#room=' + PB.escape(x.id) + '"><b>' + PB.escape(x.title) + '</b><span>'
+        + PB.bn(x.total) + 'টি প্রশ্ন · ' + PB.bn(x.entries) + ' জন · ' + date.format(new Date(x.createdAt)) + '</span></a><em class="eh-pill" data-s="' + x.status + '">' + examStatus[x.status] + '</em></li>').join("")
+        || '<li class="muted">এখনো কোনো লাইভ পরীক্ষা নেননি। “লাইভ পরীক্ষা নিন” থেকে শুরু করুন।</li>';
+    } catch {
+      get("tdRecent").innerHTML = '<li class="muted">পরীক্ষার তালিকা এখন আনা গেল না।</li>';
+    }
   }
 
   async function init() {

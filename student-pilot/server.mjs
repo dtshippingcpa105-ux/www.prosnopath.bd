@@ -6,6 +6,7 @@ import { backup, DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 import { runInNewContext } from "node:vm";
 import { setupTeacherHub } from "./teacher.mjs";
+import { setupExamRooms } from "./exam.mjs";
 
 const deriveKey = promisify(scrypt);
 const firstQuizId = "plant-reproduction";
@@ -269,6 +270,7 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     subjectsByClass: JSON.parse(JSON.stringify(subjectsByClass)),
     siteOrigins: ["https://dtshippingcpa105-ux.github.io", ...(process.env.PROSNOPATH_SITE_ORIGIN ? [process.env.PROSNOPATH_SITE_ORIGIN] : [])]
   });
+  const examRooms = setupExamRooms({ db, json, readBody, RequestError, sha256, randomBytes, randomUUID, currentTeacher: teacherHub.currentTeacher });
   const studentColumns = new Set(db.prepare("PRAGMA table_info(students)").all().map((c) => c.name));
   if (!studentColumns.has("recovery_hash")) db.exec("ALTER TABLE students ADD COLUMN recovery_hash TEXT");
   if (!studentColumns.has("created_at")) db.exec("ALTER TABLE students ADD COLUMN created_at INTEGER");
@@ -980,7 +982,9 @@ export async function openStudentPilot({ contentRoot, dbPath, publicOrigin, invi
     }
     if (path.startsWith("/admin/")) return handleAdmin(request, response, path, method);
     if (method === "GET" && path === "/community") return teacherHub.handlePublic(request, response);
+    if (path === "/teacher/exams" || path.startsWith("/teacher/exams/")) return examRooms.handleTeacher(request, response, path, method);
     if (path.startsWith("/teacher/")) return teacherHub.handleTeacher(request, response, path, method);
+    if (path.startsWith("/exam/")) return examRooms.handleStudent(request, response, path, method);
     const tokenHash = sessionHash(request);
     const student = tokenHash && sql.findSession.get(tokenHash, Date.now());
     if (method === "GET" && path === "/session") {

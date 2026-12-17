@@ -289,5 +289,10 @@ export function setupTeacherHub(ctx) {
     }, headers);
   }
 
-  return { handleTeacher, handleAdmin, handlePublic };
+  function currentTeacher(request) {
+    const tokenHash = token(request);
+    return tokenHash ? sql.session.get(tokenHash, Date.now()) ?? null : null;
+  }
+
+  return { handleTeacher, handleAdmin, handlePublic, currentTeacher };
 }
