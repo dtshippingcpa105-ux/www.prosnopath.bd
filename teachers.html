@@ -34,10 +34,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&amp;family=Tiro+Bangla&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=cSSg7rXZZ-mp">
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
+  <link rel="stylesheet" href="assets/teachers.css?v=lELcfz2TaRUk">
   <link rel="stylesheet" href="assets/premium.css?v=BqDvmvuhrNGy">
   <script defer src="data.js?v=u9FIVkaCPfPL"></script>
   <script defer src="assets/app.js?v=2W48s49dQCh7"></script>
   <script defer src="assets/community.js?v=Gb97iwUzFwdo"></script>
+  <script defer src="assets/teachers.js?v=qwJGf4PbWIKc"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -80,59 +82,217 @@
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="theme-page theme-teachers">
-    <section class="page-hero teacher-hero" aria-labelledby="teacher-title">
-      <div class="wrap">
-        <div class="teacher-intro">
-          <div><h1 id="teacher-title">শিক্ষক কর্নার</h1><p>পাঠের লক্ষ্য ঠিক করুন, প্রশ্নপত্র সাজান এবং শিক্ষার্থীর পরবর্তী শেখার ধাপটি ধরতে সাহায্য করুন।</p></div>
-          <a class="btn btn-primary" href="paper-builder.html">প্রশ্নপত্র সাজান</a>
+  <main id="main" tabindex="-1" class="theme-page tc-page">
+    <section class="tc-hero" aria-labelledby="tc-title">
+      <div class="wrap tc-hero-grid">
+        <div class="tc-hero-copy">
+          <p class="tc-now" data-tc-now><span class="tc-bell" aria-hidden="true">🔔</span> <span data-tc-now-text>শিক্ষকের দিন শুরু হোক প্রস্তুতি দিয়ে</span></p>
+          <h1 id="tc-title">শিক্ষক কর্নার</h1>
+          <p>আপনার টেবিলে যা যা থাকে, এখানেও তা-ই আছে। যেকোনো জিনিসে চাপ দিন: পাঠের প্রস্তুতি, ক্লাসে প্রশ্ন দেখানো, খাতা দেখা, প্রশ্নপত্র আর আপনার নিজের অবদান।</p>
         </div>
-        <div class="teacher-board">
-          <p class="board-caption">শ্রেণিকক্ষের ভাবনা</p>
-          <blockquote>“প্রশ্ন করতে সাহস দিন।<br> উত্তর খুঁজতে সময় দিন।”</blockquote>
-          <p class="board-reflection">একটি উত্তর শোনার পর জিজ্ঞেস করুন, “কীভাবে ভাবলে?”</p>
-        </div>
+        <figure class="tc-desk" aria-label="শিক্ষকের টেবিল: প্রতিটি জিনিস একটি কাজের দরজা">
+          <svg viewBox="0 0 1000 600" role="group" aria-labelledby="tc-desk-title">
+            <title id="tc-desk-title">শিক্ষকের টেবিল</title>
+            <defs>
+              <linearGradient id="tcTeak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6438"/><stop offset=".55" stop-color="#83512b"/><stop offset="1" stop-color="#6c4222"/></linearGradient>
+              <linearGradient id="tcBlotter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6152"/><stop offset="1" stop-color="#244c40"/></linearGradient>
+              <linearGradient id="tcBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a87a1f"/><stop offset=".45" stop-color="#e7c25a"/><stop offset="1" stop-color="#9c6d17"/></linearGradient>
+              <filter id="tcShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#2a1608" flood-opacity=".38"/></filter>
+            </defs>
+            <rect x="0" y="0" width="1000" height="600" rx="26" fill="url(#tcTeak)"/>
+            <g stroke="#5c371b" stroke-opacity=".28" fill="none" stroke-width="2">
+              <path d="M0 70q250-24 500 0t500-6M0 190q260 22 520 2t480 10M0 330q240-20 500 4t500-8M0 470q260 18 520-4t480 6M0 560q250-14 500 2t500-4"/>
+            </g>
+            <rect x="170" y="90" width="660" height="420" rx="14" fill="url(#tcBlotter)"/>
+            <rect x="184" y="104" width="632" height="392" rx="8" fill="none" stroke="#9cc3b3" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 8"/>
+
+            <!-- চায়ের কাপ (সাজসজ্জা) -->
+            <g class="tc-cup" aria-hidden="true" transform="translate(880 470)">
+              <ellipse cx="0" cy="8" rx="62" ry="22" fill="#f1ece2" filter="url(#tcShadow)"/>
+              <circle cx="0" cy="0" r="38" fill="#fff" stroke="#d9d2c4" stroke-width="3"/>
+              <circle cx="0" cy="0" r="29" fill="#8a4b1d"/>
+              <path d="M36 -8q24 0 24 14t-22 14" fill="none" stroke="#d9d2c4" stroke-width="9" stroke-linecap="round"/>
+              <g class="tc-steam" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"><path d="M-10 -40q-10-14 0-26t0-26"/><path d="M10 -44q-10-14 0-26t0-26"/></g>
+            </g>
+
+            <!-- পাঠ্যবইয়ের স্তূপ → পাঠ প্রস্তুতি -->
+            <a href="notes.html" class="tc-item" aria-label="পাঠ্যবই: অধ্যায়ের নোট দেখে পাঠের প্রস্তুতি নিন">
+              <g transform="translate(40 60) rotate(-4)" filter="url(#tcShadow)">
+                <rect x="0" y="72" width="200" height="40" rx="6" fill="#2b6cb0"/><rect x="6" y="78" width="188" height="28" rx="3" fill="#f7f4ec"/>
+                <rect x="10" y="34" width="190" height="40" rx="6" fill="#c0392b"/><rect x="16" y="40" width="178" height="28" rx="3" fill="#f7f4ec"/>
+                <rect x="0" y="0" width="196" height="38" rx="6" fill="#27855f"/><rect x="6" y="6" width="184" height="26" rx="3" fill="#f7f4ec"/>
+                <rect x="70" y="-2" width="14" height="44" fill="#e3b23c"/>
+              </g>
+              <g class="tc-tag" transform="translate(52 196)"><rect width="168" height="40" rx="8"/><text x="84" y="27">পাঠের প্রস্তুতি</text></g>
+            </a>
+
+            <!-- হাজিরা খাতা → শিক্ষক হাব -->
+            <a href="teacher-hub.html" class="tc-item" aria-label="হাজিরা খাতা: শিক্ষক হাবে প্রশ্ন ও উপকরণ জমা দিন">
+              <g transform="translate(232 150) rotate(-7)" filter="url(#tcShadow)">
+                <rect x="0" y="0" width="210" height="270" rx="10" fill="#7d1f2c"/>
+                <rect x="0" y="0" width="26" height="270" rx="8" fill="#5e1520"/>
+                <rect x="58" y="56" width="128" height="58" rx="6" fill="#f3e6c8" stroke="#c9a25a" stroke-width="3"/>
+                <text x="122" y="92" text-anchor="middle" class="tc-ink">হাজিরা খাতা</text>
+                <path d="M58 220h128M58 236h96" stroke="#c9a25a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <g class="tc-tag" transform="translate(246 432)"><rect width="176" height="40" rx="8"/><text x="88" y="27">শিক্ষক হাব</text></g>
+            </a>
+
+            <!-- খোলা খাতা ও লাল কলম → খাতা দেখা -->
+            <a href="#tc-feedback" class="tc-item" aria-label="খোলা খাতা ও লাল কলম: খাতা দেখার গাইড ও মন্তব্যের ভান্ডার">
+              <g transform="translate(470 130) rotate(4)" filter="url(#tcShadow)">
+                <rect x="0" y="0" width="290" height="200" rx="8" fill="#fdfdf8"/>
+                <path d="M145 0v200" stroke="#d8d4c8" stroke-width="3"/>
+                <g stroke="#a9c4e6" stroke-width="2"><path d="M14 40h118M14 66h118M14 92h118M14 118h118M14 144h118M14 170h118M158 40h118M158 66h118M158 92h118M158 118h118M158 144h118M158 170h118"/></g>
+                <path d="M12 0v200" stroke="#e8a0a0" stroke-width="2"/>
+                <g stroke="#1f3f8f" stroke-width="3" fill="none" stroke-linecap="round"><path d="M22 58q14-8 28 0t28 0 28 0"/><path d="M22 84q16-6 32 0t32 0"/><path d="M168 58q14-8 28 0t28 0 30 0"/><path d="M168 110q12-6 24 0t24 0"/></g>
+                <path class="tc-redtick" d="M200 140l14 14 30-34" fill="none" stroke="#d0312d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(560 360) rotate(-24)" filter="url(#tcShadow)">
+                <rect x="0" y="0" width="190" height="16" rx="8" fill="#d0312d"/><rect x="150" y="0" width="40" height="16" rx="6" fill="#8e1f1c"/>
+                <path d="M0 0l-22 8 22 8z" fill="#f2c9a0"/><path d="M-22 8l-8 0" stroke="#333" stroke-width="3"/>
+              </g>
+              <g class="tc-tag" transform="translate(546 402)"><rect width="176" height="40" rx="8"/><text x="88" y="27">খাতা দেখা</text></g>
+            </a>
+
+            <!-- প্রশ্নপত্রের স্তূপ → প্রশ্নপত্র তৈরি -->
+            <a href="paper-builder.html" class="tc-item" aria-label="প্রশ্নপত্রের স্তূপ: প্রশ্নপত্র তৈরি করুন">
+              <g transform="translate(780 70) rotate(6)" filter="url(#tcShadow)">
+                <rect x="12" y="12" width="170" height="220" rx="4" fill="#ecebe4"/>
+                <rect x="6" y="6" width="170" height="220" rx="4" fill="#f4f3ee"/>
+                <rect x="0" y="0" width="170" height="220" rx="4" fill="#fff"/>
+                <text x="85" y="34" text-anchor="middle" class="tc-ink tc-small">প্রশ্নপত্র</text>
+                <g stroke="#b8bcc6" stroke-width="3" stroke-linecap="round"><path d="M22 58h126M22 82h110M22 106h126M22 130h96M22 154h126M22 178h80"/></g>
+                <path d="M140 -10v34a10 10 0 0 1-20 0v-28" fill="none" stroke="#8d97a5" stroke-width="5"/>
+              </g>
+              <g class="tc-tag" transform="translate(792 300)"><rect width="176" height="40" rx="8"/><text x="88" y="27">প্রশ্নপত্র তৈরি</text></g>
+            </a>
+
+            <!-- পিতলের ঘণ্টা → ক্লাসে দেখান -->
+            <a href="classroom.html" class="tc-item tc-bell-item" aria-label="পিতলের ঘণ্টা: ক্লাসে পর্দায় প্রশ্ন দেখান">
+              <g class="tc-handbell" transform="translate(128 330)" filter="url(#tcShadow)">
+                <rect x="-11" y="-6" width="22" height="70" rx="10" fill="#6b3d1f"/>
+                <path d="M-56 150q4-82 56-90q52 8 56 90z" fill="url(#tcBrass)"/>
+                <rect x="-64" y="146" width="128" height="16" rx="8" fill="#b88a2c"/>
+                <circle cx="0" cy="168" r="11" fill="#8a6418"/>
+              </g>
+              <g class="tc-tag" transform="translate(52 518)"><rect width="168" height="40" rx="8"/><text x="84" y="27">ক্লাসে দেখান</text></g>
+            </a>
+
+            <!-- নামফলক → সম্মাননা ফলক -->
+            <a href="#tc-honour" class="tc-item" aria-label="নামফলক: সম্মাননা ফলকে প্রশ্নপাঠের শিক্ষকরা">
+              <g transform="translate(430 520)" filter="url(#tcShadow)">
+                <path d="M0 52l20-52h200l20 52z" fill="#5a331a"/>
+                <rect x="22" y="6" width="196" height="38" rx="4" fill="url(#tcBrass)"/>
+                <text x="120" y="33" text-anchor="middle" class="tc-plate">শিক্ষক</text>
+              </g>
+              <g class="tc-tag" transform="translate(682 528)"><rect width="176" height="40" rx="8"/><text x="88" y="27">সম্মাননা ফলক</text></g>
+            </a>
+          </svg>
+          <figcaption class="sr-only">টেবিলের প্রতিটি জিনিস একটি লিংক। নিচে একই লিংকগুলো তালিকা হিসেবেও আছে।</figcaption>
+        </figure>
+        <ul class="tc-desk-list">
+          <li><a href="notes.html"><span aria-hidden="true">📚</span><b>পাঠের প্রস্তুতি</b><small>অধ্যায়ের নোট ও শিখনলক্ষ্য</small></a></li>
+          <li><a href="classroom.html"><span aria-hidden="true">🔔</span><b>ক্লাসে দেখান</b><small>পর্দাজুড়ে প্রশ্ন, টাইমারসহ</small></a></li>
+          <li><a href="#tc-feedback"><span aria-hidden="true">🖍️</span><b>খাতা দেখা</b><small>লাল কলমের গাইড ও মন্তব্য</small></a></li>
+          <li><a href="paper-builder.html"><span aria-hidden="true">📄</span><b>প্রশ্নপত্র তৈরি</b><small>উত্তরমালাসহ প্রিন্ট</small></a></li>
+          <li><a href="teacher-hub.html"><span aria-hidden="true">📕</span><b>শিক্ষক হাব</b><small>নিজের প্রশ্ন ও উপকরণ জমা</small></a></li>
+          <li><a href="#tc-honour"><span aria-hidden="true">🏅</span><b>সম্মাননা ফলক</b><small>আমাদের শিক্ষকরা</small></a></li>
+        </ul>
       </div>
     </section>
-    <section class="section">
+
+    <section class="tc-day" aria-labelledby="tc-day-title">
       <div class="wrap">
-        <div class="section-head"><h2>পাঠ ও মূল্যায়নের উপকরণ</h2></div>
-        <div class="tool-grid">
-          <a class="tool-card" href="notes.html"><h3>পাঠের আগে লক্ষ্য ঠিক করুন</h3><p>অধ্যায়ের শিখনলক্ষ্য ও সমাধানসহ উদাহরণ থেকে আজকের পাঠের একটি স্পষ্ট কাজ বেছে নিন।</p><span class="card-link">অধ্যায়ভিত্তিক নোট</span></a>
-          <a class="tool-card" href="question-bank.html"><h3>বোঝাপড়া যাচাই করুন</h3><p>একটি ধারণাভিত্তিক প্রশ্নের পাশে একটি প্রয়োগের প্রশ্ন রাখুন। উত্তরের পেছনের যুক্তি জানতে সময় দিন।</p><span class="card-link">প্রশ্নব্যাংক</span></a>
-          <a class="tool-card" href="paper-builder.html"><h3>উত্তরমালা আগে মিলিয়ে নিন</h3><p>প্রশ্নের ভাষা, পূর্ণমান এবং লিখিত উত্তরের নম্বর বণ্টন দেখুন। প্রশ্নপত্র ও উত্তরমালা আলাদা করে রাখুন।</p><span class="card-link">প্রশ্নপত্র তৈরি</span></a>
+        <div class="tc-head">
+          <h2 id="tc-day-title">শিক্ষকের দিন</h2>
+          <p>দিনের প্রতিটি ঘণ্টার জন্য একটি করে কাজ। বাংলাদেশ সময় ধরে এখনকার ঘণ্টাটি আলাদা করে দেখানো হয়।</p>
         </div>
+        <ol class="tc-routine" data-tc-routine>
+          <li data-from="7" data-to="9"><p class="tc-time">সকাল ৭টা–৯টা</p><h3>প্রস্তুতির ঘণ্টা</h3><p>আজকের পাঠের একটি স্পষ্ট লক্ষ্য ঠিক করুন। অধ্যায়ের শিখনলক্ষ্য আর সমাধানসহ উদাহরণ থেকে একটি কাজ বেছে নিন।</p>
+            <div class="tc-acts"><a href="notes.html">অধ্যায়ের নোট</a><button type="button" data-tc-plan>পাঠ পরিকল্পনার ছক প্রিন্ট</button></div></li>
+          <li data-from="9" data-to="13"><p class="tc-time">সকাল ৯টা–দুপুর ১টা</p><h3>ক্লাসের ঘণ্টা</h3><p>পর্দায় একটি করে প্রশ্ন দেখিয়ে ক্লাসেই কুইজ নিন। উত্তর শোনার পর জিজ্ঞেস করুন, “কীভাবে ভাবলে?”</p>
+            <div class="tc-acts"><a href="classroom.html">ক্লাসে দেখান</a><a href="question-bank.html">প্রশ্নব্যাংক</a></div></li>
+          <li data-from="13" data-to="14"><p class="tc-time">দুপুর ১টা–২টা</p><h3>টিফিনের বিরতি</h3><p>বিরতির পরের ক্লাসের জন্য তিন প্রশ্নের একটি এক্সিট টিকিট বেছে রাখুন: একটি মনে রাখার, একটি বোঝার, একটি প্রয়োগের।</p>
+            <div class="tc-acts"><a href="question-bank.html">প্রশ্ন বাছাই</a></div></li>
+          <li data-from="14" data-to="18"><p class="tc-time">দুপুর ২টা–সন্ধ্যা ৬টা</p><h3>খাতা দেখার সময়</h3><p>প্রতিটি খাতায় একটি ঠিক কাজ চিহ্নিত করুন, আর একটি পরের ধাপ লিখে দিন। লম্বা মন্তব্যের চেয়ে স্পষ্ট একটি ধাপ বেশি কাজে দেয়।</p>
+            <div class="tc-acts"><a href="#tc-feedback">লাল কলমের গাইড</a></div></li>
+          <li data-from="18" data-to="21"><p class="tc-time">সন্ধ্যা ৬টা–রাত ৯টা</p><h3>প্রশ্নপত্রের সময়</h3><p>প্রশ্নের ভাষা, পূর্ণমান আর লিখিত উত্তরের নম্বর বণ্টন মিলিয়ে নিন। প্রশ্নপত্র ও উত্তরমালা আলাদা করে রাখুন।</p>
+            <div class="tc-acts"><a href="paper-builder.html">প্রশ্নপত্র তৈরি</a></div></li>
+          <li data-from="21" data-to="31"><p class="tc-time">রাত ৯টার পর</p><h3>অবদানের সময়</h3><p>দিনের সেরা প্রশ্নটি শিক্ষক হাবে জমা দিন। যাচাইয়ের পর আপনার নাম ও প্রতিষ্ঠানসহ তা সারা দেশের শিক্ষার্থীর কাছে পৌঁছাবে।</p>
+            <div class="tc-acts"><a href="teacher-hub.html">শিক্ষক হাব</a></div></li>
+        </ol>
       </div>
     </section>
-    <section class="section teacher-hub-cta" aria-labelledby="hubTitle">
-      <div class="wrap">
-        <div class="panel parent-online-card">
-          <div>
-            <h2 id="hubTitle">শিক্ষক হাবে যোগ দিন</h2>
-            <p>নিজের লেখা প্রশ্ন আর ক্লাসের উপকরণ প্রশ্নপাঠে জমা দিন। প্রশ্নপাঠ টিম যাচাই করে <strong>আপনার নাম ও প্রতিষ্ঠানসহ</strong> প্রকাশ করবে, সারা দেশের শিক্ষার্থী অনুশীলন করতে পারবে।</p>
-            <ul><li>MCQ (ব্যাখ্যাসহ) ও লিখিত প্রশ্ন (নমুনা উত্তরসহ)</li><li>ভিডিও ক্লাস, ওয়ার্কশিট বা উপকারী লিংক শেয়ার</li><li>নিজের প্রোফাইল আর প্রকাশিত প্রশ্নের হিসাব</li></ul>
+
+    <section class="tc-feedback" id="tc-feedback" aria-labelledby="tc-fb-title">
+      <div class="wrap tc-fb-grid">
+        <div>
+          <div class="tc-head">
+            <h2 id="tc-fb-title">লাল কলমের খাতা</h2>
+            <p>ছোট প্রতিক্রিয়া, স্পষ্ট পরের ধাপ। শিক্ষার্থী কী ঠিক করেছে আগে তা দেখান, তারপর একটিমাত্র জিনিস ঠিক করতে বলুন।</p>
           </div>
-          <a class="btn btn-primary" href="teacher-hub.html">শিক্ষক হাবে যান</a>
+          <figure class="tc-notebook" data-tc-notebook>
+            <svg viewBox="0 0 560 400" role="img" aria-label="শিক্ষার্থীর খাতায় শিক্ষক লাল কলমে সূত্রের পাশে টিক দিয়েছেন, এককহীন উত্তর গোল করেছেন এবং মার্জিনে লিখেছেন: এককটা লেখো">
+              <rect x="0" y="0" width="560" height="400" rx="10" fill="#fdfdf9"/>
+              <g stroke="#b9cfe9" stroke-width="1.5"><path d="M0 70h560M0 120h560M0 170h560M0 220h560M0 270h560M0 320h560M0 370h560"/></g>
+              <path d="M118 0v400" stroke="#ef9d9d" stroke-width="2"/>
+              <g class="tc-hand" fill="#1f3f8f">
+                <text x="132" y="58">প্রশ্ন: মাঠের দৈর্ঘ্য ৮ মি, প্রস্থ ৫ মি। ক্ষেত্রফল কত?</text>
+                <text x="132" y="110">ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ</text>
+                <text x="132" y="160">= ৮ × ৫</text>
+                <text x="132" y="210">= ৪০</text>
+              </g>
+              <g class="tc-red" fill="none" stroke="#d0312d" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+                <path class="tc-s1" pathLength="1" d="M372 92l12 13 24-28"/>
+                <path class="tc-s2" pathLength="1" d="M190 198c0-18-50-24-58-6s4 30 30 28 36-10 28-24"/>
+                <path class="tc-s3" pathLength="1" d="M200 206q60 0 92-38"/>
+              </g>
+              <g class="tc-red-text" fill="#d0312d">
+                <text class="tc-t1" x="300" y="160">এককটা লেখো!</text>
+                <text class="tc-t2" x="300" y="186">৪০ বর্গমিটার</text>
+                <text class="tc-t3" x="132" y="300">সূত্র ঠিক বেছেছ, হিসাবও ঠিক। 👍</text>
+                <text class="tc-t4" x="132" y="350">এবার উত্তরের সাথে একক লিখে দেখো।</text>
+              </g>
+              <text x="14" y="40" class="tc-margin" fill="#c8b9a7">১৮/১২</text>
+            </svg>
+            <button type="button" class="tc-replay" data-tc-replay>আবার দেখাও ↺</button>
+          </figure>
+        </div>
+        <div class="tc-bank">
+          <h3>মন্তব্যের ভান্ডার</h3>
+          <p class="tc-muted">খাতায় লেখার মতো ছোট মন্তব্য। চাপ দিলে কপি হবে, পরে নিজের মতো বদলে নিন।</p>
+          <div class="tc-tabs" role="tablist" aria-label="মন্তব্যের ধরন" data-tc-tabs>
+            <button type="button" role="tab" aria-selected="true" data-tab="praise">প্রশংসা</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="next">পরের ধাপ</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="ask">ভাবনার প্রশ্ন</button>
+          </div>
+          <ul class="tc-comments" data-tc-comments role="tabpanel"></ul>
+          <p class="tc-toast" data-tc-toast role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="communityResourcesTitle" hidden>
+
+    <section class="tc-honour" id="tc-honour" aria-labelledby="tc-honour-title">
       <div class="wrap">
-        <div class="section-head"><h2 id="communityResourcesTitle">শিক্ষকদের শেয়ার করা রিসোর্স</h2><p>প্রশ্নপাঠ টিমের যাচাই করা উপকরণ। বাইরের লিংক নতুন ট্যাবে খুলবে।</p></div>
+        <div class="tc-plaque">
+          <p class="tc-plaque-cap">প্রশ্নপাঠ</p>
+          <h2 id="tc-honour-title">সম্মাননা ফলক</h2>
+          <p class="tc-plaque-sub">প্রশ্ন ও উপকরণ দিয়ে সারা দেশের শিক্ষার্থীর পাশে দাঁড়িয়েছেন যাঁরা</p>
+          <ol class="tc-names" data-tc-names></ol>
+          <div class="tc-plaque-empty" data-tc-empty>
+            <p class="tc-engraved">প্রথম নামটি আপনার হতে পারে</p>
+            <p>শিক্ষক হাবে একটি প্রশ্ন জমা দিন। যাচাইয়ের পর আপনার নাম ও প্রতিষ্ঠান এই ফলকে উঠবে।</p>
+          </div>
+          <a class="tc-plaque-btn" href="teacher-hub.html">শিক্ষক হাবে যোগ দিন</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tc-resources" hidden aria-labelledby="tc-res-title">
+      <div class="wrap">
+        <div class="tc-head"><h2 id="tc-res-title">শিক্ষকদের শেয়ার করা রিসোর্স</h2><p>প্রশ্নপাঠ টিমের যাচাই করা উপকরণ। বাইরের লিংক নতুন ট্যাবে খুলবে।</p></div>
         <div class="tool-grid" id="communityResources"></div>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="communityTeachersTitle" hidden>
-      <div class="wrap">
-        <div class="section-head"><h2 id="communityTeachersTitle">আমাদের শিক্ষকরা</h2></div>
-        <div class="tool-grid" id="communityTeachers"></div>
-      </div>
-    </section>
-    <section class="section teacher-reflection">
-      <div class="wrap content-wrap panel prose">
-        <h2>ছোট প্রতিক্রিয়া, স্পষ্ট পরের ধাপ</h2>
-        <p>খাতায় একটি কাজের উদাহরণ ধরুন। শিক্ষার্থী সেখানে কী ঠিক করেছে বলুন, তারপর পরেরবার কী চেষ্টা করবে তা দেখান।</p>
-        <p>“সূত্র ঠিক বেছেছ। এবার প্রতিটি মানের পাশে একক লিখে আবার হিসাব করো।”</p>
       </div>
     </section>
   </main>

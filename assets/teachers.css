@@ -1,0 +1,125 @@
+/* শিক্ষক কর্নার: শিক্ষকের টেবিল, শিক্ষকের দিন, লাল কলমের খাতা, সম্মাননা ফলক */
+.tc-page { --teak: #7a4a26; --teak-dark: #4f2d14; --blotter: #2f6152; --maroon: #7d1f2c; --redpen: #d0312d; --ink: #1f3f8f; --brass: #c9962b; --paper: #fdfdf9; background: #eef2f1; }
+.tc-head { margin-bottom: clamp(1rem, 3vw, 1.6rem); }
+.tc-head h2 { margin: 0 0 .35rem; font-family: var(--heading); color: #18302a; font-size: clamp(1.5rem, 3.6vw, 2.2rem); }
+.tc-head p { margin: 0; max-width: 62ch; color: #4b5a57; }
+.tc-muted { color: #5b6664; margin: .2rem 0 .8rem; }
+
+/* শুরুর দৃশ্য: শিক্ষকের টেবিল */
+.tc-hero { background: linear-gradient(180deg, #e3ebe8, #eef2f1); padding-block: clamp(24px, 4vw, 48px) clamp(28px, 5vw, 56px); }
+.tc-hero-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+.tc-hero-copy h1 { margin: .3rem 0 .6rem; font-family: var(--heading); font-size: clamp(2.2rem, 5.4vw, 3.6rem); color: #18302a; line-height: 1.1; }
+.tc-hero-copy p { color: #3f4c49; max-width: 46ch; }
+.tc-now { display: inline-flex; align-items: center; gap: .45rem; margin: 0 0 .9rem; padding: .4rem .9rem; border-radius: 999px; background: #fff; border: 1px solid #c9d8d3; color: #18302a; font-weight: 700; font-size: .95rem; }
+.tc-now a { color: var(--redpen); }
+.tc-bell { display: inline-block; transform-origin: 50% 10%; }
+.tc-desk { margin: 0; }
+.tc-desk svg { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 22px 44px #2a160833; }
+.tc-desk text { font-family: var(--heading, inherit); }
+.tc-ink { font-size: 22px; font-weight: 700; fill: #5e1520; }
+.tc-small { font-size: 18px; fill: #34404d; }
+.tc-plate { font-size: 22px; font-weight: 800; fill: #4f2d14; letter-spacing: .04em; }
+.tc-tag rect { fill: #fff8d6; stroke: #e0c76a; stroke-width: 2; }
+.tc-tag text { font-size: 20px; font-weight: 700; fill: #3b2a12; text-anchor: middle; }
+.tc-item { cursor: pointer; }
+.tc-item > g:first-child { transition: transform .25s ease; transform-box: fill-box; transform-origin: center; }
+.tc-item:hover > g:first-child, .tc-item:focus-visible > g:first-child { transform: translateY(-8px); }
+.tc-item:focus-visible { outline: none; }
+.tc-item:focus-visible .tc-tag rect, .tc-item:hover .tc-tag rect { fill: #ffe9a3; stroke: #b3891e; stroke-width: 3; }
+.tc-bell-item:hover .tc-handbell, .tc-bell-item:focus-visible .tc-handbell { animation: tcSwing .9s ease-in-out 2; transform-origin: 0 0; transform-box: view-box; }
+.tc-desk-list { display: none; list-style: none; margin: 0; padding: 0; }
+.tc-desk-list a { display: grid; grid-template-columns: 2.2rem 1fr; column-gap: .6rem; align-items: center; min-height: 56px; padding: .6rem .8rem; background: #fff; border: 1px solid #d5e0dc; border-radius: 14px; color: #18302a; text-decoration: none; }
+.tc-desk-list span { grid-row: span 2; font-size: 1.5rem; }
+.tc-desk-list small { color: #5b6664; }
+/* ছবির একমাত্র চলমান মুহূর্ত: পাতা খুললে জিনিসগুলো টেবিলে এসে বসে */
+@media (prefers-reduced-motion: no-preference) {
+  .tc-desk .tc-item, .tc-desk .tc-cup { animation: tcSettle .7s cubic-bezier(.2,.7,.3,1) both; }
+  .tc-desk .tc-item:nth-of-type(2) { animation-delay: .08s; } .tc-desk .tc-item:nth-of-type(3) { animation-delay: .16s; }
+  .tc-desk .tc-item:nth-of-type(4) { animation-delay: .24s; } .tc-desk .tc-item:nth-of-type(5) { animation-delay: .32s; } .tc-desk .tc-item:nth-of-type(6) { animation-delay: .4s; }
+  .tc-steam path { animation: tcSteam 3.2s ease-in-out infinite; } .tc-steam path + path { animation-delay: 1.4s; }
+  .tc-now.is-ringing .tc-bell { animation: tcRing 1.6s ease-in-out 3; }
+}
+@keyframes tcSettle { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+@keyframes tcSteam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes tcSwing { 0%, 100% { transform: translate(128px, 330px) rotate(0); } 25% { transform: translate(128px, 330px) rotate(14deg); } 75% { transform: translate(128px, 330px) rotate(-14deg); } }
+@keyframes tcRing { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(18deg); } 20%, 40% { transform: rotate(-18deg); } }
+
+/* শিক্ষকের দিন: ক্লাস রুটিনের মতো ছক */
+.tc-day { padding-block: clamp(36px, 6vw, 72px); }
+.tc-routine { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid #18302a; border-radius: 18px; overflow: hidden; background: #fff; }
+.tc-routine li { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: .4rem; padding: 1rem .9rem 1rem; border-inline-start: 1px dashed #b9c8c3; }
+.tc-routine li:first-child { border-inline-start: 0; }
+.tc-time { margin: 0; font-size: .85rem; font-weight: 700; color: #6a5b2d; background: #fbf3d8; border-radius: 8px; padding: .2rem .5rem; justify-self: start; }
+.tc-routine h3 { margin: 0; font-family: var(--heading); color: #18302a; font-size: 1.12rem; }
+.tc-routine p:not(.tc-time) { margin: 0; color: #4b5a57; font-size: .95rem; }
+.tc-acts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+.tc-acts a, .tc-acts button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .8rem; border-radius: 10px; border: 1.5px solid #2f6152; background: #fff; color: #1f4f43; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.tc-acts a:hover, .tc-acts button:hover, .tc-acts a:focus-visible, .tc-acts button:focus-visible { background: #2f6152; color: #fff; }
+.tc-routine li.is-now { background: #fff8e1; box-shadow: inset 0 0 0 3px #c9962b; }
+.tc-routine li.is-now::before { content: "🔔 এখন"; position: absolute; top: .7rem; inset-inline-end: .7rem; font-size: .8rem; font-weight: 800; color: #8a5a00; }
+.tc-routine li.is-next::before { content: "পরের ঘণ্টা"; position: absolute; top: .7rem; inset-inline-end: .7rem; font-size: .78rem; font-weight: 700; color: #6a5b2d; }
+
+/* লাল কলমের খাতা */
+.tc-feedback { padding-block: clamp(36px, 6vw, 72px); background: #f7f6f1; border-block: 1px solid #e2ddd0; }
+.tc-fb-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: start; }
+.tc-notebook { margin: 0; position: relative; }
+.tc-notebook svg { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 14px 30px #3d2c1222, 0 0 0 1px #e6e1d4; transform: rotate(-1deg); }
+.tc-notebook text { font-family: var(--heading, inherit); font-size: 20px; }
+.tc-hand text { font-size: 21px; }
+.tc-red-text text { font-weight: 700; font-size: 21px; }
+.tc-margin { font-size: 15px !important; }
+.tc-replay { position: absolute; bottom: .6rem; inset-inline-end: .8rem; min-height: 40px; padding: 0 .8rem; border: 1px solid #e2c3c0; border-radius: 10px; background: #fff; color: var(--redpen); font: inherit; font-weight: 700; cursor: pointer; }
+.tc-red path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.tc-red-text text { opacity: 1; }
+.tc-notebook.is-marking .tc-red path { stroke-dashoffset: 1; animation: tcDraw .6s ease-out forwards; }
+.tc-notebook.is-marking .tc-s1 { animation-delay: .2s !important; } .tc-notebook.is-marking .tc-s2 { animation-delay: 1s !important; } .tc-notebook.is-marking .tc-s3 { animation-delay: 1.8s !important; }
+.tc-notebook.is-marking .tc-red-text text { opacity: 0; animation: tcAppear .4s ease-out forwards; }
+.tc-notebook.is-marking .tc-t1 { animation-delay: 2.3s !important; } .tc-notebook.is-marking .tc-t2 { animation-delay: 2.7s !important; }
+.tc-notebook.is-marking .tc-t3 { animation-delay: 3.3s !important; } .tc-notebook.is-marking .tc-t4 { animation-delay: 3.8s !important; }
+@keyframes tcDraw { to { stroke-dashoffset: 0; } }
+@keyframes tcAppear { to { opacity: 1; } }
+.tc-bank h3 { margin: 0; font-family: var(--heading); color: #18302a; font-size: 1.3rem; }
+.tc-tabs { display: flex; gap: .3rem; border-bottom: 2px solid #e2ddd0; margin-bottom: .7rem; }
+.tc-tabs button { min-height: 44px; padding: 0 .9rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; font: inherit; font-weight: 700; color: #5b6664; cursor: pointer; }
+.tc-tabs button[aria-selected="true"] { color: var(--redpen); border-bottom-color: var(--redpen); }
+.tc-comments { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.tc-comments button { width: 100%; display: flex; justify-content: space-between; gap: .8rem; align-items: center; text-align: start; min-height: 48px; padding: .55rem .8rem; border: 1px solid #e2ddd0; border-inline-start: 4px solid var(--redpen); border-radius: 10px; background: #fff; font: inherit; color: #2a2a2a; cursor: pointer; }
+.tc-comments button:hover, .tc-comments button:focus-visible { background: #fff6f5; }
+.tc-comments small { flex: none; color: var(--redpen); font-weight: 700; }
+.tc-toast { min-height: 1.4em; margin: .5rem 0 0; color: #1d6b43; font-weight: 700; }
+
+/* সম্মাননা ফলক */
+.tc-honour { padding-block: clamp(40px, 7vw, 84px); background: #e3ebe8; }
+.tc-plaque { max-width: 760px; margin-inline: auto; text-align: center; padding: clamp(1.6rem, 5vw, 3rem) clamp(1.2rem, 5vw, 3.4rem); border-radius: 14px; color: #f3d27a;
+  background: repeating-linear-gradient(92deg, #ffffff08 0 2px, transparent 2px 14px), linear-gradient(160deg, #6b3d1d, #4a2810 60%, #3a1f0c);
+  box-shadow: inset 0 0 0 10px #5a3317, inset 0 0 0 13px #c9962b, 0 24px 46px #2a160840; }
+.tc-plaque-cap { margin: 0; font-size: .95rem; color: #d9b25a; }
+.tc-plaque h2 { margin: .2rem 0; font-family: var(--heading); font-size: clamp(1.8rem, 4.6vw, 2.7rem); color: #f6d77f; text-shadow: 0 1px 0 #2a1406, 0 -1px 0 #ffe9a8aa; }
+.tc-plaque-sub { margin: 0 auto 1.4rem; max-width: 44ch; color: #e8cf94; }
+.tc-names { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .1rem; counter-reset: tcn; }
+.tc-names li { counter-increment: tcn; display: grid; grid-template-columns: 2.4rem 1fr auto; gap: .6rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px solid #c9962b55; text-align: start; }
+.tc-names li::before { content: counter(tcn, bengali) "."; color: #d9b25a; font-weight: 700; }
+.tc-names b { color: #f6d77f; font-size: 1.12rem; }
+.tc-names span { display: block; color: #e8cf94; font-size: .9rem; }
+.tc-names em { font-style: normal; color: #f3d27a; font-weight: 700; white-space: nowrap; }
+.tc-plaque-empty { margin-bottom: 1.2rem; color: #e8cf94; }
+.tc-engraved { margin: .4rem 0; font-family: var(--heading); font-size: clamp(1.3rem, 3.4vw, 1.8rem); color: #f6d77f; border-block: 1px solid #c9962b66; padding-block: .8rem; }
+.tc-plaque-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.4rem; border-radius: 10px; background: linear-gradient(90deg, #a87a1f, #e7c25a 50%, #a87a1f); color: #3a1f0c; font-weight: 800; text-decoration: none; }
+.tc-plaque-btn:hover, .tc-plaque-btn:focus-visible { filter: brightness(1.08); outline: 3px solid #fff3c4; outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .tc-routine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tc-routine li:nth-child(4) { border-inline-start: 0; }
+  .tc-routine li:nth-child(n+4) { border-top: 1px dashed #b9c8c3; }
+  .tc-fb-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) { .tc-hero-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .tc-desk { display: none; }
+  .tc-desk-list { display: grid; gap: .5rem; }
+  .tc-routine { grid-template-columns: 1fr; }
+  .tc-routine li { border-inline-start: 0 !important; border-top: 1px dashed #b9c8c3; }
+  .tc-routine li:first-child { border-top: 0; }
+  .tc-names li { grid-template-columns: 2rem 1fr; } .tc-names em { grid-column: 2; }
+}
+@media print { .tc-hero, .tc-honour, .tc-replay { display: none; } }
