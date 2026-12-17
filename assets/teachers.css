@@ -55,9 +55,10 @@
 .tc-acts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
 .tc-acts a, .tc-acts button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .8rem; border-radius: 10px; border: 1.5px solid #2f6152; background: #fff; color: #1f4f43; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; }
 .tc-acts a:hover, .tc-acts button:hover, .tc-acts a:focus-visible, .tc-acts button:focus-visible { background: #2f6152; color: #fff; }
+.tc-routine li.is-now, .tc-routine li.is-next { padding-top: 2.1rem; }
 .tc-routine li.is-now { background: #fff8e1; box-shadow: inset 0 0 0 3px #c9962b; }
-.tc-routine li.is-now::before { content: "🔔 এখন"; position: absolute; top: .7rem; inset-inline-end: .7rem; font-size: .8rem; font-weight: 800; color: #8a5a00; }
-.tc-routine li.is-next::before { content: "পরের ঘণ্টা"; position: absolute; top: .7rem; inset-inline-end: .7rem; font-size: .78rem; font-weight: 700; color: #6a5b2d; }
+.tc-routine li.is-now::before { content: "🔔 এখন"; position: absolute; top: .55rem; inset-inline-end: .7rem; font-size: .8rem; font-weight: 800; color: #8a5a00; }
+.tc-routine li.is-next::before { content: "পরের ঘণ্টা"; position: absolute; top: .55rem; inset-inline-end: .7rem; font-size: .78rem; font-weight: 700; color: #6a5b2d; }
 
 /* লাল কলমের খাতা */
 .tc-feedback { padding-block: clamp(36px, 6vw, 72px); background: #f7f6f1; border-block: 1px solid #e2ddd0; }
