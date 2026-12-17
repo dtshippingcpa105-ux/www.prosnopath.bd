@@ -229,6 +229,7 @@
       const { teacher } = await PB.studentRequest("/teacher/session");
       if (!teacher) { show("login"); say(""); return; }
       $("[data-eh-who]").textContent = teacher.name;
+      $(".eh-who").hidden = false;
       if (teacher.status !== "approved") $("[data-eh-pending]").hidden = false;
       say("");
       addEventListener("hashchange", route);
