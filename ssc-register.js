@@ -57,7 +57,11 @@ function sscCq(subject, chapter, stimulus, parts, answers) {
 // অধ্যায়ভিত্তিক সৃজনশীল প্রশ্ন: নোট পাতায় দেখায় (CREATIVE_QUESTIONS) এবং প্রশ্নব্যাংক ও প্রশ্নপত্র তৈরিতেও যোগ হয়।
 // sets: { অধ্যায়-id: [{ stem, parts: [[ক-প্রশ্ন, উত্তর], [খ, …], [গ, …], [ঘ, …]] }] }
 function sscCreative(subjectId, sets) {
-  window.CREATIVE_QUESTIONS = Object.assign(window.CREATIVE_QUESTIONS || {}, sets);
+  // একই অধ্যায়ে পরে আরও প্রশ্ন যোগ হলে আগেরগুলো মুছে না গিয়ে পাশে যুক্ত হয়
+  const all = window.CREATIVE_QUESTIONS = window.CREATIVE_QUESTIONS || {};
+  for (const [id, list] of Object.entries(sets)) {
+    all[id] = (all[id] || []).concat(list.filter((item) => !(all[id] || []).some((old) => old.stem === item.stem)));
+  }
   for (const [id, list] of Object.entries(sets)) {
     const chapter = STUDY_CHAPTERS.find((c) => c.id === id && c.classId === "c9");
     const bank = chapter && QUESTION_BANK["c9|" + subjectId]?.chapters?.[chapter.chapter];
@@ -89,6 +93,23 @@ function sscMoreMcq(subjectId, sets) {
         item.answer = (item.answer - shift + 4) % 4;
       }
       chapter.mcq.push(item);
+    }
+  }
+}
+
+// অধ্যায়ে বাড়তি সংক্ষিপ্ত প্রশ্ন যোগ: একই প্রশ্ন আগে থাকলে বাদ যায়।
+// sets: { অধ্যায়-id: [sscS(প্রশ্ন, নম্বর, উত্তর, [মূল্যায়নের দিক]), …] }
+function sscMoreShort(subjectId, sets) {
+  const norm = (text) => text.replace(/[\s?？।,]/g, "");
+  for (const [id, items] of Object.entries(sets)) {
+    const chapter = STUDY_CHAPTERS.find((c) => c.classId === "c9" && c.subjectId === subjectId && c.id === id);
+    if (!chapter) { console.warn("sscMoreShort: অধ্যায় পাওয়া যায়নি", id); continue; }
+    chapter.short = chapter.short || [];
+    const seen = new Set(chapter.short.map((x) => norm(x.q)));
+    for (const item of items) {
+      if (seen.has(norm(item.q))) continue;
+      seen.add(norm(item.q));
+      chapter.short.push(item);
     }
   }
 }
