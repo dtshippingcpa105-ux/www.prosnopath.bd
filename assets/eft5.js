@@ -184,6 +184,49 @@
     return `<div class="eft-practice">${STAMPS.filter(([id]) => meta[id]).map(([id]) => g(id, meta[id][0], meta[id][1], meta[id][2]())).join("")}</div>`;
   }
 
+  // ── পড়াশোনার গভীর অংশ: লেসনভিত্তিক সমাধান, গ্রামার, মডেল প্রশ্ন (যে ইউনিটে ডেটা আছে শুধু সেখানে) ──
+  const isEn = (t) => { const s = String(t); const lat = (s.match(/[A-Za-z]/g) || []).length; const bn = (s.match(/[\u0980-\u09FF]/g) || []).length; return lat > bn; };
+  const line = (t) => `<span${isEn(t) ? ' lang="en"' : ""}>${esc(t).replace(/\n/g, "<br>")}</span>`;
+  const list = (arr, tag = "ul") => `<${tag}>${arr.map((t) => `<li>${line(t)}</li>`).join("")}</${tag}>`;
+  const reveal = (label, inner) => `<details class="eft-ans"><summary>${label}</summary><div class="eft-ans-body">${inner}</div></details>`;
+
+  function lessonsSec() {
+    if (!U.lessons) return "";
+    return section("lessons", "📖", "লেসন ধরে ধরে: পাঠ, ব্যাখ্যা ও বইয়ের সব অনুশীলনের সমাধান",
+      "প্রতিটি লেসন খুলে আগে বাংলায় কী আছে বুঝে নাও, তারপর বইয়ের অনুশীলন নিজে করে সমাধান মিলিয়ে দেখো।",
+      `<div class="eft-lessons">${U.lessons.map((l, i) => `<details class="eft-lesson"${i === 0 ? " open" : ""}><summary><b>Lesson ${bnDigits(l.n)}</b> <span lang="en">${esc(l.t)}</span>${l.p ? `<small>পৃষ্ঠা ${l.p}</small>` : ""}</summary>
+        <div class="eft-lesson-body"><p class="eft-lesson-about">${esc(l.bn)}</p>
+        ${l.learn ? `<div class="eft-learn"><h4>এই লেসনে যা শিখব</h4>${list(l.learn)}</div>` : ""}
+        ${(l.acts || []).map((a) => `<article class="eft-act"><h4><span class="eft-act-k" lang="en">${esc(a.k)}</span> ${esc(a.q)}</h4>${a.hint ? `<p class="eft-act-hint">${esc(a.hint)}</p>` : ""}${reveal("✅ সমাধান দেখো", list(a.a, a.ol ? "ol" : "ul") + (a.note ? `<p class="eft-act-note">${esc(a.note)}</p>` : ""))}</article>`).join("")}
+        </div></details>`).join("")}</div>`);
+  }
+
+  function grammarSec() {
+    if (!U.grammar) return "";
+    return section("grammar", "🧠", "গ্রামার ধাপে ধাপে", "এই ইউনিটের প্রতিটি গ্রামার বিষয়: কখন বসে, গঠন কী, অনেক উদাহরণ, সাধারণ ভুল, আর শেষে নিজে যাচাই।",
+      `<div class="eft-grammar">${U.grammar.map((g, i) => `<details class="eft-gram"${i === 0 ? " open" : ""}><summary>${bnDigits(i + 1)}. ${esc(g.t)}</summary><div class="eft-gram-body">
+        <p>${esc(g.use)}</p>${g.form ? `<p class="eft-form" lang="en">${esc(g.form).replace(/\n/g, "<br>")}</p>` : ""}
+        ${g.pts ? list(g.pts) : ""}
+        ${g.ex ? `<h4>উদাহরণ</h4><ul class="eft-ex-list">${g.ex.map(([en, bn]) => `<li><span lang="en">${esc(en)}</span>${hear(en)}<small>${esc(bn)}</small></li>`).join("")}</ul>` : ""}
+        ${g.err ? `<h4>যে ভুলগুলো সবাই করে</h4><ul class="eft-err">${g.err.map(([w, r, why]) => `<li><s lang="en">${esc(w)}</s> <b lang="en">✔ ${esc(r)}</b><small>${esc(why)}</small></li>`).join("")}</ul>` : ""}
+        ${g.drill ? `<h4>নিজে যাচাই করো</h4><ol class="eft-drill">${g.drill.map(([q, a]) => `<li>${line(q)}${reveal("উত্তর", line(a))}</li>`).join("")}</ol>` : ""}
+      </div></details>`).join("")}</div>`);
+  }
+
+  function examSec() {
+    const X = U.exam;
+    if (!X) return "";
+    return section("exam", "📝", "পরীক্ষার প্রস্তুতি: মডেল প্রশ্ন ও সমাধান", esc(X.intro),
+      `<div class="eft-exam">${X.parts.map((part) => `<h3 class="eft-exam-part">${esc(part.h)}</h3>${part.items.map((it) => `<article class="eft-q">
+        <header><b>${it.no ? bnDigits(it.no) + ". " : ""}<span lang="en">${esc(it.t)}</span></b>${it.m ? `<span class="eft-marks" lang="en">${esc(it.m)}</span>` : ""}</header>
+        ${it.note ? `<p class="eft-q-note">${esc(it.note)}</p>` : ""}
+        ${it.text ? `<blockquote lang="en">${esc(it.text).replace(/\n/g, "<br>")}</blockquote>` : ""}
+        ${it.box ? `<p class="eft-q-box" lang="en">${esc(it.box)}</p>` : ""}
+        ${it.qs ? list(it.qs, it.ul ? "ul" : "ol") : ""}
+        ${reveal("✅ সমাধান দেখো", list(it.ans, it.ansUl ? "ul" : "ol") + (it.tip ? `<p class="eft-act-note">${esc(it.tip)}</p>` : ""))}
+      </article>`).join("")}`).join("")}${BOOK.key === "eft7" ? (() => { const ch = encodeURIComponent(`Unit ${U.no}: ${U.title}`); const q = `class=c7&subject=english&chapter=${ch}`; return `<p class="eft-exam-more">আরও অনুশীলন: <a href="quiz.html?${q}">এই ইউনিটের কুইজ</a> · <a href="question-bank.html?${q}">প্রশ্নব্যাংক</a> · <a href="paper-builder.html?${q}">প্রশ্নপত্র তৈরি</a></p>`; })() : ""}</div>`);
+  }
+
   function tipSec() {
     return `<aside class="eft-tip"><h2>অভিভাবক ও শিক্ষকদের জন্য</h2><p>${esc(U.tip)}</p><p class="eft-fine">পাঠ্যবইয়ের স্বত্ব এনসিটিবির। এখানে মূল পাঠ পুনর্মুদ্রণ করা হয়নি; বইয়ের পাশে অনুশীলনের জন্য সহায়িকা দেওয়া হয়েছে।</p></aside>`;
   }
@@ -343,8 +386,8 @@
   }
   document.title = `${CLS} ইংরেজি ${UL} ${bnDigits(unitNo)}: ${U.title} | প্রশ্নপাঠ`;
   root.innerHTML = `<div class="wrap">${hero()}
-    <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}<a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a><a href="#blanks">অনুশীলন</a><a href="kothapakhi.html?unit=${U.no}" class="eft-speak">🎤 Speak with KothaPakhi</a></nav>
-    ${videoSec()}${storySec()}${sentencesSec()}${vocabSec()}${rulesSec()}${practiceSec()}${tipSec()}
+    <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}<a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a>${U.lessons ? '<a href="#lessons">লেসন ও সমাধান</a>' : ""}${U.grammar ? '<a href="#grammar">গ্রামার</a>' : ""}<a href="#blanks">অনুশীলন</a>${U.exam ? '<a href="#exam">মডেল প্রশ্ন</a>' : ""}<a href="kothapakhi.html?unit=${U.no}" class="eft-speak">🎤 Speak with KothaPakhi</a></nav>
+    ${videoSec()}${storySec()}${lessonsSec()}${sentencesSec()}${vocabSec()}${rulesSec()}${grammarSec()}${practiceSec()}${examSec()}${tipSec()}
     <h2 class="eft-shelf-h">বইয়ের সব ${UL}</h2>${shelf()}</div>`;
   renderCard();
 
