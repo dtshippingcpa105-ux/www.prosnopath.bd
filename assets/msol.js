@@ -3,7 +3,7 @@
   const root = document.querySelector("[data-msol]");
   if (!root) return;
   // READY: যে অধ্যায়ের সমাধান তৈরি, তার ফাইলের সংস্করণ (বিল্ড স্ক্রিপ্ট হালনাগাদ করে)
-  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD"}/*/READY*/;
+  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD","3":"kB0N69h1Mb","4":"XDKcjv_fAc"}/*/READY*/;
   const want = +new URLSearchParams(location.search).get("ch") || 1;
   const n0 = READY[want] ? want : +Object.keys(READY)[0];
   if (n0 && !(window.MSOL7 || {})[n0]) {
@@ -19,7 +19,7 @@
   const bn = (n) => String(n).replace(/[0-9]/g, (d) => BN[d]);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // x² ধরনের লেখা ঠিক রাখি; √ চিহ্নের পরের অংশে ওপরে দাগ দেখাতে span
-  const fmt = (s) => esc(s).replace(/√\(([^)]+)\)/g, '√<span class="ms-rad">$1</span>').replace(/√([০-৯·\/a-z0-9]+)/g, '√<span class="ms-rad">$1</span>');
+  const fmt = (s) => esc(String(s).replace(/([A-Za-z][A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵐⁿˣʸ]*)/g, "\u0001$1\u0002")).replace(/\u0001/g, '<i class="ms-m">').replace(/\u0002/g, "</i>").replace(/√\(([^)]+)\)/g, '√<span class="ms-rad">$1</span>').replace(/√([০-৯·\/a-z0-9]+)/g, '√<span class="ms-rad">$1</span>');
   let ch = n0 || 1;
   const C = DATA[ch];
 
@@ -28,7 +28,7 @@
     ${t.rows.map(([d, v, line]) => `<tr${line ? ' class="ms-div-sub"' : ""}><td class="ms-div-d">${d}</td><td class="ms-div-num">${line ? "−" : ""}${v}</td><td></td></tr>`).join("")}
   </tbody></table><figcaption>ভাগ পদ্ধতিতে খাতায় যেভাবে লিখবে</figcaption></figure>`;
   const steps = (arr) => `<ol class="ms-steps">${arr.map((s) => typeof s === "string" ? `<li>${fmt(s)}</li>` : s.div ? `<li class="ms-li-div">${divTable(s.div)}</li>` : "").join("")}</ol>`;
-  const solution = (o) => `<details class="ms-sol"><summary>ধাপে ধাপে সমাধান দেখো</summary>${steps(o.steps)}<p class="ms-ans"><span>উত্তর</span> ${fmt(o.ans)}</p></details>`;
+  const solution = (o) => `<details class="ms-sol"><summary>ধাপে ধাপে সমাধান দেখো</summary>${steps(o.steps)}<p class="ms-ans"><span>উত্তর</span> <b>${fmt(o.ans)}</b></p></details>`;
   const opts = (o) => o ? `<ol class="ms-opts">${o.map((x, i) => `<li><b>(${"কখগঘ"[i]})</b> ${fmt(x)}</li>`).join("")}</ol>` : "";
 
   const question = (q, ex) => `<article class="ms-q" id="q-${ex.id}-${q.n}">

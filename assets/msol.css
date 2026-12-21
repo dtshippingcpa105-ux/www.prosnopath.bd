@@ -44,8 +44,9 @@
 .ms-steps li { margin: .15rem 0; }
 .ms-steps li::marker { color: var(--margin); font-weight: 700; }
 .ms-li-div { list-style: none; margin-left: -1.2rem !important; }
+.ms-ans b { font-weight: 700; }
 .ms-ans { margin: .3rem 0 0; display: inline-flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-weight: 700; color: var(--tick); background: #effaf3; border: 1.5px solid #a9dcbc; border-radius: 10px; padding: .35rem .8rem; }
-.ms-ans span { background: var(--tick); color: #fff; border-radius: 6px; padding: 0 .45rem; font-size: .85rem; }
+.ms-ans > span { background: var(--tick); color: #fff; border-radius: 6px; padding: 0 .45rem; font-size: .85rem; }
 .ms-rad { border-top: 1.5px solid currentColor; padding-top: 1px; }
 
 .ms-div { margin: .4rem 0; display: inline-block; background: #fff; border: 1px solid #dde5f1; border-radius: 10px; padding: .5rem .8rem .3rem; }
@@ -79,3 +80,4 @@
   .msol-page { background: none; }
   .ms-q { break-inside: avoid; }
 }
+.ms-m { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 1.08em; letter-spacing: .01em; }
