@@ -1,7 +1,18 @@
-// গণিত অনুশীলনীর ধাপে ধাপে সমাধান: ডেটা আসে window.MSOL7[অধ্যায়] থেকে (msol7-chN.js)।
+// গণিত অনুশীলনীর ধাপে ধাপে সমাধান: ডেটা আসে window.MSOL7[অধ্যায়] থেকে (msol7-chN.js, দরকারি অধ্যায়টিই লোড হয়)।
 (() => {
   const root = document.querySelector("[data-msol]");
   if (!root) return;
+  // READY: যে অধ্যায়ের সমাধান তৈরি, তার ফাইলের সংস্করণ (বিল্ড স্ক্রিপ্ট হালনাগাদ করে)
+  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD"}/*/READY*/;
+  const want = +new URLSearchParams(location.search).get("ch") || 1;
+  const n0 = READY[want] ? want : +Object.keys(READY)[0];
+  if (n0 && !(window.MSOL7 || {})[n0]) {
+    const s = document.createElement("script");
+    s.src = `msol7-ch${n0}.js?v=${READY[n0]}`;
+    s.onload = render; s.onerror = render;
+    document.head.appendChild(s);
+  } else render();
+  function render() {
   const CHAPTERS = ["মূলদ ও অমূলদ সংখ্যা", "সমানুপাত ও লাভ-ক্ষতি", "পরিমাপ", "বীজগাণিতিক রাশির গুণ ও ভাগ", "বীজগাণিতিক সূত্রাবলি ও প্রয়োগ", "বীজগাণিতিক ভগ্নাংশ", "সরল সমীকরণ", "সমান্তরাল সরলরেখা", "ত্রিভুজ", "সর্বসমতা ও সদৃশতা", "তথ্য ও উপাত্ত"];
   const DATA = window.MSOL7 || {};
   const BN = "০১২৩৪৫৬৭৮৯";
@@ -9,9 +20,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // x² ধরনের লেখা ঠিক রাখি; √ চিহ্নের পরের অংশে ওপরে দাগ দেখাতে span
   const fmt = (s) => esc(s).replace(/√\(([^)]+)\)/g, '√<span class="ms-rad">$1</span>').replace(/√([০-৯·\/a-z0-9]+)/g, '√<span class="ms-rad">$1</span>');
-  const params = new URLSearchParams(location.search);
-  let ch = +params.get("ch") || +Object.keys(DATA)[0] || 1;
-  if (!DATA[ch]) ch = +Object.keys(DATA)[0] || 1;
+  let ch = n0 || 1;
   const C = DATA[ch];
 
   const divTable = (t) => `<figure class="ms-div" aria-label="ভাগ পদ্ধতির চিত্র"><table><tbody>
@@ -27,7 +36,7 @@
     ${q.parts ? `<div class="ms-parts">${q.parts.map((p) => `<div class="ms-part"><p class="ms-part-q"><b>(${p.k})</b> ${fmt(p.q)}</p>${solution(p)}</div>`).join("")}</div>` : solution(q)}
   </article>`;
 
-  const shelf = () => `<nav class="ms-shelf" aria-label="অধ্যায়"><ol>${CHAPTERS.map((t, i) => { const n = i + 1, ok = !!DATA[n]; return `<li class="${n === ch ? "is-current" : ""}${ok ? "" : " is-soon"}">${ok ? `<a href="?ch=${n}"${n === ch ? ' aria-current="page"' : ""}>` : "<span>"}<b>${bn(n)}</b> ${esc(t)}${ok ? "</a>" : "<small>শীঘ্রই</small></span>"}</li>`; }).join("")}</ol></nav>`;
+  const shelf = () => `<nav class="ms-shelf" aria-label="অধ্যায়"><ol>${CHAPTERS.map((t, i) => { const n = i + 1, ok = !!READY[n]; return `<li class="${n === ch ? "is-current" : ""}${ok ? "" : " is-soon"}">${ok ? `<a href="?ch=${n}"${n === ch ? ' aria-current="page"' : ""}>` : "<span>"}<b>${bn(n)}</b> ${esc(t)}${ok ? "</a>" : "<small>শীঘ্রই</small></span>"}</li>`; }).join("")}</ol></nav>`;
 
   if (!C) { root.innerHTML = `<div class="wrap"><h1>সমাধান শীঘ্রই আসছে</h1>${shelf()}</div>`; return; }
   document.title = `৭ম শ্রেণি গণিত অধ্যায় ${bn(ch)}: ${C.title} — অনুশীলনীর সমাধান | প্রশ্নপাঠ`;
@@ -53,4 +62,5 @@
     if (e.target.closest("[data-print]")) { root.querySelectorAll("details").forEach((d) => { d.open = true; }); window.print(); }
   });
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+}
 })();
