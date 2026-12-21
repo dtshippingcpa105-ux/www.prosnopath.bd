@@ -3,7 +3,7 @@
   const root = document.querySelector("[data-msol]");
   if (!root) return;
   // READY: যে অধ্যায়ের সমাধান তৈরি, তার ফাইলের সংস্করণ (বিল্ড স্ক্রিপ্ট হালনাগাদ করে)
-  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD","3":"kB0N69h1Mb","4":"XDKcjv_fAc"}/*/READY*/;
+  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD","3":"kB0N69h1Mb","4":"XDKcjv_fAc","5":"mQYIoIJbHk"}/*/READY*/;
   const want = +new URLSearchParams(location.search).get("ch") || 1;
   const n0 = READY[want] ? want : +Object.keys(READY)[0];
   if (n0 && !(window.MSOL7 || {})[n0]) {
