@@ -422,7 +422,7 @@ main.jb-th-c4e2 .jb-path a { background: #fff0c9; }
 main.jb-th-c4e2 .jb-path a:hover, main.jb-th-c4e2 .jb-path a:focus-visible { background: #e8890c; color: #fff; }
 main.jb-th-c4e2 .jb-hero svg { border-color: #ffb627; }
 main.jb-th-c4e2 .jb-box { background: #fff8e6; border-color: #f2c46a; }
-.jb-th-c4e2 .jb-opt, .jb-th-c4e2 .jb-line, .jb-th-c4e2 .jb-bubble, .jb-th-c4e3 .jb-opt, .jb-th-c4e3 .jb-line, .jb-th-c4e3 .jb-bubble { font-family: system-ui, "Hind Siliguri", sans-serif; }
+.jb-th-c4e2 .jb-opt, .jb-th-c4e2 .jb-line, .jb-th-c4e2 .jb-bubble, .jb-th-c4e3 .jb-opt, .jb-th-c4e3 .jb-line, .jb-th-c4e3 .jb-bubble, .jb-th-c4e4 .jb-opt, .jb-th-c4e4 .jb-line, .jb-th-c4e5 .jb-opt, .jb-th-c4e5 .jb-line, .jb-th-c4e6 .jb-opt, .jb-th-c4e6 .jb-line { font-family: system-ui, "Hind Siliguri", sans-serif; }
 /* ===== থিম: ইংরেজি ৩ “সকালের মাঠ ও পতাকা” ===== */
 main.jr.jb-th-c4e3 { --th: #006a4e; background-color: #e9f6ee; background-image: repeating-linear-gradient(115deg, rgba(0,106,78,.05) 0 40px, transparent 40px 80px); }
 main.jb-th-c4e3 .jb-sec { background: #fff; border: 2px solid #cfe8da; box-shadow: 0 6px 0 #bcdfcb; border-left: 10px solid #006a4e; }
@@ -557,3 +557,51 @@ main.jb-th-c4m6 .jb-board { border-color: #f3dfa8; }
 .jb-relbtn.is-on { background: #ffe8a3; border-color: #b06d00; }
 .jb-relbtn.is-off { opacity: .55; }
 @media (max-width: 560px) { .jb-div-rules { grid-template-columns: 1fr; } }
+/* ===== ৪র্থ English Unit 4–6 ===== */
+main.jr.jb-th-c4e4 { --th: #c2410c; background-color: #fff4ea; background-image: repeating-linear-gradient(0deg, rgba(121,194,103,.10) 0 30px, transparent 30px 60px); }
+main.jb-th-c4e4 .jb-sec { background: #fff; border: 2px solid #f6d8c0; box-shadow: 0 6px 0 #efc7a6; border-left: 10px solid #e85d04; }
+main.jb-th-c4e4 .jb-sec:nth-of-type(even) { border-left-color: #2a9d8f; }
+main.jb-th-c4e4 .jb-sec h2 { color: #9a3412; }
+main.jb-th-c4e4 .jb-step { background: #c2410c; }
+main.jb-th-c4e4 .jb-path a { background: #ffe6d3; }
+main.jb-th-c4e4 .jb-path a:hover, main.jb-th-c4e4 .jb-path a:focus-visible { background: #c2410c; color: #fff; }
+main.jb-th-c4e4 .jb-hero svg { border-color: #c2410c; }
+main.jb-th-c4e4 .jb-box { background: #fff7ef; border-color: #f2b98d; }
+main.jr.jb-th-c4e5 { --th: #0b7a75; background-color: #ecf8f7; background-image: radial-gradient(circle at 20px 20px, rgba(230,57,70,.10) 3px, transparent 3.5px); background-size: 46px 46px; }
+main.jb-th-c4e5 .jb-sec { background: #fff; border: 2px solid #c8e8e5; box-shadow: 0 6px 0 #b0dcd8; border-left: 10px solid #0b7a75; }
+main.jb-th-c4e5 .jb-sec:nth-of-type(even) { border-left-color: #e63946; }
+main.jb-th-c4e5 .jb-sec h2 { color: #075e5a; }
+main.jb-th-c4e5 .jb-step { background: #0b7a75; }
+main.jb-th-c4e5 .jb-path a { background: #d6efed; }
+main.jb-th-c4e5 .jb-path a:hover, main.jb-th-c4e5 .jb-path a:focus-visible { background: #0b7a75; color: #fff; }
+main.jb-th-c4e5 .jb-hero svg { border-color: #0b7a75; }
+main.jb-th-c4e5 .jb-box { background: #effaf9; border-color: #8fd0ca; }
+main.jr.jb-th-c4e6 { --th: #6a4c93; background-color: #f4f0fb; background-image: repeating-linear-gradient(45deg, rgba(106,76,147,.06) 0 22px, transparent 22px 44px); }
+main.jb-th-c4e6 .jb-sec { background: #fff; border: 2px solid #ddd2f0; box-shadow: 0 6px 0 #cbbce6; border-left: 10px solid #6a4c93; }
+main.jb-th-c4e6 .jb-sec:nth-of-type(even) { border-left-color: #ffb703; }
+main.jb-th-c4e6 .jb-sec h2 { color: #4a2f72; }
+main.jb-th-c4e6 .jb-step { background: #6a4c93; }
+main.jb-th-c4e6 .jb-path a { background: #e8e0f6; }
+main.jb-th-c4e6 .jb-path a:hover, main.jb-th-c4e6 .jb-path a:focus-visible { background: #6a4c93; color: #fff; }
+main.jb-th-c4e6 .jb-hero svg { border-color: #6a4c93; }
+main.jb-th-c4e6 .jb-box { background: #f7f3fd; border-color: #b9a4dc; }
+.jb-sf { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .45rem; margin: .6rem 0; }
+.jb-sf-card { display: grid; gap: .2rem; justify-items: center; padding: .55rem .4rem; border-radius: 14px; border: 2px solid #f2b98d; background: #fff7ef; cursor: pointer; font: 700 1.05rem system-ui, sans-serif; color: #5a2a0c; min-height: 48px; }
+.jb-sf-card span { display: none; color: #c2410c; font-size: 1.25rem; font-weight: 800; }
+.jb-sf-card[aria-pressed="true"] { background: #ffe0c4; }
+.jb-sf-card[aria-pressed="true"] b { font-weight: 500; font-size: .9rem; }
+.jb-sf-card[aria-pressed="true"] span { display: block; }
+.jb-art3, .jb-div-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: .8rem 0; }
+.jb-art3 > div { padding: .7rem .8rem; border-radius: 16px; background: #effaf9; border: 2px solid #c8e8e5; }
+.jb-art3 b { display: inline-grid; place-items: center; min-width: 3rem; height: 2.4rem; padding: 0 .5rem; border-radius: 12px; background: #0b7a75; color: #fff; font: 800 1.3rem system-ui, sans-serif; }
+.jb-art3 p { margin: .4rem 0 .2rem; } .jb-art3 small { color: #3e5f5c; font-family: system-ui, sans-serif; }
+.jb-safe { border-color: #e63946 !important; background: #fff4f4 !important; }
+.jb-syl { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .45rem; margin: .6rem 0; }
+.jb-syl-card { display: grid; gap: .15rem; justify-items: center; padding: .5rem .3rem; border-radius: 14px; border: 2px solid #b9a4dc; background: #f7f3fd; cursor: pointer; font-family: system-ui, sans-serif; min-height: 48px; }
+.jb-syl-card b { font-size: 1.1rem; color: #4a2f72; } .jb-syl-card span { font-weight: 800; color: #c2410c; letter-spacing: .05em; } .jb-syl-card small { font-size: .9rem; }
+.jb-numout { display: grid; justify-items: center; gap: .2rem; margin: .6rem 0; font-family: system-ui, sans-serif; }
+.jb-numout b { font-size: 2.2rem; color: #4a2f72; } .jb-numout span { font-size: 1.35rem; font-weight: 700; color: #6a4c93; text-align: center; }
+.jb-ord { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.8rem, 1fr)); gap: .35rem; margin: .6rem 0; }
+.jb-ord-c { display: grid; justify-items: center; padding: .4rem .2rem; border-radius: 12px; border: 2px solid #ddd2f0; background: #fff; cursor: pointer; font-family: system-ui, sans-serif; min-height: 48px; }
+.jb-ord-c b { font-size: 1.2rem; color: #4a2f72; } .jb-ord-c sup { font-size: .7em; color: #c2410c; } .jb-ord-c small { font-size: .78rem; color: #555; }
+@media (max-width: 560px) { .jb-art3 { grid-template-columns: 1fr; } }
