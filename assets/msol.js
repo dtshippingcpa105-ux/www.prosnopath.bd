@@ -3,7 +3,7 @@
   const root = document.querySelector("[data-msol]");
   if (!root) return;
   // READY: যে অধ্যায়ের সমাধান তৈরি, তার ফাইলের সংস্করণ (বিল্ড স্ক্রিপ্ট হালনাগাদ করে)
-  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD","3":"kB0N69h1Mb","4":"XDKcjv_fAc","5":"mQYIoIJbHk"}/*/READY*/;
+  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD","3":"kB0N69h1Mb","4":"XDKcjv_fAc","5":"mQYIoIJbHk","6":"ztGEF-G-0b"}/*/READY*/;
   const want = +new URLSearchParams(location.search).get("ch") || 1;
   const n0 = READY[want] ? want : +Object.keys(READY)[0];
   if (n0 && !(window.MSOL7 || {})[n0]) {
@@ -19,7 +19,7 @@
   const bn = (n) => String(n).replace(/[0-9]/g, (d) => BN[d]);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // x² ধরনের লেখা ঠিক রাখি; √ চিহ্নের পরের অংশে ওপরে দাগ দেখাতে span
-  const fmt = (s) => esc(String(s).replace(/([A-Za-z][A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵐⁿˣʸ]*)/g, "\u0001$1\u0002")).replace(/\u0001/g, '<i class="ms-m">').replace(/\u0002/g, "</i>").replace(/√\(([^)]+)\)/g, '√<span class="ms-rad">$1</span>').replace(/√([০-৯·\/a-z0-9]+)/g, '√<span class="ms-rad">$1</span>');
+  const fmt = (s) => esc(String(s).replace(/([A-Za-z][A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵐⁿˣʸ]*)/g, "\u0001$1\u0002")).replace(/\u0001/g, '<i class="ms-m">').replace(/\u0002/g, "</i>").replace(/√\(([^)]+)\)/g, '√<span class="ms-rad">$1</span>').replace(/√([০-৯·\/a-z0-9]+)/g, '√<span class="ms-rad">$1</span>').replace(/\[\[(.+?)\/\/(.+?)\]\]/g, '<span class="ms-fr"><span>$1</span><span>$2</span></span>');
   let ch = n0 || 1;
   const C = DATA[ch];
 

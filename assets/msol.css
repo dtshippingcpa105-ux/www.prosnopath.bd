@@ -81,3 +81,6 @@
   .ms-q { break-inside: avoid; }
 }
 .ms-m { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 1.08em; letter-spacing: .01em; }
+.ms-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.25; }
+.ms-fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .2em; }
+.ms-fr > span:last-child { padding: 0 .2em; }
