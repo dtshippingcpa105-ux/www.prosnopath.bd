@@ -476,3 +476,43 @@ main.jb-th-c4m4 .jb-board { border-color: #cde3f0; }
 .jb-share-plate div, .jb-share-left div { font-size: 1.1rem; line-height: 1.35; word-break: break-all; }
 .jb-share-left { border-style: dashed; border-color: #c2410c; margin: 0 auto; max-width: 16rem; border-radius: 14px; }
 .jb-share-plate small, .jb-share-left small { display: block; font-weight: 700; color: #5a6b7a; }
+/* ===== ৪র্থ গণিত অধ্যায় ৫: গাণিতিক বাক্য (হাটের থিম) ===== */
+main.jr.jb-th-c4m5 { --th: #2d6a4f; background-color: #eef7f0; background-image: radial-gradient(circle at 24px 24px, rgba(255,159,28,.25) 4px, transparent 4.5px), linear-gradient(45deg, rgba(42,157,143,.07) 25%, transparent 25%, transparent 75%, rgba(42,157,143,.07) 75%); background-size: 80px 80px, 36px 36px; }
+main.jb-th-c4m5 .jb-sec { background: #fff; border: 2px solid #cfe5d6; box-shadow: 0 6px 0 #b7d6c1; border-radius: 22px; }
+main.jb-th-c4m5 .jb-sec h2 { color: #1f4e3d; }
+main.jb-th-c4m5 .jb-sec h2::before { content: "🧮 "; }
+main.jb-th-c4m5 .jb-step { background: #2d6a4f; }
+main.jb-th-c4m5 .jb-path a { background: #dcefe2; }
+main.jb-th-c4m5 .jb-path a:hover, main.jb-th-c4m5 .jb-path a:focus-visible { background: #2d6a4f; color: #fff; }
+main.jb-th-c4m5 .jb-hero svg { border-color: #2d6a4f; }
+main.jb-th-c4m5 .jb-board { border-color: #cfe5d6; }
+.jb-symgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: .8rem 0; }
+.jb-symgrid > div { background: #f6fbf7; border: 2px solid #cfe5d6; border-radius: 16px; padding: .7rem .9rem; }
+.jb-symgrid h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.jb-symgrid p { margin: .3rem 0; }
+.jb-syms { display: flex; flex-wrap: wrap; gap: .35rem; }
+.jb-syms span { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .4rem; border-radius: 10px; background: #fff; border: 2px solid #2d6a4f; font: 800 1.25rem "Baloo Da 2", system-ui, sans-serif; color: #1f4e3d; }
+.jb-relcell { font: 800 1.5rem "Baloo Da 2", system-ui, sans-serif; text-align: center; }
+.jb-ev-head { text-align: center; font: 800 clamp(1.2rem, 4vw, 1.6rem) "Baloo Da 2", system-ui, sans-serif; margin: .2rem 0 .5rem; color: #1f4e3d; }
+.jb-ev-lines { display: grid; justify-content: center; gap: .15rem; font: 700 clamp(1.05rem, 3.4vw, 1.35rem) "Baloo Da 2", system-ui, sans-serif; margin: .4rem 0; }
+.jb-ev-lines p { margin: 0; }
+.jb-ev-lines small { font: 600 .85rem "Hind Siliguri", system-ui, sans-serif; color: #5a6b62; }
+.jb-ev-lines mark { background: #ffe08a; border-radius: 6px; padding: 0 .2rem; }
+.jb-ev-in { font: 700 1.1rem "Baloo Da 2", system-ui, sans-serif; padding: .35rem .6rem; border: 2px solid #9cc5ab; border-radius: 10px; width: min(100%, 20rem); }
+.jb-cmp-q { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; font: 800 clamp(1.15rem, 4vw, 1.6rem) "Baloo Da 2", system-ui, sans-serif; margin: .3rem 0 .5rem; }
+.jb-cmp-q > span { background: #f6fbf7; border: 2px solid #cfe5d6; border-radius: 12px; padding: .25rem .7rem; }
+.jb-cmp-q > b { display: inline-grid; place-items: center; min-width: 2.4rem; height: 2.4rem; border-radius: 12px; background: #fff; border: 3px dashed #2d6a4f; color: #c2410c; }
+.jb-relbtns { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; max-width: 34rem; margin: .5rem auto; }
+.jb-relbtn { display: grid; gap: .1rem; justify-items: center; padding: .45rem .2rem; border-radius: 12px; border: 2px solid #9cc5ab; background: #fff; cursor: pointer; font-family: inherit; }
+.jb-relbtn b { font: 800 1.5rem "Baloo Da 2", system-ui, sans-serif; color: #1f4e3d; }
+.jb-relbtn small { font-size: .72rem; color: #4a5a52; }
+.jb-relbtn.is-ok { background: #d8f3dc; border-color: #2d6a4f; }
+.jb-relbtn.is-bad { background: #ffe1e1; border-color: #d62828; }
+.jb-relbtn:focus-visible { outline: 3px solid #2d6a4f; outline-offset: 2px; }
+.jb-rels { letter-spacing: .3em; }
+.jb-order4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: .8rem 0; }
+.jb-order4 > div { display: grid; justify-items: center; text-align: center; gap: .15rem; padding: .7rem .5rem; border-radius: 16px; background: #f6fbf7; border: 2px solid #cfe5d6; }
+.jb-order4 b { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #2d6a4f; color: #fff; font: 800 1.2rem "Baloo Da 2", system-ui, sans-serif; }
+.jb-order4 span { font-weight: 800; color: #1f4e3d; }
+.jb-order4 small { color: #4a5a52; }
+@media (max-width: 560px) { .jb-relbtns { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jb-order4 { grid-template-columns: 1fr; } }
