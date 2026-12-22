@@ -446,3 +446,33 @@ main.jb-th-c4e3 .jb-box { background: #effaf4; border-color: #8fd0ad; }
 .jb-pdf a:hover, .jb-pdf a:focus-visible { background: var(--c, #3fa7e0); color: #fff; }
 .jb-pdf small { flex-basis: 100%; font-weight: 500; color: #4c5c71; }
 .jb-soonnote { margin: 18px 0; padding: 16px 18px; border-radius: 18px; background: #fff7e0; border: 2px dashed #e7b84a; font-size: 1.05rem; line-height: 1.7; }
+/* ===== থিম: গণিত ৪ “বনভোজনের ভাগাভাগি” ===== */
+main.jr.jb-th-c4m4 { --th: #1b6fa8; background-color: #e9f5fb; background-image: radial-gradient(circle at 30px 30px, rgba(255,138,61,.28) 5px, transparent 5.5px), linear-gradient(135deg, rgba(240,90,90,.07) 25%, transparent 25%, transparent 75%, rgba(240,90,90,.07) 75%); background-size: 90px 90px, 40px 40px; }
+main.jb-th-c4m4 .jb-sec { background: #fff; border: 2px solid #cde3f0; box-shadow: 0 6px 0 #b9d6e8; border-radius: 22px; }
+main.jb-th-c4m4 .jb-sec h2 { color: #124c75; }
+main.jb-th-c4m4 .jb-sec h2::before { content: "🍊 "; }
+main.jb-th-c4m4 .jb-step { background: #1b6fa8; }
+main.jb-th-c4m4 .jb-path a { background: #dcedf7; }
+main.jb-th-c4m4 .jb-path a:hover, main.jb-th-c4m4 .jb-path a:focus-visible { background: #1b6fa8; color: #fff; }
+main.jb-th-c4m4 .jb-hero svg { border-color: #1b6fa8; }
+main.jb-th-c4m4 .jb-board { border-color: #cde3f0; }
+/* উপর-নিচে ভাগের বোর্ড */
+.jb-ld { display: grid; grid-template-columns: calc(var(--dv) * 1.3rem + 1.4rem) repeat(var(--n), minmax(2.1rem, 2.8rem)); justify-content: center; gap: .1rem .2rem; font: 800 1.6rem "Baloo Da 2", system-ui, sans-serif; margin: .3rem 0; }
+.jb-ld span { display: grid; place-items: center; min-height: 2.3rem; border-radius: 6px; }
+.jb-ld-dv { justify-items: end !important; padding-right: .2rem; color: #c2410c; }
+.jb-ld-c.jb-ld-q { color: var(--th, #1b6fa8); border-bottom: 3px solid #3b3024; border-radius: 0; }
+.jb-ld-c.jb-ld-d.is-top { background: #f4f9fc; }
+.jb-ld-c.has-line { border-bottom: 3px solid #3b3024; border-radius: 0; }
+.jb-ld-c.jb-ld-p { color: #6b4b2a; }
+.jb-ld-c.jb-ld-r { color: #3b3024; }
+.jb-ld-c.is-final { color: #c2410c; background: #ffe9d6; }
+.jb-ld i.is-down { font-style: normal; color: #d62828; text-decoration: underline; }
+@media (max-width: 720px) { .jb-ld { font-size: 1.25rem; grid-template-columns: calc(var(--dv) * 1rem + 1.2rem) repeat(var(--n), minmax(1.7rem, 2.2rem)); } }
+/* সমান ভাগের যন্ত্র */
+.jb-share-ctl { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; justify-content: center; font-weight: 700; }
+.jb-share-ctl input { vertical-align: middle; width: 9rem; }
+.jb-share-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .8rem 0 .4rem; }
+.jb-share-plate, .jb-share-left { background: #fff; border: 2px solid #9db7c9; border-radius: 50%/38%; padding: .5rem .8rem; min-width: 5.2rem; text-align: center; }
+.jb-share-plate div, .jb-share-left div { font-size: 1.1rem; line-height: 1.35; word-break: break-all; }
+.jb-share-left { border-style: dashed; border-color: #c2410c; margin: 0 auto; max-width: 16rem; border-radius: 14px; }
+.jb-share-plate small, .jb-share-left small { display: block; font-weight: 700; color: #5a6b7a; }
