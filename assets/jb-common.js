@@ -99,10 +99,11 @@
     const levels = o.levels || [["সহজ", 1], ["মাঝারি", 2], ["চ্যালেঞ্জ", 3]];
     let lv = levels[0][1];
     const draw = () => {
-      const items = Array.from({ length: o.count || 10 }, () => gen(lv));
+      const want = o.count || 10, items = [], seen = new Set();
+      for (let t = 0; items.length < want && t < want * 8; t++) { const it = gen(lv); if (!seen.has(it.q)) { seen.add(it.q); items.push(it); } }
       el.innerHTML = `<div class="jr-levels jb-sheet-lv" role="group" aria-label="স্তর">${levels.map(([t, v]) => `<button type="button" data-lv="${v}" aria-pressed="${v === lv}">${t}</button>`).join("")}</div>`
         + `<ol class="jb-sheet ${o.en ? "is-en" : ""}">${items.map((it) => `<li><span class="jb-sheet-q">${it.q}</span><span class="jb-sheet-a" hidden>${it.a}</span></li>`).join("")}</ol>`
-        + `<p class="jb-sheet-bar"><button type="button" class="jr-pill" data-show>উত্তর দেখাও</button> <button type="button" class="jr-pill" data-new>নতুন ১০টি প্রশ্ন</button> <button type="button" class="jr-pill" data-print>🖨 প্রিন্ট করি</button></p>`;
+        + `<p class="jb-sheet-bar"><button type="button" class="jr-pill" data-show>উত্তর দেখাও</button> <button type="button" class="jr-pill" data-new>নতুন প্রশ্ন</button> <button type="button" class="jr-pill" data-print>🖨 প্রিন্ট করি</button></p>`;
       el.querySelector("[data-show]").onclick = (e) => { const hid = el.querySelector(".jb-sheet-a").hidden; el.querySelectorAll(".jb-sheet-a").forEach((a) => (a.hidden = !hid)); e.target.textContent = hid ? "উত্তর লুকাও" : "উত্তর দেখাও"; };
       el.querySelector("[data-new]").onclick = draw;
       el.querySelector("[data-print]").onclick = () => { document.body.classList.add("jb-printing"); el.classList.add("jb-print-me"); window.print(); setTimeout(() => { document.body.classList.remove("jb-printing"); el.classList.remove("jb-print-me"); }, 500); };

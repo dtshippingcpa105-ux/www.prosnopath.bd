@@ -143,12 +143,12 @@
           "Poem: Tears of the Earth", "Environment Pollution", "Talking with a Nepalese Boy", "The Land of Mountains", "Caring for Others"],
       },
       bangla: {
-        title: "আমার বাংলা বই", color: "#d62f5b", pdf: { gd: "https://drive.google.com/file/d/1n3TZcBdT8LQppREBDU3h6oOhTmlGlrY_/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
+        title: "আমার বাংলা বই", color: "#d62f5b", pdf: { gd: "https://drive.google.com/file/d/1n3TZcBdT8LQppREBDU3h6oOhTmlGlrY_/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, year: "২০২৫", pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
         chapters: ["বাংলাদেশের প্রকৃতি", "পালকির গান", "বড়ো রাজা ছোটো রাজা", "টুনুর কথা", "স্বাধীনতার সুখ", "আজকে আমার ছুটি চাই", "বীরশ্রেষ্ঠদের বীরগাথা", "মহীয়সী রোকেয়া", "নেমন্তন্ন", "বই পড়তে অনেক মজা", "আবোল-তাবোল", "হাত ধুয়ে নাও",
           "মোদের বাংলা ভাষা", "বাওয়ালিদের গল্প", "পাখির জগৎ", "কাজলা দিদি", "পাঠান মুলুকে", "মা", "ঘুরে আসি সোনারগাঁও", "বীরপুরুষ", "পাহাড়পুর", "লিপির গল্প", "খলিফা হযরত উমর (রা)"],
       },
       science: {
-        title: "প্রাথমিক বিজ্ঞান", color: "#2a9d5c", pdf: { gd: "https://drive.google.com/file/d/1I4tHlMPLoeCKHL_HbHgTC_UL9nOi33M7/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
+        title: "প্রাথমিক বিজ্ঞান", color: "#2a9d5c", pdf: { gd: "https://drive.google.com/file/d/1I4tHlMPLoeCKHL_HbHgTC_UL9nOi33M7/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, year: "২০২৫", pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
         chapters: ["জীব ও পরিবেশ", "উদ্ভিদ ও প্রাণী", "মাটি", "খাদ্য", "স্বাস্থ্যবিধি", "পদার্থ", "প্রাকৃতিক সম্পদ", "মহাবিশ্ব", "আমাদের জীবনে প্রযুক্তি", "আবহাওয়া ও জলবায়ু", "জীবনের নিরাপত্তা এবং প্রাথমিক চিকিৎসা", "আমাদের জীবনে তথ্য", "জনসংখ্যা ও প্রাকৃতিক পরিবেশ"],
       },
     },
@@ -289,7 +289,7 @@
       const nextOk = LESSONS[`${cid}-${subj}-${n + 1}`] || RICH[`${cid}-${subj}-${n + 1}`];
       const foot = `<nav class="jb-nav"><a class="jr-pill" href="${href({ b: cid + "-" + subj })}">← সূচিপত্র</a>`
         + (nextOk ? `<a class="jr-pill" href="${href({ b: cid + "-" + subj, ch: n + 1 })}">পরের ${en ? "ইউনিট" : "অধ্যায়"} →</a>` : "") + "</nav>"
-        + '<p class="jb-source">অধ্যায়ের বিষয় ও ক্রম: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ২০২৬ শিক্ষাবর্ষের পাঠ্যবই। ব্যাখ্যা, উদাহরণ, ছবি, খেলা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব।</p>';
+        + `<p class="jb-source">অধ্যায়ের বিষয় ও ক্রম: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ${book.year || "২০২৬"} শিক্ষাবর্ষের পাঠ্যবই। ব্যাখ্যা, উদাহরণ, ছবি, খেলা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব।</p>`;
       root.classList.add("jb-rich");
       const out = R.render({ root, esc, say, tone, store, award, head, foot, lessonId: id });
       if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
@@ -325,7 +325,7 @@
     const next = LESSONS[`${cid}-${subj}-${n + 1}`];
     html += `<nav class="jb-nav"><a class="jr-pill" href="${href({ b: cid + "-" + subj })}">← সূচিপত্র</a>`
       + (next ? `<a class="jr-pill" href="${href({ b: cid + "-" + subj, ch: n + 1 })}">পরের ${en ? "ইউনিট" : "অধ্যায়"} →</a>` : "") + "</nav>"
-      + '<p class="jb-source">অধ্যায়ের বিষয় ও ক্রম: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ২০২৬ শিক্ষাবর্ষের পাঠ্যবই। ছবি, চরিত্র, ব্যাখ্যা ও খেলা প্রশ্নপাঠের নিজস্ব।</p>';
+      + `<p class="jb-source">অধ্যায়ের বিষয় ও ক্রম: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ${book.year || "২০২৬"} শিক্ষাবর্ষের পাঠ্যবই। ছবি, চরিত্র, ব্যাখ্যা ও খেলা প্রশ্নপাঠের নিজস্ব।</p>`;
     root.innerHTML = html;
 
     root.addEventListener("click", (e) => {
