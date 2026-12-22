@@ -142,6 +142,15 @@
           "Telling the Time", "My Family", "Gardening", "A Letter to a Friend", "A Holiday Trip", "Making Friends", "Planning to Visit the Book Fair",
           "Poem: Tears of the Earth", "Environment Pollution", "Talking with a Nepalese Boy", "The Land of Mountains", "Caring for Others"],
       },
+      bangla: {
+        title: "আমার বাংলা বই", color: "#d62f5b", pdf: { gd: "https://drive.google.com/file/d/1n3TZcBdT8LQppREBDU3h6oOhTmlGlrY_/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
+        chapters: ["বাংলাদেশের প্রকৃতি", "পালকির গান", "বড়ো রাজা ছোটো রাজা", "টুনুর কথা", "স্বাধীনতার সুখ", "আজকে আমার ছুটি চাই", "বীরশ্রেষ্ঠদের বীরগাথা", "মহীয়সী রোকেয়া", "নেমন্তন্ন", "বই পড়তে অনেক মজা", "আবোল-তাবোল", "হাত ধুয়ে নাও",
+          "মোদের বাংলা ভাষা", "বাওয়ালিদের গল্প", "পাখির জগৎ", "কাজলা দিদি", "পাঠান মুলুকে", "মা", "ঘুরে আসি সোনারগাঁও", "বীরপুরুষ", "পাহাড়পুর", "লিপির গল্প", "খলিফা হযরত উমর (রা)"],
+      },
+      science: {
+        title: "প্রাথমিক বিজ্ঞান", color: "#2a9d5c", pdf: { gd: "https://drive.google.com/file/d/1I4tHlMPLoeCKHL_HbHgTC_UL9nOi33M7/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
+        chapters: ["জীব ও পরিবেশ", "উদ্ভিদ ও প্রাণী", "মাটি", "খাদ্য", "স্বাস্থ্যবিধি", "পদার্থ", "প্রাকৃতিক সম্পদ", "মহাবিশ্ব", "আমাদের জীবনে প্রযুক্তি", "আবহাওয়া ও জলবায়ু", "জীবনের নিরাপত্তা এবং প্রাথমিক চিকিৎসা", "আমাদের জীবনে তথ্য", "জনসংখ্যা ও প্রাকৃতিক পরিবেশ"],
+      },
     },
   };
 
@@ -221,13 +230,13 @@
       store.set("book-class", cid);
       root.querySelectorAll("[data-class]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.class === cid)));
       const c = BOOKS[cid];
-      root.querySelector("[data-shelf]").innerHTML = ["math", "english"].map((s) => {
+      root.querySelector("[data-shelf]").innerHTML = ["math", "english", ...Object.keys(c).filter((k) => !["name", "math", "english"].includes(k))].map((s) => {
         const book = c[s];
         const title = book?.title ?? (s === "math" ? "প্রাথমিক গণিত" : "English for Today");
         const color = book?.color ?? (s === "math" ? "#ef5b3b" : "#3fa7e0");
         const inner = coverHtml(book, title, c.name, color, s);
         return book
-          ? `<a class="jb-book" href="${href({ b: cid + "-" + s })}">${inner}<span class="jb-count">${book.chapters.length ? bn(book.chapters.length) + "টি " + (s === "math" ? "অধ্যায়" : "ইউনিট") : "পাঠ্যবই · অধ্যায় শীঘ্রই"}</span></a>`
+          ? `<a class="jb-book" href="${href({ b: cid + "-" + s })}">${inner}<span class="jb-count">${book.chapters.length ? bn(book.chapters.length) + "টি " + (s === "english" ? "ইউনিট" : "অধ্যায়") : "পাঠ্যবই · অধ্যায় শীঘ্রই"}</span></a>`
           : `<div class="jb-book is-soon">${inner}<span class="jb-count">শিগগিরই আসছে</span></div>`;
       }).join("");
     };
@@ -237,7 +246,7 @@
 
   function coverHtml(book, title, cname, color, subj) {
     if (book?.cover) return `<span class="jb-cover has-img" style="--c:${color}"><img src="${book.cover}" alt="${esc(title)} — ${cname}" width="480" height="640" decoding="async"></span>`;
-    return `<span class="jb-cover" style="--c:${color}"><b>${esc(title)}</b><small>${cname}</small><i aria-hidden="true">${subj === "math" ? "১ ২ ৩" : "A B C"}</i></span>`;
+    return `<span class="jb-cover" style="--c:${color}"><b>${esc(title)}</b><small>${cname}</small><i aria-hidden="true">${({ math: "১ ২ ৩", english: "A B C", bangla: "অ আ ক", science: "🌱 🔬" })[subj] || "📘"}</i></span>`;
   }
 
   // এনসিটিবির সরকারি লিংক থেকে পাঠ্যবই (PDF)
@@ -246,7 +255,7 @@
     return '<div class="jb-pdf"><span>পাঠ্যবই (PDF):</span>'
       + `<a href="${book.pdf.gd}" target="_blank" rel="noopener">ডাউনলোড ১</a>`
       + `<a href="${book.pdf.gov}" target="_blank" rel="noopener">ডাউনলোড ২ (সরকারি ক্লাউড)</a>`
-      + '<small>এনসিটিবির ২০২৬ শিক্ষাবর্ষের সরকারি লিংক। নতুন বছরের বই প্রকাশ হলে লিংক হালনাগাদ হবে।</small></div>';
+      + `<small>${book.pdfNote || "এনসিটিবির ২০২৬ শিক্ষাবর্ষের সরকারি লিংক। নতুন বছরের বই প্রকাশ হলে লিংক হালনাগাদ হবে।"}</small></div>`;
   }
 
   function toc(cid, subj) {
@@ -255,12 +264,12 @@
     const done = store.get("book-done", {});
     root.innerHTML = crumb([["আমার বই", href({ class: cid })], [c.name + " · " + book.title]])
       + `<div class="jb-tochead" style="--c:${book.color}">${coverHtml(book, book.title, c.name, book.color, subj)}`
-      + `<div><h1>${esc(book.title)}</h1><p>${c.name}${book.chapters.length ? " · " + bn(book.chapters.length) + "টি " + (subj === "math" ? "অধ্যায়" : "ইউনিট") : ""}</p>${pdfLinks(book)}</div></div>`
+      + `<div><h1>${esc(book.title)}</h1><p>${c.name}${book.chapters.length ? " · " + bn(book.chapters.length) + "টি " + (subj === "english" ? "ইউনিট" : "অধ্যায়") : ""}</p>${pdfLinks(book)}</div></div>`
       + (book.chapters.length ? "" : '<p class="jb-soonnote"><b>অধ্যায়ের কাজ শীঘ্রই যুক্ত হবে।</b> ছবি, খেলা আর শব্দে সাজানো পাঠ তৈরি হচ্ছে। ততক্ষণ ওপরের লিংক থেকে পাঠ্যবইটি নামিয়ে পড়তে পারো।</p>')
       + '<ol class="jb-toc">' + book.chapters.map((t, i) => {
         const id = `${cid}-${subj}-${i + 1}`, ready = Boolean(LESSONS[id] || RICH[id]);
-        const label = (subj === "math" ? "অধ্যায় " + bn(i + 1) : "Unit " + (i + 1));
-        const body = `<span class="jb-n">${subj === "math" ? bn(i + 1) : i + 1}</span><span class="jb-t"><small>${label}</small>${esc(t)}</span>`
+        const label = (subj === "english" ? "Unit " + (i + 1) : "অধ্যায় " + bn(i + 1));
+        const body = `<span class="jb-n">${subj === "english" ? i + 1 : bn(i + 1)}</span><span class="jb-t"><small>${label}</small>${esc(t)}</span>`
           + (ready ? `<span class="jb-go">${done[id] ? "✓ শেষ" : "পড়ি →"}</span>` : '<span class="jb-wait">শিগগিরই</span>');
         return ready ? `<li><a href="${href({ b: cid + "-" + subj, ch: i + 1 })}">${body}</a></li>` : `<li class="is-soon">${body}</li>`;
       }).join("") + "</ol>";

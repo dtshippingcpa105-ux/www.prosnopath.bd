@@ -605,3 +605,52 @@ main.jb-th-c4e6 .jb-box { background: #f7f3fd; border-color: #b9a4dc; }
 .jb-ord-c { display: grid; justify-items: center; padding: .4rem .2rem; border-radius: 12px; border: 2px solid #ddd2f0; background: #fff; cursor: pointer; font-family: system-ui, sans-serif; min-height: 48px; }
 .jb-ord-c b { font-size: 1.2rem; color: #4a2f72; } .jb-ord-c sup { font-size: .7em; color: #c2410c; } .jb-ord-c small { font-size: .78rem; color: #555; }
 @media (max-width: 560px) { .jb-art3 { grid-template-columns: 1fr; } }
+/* ===== ৪র্থ বাংলা ও বিজ্ঞান ===== */
+main.jr.jb-th-c4b { --th: #b5174d; background-color: #fff1f5; background-image: radial-gradient(circle at 18px 18px, rgba(214,47,91,.12) 3px, transparent 3.5px), repeating-linear-gradient(135deg, rgba(255,183,3,.06) 0 26px, transparent 26px 52px); background-size: 40px 40px, auto; }
+main.jb-th-c4b .jb-sec { background: #fff; border: 2px solid #f6cfdb; box-shadow: 0 6px 0 #efb7c8; border-radius: 22px; }
+main.jb-th-c4b .jb-sec h2 { color: #8a1238; }
+main.jb-th-c4b .jb-sec h2::before { content: "📖 "; }
+main.jb-th-c4b .jb-step { background: #b5174d; }
+main.jb-th-c4b .jb-path a { background: #fde0e9; }
+main.jb-th-c4b .jb-path a:hover, main.jb-th-c4b .jb-path a:focus-visible { background: #b5174d; color: #fff; }
+main.jb-th-c4b .jb-hero svg { border-color: #b5174d; }
+main.jb-th-c4b .jb-box { background: #fff6f9; border-color: #efb7c8; }
+main.jr.jb-th-c4s { --th: #1b6b40; background-color: #eef8f1; background-image: radial-gradient(circle at 24px 24px, rgba(42,157,92,.14) 4px, transparent 4.5px); background-size: 54px 54px; }
+main.jb-th-c4s .jb-sec { background: #fff; border: 2px solid #cfe8d7; box-shadow: 0 6px 0 #b6dcc2; border-radius: 22px; }
+main.jb-th-c4s .jb-sec h2 { color: #145232; }
+main.jb-th-c4s .jb-sec h2::before { content: "🔬 "; }
+main.jb-th-c4s .jb-step { background: #1b6b40; }
+main.jb-th-c4s .jb-path a { background: #dcefe2; }
+main.jb-th-c4s .jb-path a:hover, main.jb-th-c4s .jb-path a:focus-visible { background: #1b6b40; color: #fff; }
+main.jb-th-c4s .jb-hero svg { border-color: #1b6b40; }
+main.jb-th-c4s .jb-box { background: #f2faf5; border-color: #9fd3b1; }
+.jb-vcard.is-bn { cursor: default; }
+.jb-sort-item { text-align: center; font: 800 clamp(1.25rem, 4vw, 1.7rem) "Hind Siliguri", system-ui, sans-serif; margin: .3rem 0; padding: .5rem 1rem; border-radius: 14px; background: #fffbea; border: 3px dashed var(--th, #1b6b40); }
+.jb-bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; margin: .6rem 0; }
+.jb-bin { display: grid; gap: .3rem; align-content: start; padding: .6rem; border-radius: 14px; border: 2px solid color-mix(in srgb, var(--th, #1b6b40) 40%, #fff); background: #fff; cursor: pointer; font: inherit; min-height: 64px; text-align: center; }
+.jb-bin b { color: var(--th, #1b6b40); } .jb-bin span { display: flex; flex-wrap: wrap; gap: .25rem; justify-content: center; } .jb-bin i { font-style: normal; font-size: .82rem; background: #f3f6f4; border-radius: 8px; padding: .1rem .4rem; }
+.jb-bin:disabled { cursor: default; } .jb-bin:not(:disabled):hover { background: color-mix(in srgb, var(--th, #1b6b40) 8%, #fff); }
+.jb-step-line { margin: .25rem 0; padding: .4rem .7rem; border-radius: 10px; background: #f2faf5; border-left: 4px solid var(--th, #1b6b40); }
+.jb-seasons, .jb-habs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: .4rem; margin: .6rem 0; }
+.jb-seasons button, .jb-habs button { display: grid; justify-items: center; gap: .1rem; padding: .5rem .3rem; border-radius: 14px; border: 2px solid var(--sc, #9fd3b1); background: color-mix(in srgb, var(--sc, #9fd3b1) 18%, #fff); font: 700 1rem "Hind Siliguri", system-ui, sans-serif; cursor: pointer; min-height: 56px; }
+.jb-seasons button span, .jb-habs button span { font-size: 1.6rem; }
+.jb-seasons button[aria-selected="true"], .jb-habs button[aria-pressed="true"] { outline: 3px solid var(--th); background: color-mix(in srgb, var(--sc, #9fd3b1) 45%, #fff); }
+.jb-scenes, .jb-needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; margin: .7rem 0; }
+.jb-scenes > div, .jb-needs > div { padding: .7rem .8rem; border-radius: 16px; background: #fffdf7; border: 2px solid #efe3c8; }
+.jb-scenes span, .jb-needs span { font-size: 1.8rem; } .jb-scenes h3, .jb-needs h3 { margin: .2rem 0; font-size: 1.05rem; } .jb-scenes p, .jb-needs p { margin: .2rem 0; } .jb-needs small { color: #5a6b62; }
+.jb-jukto { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; margin: .6rem 0; }
+.jb-jukto > div { display: grid; justify-items: center; gap: .15rem; padding: .6rem; border-radius: 14px; background: #fff6f9; border: 2px solid #f6cfdb; }
+.jb-jukto b { font: 800 2.2rem "Hind Siliguri", system-ui, sans-serif; color: #b5174d; } .jb-jukto span { font-weight: 700; } .jb-jukto small { color: #6b4b55; text-align: center; }
+.jb-sim { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1rem; align-items: center; }
+.jb-sim svg { width: 100%; border-radius: 14px; border: 2px solid #cfe8d7; }
+.jb-sw { display: flex; align-items: center; gap: .5rem; font-weight: 700; margin: .3rem 0; min-height: 44px; } .jb-sw input { width: 1.4rem; height: 1.4rem; }
+@media (max-width: 560px) { .jb-sim { grid-template-columns: 1fr; } }
+.jb-formula, .jb-chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; margin: .8rem 0; }
+.jb-formula span, .jb-chain span { padding: .45rem .7rem; border-radius: 12px; background: #f2faf5; border: 2px solid #9fd3b1; font-weight: 700; }
+.jb-formula span.is-out { background: #fff6d6; border-color: #e9c46a; } .jb-formula i, .jb-chain i { font-style: normal; font-weight: 800; color: var(--th); font-size: 1.3rem; }
+@media (min-width: 721px) { .jb-vit [role="row"] { grid-template-columns: 6rem 1.6fr 1.3fr 1.2fr; } }
+.jb-foods { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: .5rem 0; }
+.jb-food { padding: .45rem .8rem; border-radius: 999px; border: 2px solid #9fd3b1; background: #fff; font: 700 1rem "Hind Siliguri", system-ui, sans-serif; cursor: pointer; min-height: 44px; }
+.jb-food.is-on { background: #1b6b40; color: #fff; border-color: #1b6b40; }
+.jb-plate { padding: .6rem .9rem; border-radius: 14px; background: #fffbea; border: 2px dashed #e9c46a; margin: .5rem 0; }
+.jb-wrtext p { font-size: 1.1rem; line-height: 1.9; margin: 0; }
