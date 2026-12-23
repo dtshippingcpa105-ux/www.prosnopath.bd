@@ -3,6 +3,79 @@
 (() => {
 const fade = (id, at) => `<animate attributeName="opacity" from="0" to="1" begin="${id}.begin+${at}s" dur=".6s" fill="freeze"/>`;
 window.NOTE_DIAGRAMS = Object.assign(window.NOTE_DIAGRAMS || {}, {
+  "c7-science-2": {
+    title: "উদ্ভিদকোষ বনাম প্রাণিকোষ",
+    intro: "কোষের যেকোনো অংশে চাপ দাও, তার কাজ নিচে দেখাবে। “চালাও” চাপলে যেসব অংশ শুধু একটি কোষে আছে, সেগুলো জ্বলে উঠবে।",
+    animated: true,
+    svg: `<svg viewBox="0 0 800 400" role="img" aria-label="উদ্ভিদকোষ ও প্রাণিকোষের চিহ্নিত চিত্র">
+      <animate id="e2go" attributeName="opacity" from="1" to="1" begin="indefinite" dur=".1s"/>
+      <text x="200" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#166534">উদ্ভিদকোষ</text>
+      <text x="600" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#9f1239">প্রাণিকোষ</text>
+      <g data-part="wall"><rect x="40" y="50" width="320" height="300" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="10"/></g>
+      <g data-part="membrane"><rect x="52" y="62" width="296" height="276" rx="10" fill="#f0fdf4" stroke="#65a30d" stroke-width="3"/></g>
+      <g data-part="vacuole"><rect x="110" y="110" width="180" height="180" rx="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="200" y="205" text-anchor="middle" font-size="15" fill="#075985">কোষগহ্বর</text></g>
+      <g data-part="nucleus"><circle cx="80" cy="100" r="22" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/><circle cx="80" cy="100" r="7" fill="#6d28d9"/></g>
+      <g data-part="plastid">${[[80,250],[315,120],[315,300],[150,320]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="10" fill="#22c55e" stroke="#14532d" stroke-width="2"/>`).join("")}</g>
+      <g data-part="mito">${[[320,210],[75,180]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="8" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>`).join("")}</g>
+      <g data-part="membrane"><ellipse cx="600" cy="200" rx="160" ry="140" fill="#fff1f2" stroke="#e11d48" stroke-width="3"/></g>
+      <g data-part="nucleus"><circle cx="600" cy="200" r="34" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/><circle cx="600" cy="200" r="11" fill="#6d28d9"/></g>
+      <g data-part="mito">${[[520,140],[690,260],[530,270]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="8" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>`).join("")}</g>
+      <g data-part="centriole"><rect x="660" y="140" width="8" height="24" fill="#be123c"/><rect x="672" y="148" width="24" height="8" fill="#be123c"/></g>
+      <g data-part="vacuole"><circle cx="560" cy="320" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="e2go.begin" dur=".6s" fill="freeze"/>
+        <rect x="40" y="50" width="320" height="300" rx="14" fill="none" stroke="#facc15" stroke-width="5" stroke-dasharray="12 8"/>
+        <text x="200" y="378" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">শুধু উদ্ভিদকোষে: কোষপ্রাচীর, প্লাস্টিড, বড় কোষগহ্বর</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="e2go.begin+1.2s" dur=".6s" fill="freeze"/>
+        <circle cx="682" cy="152" r="26" fill="none" stroke="#facc15" stroke-width="4"/>
+        <text x="600" y="378" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">শুধু প্রাণিকোষে: সেন্ট্রিওল</text></g>
+    </svg>`,
+    start: ["e2go"],
+    parts: {
+      wall: ["কোষপ্রাচীর", "সেলুলোজে তৈরি জড় ও পুরু আবরণ। শুধু উদ্ভিদকোষে থাকে; কোষকে নির্দিষ্ট আকার ও দৃঢ়তা দেয়।"],
+      membrane: ["কোষঝিল্লি (প্লাজমামেমব্রেন)", "দ্বিস্তরবিশিষ্ট ফসফোলিপিডের নরম পর্দা। দুই কোষেই থাকে; কোষে কী ঢুকবে-বেরোবে তা নিয়ন্ত্রণ করে।"],
+      vacuole: ["কোষগহ্বর", "কোষরসে ভরা থলি। উদ্ভিদকোষে বড় ও একটি, তাই নিউক্লিয়াস একপাশে সরে যায়; প্রাণিকোষে ছোট বা থাকে না।"],
+      nucleus: ["নিউক্লিয়াস", "কোষের নিয়ন্ত্রণকেন্দ্র। চার অংশ: নিউক্লিয়ার পর্দা, নিউক্লিওপ্লাজম, নিউক্লিওলাস ও ক্রোমাটিন তন্তু।"],
+      plastid: ["প্লাস্টিড (ক্লোরোপ্লাস্ট)", "শুধু উদ্ভিদকোষে। সবুজ ক্লোরোপ্লাস্টে সালোকসংশ্লেষণ হয়; ক্রোমোপ্লাস্ট রং দেয়, লিউকোপ্লাস্ট খাদ্য জমায়।"],
+      mito: ["মাইটোকন্ড্রিয়া", "কোষের শক্তিঘর। খাদ্য জারিত হয়ে শক্তি তৈরি হয়; দুই কোষেই থাকে।"],
+      centriole: ["সেন্ট্রিওল", "নিউক্লিয়াসের কাছে দুটি ফাঁপা নলাকার অঙ্গাণু; প্রাণিকোষে থাকে, কোষ বিভাজনে সাহায্য করে।"]
+    }
+  },
+  "c7-science-3": {
+    title: "রূপান্তরিত মূল, কাণ্ড ও পাতা",
+    intro: "প্রতিটি ছবিতে চাপ দাও — কোন অঙ্গ কী কাজে রূপান্তরিত হয়েছে দেখাবে। “চালাও” চাপলে মূল, কাণ্ড ও পাতা আলাদা রঙে সাজবে।",
+    animated: true,
+    svg: `<svg viewBox="0 0 800 400" role="img" aria-label="গাজর, মিষ্টি আলু, বটের স্তম্ভমূল, শ্বাসমূল, গোল আলু, আদা, পেঁয়াজ, ফণীমনসা ও কলসি উদ্ভিদের ছবি">
+      <animate id="e3go" attributeName="opacity" from="1" to="1" begin="indefinite" dur=".1s"/>
+      ${[["রূপান্তরিত মূল",20,"#fef3c7","#b45309",0],["রূপান্তরিত কাণ্ড",280,"#dcfce7","#15803d",1],["রূপান্তরিত পাতা",540,"#e0f2fe","#0369a1",2]].map(([t,x,f,s,i])=>`<g><rect x="${x}" y="20" width="240" height="360" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><rect x="${x}" y="20" width="240" height="360" rx="16" fill="${f}" stroke="${s}" stroke-width="3" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="e3go.begin+${i}s" dur=".6s" fill="freeze"/></rect><text x="${x+120}" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="${s}">${t}</text></g>`).join("")}
+      <g data-part="carrot"><path d="M70 80 L110 80 L90 170 Z" fill="#f97316"/><path d="M80 80 l-10 -18 M90 80 l0 -20 M100 80 l10 -18" stroke="#16a34a" stroke-width="4"/><text x="90" y="190" text-anchor="middle" font-size="14">গাজর</text></g>
+      <g data-part="sweet"><ellipse cx="185" cy="120" rx="38" ry="22" fill="#be185d"/><path d="M147 120 q-15 0 -25 10 M223 120 q15 0 25 10" stroke="#78350f" stroke-width="3" fill="none"/><text x="185" y="190" text-anchor="middle" font-size="14">মিষ্টি আলু</text></g>
+      <g data-part="prop"><rect x="70" y="215" width="18" height="120" fill="#78350f"/><path d="M60 225 h80" stroke="#15803d" stroke-width="14"/><path d="M125 232 v105 M105 232 v105" stroke="#92400e" stroke-width="5"/><text x="95" y="360" text-anchor="middle" font-size="14">বটের স্তম্ভমূল</text></g>
+      <g data-part="pneum"><path d="M160 320 h80" stroke="#78350f" stroke-width="5"/>${[170,190,210,230].map(x=>`<path d="M${x} 320 v-45" stroke="#92400e" stroke-width="5"/>`).join("")}<path d="M150 322 h100 v14 h-100z" fill="#a8a29e"/><text x="200" y="360" text-anchor="middle" font-size="14">শ্বাসমূল</text></g>
+      <g data-part="tuber"><ellipse cx="340" cy="125" rx="42" ry="30" fill="#d4a373"/>${[[325,115],[352,135],[345,108]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#7c4a1e"/>`).join("")}<text x="340" y="190" text-anchor="middle" font-size="14">গোল আলু</text></g>
+      <g data-part="rhizome"><path d="M410 130 q15 -25 35 -5 q15 -25 30 0 q10 20 -10 25 q-25 10 -45 0 q-20 5 -10 -20z" fill="#e9c46a" stroke="#a16207" stroke-width="2"/><text x="450" y="190" text-anchor="middle" font-size="14">আদা</text></g>
+      <g data-part="bulb"><path d="M345 330 q-40 -10 -30 -50 q10 -30 30 -45 q20 15 30 45 q10 40 -30 50z" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/><path d="M335 330 l-8 18 M345 330 v20 M355 330 l8 18" stroke="#78350f" stroke-width="2"/><text x="345" y="368" text-anchor="middle" font-size="14">পেঁয়াজ (কন্দ)</text></g>
+      <g data-part="cactus"><rect x="430" y="240" width="40" height="70" rx="18" fill="#22c55e"/><ellipse cx="420" cy="235" rx="22" ry="16" fill="#16a34a"/><ellipse cx="480" cy="225" rx="22" ry="16" fill="#16a34a"/><text x="450" y="340" text-anchor="middle" font-size="14">ফণীমনসা</text><text x="450" y="358" text-anchor="middle" font-size="12">(পর্ণকাণ্ড)</text></g>
+      <g data-part="pitcher"><path d="M600 90 q-25 40 0 90 q25 15 50 0 q25 -50 0 -90z" fill="#86efac" stroke="#15803d" stroke-width="3"/><ellipse cx="625" cy="90" rx="26" ry="8" fill="#14532d"/><text x="625" y="205" text-anchor="middle" font-size="14">কলসি উদ্ভিদ</text></g>
+      <g data-part="tendril"><path d="M700 170 q0 -40 20 -60 q20 -20 5 -35 q-15 -10 -10 10 q5 15 15 5" fill="none" stroke="#16a34a" stroke-width="4"/><text x="720" y="205" text-anchor="middle" font-size="14">আকর্ষী</text></g>
+      <g data-part="bryo"><ellipse cx="625" cy="290" rx="50" ry="26" fill="#4ade80" stroke="#166534" stroke-width="2"/>${[590,610,630,650].map(x=>`<circle cx="${x}" cy="${x%20?266:314}" r="5" fill="#bbf7d0" stroke="#166534"/>`).join("")}<text x="625" y="345" text-anchor="middle" font-size="14">পাথরকুচি</text></g>
+      <g data-part="onionleaf"><path d="M720 320 q-25 -20 -10 -70 q25 30 10 70z" fill="#f5d0fe" stroke="#a21caf" stroke-width="2"/><text x="715" y="345" text-anchor="middle" font-size="14">শল্কপত্র</text></g>
+    </svg>`,
+    start: ["e3go"],
+    parts: {
+      carrot: ["গাজর — গাজরাকৃতি মূল", "প্রধান মূল খাদ্য জমিয়ে মোটা হয়েছে: ওপরে মোটা, নিচে ক্রমশ সরু।"],
+      sweet: ["মিষ্টি আলু — কন্দাল মূল", "অস্থানিক মূল অনিয়মিতভাবে ফুলে খাদ্য জমায়। এতে মুকুল বা পর্ব নেই, তাই এটি মূল।"],
+      prop: ["স্তম্ভমূল", "বটের শাখা থেকে মূল খাড়া নেমে মাটিতে ঢোকে এবং খুঁটির মতো ভারী ডালের ভার বহন করে।"],
+      pneum: ["শ্বাসমূল", "সুন্দরবনের লবণাক্ত কাদামাটিতে অক্সিজেন কম; মূল ওপরে উঠে ছোট ছিদ্র দিয়ে শ্বাস নেয়।"],
+      tuber: ["গোল আলু — টিউবার (কাণ্ড)", "গায়ের ‘চোখ’গুলো কাক্ষিক মুকুল; এখান থেকে নতুন গাছ হয়। তাই এটি মূল নয়, কাণ্ড।"],
+      rhizome: ["আদা — রাইজোম (কাণ্ড)", "মাটির নিচে সমান্তরালভাবে খাদ্য জমায়; স্পষ্ট পর্ব-পর্বমধ্য ও শল্কপত্র আছে।"],
+      bulb: ["পেঁয়াজ — কন্দ (কাণ্ড)", "খুব ছোট চ্যাপ্টা কাণ্ড ঘিরে রসালো শল্কপত্রে খাদ্য জমে; নিচে গুচ্ছমূল।"],
+      cactus: ["ফণীমনসা — পর্ণকাণ্ড", "কাণ্ড পাতার মতো চ্যাপ্টা ও সবুজ হয়ে খাদ্য তৈরি করে এবং পানি জমায়।"],
+      pitcher: ["কলসি উদ্ভিদ — পতঙ্গ ফাঁদ", "পাতা কলসির মতো হয়ে পোকা ধরে, তা থেকে পুষ্টি নেয়।"],
+      tendril: ["আকর্ষী", "পাতা বা তার অংশ প্যাঁচানো স্প্রিংয়ের মতো হয়ে অবলম্বন আঁকড়ে ধরে গাছকে ওপরে তোলে।"],
+      bryo: ["পাথরকুচি — প্রজনন পাতা", "পাতার কিনারায় কুঁড়ি গজায়, সেখান থেকে মূল বের হয়ে নতুন গাছ হয়।"],
+      onionleaf: ["শল্কপত্র", "ভূনিম্নস্থ কাণ্ডের পাতলা আঁশের মতো পাতা; পেঁয়াজে রসালো হয়ে খাদ্য জমায়।"]
+    }
+  },
   "c7-science-1": {
     title: "অণুবীক্ষণে নিম্নশ্রেণির জীব",
     intro: "“চালাও” চাপলে একে একে পাঁচ ধরনের নিম্নশ্রেণির জীব দেখা যাবে, আর ব্যাকটেরিয়াটি দুই ভাগ হয়ে সংখ্যায় বাড়বে। যেকোনো জীবে চাপ দিয়ে পরিচয় দেখো।",
