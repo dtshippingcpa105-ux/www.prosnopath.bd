@@ -73,7 +73,7 @@
         + `<section class="jb-sec jb-arena" id="games"><p class="jb-step">খেলার মাঠ</p><h2>🎮 খেলতে খেলতে অনুশীলন</h2><div data-arena></div></section>`
         + `<section class="jb-sec jb-mistakes"><h2>যে ভুলগুলো সাবধানে এড়াব</h2><div class="jb-mgrid">${U.mistakes.map(([t, d]) => `<div><h3>⚠️ ${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div></section>`
         + `<section class="jb-sec jb-game" id="s${fId}"><h2>চূড়ান্ত যাচাই: ${bn(U.final.length)}টি প্রশ্ন</h2><p class="jb-note">সহজ → মাঝারি → চ্যালেঞ্জ। প্রতিটির পর ব্যাখ্যা দেখাবে।</p><div data-final></div></section>`
-        + `<section class="jb-sec jb-more" id="more"><p class="jb-step">আরও অনুশীলন</p><h2>✍️ খাতায় লেখার অনুশীলন</h2><p class="jb-note">স্তর বেছে নাও — প্রতিবার নতুন প্রশ্ন। খাতায় উত্তর লিখে তারপর মিলিয়ে নাও। প্রিন্টও করা যায়।</p><div data-sheet></div></section>`
+        + `<section class="jb-sec jb-more" id="more"><p class="jb-step">আরও অনুশীলন</p><h2>✍️ খাতায় লেখার অনুশীলন</h2><p class="jb-note">স্তর বেছে নাও — প্রতি স্তরে ২০টির বেশি প্রশ্ন আছে, প্রতিবার এলোমেলোভাবে ১০টি আসে। খাতায় উত্তর লিখে তারপর মিলিয়ে নাও। প্রিন্টও করা যায়।</p><div data-sheet></div></section>`
         + `<section class="jb-sec"><h2>আমি পারি ✓</h2><p class="jb-note">নিজে যাচাই করে টিক দাও।</p><div class="jb-can">${U.can.map((c, i) => `<label><input type="checkbox" data-can-i="${i}"> ${esc(c)}</label>`).join("")}</div></section>`
         + `<section class="jb-sec jb-home"><h2>অভিভাবক ও শিক্ষকের জন্য: ${bn(U.days)} দিনের পরিকল্পনা</h2><div class="jb-table" role="table">${U.plan.map(([d, a, h]) => `<div role="row"><b role="cell">${d}</b><span role="cell">${esc(a)}</span><span role="cell">🏠 ${esc(h)}</span></div>`).join("")}</div>`
         + `<h3>শ্রেণিকক্ষে পড়ানোর ধাপ</h3><ol class="jb-rules">${U.teach.map((t) => `<li>${t}</li>`).join("")}</ol><p>${U.home}</p></section>`
@@ -81,7 +81,8 @@
       J.wire(root, ctx, { warmOut: "[data-warm]", warmAll: "চমৎকার! এবার পাঠ ১।", warmSome: "কোনো সমস্যা নেই — পাঠ ১ থেকে ধীরে ধীরে শুরু করো।" });
       U.sections.forEach((s) => s.init && s.init(root, ctx));
       if (U.write) { const wr = root.querySelector("[data-wr]"), wout = root.querySelector("[data-wrout]"); const drawWr = () => { const f = Object.fromEntries([...wr.querySelectorAll("[data-w]")].map((x) => [x.dataset.w, x.value])); wout.innerHTML = `<p>${esc(U.write.lines(f).join(" "))}</p>`; }; wr.addEventListener("change", drawWr); drawWr(); }
-      J.sheet(root.querySelector("[data-sheet]"), ctx, (lv) => { const it = pick(U.banks[lv]); return { q: esc(it[0]), a: esc(it[1]) }; }, { count: 8 });
+      const BK = (window.JBK_BANKS && window.JBK_BANKS[U.id]) || U.banks;
+      J.sheet(root.querySelector("[data-sheet]"), ctx, (lv) => { const it = pick(BK[lv]); return { q: esc(it[0]), a: esc(it[1]) }; }, { count: 10 });
       J.finalTest(root.querySelector("[data-final]"), ctx, U.final, Math.min(10, U.final.length - 2));
       if (window.JBX) {
         window.JBX.story(root.querySelector("[data-story]"), { ctx, id: lessonId + "-story", pages: PLAY.story, endHtml: PLAY.storyEnd });
