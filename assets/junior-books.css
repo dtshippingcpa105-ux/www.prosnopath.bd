@@ -654,3 +654,18 @@ main.jb-th-c4s .jb-box { background: #f2faf5; border-color: #9fd3b1; }
 .jb-food.is-on { background: #1b6b40; color: #fff; border-color: #1b6b40; }
 .jb-plate { padding: .6rem .9rem; border-radius: 14px; background: #fffbea; border: 2px dashed #e9c46a; margin: .5rem 0; }
 .jb-wrtext p { font-size: 1.1rem; line-height: 1.9; margin: 0; }
+
+/* ২য়-৩য় শ্রেণির অধ্যায়: ছবি, উল্লম্ব যোগ-বিয়োগের ছক, বাংলা অর্থ */
+.jb-fig { display: block; max-width: 100%; height: auto; margin: .6rem 0; }
+.jb-figrow { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.jb-figrow .jb-fig { flex: 0 1 auto; max-width: min(100%, 420px); }
+.jb-col { border-collapse: collapse; margin: .7rem 0; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.jb-col th { font-size: .75rem; font-weight: 600; color: #5b6b80; padding: 0 .45rem .2rem; }
+.jb-col td { width: 2.3rem; height: 2.3rem; text-align: center; border: 1px dashed #c9d6e4; }
+.jb-col td:first-child { border: 0; color: #c0392b; }
+.jb-col .jb-col-res td { border-top: 3px solid #24324a; color: #1f7a45; }
+.jb-col .jb-carry { display: block; font-size: .7rem; color: #c0392b; line-height: 1; }
+.jb-gl { display: block; font-style: normal; font-size: .82rem; color: #5b6b80; margin-top: .15rem; }
+.jb-wordgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; margin: .7rem 0; }
+.jb-wordgrid .jb-line { text-align: left; }
+.jb-wordgrid .jb-line b { font-size: 1.25rem; margin-right: .35rem; }

@@ -122,13 +122,17 @@
     },
     c2: {
       name: "২য় শ্রেণি",
-      math: { title: "প্রাথমিক গণিত", color: "#e0a019", cover: "assets/cover-c2-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1QY1URkKhpoAqVTuPRaLHgBJZ7_3lGpyq/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/VeBQB1ZuzSZPRBJ" }, chapters: [] },
-      english: { title: "English for Today", color: "#5a9e2f", cover: "assets/cover-c2-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1timM9_-X87oqE-C5yCsV5kYf2JKydzEK/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/Qg7pzPPvzl1AnPS" }, chapters: [] },
+      math: { title: "প্রাথমিক গণিত", color: "#e0a019", cover: "assets/cover-c2-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1QY1URkKhpoAqVTuPRaLHgBJZ7_3lGpyq/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/VeBQB1ZuzSZPRBJ" },
+        chapters: ["সংখ্যা ও স্থানীয় মান", "যোগ ও বিয়োগ", "গুণ", "জ্যামিতিক আকৃতি ও প্যাটার্ন", "পরিমাপ", "মুদ্রা", "উপাত্ত"] },
+      english: { title: "English for Today", color: "#5a9e2f", cover: "assets/cover-c2-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1timM9_-X87oqE-C5yCsV5kYf2JKydzEK/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/Qg7pzPPvzl1AnPS" },
+        chapters: ["Greetings, Introductions and Farewells", "The Alphabet, Words and Numbers", "Commands, Instructions and Requests", "Asking and Answering Questions", "Days of the Week", "Let's Play with Sounds", "Colours, Shapes and Signs", "My Family, Friends and I", "Animals and Birds", "Story Time"] },
     },
     c3: {
       name: "৩য় শ্রেণি",
-      math: { title: "প্রাথমিক গণিত", color: "#137a80", cover: "assets/cover-c3-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1sd7ebdMkuU6Wv0BUgccqYV4UxpwUmTyC/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/c97udcl4dlxev8s" }, chapters: [] },
-      english: { title: "English for Today", color: "#d6337f", cover: "assets/cover-c3-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1gy7q4njDpOKGULXzGQVvhq2ZGpZMOfif/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/uBJQBKhwhLdCGSp" }, chapters: [] },
+      math: { title: "প্রাথমিক গণিত", color: "#137a80", cover: "assets/cover-c3-math.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1sd7ebdMkuU6Wv0BUgccqYV4UxpwUmTyC/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/c97udcl4dlxev8s" },
+        chapters: ["সংখ্যা", "যোগ", "বিয়োগ", "যোগ ও বিয়োগের সম্পর্ক", "গুণ", "ভাগ", "গুণ ও ভাগের সম্পর্ক", "যোগ, বিয়োগ, গুণ ও ভাগসংক্রান্ত সমস্যা", "ভগ্নাংশ", "বাংলাদেশি মুদ্রা", "পরিমাপ", "জ্যামিতি", "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ"] },
+      english: { title: "English for Today", color: "#d6337f", cover: "assets/cover-c3-english.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1gy7q4njDpOKGULXzGQVvhq2ZGpZMOfif/view", gov: "https://drive.egovcloud.gov.bd/index.php/s/uBJQBKhwhLdCGSp" },
+        chapters: ["Greetings, Farewells, Introductions and Numbers", "My Friends, Family and Numbers", "Commands, Instructions, Requests and Numbers", "Let's Play with Sounds and Numbers", "Their Days", "Cleanliness", "Save Our Water", "Facts and Fables"] },
     },
     c4: {
       name: "৪র্থ শ্রেণি",
