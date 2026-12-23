@@ -1,20 +1,24 @@
-// গণিত অনুশীলনীর ধাপে ধাপে সমাধান: ডেটা আসে window.MSOL7[অধ্যায়] থেকে (msol7-chN.js, দরকারি অধ্যায়টিই লোড হয়)।
+// গণিত অনুশীলনীর ধাপে ধাপে সমাধান: ডেটা আসে window.MSOL{শ্রেণি}[অধ্যায়] থেকে (msol{শ্রেণি}-chN.js, দরকারি অধ্যায়টিই লোড হয়)।
 (() => {
   const root = document.querySelector("[data-msol]");
   if (!root) return;
   // READY: যে অধ্যায়ের সমাধান তৈরি, তার ফাইলের সংস্করণ (বিল্ড স্ক্রিপ্ট হালনাগাদ করে)
-  const READY = /*READY*/{"1":"bz5B6pV1G5","2":"1dDgji_PmD","3":"kB0N69h1Mb","4":"XDKcjv_fAc","5":"mQYIoIJbHk","6":"ztGEF-G-0b","7":"PKhnm-LQna","8":"M7cMC70MtZ","9":"rOfkvUlYCU","10":"yh0WvLtDSJ","11":"L6anRaAA8N"}/*/READY*/;
+  const CLS = root.dataset.msol || "7";
+  const ALL = /*READY*/{"6":{"1":"mKfL3qBIBP"},"7":{"1":"laWM8gZaIL","2":"vQQWjn1ytZ","3":"LiKB4rrFd2","4":"W8aL9zoj8H","5":"0z7N5hrqD7","6":"x8PB53trOV","7":"bUa6QtZocc","8":"f7jAS4NZ5m","9":"riH2ZdE9c-","10":"_XPE4VKsTN","11":"rVeEoVPb2-"}}/*/READY*/;
+  const READY = ALL[CLS] || {};
+  const KEY = "MSOL" + CLS;
+  const CW = { "6": "৬ষ্ঠ", "7": "৭ম" }[CLS] || CLS;
   const want = +new URLSearchParams(location.search).get("ch") || 1;
   const n0 = READY[want] ? want : +Object.keys(READY)[0];
-  if (n0 && !(window.MSOL7 || {})[n0]) {
+  if (n0 && !(window[KEY] || {})[n0]) {
     const s = document.createElement("script");
-    s.src = `msol7-ch${n0}.js?v=${READY[n0]}`;
+    s.src = `msol${CLS}-ch${n0}.js?v=${READY[n0]}`;
     s.onload = render; s.onerror = render;
     document.head.appendChild(s);
   } else render();
   function render() {
-  const CHAPTERS = ["মূলদ ও অমূলদ সংখ্যা", "সমানুপাত ও লাভ-ক্ষতি", "পরিমাপ", "বীজগাণিতিক রাশির গুণ ও ভাগ", "বীজগাণিতিক সূত্রাবলি ও প্রয়োগ", "বীজগাণিতিক ভগ্নাংশ", "সরল সমীকরণ", "সমান্তরাল সরলরেখা", "ত্রিভুজ", "সর্বসমতা ও সদৃশতা", "তথ্য ও উপাত্ত"];
-  const DATA = window.MSOL7 || {};
+  const CHAPTERS = CLS === "6" ? ["স্বাভাবিক সংখ্যা ও ভগ্নাংশ", "অনুপাত ও শতকরা", "পূর্ণসংখ্যা", "বীজগণিতীয় রাশি", "সরল সমীকরণ", "জ্যামিতির মৌলিক ধারণা", "ব্যাবহারিক জ্যামিতি", "তথ্য ও উপাত্ত"] : ["মূলদ ও অমূলদ সংখ্যা", "সমানুপাত ও লাভ-ক্ষতি", "পরিমাপ", "বীজগাণিতিক রাশির গুণ ও ভাগ", "বীজগাণিতিক সূত্রাবলি ও প্রয়োগ", "বীজগাণিতিক ভগ্নাংশ", "সরল সমীকরণ", "সমান্তরাল সরলরেখা", "ত্রিভুজ", "সর্বসমতা ও সদৃশতা", "তথ্য ও উপাত্ত"];
+  const DATA = window[KEY] || {};
   const BN = "০১২৩৪৫৬৭৮৯";
   const bn = (n) => String(n).replace(/[0-9]/g, (d) => BN[d]);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -39,16 +43,16 @@
   const shelf = () => `<nav class="ms-shelf" aria-label="অধ্যায়"><ol>${CHAPTERS.map((t, i) => { const n = i + 1, ok = !!READY[n]; return `<li class="${n === ch ? "is-current" : ""}${ok ? "" : " is-soon"}">${ok ? `<a href="?ch=${n}"${n === ch ? ' aria-current="page"' : ""}>` : "<span>"}<b>${bn(n)}</b> ${esc(t)}${ok ? "</a>" : "<small>শীঘ্রই</small></span>"}</li>`; }).join("")}</ol></nav>`;
 
   if (!C) { root.innerHTML = `<div class="wrap"><h1>সমাধান শীঘ্রই আসছে</h1>${shelf()}</div>`; return; }
-  document.title = `৭ম শ্রেণি গণিত অধ্যায় ${bn(ch)}: ${C.title} — অনুশীলনীর সমাধান | প্রশ্নপাঠ`;
+  document.title = `${CW} শ্রেণি গণিত অধ্যায় ${bn(ch)}: ${C.title} — অনুশীলনীর সমাধান | প্রশ্নপাঠ`;
   const count = C.exercises.reduce((n, e) => n + e.qs.reduce((m, q) => m + (q.parts ? q.parts.length : 1), 0), 0);
   root.innerHTML = `<div class="wrap">
     <section class="ms-hero">
-      <p class="ms-crumb"><a href="index.html#classes">৭ম শ্রেণি</a> / গণিত / অধ্যায় ${bn(ch)}</p>
+      <p class="ms-crumb"><a href="index.html#classes">${CW} শ্রেণি</a> / গণিত / অধ্যায় ${bn(ch)}</p>
       <h1>${esc(C.title)}<small>অনুশীলনীর ধাপে ধাপে সমাধান</small></h1>
       <p class="ms-intro">${esc(C.intro)}</p>
       <ul class="ms-facts"><li>📖 পাঠ্যবইয়ের পৃষ্ঠা ${esc(C.pages)}</li><li>✏️ ${bn(count)}টি প্রশ্নের সমাধান</li></ul>
       <p class="ms-how">কীভাবে পড়বে: আগে খাতায় নিজে করো। আটকে গেলে “ধাপে ধাপে সমাধান দেখো” খোলো, প্রতিটি ধাপের কারণ বুঝে আবার নিজে করো।</p>
-      <nav class="ms-jump" aria-label="অনুশীলনী">${C.exercises.map((e) => `<a href="#ex-${esc(e.id)}">অনুশীলনী ${esc(e.id)}</a>`).join("")}<a href="notes/c7-math-${ch}">অধ্যায়ের নোট</a><a href="quiz.html?class=c7&amp;subject=math&amp;chapter=${encodeURIComponent(C.title)}">কুইজ</a><button type="button" class="ms-print" data-print>🖨️ প্রিন্ট</button></nav>
+      <nav class="ms-jump" aria-label="অনুশীলনী">${C.exercises.map((e) => `<a href="#ex-${esc(e.id)}">অনুশীলনী ${esc(e.id)}</a>`).join("")}<a href="notes/c${CLS}-math-${ch}">অধ্যায়ের নোট</a><a href="quiz.html?class=c${CLS}&amp;subject=math&amp;chapter=${encodeURIComponent(C.title)}">কুইজ</a><button type="button" class="ms-print" data-print>🖨️ প্রিন্ট</button></nav>
     </section>
     ${C.exercises.map((e) => `<section class="ms-ex" id="ex-${esc(e.id)}" aria-labelledby="exh-${esc(e.id)}">
       <h2 id="exh-${esc(e.id)}">${esc(e.title)}${e.page ? `<small>পৃষ্ঠা ${esc(e.page)}</small>` : ""}</h2>
