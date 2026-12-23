@@ -4,7 +4,7 @@
   if (!root) return;
   // READY: যে অধ্যায়ের সমাধান তৈরি, তার ফাইলের সংস্করণ (বিল্ড স্ক্রিপ্ট হালনাগাদ করে)
   const CLS = root.dataset.msol || "7";
-  const ALL = /*READY*/{"6":{"1":"mKfL3qBIBP"},"7":{"1":"laWM8gZaIL","2":"vQQWjn1ytZ","3":"LiKB4rrFd2","4":"W8aL9zoj8H","5":"0z7N5hrqD7","6":"x8PB53trOV","7":"bUa6QtZocc","8":"f7jAS4NZ5m","9":"riH2ZdE9c-","10":"_XPE4VKsTN","11":"rVeEoVPb2-"}}/*/READY*/;
+  const ALL = /*READY*/{"6":{"1":"mKfL3qBIBP","2":"3DTmIsyf0L","3":"0rArRZTtoQ"},"7":{"1":"laWM8gZaIL","2":"vQQWjn1ytZ","3":"LiKB4rrFd2","4":"W8aL9zoj8H","5":"0z7N5hrqD7","6":"x8PB53trOV","7":"bUa6QtZocc","8":"f7jAS4NZ5m","9":"riH2ZdE9c-","10":"_XPE4VKsTN","11":"rVeEoVPb2-"}}/*/READY*/;
   const READY = ALL[CLS] || {};
   const KEY = "MSOL" + CLS;
   const CW = { "6": "৬ষ্ঠ", "7": "৭ম" }[CLS] || CLS;
