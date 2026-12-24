@@ -61,9 +61,10 @@
       const nav = ["আগে যাচাই", ...U.sections.map((s, i) => "পাঠ " + bn(i + 1)), ...(U.write ? ["লিখি"] : []), "চূড়ান্ত যাচাই"];
       const nS = U.sections.length, wId = nS + 1, fId = nS + (U.write ? 2 : 1);
       root.innerHTML = head
-        + `<nav class="jb-path" aria-label="অধ্যায়ের ধাপ">${nav.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a><a href="#more">✍️ আরও অনুশীলন</a></nav>`
+        + `<nav class="jb-path" aria-label="অধ্যায়ের ধাপ">${nav.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}${U.video ? '<a href="#video">🎬 ভিডিও</a>' : ""}<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a><a href="#more">✍️ আরও অনুশীলন</a></nav>`
         + `<section class="jb-sec jb-outcomes"><h2>এই অধ্যায় শেষে আমি পারব</h2><ol>${U.outcomes.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`
         + `<p class="jb-meta"><span>⏱ মোট ${bn(U.days)} দিন, রোজ ২০–২৫ মিনিট</span><span>📌 ${esc(U.need)}</span><span>📒 খাতা-পেনসিল সাথে রাখো</span></p></section>`
+        + (U.video ? `<section class="jb-sec jb-video" id="video"><h2>🎬 ভিডিও পাঠ: ${esc(U.video.title)}</h2><p class="jb-note">${esc(U.video.note)}</p><video controls preload="none" playsinline poster="${U.video.poster}" width="960" height="540"><source src="${U.video.src}" type="video/mp4"></video></section>` : "")
         + `<section class="jb-sec" id="s0"><h2>আগে যাচাই করি</h2>` + U.warmup.map((w, i) => mcq(w[0], w[1], "w" + i, w[2])).join("") + `<p class="jb-result" data-warm hidden></p></section>`
         + U.sections.map((s, i) => `<section class="jb-sec jb-lesson" id="s${i + 1}"><p class="jb-step">পাঠ ${bn(i + 1)}</p><h2>${s.title}</h2>${s.html(H)}</section>`).join("")
         + (U.write ? `<section class="jb-sec jb-lesson" id="s${wId}"><p class="jb-step">লিখি</p><h2>${U.write.title}</h2><p>ঘরগুলো বাছো — নিচে তোমার লেখা তৈরি হবে। খাতায় সুন্দর করে লেখো, তারপর নিজের ভাষায় আরও দুটি বাক্য যোগ করো। <small>(কিছুই সংরক্ষণ বা কোথাও পাঠানো হয় না।)</small></p>`
