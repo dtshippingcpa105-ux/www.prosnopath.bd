@@ -62,7 +62,10 @@ const PB = {
       bangla: ["#9f2f3f", "#d9546a", "অ"], english: ["#24486f", "#4a7fb5", "Aa"], math: ["#1f6b44", "#3fa36b", "π"],
       highermath: ["#245a3a", "#5aa06f", "∫"], science: ["#16697a", "#38a3b8", "atom"], physics: ["#2f4c94", "#5b7fd6", "atom"],
       chemistry: ["#5e3a8c", "#9b6fd0", "flask"], biology: ["#3f7323", "#79b04b", "leaf"], bgs: ["#a2600f", "#e09a3c", "globe"],
-      religion: ["#155e4f", "#3c9c85", "moon"], ict: ["#2d3e50", "#5d7a96", "screen"], agriculture: ["#5b7a1c", "#9cbc3f", "sprout"]
+      religion: ["#155e4f", "#3c9c85", "moon"], ict: ["#2d3e50", "#5d7a96", "screen"], agriculture: ["#5b7a1c", "#9cbc3f", "sprout"],
+      gscience: ["#16707a", "#3fb0b8", "heart"], geography: ["#22705a", "#4fae8a", "globe"], history: ["#8a4a1c", "#c98a4a", "pillar"],
+      civics: ["#2f4a8a", "#5f7fcf", "scale"], economics: ["#8f6410", "#d9a53a", "chart"], accounting: ["#2d5a86", "#5a8ac0", "ledger"],
+      finance: ["#1f6a46", "#4fa874", "chart"], business: ["#b4472a", "#e07a4a", "bulb"]
     };
     return styles[base] || ["#3c4a63", "#7a8aa6", "book"];
   },
@@ -76,6 +79,12 @@ const PB = {
       moon: '<path d="M30 8a16 16 0 1 0 10 25A13 13 0 0 1 30 8Z"/><path d="m35 13 1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.8 1.5.5-3-2.2-2 3-.5Z" fill="currentColor"/>',
       screen: '<rect x="7" y="10" width="34" height="22" rx="2"/><path d="M18 40h12M24 32v8"/>',
       sprout: '<path d="M24 40V22M24 24c0-8-6-12-14-12 0 8 6 12 14 12ZM24 22c0-7 5-11 13-11 0 7-5 11-13 11Z"/><path d="M14 40h20"/>',
+      heart: '<path d="M24 40C13 32 7 26 7 18a8 8 0 0 1 17-4 8 8 0 0 1 17 4c0 8-6 14-17 22Z"/><path d="M9 24h9l3-5 4 9 3-4h11"/>',
+      pillar: '<path d="M8 14 24 6l16 8Z"/><path d="M10 14h28M10 40h28M14 14v26M24 14v26M34 14v26"/>',
+      scale: '<path d="M24 8v32M16 40h16M10 14h28"/><path d="M10 14 5 26h10ZM38 14l-5 12h10Z"/>',
+      chart: '<path d="M8 8v32h32"/><path d="M14 32l8-8 6 4 10-12"/><path d="M33 16h5v5"/>',
+      ledger: '<path d="M10 8h28v32H10Z"/><path d="M24 8v32M14 16h6M28 16h6M14 23h6M28 23h6M14 30h6M28 30h6"/>',
+      bulb: '<path d="M24 7a11 11 0 0 1 7 19v6H17v-6A11 11 0 0 1 24 7Z"/><path d="M19 37h10M21 42h6"/>',
       book: '<path d="M8 10h12a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8ZM40 10H28a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h13Z"/>'
     };
     if (!icons[name]) return '<span class="shelf-glyph" lang="' + (/^[A-Za-z]/.test(name) ? "en" : "bn") + '">' + this.escape(name) + '</span>';

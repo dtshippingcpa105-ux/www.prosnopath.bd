@@ -147,12 +147,12 @@
           "Poem: Tears of the Earth", "Environment Pollution", "Talking with a Nepalese Boy", "The Land of Mountains", "Caring for Others"],
       },
       bangla: {
-        title: "আমার বাংলা বই", color: "#d62f5b", pdf: { gd: "https://drive.google.com/file/d/1n3TZcBdT8LQppREBDU3h6oOhTmlGlrY_/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, year: "২০২৫", pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
+        title: "আমার বাংলা বই", color: "#d62f5b", cover: "assets/cover-c4-bangla.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1n3TZcBdT8LQppREBDU3h6oOhTmlGlrY_/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, year: "২০২৫", pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
         chapters: ["বাংলাদেশের প্রকৃতি", "পালকির গান", "বড়ো রাজা ছোটো রাজা", "টুনুর কথা", "স্বাধীনতার সুখ", "আজকে আমার ছুটি চাই", "বীরশ্রেষ্ঠদের বীরগাথা", "মহীয়সী রোকেয়া", "নেমন্তন্ন", "বই পড়তে অনেক মজা", "আবোল-তাবোল", "হাত ধুয়ে নাও",
           "মোদের বাংলা ভাষা", "বাওয়ালিদের গল্প", "পাখির জগৎ", "কাজলা দিদি", "পাঠান মুলুকে", "মা", "ঘুরে আসি সোনারগাঁও", "বীরপুরুষ", "পাহাড়পুর", "লিপির গল্প", "খলিফা হযরত উমর (রা)"],
       },
       science: {
-        title: "প্রাথমিক বিজ্ঞান", color: "#2a9d5c", pdf: { gd: "https://drive.google.com/file/d/1I4tHlMPLoeCKHL_HbHgTC_UL9nOi33M7/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, year: "২০২৫", pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
+        title: "প্রাথমিক বিজ্ঞান", color: "#2a9d5c", cover: "assets/cover-c4-science.jpg?v=1", pdf: { gd: "https://drive.google.com/file/d/1I4tHlMPLoeCKHL_HbHgTC_UL9nOi33M7/view", gov: "https://www.nctb.cloud/textbooks/2025/primary/class-4/" }, year: "২০২৫", pdfNote: "এনসিটিবির ২০২৫ শিক্ষাবর্ষের পাঠ্যবই। ২০২৬ সংস্করণের লিংক পেলে হালনাগাদ হবে।",
         chapters: ["জীব ও পরিবেশ", "উদ্ভিদ ও প্রাণী", "মাটি", "খাদ্য", "স্বাস্থ্যবিধি", "পদার্থ", "প্রাকৃতিক সম্পদ", "মহাবিশ্ব", "আমাদের জীবনে প্রযুক্তি", "আবহাওয়া ও জলবায়ু", "জীবনের নিরাপত্তা এবং প্রাথমিক চিকিৎসা", "আমাদের জীবনে তথ্য", "জনসংখ্যা ও প্রাকৃতিক পরিবেশ"],
       },
     },
