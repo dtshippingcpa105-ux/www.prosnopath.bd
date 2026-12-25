@@ -33,12 +33,37 @@ function sscRegister(chapters) {
     const key = "c9|" + subjectId;
     const old = QUESTION_BANK[key]?.chapters ?? {};
     const ordered = {};
-    for (const chapter of chapters.filter((c) => c.subjectId === subjectId).sort((a, b) => a.number - b.number)) {
+    // অধ্যায়ের ক্রম: এই ডাকের নতুন অধ্যায় আর আগে থেকে থাকা অধ্যায় মিলিয়ে অধ্যায় নম্বর অনুযায়ী
+    const fresh = new Set(chapters.filter((c) => c.subjectId === subjectId).map((c) => c.chapter));
+    const known = STUDY_CHAPTERS.filter((c) => c.classId === "c9" && c.subjectId === subjectId && (fresh.has(c.chapter) || old[c.chapter]));
+    for (const chapter of known.sort((a, b) => a.number - b.number)) {
       ordered[chapter.chapter] = old[chapter.chapter] ?? { mcq: [], short: [] };
     }
     for (const [name, value] of Object.entries(old)) if (!ordered[name]) ordered[name] = value;
     QUESTION_BANK[key] = { ...(QUESTION_BANK[key] ?? {}), chapters: ordered };
   }
+}
+
+// নতুন অধ্যায়ের বহুনির্বাচনীতে সঠিক উত্তরের অবস্থান (ক/খ/গ/ঘ) সমানভাবে ছড়িয়ে দেয়।
+// প্রশ্নে সঠিক উত্তর যেকোনো স্থানে দেওয়া যায়; sscRegister-এর ঘোরানোর পর উত্তর ক্রমানুসারে ০,১,২,৩ অবস্থানে পড়ে।
+function sscBalance(chapters) {
+  const fixedLast = /সবগুলো|সব কটি|কোনোটিই|উভয়|i, ii ও iii|All of|None of/;
+  for (const chapter of chapters) {
+    let target = 0;
+    for (const item of chapter.mcq) {
+      if (item.options.some((option) => fixedLast.test(option))) continue;
+      let hash = 0;
+      for (const char of item.q) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+      const shift = hash % 4, want = (target + shift) % 4;
+      const correct = item.options[item.answer];
+      const rest = item.options.filter((_, i) => i !== item.answer);
+      const out = [];
+      for (let i = 0, r = 0; i < 4; i++) out.push(i === want ? correct : rest[r++]);
+      item.options = out; item.answer = want;
+      target = (target + 1) % 4;
+    }
+  }
+  return chapters;
 }
 
 // এসএসসি মডেল টেস্টের সৃজনশীল প্রশ্ন: উদ্দীপক + ক (জ্ঞান ১), খ (অনুধাবন ২), গ (প্রয়োগ ৩), ঘ (উচ্চতর দক্ষতা ৪)
