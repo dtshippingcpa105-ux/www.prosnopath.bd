@@ -1,0 +1,87 @@
+/* ব্যাংক জব প্রস্তুতি — ভল্ট, সোনালি কয়েন, ব্যাংকনোটের গিলোশে নকশা ও পাসবইয়ের ধাঁচ */
+.bk-page {
+  --bk-navy: #14213d;
+  --bk-navy-2: #0d1730;
+  --bk-gold: #d4a63a;
+  --bk-gold-2: #f0c763;
+  --bk-note: #2e7d5b;
+  --bk-paper: #f7f4ea;
+  --bk-line: #d9d2bc;
+  background: var(--bk-paper);
+}
+
+/* হিরো: ব্যাংকনোটের গিলোশে রেখা */
+.bk-hero { position: relative; color: #e9e2cc; padding: 2.4rem 0 2.6rem; overflow: hidden;
+  background:
+    repeating-radial-gradient(circle at 18% 120%, transparent 0 14px, rgba(212, 166, 58, .07) 14px 15px),
+    repeating-radial-gradient(circle at 92% -20%, transparent 0 11px, rgba(120, 190, 160, .07) 11px 12px),
+    linear-gradient(160deg, var(--bk-navy), var(--bk-navy-2)); }
+.bk-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+  background: linear-gradient(90deg, var(--bk-gold), var(--bk-gold-2), var(--bk-gold)); }
+.bk-hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem 2.5rem; align-items: center; }
+.bk-crumb, .bk-crumb a { color: #c9c3ae; font-size: .95rem; }
+.bk-crumb a { color: var(--bk-gold-2); font-weight: 600; }
+.bk-hero h1 { font-family: var(--heading); color: #fff; font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0 .6rem; }
+.bk-hero h1::after { content: ""; display: block; width: 4.5rem; height: 4px; margin-top: .55rem; background: var(--bk-gold); border-radius: 2px; }
+.bk-hero p { line-height: 1.8; color: #d6d0bb; max-width: 58ch; margin: 0; }
+.bk-hub { list-style: none; padding: 0; margin: 1.3rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; }
+.bk-hub a { display: grid; gap: .2rem; height: 100%; padding: .85rem 1rem; border-radius: 10px; text-decoration: none; color: var(--bk-navy);
+  background: linear-gradient(135deg, var(--bk-gold-2), var(--bk-gold)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); transition: transform .18s, box-shadow .18s; }
+.bk-hub li:nth-child(2) a { background: linear-gradient(135deg, #e8f2ec, #bcd9c8); }
+.bk-hub li:nth-child(3) a { background: linear-gradient(135deg, #fffaf0, #e9dfc6); }
+.bk-hub a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), 0 8px 18px rgba(0, 0, 0, .25); }
+.bk-hub a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bk-hub b { font-size: 1.05rem; }
+.bk-hub small { font-size: .88rem; opacity: .85; }
+
+.bk-scene { margin: 0; }
+.bk-scene svg { display: block; width: 100%; height: auto; }
+.bk-scene figcaption { color: #bdb6a0; font-size: .9rem; line-height: 1.6; margin-top: .3rem; }
+.bk-scene svg * { transform-box: fill-box; }
+.bk-door { transform-origin: 0% 50%; }
+.bk-wheel { transform-origin: 50% 50%; }
+.bk-coin, .bk-total { transform-origin: 50% 100%; }
+
+/* পাসবই */
+.bk-ledger-wrap { padding-top: 2rem; }
+.bk-ledger { background: #fffdf5; border-radius: 6px; box-shadow: 0 2px 0 var(--bk-line), 0 14px 28px rgba(20, 33, 61, .1); overflow: hidden; border-top: 10px solid var(--bk-note); }
+.bk-ledger-head { padding: 1.1rem 1.3rem .4rem; }
+.bk-ledger-head h2 { font-family: var(--heading); color: var(--bk-navy); margin: 0 0 .3rem; font-size: 1.45rem; }
+.bk-ledger-head p { margin: 0; color: #4f5566; line-height: 1.7; }
+.bk-ledger-body { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.2rem 2rem; padding: 1rem 1.3rem 1.1rem; align-items: start; }
+.bk-sliders { display: grid; gap: 1rem; }
+.bk-sliders label { display: grid; grid-template-columns: 1fr auto; gap: .35rem .8rem; font-weight: 700; color: var(--bk-navy); }
+.bk-sliders output { font-variant-numeric: tabular-nums; background: var(--bk-navy); color: var(--bk-gold-2); padding: .05rem .6rem; border-radius: 4px; min-width: 3.2rem; text-align: center; }
+.bk-sliders input { grid-column: 1 / -1; width: 100%; accent-color: var(--bk-note); min-height: 32px; }
+.bk-sliders input:focus-visible { outline: 3px solid var(--bk-gold); outline-offset: 3px; }
+.bk-skip { margin: 0; color: #5d6372; font-size: .92rem; }
+.bk-book { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums;
+  background: repeating-linear-gradient(#fffdf5 0 2.35rem, #e6ecf3 2.35rem calc(2.35rem + 1px)); }
+.bk-book th, .bk-book td { padding: .55rem .6rem; text-align: start; height: 2.35rem; }
+.bk-book thead th { color: #7a6a3e; font-size: .85rem; border-bottom: 2px solid var(--bk-gold); }
+.bk-book td { text-align: end; font-weight: 700; color: var(--bk-note); }
+.bk-book td[data-dr] { color: #b23a2e; }
+.bk-book tfoot th, .bk-book tfoot td { border-top: 3px double var(--bk-navy); color: var(--bk-navy); font-size: 1.05rem; }
+.bk-bal { display: inline-block; font-size: 1.45rem; color: var(--bk-navy); }
+.bk-bal.is-bump { animation: bk-bump .4s ease; }
+@keyframes bk-bump { 40% { transform: scale(1.12); color: var(--bk-note); } }
+.bk-tip { margin: 0; padding: .8rem 1.3rem 1rem; background: #f1f6f2; color: #2c4a3c; line-height: 1.7; border-top: 1px dashed var(--bk-line); }
+.bk-note { color: #4f5566; line-height: 1.75; font-size: .93rem; margin: .9rem 0 0; }
+.bk-note a { color: var(--bk-note); font-weight: 700; }
+
+/* অনুশীলন অংশ (ntrca.js-এর তৈরি উপাদান) ব্যাংকের রঙে */
+.bk-page .cp-h, .bk-page .mt-head h2, .bk-page .mt-type h3, .bk-page .nt-subjects b, .bk-page .mt-hist h3,
+.bk-page .mt-dist summary, .bk-page .mt-palette summary, .bk-page .mt-review summary { color: var(--bk-navy); }
+.bk-page .nt-subjects li { border-color: var(--bk-line); border-radius: 8px; border-left: 5px solid var(--bk-gold); background: #fffdf5; }
+.bk-page .nt-mark { background: radial-gradient(circle at 35% 30%, #ffe08a, var(--bk-gold) 70%); color: var(--bk-navy); border-radius: 50%; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); }
+.bk-page .mt-type { border-top-color: var(--bk-navy); border-radius: 8px; background: #fffdf5; }
+.bk-page .mt-type:last-child { border-top-color: var(--bk-gold); }
+.bk-page .btn-primary { background: var(--bk-navy); }
+.bk-page .btn-primary:hover { background: var(--bk-note); }
+.bk-page .nt-neg input { accent-color: var(--bk-note); }
+.bk-page .cp-opts button:not(:disabled):hover { border-color: var(--bk-navy); }
+
+@media (max-width: 860px) {
+  .bk-hero-grid { grid-template-columns: 1fr; }
+  .bk-ledger-body { grid-template-columns: 1fr; }
+}
