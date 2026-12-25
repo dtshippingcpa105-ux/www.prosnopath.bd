@@ -28,7 +28,7 @@
   const letters = ["ক", "খ", "গ", "ঘ", "ঙ"];
 
   function readingMinutes(note) {
-    const text = [note.goal, ...note.keyPoints, note.example?.prompt, ...(note.example?.steps ?? []), note.commonMistake,
+    const text = [note.goal, ...note.keyPoints, note.example?.prompt, ...(note.example?.steps ?? []), note.commonMistake, ...(note.tips ?? []),
       ...(note.tables ?? []).flatMap((t) => t.rows.flat())].join(" ");
     return Math.max(3, Math.round(text.length / 550));
   }
@@ -231,6 +231,7 @@
       + diagram(current)
       + (visual ? visualExample(visual) : '')
       + (current.tables ?? []).map(comparison).join("")
+      + (current.tips?.length ? '<section class="note-section note-tips"><h2>💡 মনে রাখার কৌশল</h2>' + list("ul", current.tips) + '</section>' : '')
       + PB.figure(current.figure)
       + (current.example ? '<section class="note-section note-example"' + (hasPollinationLesson ? ' id="pollination-types" tabindex="-1"' : '')
         + '><h2>সমাধানসহ উদাহরণ</h2><p>' + escape(current.example.prompt)

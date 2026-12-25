@@ -313,6 +313,9 @@ progress::-webkit-progress-value { background: var(--blue); }
 .question-lines, .printed-items li > p { white-space: pre-line; }
 .note-example { background: #f1f5fb; border: 1px solid #d7e2f3; border-radius: 12px; padding: 1rem 1.15rem; }
 .note-example ol { margin-bottom: 0; padding-inline-start: 1.35rem; }
+.note-tips { background: #eefaf3; border: 1px solid #bfe5cf; border-left: 5px solid #2f9e64; border-radius: 12px; padding: 1rem 1.15rem; }
+.note-tips ul { margin-bottom: 0; padding-inline-start: 1.25rem; }
+.note-tips li + li { margin-top: .45rem; }
 .parent-topics { display: grid; gap: 1rem; }
 .parent-topics article { scroll-margin-top: 1rem; }
 .parent-topics .guide { margin-top: .6rem; }
