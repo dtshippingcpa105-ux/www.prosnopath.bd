@@ -12,14 +12,15 @@
   if (ty) {
     const SAMPLES = {
       en: [
-        "The office will remain closed on Friday. All files must be sent to the record room before noon.",
-        "Please submit the attendance sheet and the leave register to the section officer by Monday.",
-        "A computer operator should type quickly, check spelling carefully and save the work often."
+        "The office will remain closed on Friday and Saturday. All section officers are requested to send their monthly reports to the record room before noon on Thursday. Files that need the signature of the director must be placed in the red folder. Please check every page carefully, number the pages in order and keep a photocopy for the office record.",
+        "A data entry operator must type quickly but must never sacrifice accuracy. Before saving a file, check the names, dates and figures once again. Keep a backup of important documents on a separate drive and update it every evening. If you find a mistake in an old record, inform your supervisor instead of changing it on your own.",
+        "Applications for the post of office assistant cum computer typist will be received online until the last date mentioned in the circular. Candidates must upload a recent photograph and a scanned signature in the required size. Incomplete applications will not be accepted. Admit cards can be downloaded from the website after the application period ends."
       ],
       bn: [
-        "আগামী রোববার সকাল দশটায় শাখার সব কর্মচারীকে সভাকক্ষে উপস্থিত থাকতে অনুরোধ করা হলো।",
-        "আগত চিঠির তারিখ ও বিষয় রেজিস্টারে লিখে সংশ্লিষ্ট নথিতে উপস্থাপন করতে হবে।",
-        "দ্রুত টাইপের পাশাপাশি বানান ঠিক রাখা একজন কম্পিউটার মুদ্রাক্ষরিকের বড় গুণ।"
+        "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদের প্রার্থীদের ব্যবহারিক পরীক্ষা আগামী সপ্তাহে অনুষ্ঠিত হবে। পরীক্ষার্থীদের নির্ধারিত সময়ের আধা ঘণ্টা আগে পরীক্ষাকেন্দ্রে উপস্থিত থাকতে হবে। প্রবেশপত্র ও জাতীয় পরিচয়পত্রের মূলকপি সঙ্গে আনা বাধ্যতামূলক। পরীক্ষাকক্ষে মোবাইল ফোন, ক্যালকুলেটর কিংবা অন্য কোনো ইলেকট্রনিক যন্ত্র সম্পূর্ণ নিষিদ্ধ।",
+        "দাপ্তরিক কাজে স্বচ্ছতা ও জবাবদিহি নিশ্চিত করতে প্রতিটি নথি যথাযথভাবে সংরক্ষণ করা প্রয়োজন। আগত চিঠির স্মারক নম্বর, তারিখ ও বিষয় রেজিস্টারে লিপিবদ্ধ করে সংশ্লিষ্ট কর্মকর্তার কাছে উপস্থাপন করতে হবে। জরুরি ও অতীব জরুরি চিঠি অগ্রাধিকার ভিত্তিতে নিষ্পত্তি করতে হবে। কোনো অস্পষ্টতা থাকলে ঊর্ধ্বতন কর্মকর্তার পরামর্শ নিন।",
+        "স্বাধীনতার পর বাংলাদেশ কৃষি, শিক্ষা ও স্বাস্থ্য ক্ষেত্রে উল্লেখযোগ্য অগ্রগতি অর্জন করেছে। গ্রামাঞ্চলে বিদ্যুৎ সংযোগ সম্প্রসারিত হয়েছে এবং ডিজিটাল প্রযুক্তির ব্যবহার দ্রুত বাড়ছে। তবে জলবায়ু পরিবর্তন, নদীভাঙন ও অপরিকল্পিত নগরায়ণ এখনো বড় চ্যালেঞ্জ। টেকসই উন্নয়নের জন্য দক্ষ জনশক্তি ও সুশৃঙ্খল প্রশাসনের বিকল্প নেই।",
+        "সংক্ষিপ্ত বক্তব্যে মন্ত্রণালয়ের অতিরিক্ত সচিব বলেন, সরকারি সেবা দ্রুত ও স্বচ্ছভাবে জনগণের দোরগোড়ায় পৌঁছাতে প্রত্যেক কর্মচারীকে আন্তরিক হতে হবে। ই-নথির মাধ্যমে ফাইল নিষ্পত্তির হার উল্লেখযোগ্যভাবে বেড়েছে। ভবিষ্যতে প্রশিক্ষণ কর্মসূচি আরও সম্প্রসারিত হবে, যাতে কম্পিউটার দক্ষতায় কেউ পিছিয়ে না থাকে।"
       ]
     };
     const sampleEl = $(".gr-sample", ty), box = $("textarea", ty);

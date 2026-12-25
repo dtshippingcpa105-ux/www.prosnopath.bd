@@ -142,6 +142,7 @@ window.GOV_BUILD = function (pick, extra) {
   window.NT = [];
   const push = (subj, list) => list.forEach(([q, opts, why]) => window.NT.push([subj, q, opts, why, "", 0]));
   (pick || []).forEach(s => { if (window.GOV_POOL[s]) push(s, window.GOV_POOL[s]); });
-  Object.keys(extra || {}).forEach(s => push(s, extra[s]));
+  const more = window.GOV_SPECIAL2 || {};
+  Object.keys(extra || {}).forEach(s => push(s, extra[s].concat(more[s] || [])));
   if (window.CA_LIST) push("ca", window.CA_LIST.map(r => [r[1], r[2], r[3]]));
 };
