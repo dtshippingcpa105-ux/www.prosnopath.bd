@@ -36,9 +36,9 @@
   <link rel="stylesheet" href="assets/page-themes.css?v=e0ca2KruUoxl">
   <link rel="stylesheet" href="assets/premium.css?v=BqDvmvuhrNGy">
   <link rel="stylesheet" href="assets/career.css?v=cTaLnanlCUyg">
-  <link rel="stylesheet" href="assets/job-board.css?v=_xKR634OCuOh">
+  <link rel="stylesheet" href="assets/apply-guide.css?v=YXxs5gmiD3Gf">
   <script defer src="assets/app.js?v=42hNvPrZcXe9"></script>
-  <script defer src="assets/apply-guide.js?v=D_ZNkh__Cq51"></script>
+  <script defer src="assets/apply-guide.js?v=WZdhm585lwoU"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -82,26 +82,73 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="jb-hero"><div class="wrap">
-      <nav class="nt-crumb" aria-label="অবস্থান"><a href="career.html">ক্যারিয়ার কর্নার</a> <span aria-hidden="true">›</span> আবেদন ও প্রবেশপত্র গাইড</nav>
-      <h1>আবেদন ও প্রবেশপত্র গাইড</h1>
-      <p>বেশির ভাগ সরকারি নিয়োগের আবেদন হয় প্রতিষ্ঠানের নিজস্ব টেলিটক সাইটে (ঠিকানার শেষে <b>teletalk.com.bd</b>)। ফরম পূরণ, ফি জমা, ছবি-স্বাক্ষর আর প্রবেশপত্র — সব ধাপ এখানে এক জায়গায়।</p>
-      <p class="jb-sign">কোন বিজ্ঞপ্তি চলছে? <a href="job-board.html">নিয়োগ বোর্ড দেখো →</a></p>
+    <section class="ag-hero"><div class="wrap ag-hero-grid">
+      <div class="ag-hero-copy">
+        <nav class="ag-crumb" aria-label="অবস্থান"><a href="career.html">ক্যারিয়ার কর্নার</a> <span aria-hidden="true">›</span> আবেদন ও প্রবেশপত্র গাইড</nav>
+        <h1>আবেদন ও প্রবেশপত্র গাইড</h1>
+        <p>বেশির ভাগ সরকারি নিয়োগের আবেদন হয় প্রতিষ্ঠানের নিজস্ব টেলিটক সাইটে (ঠিকানার শেষে <b>teletalk.com.bd</b>)। ফরম পূরণ থেকে প্রবেশপত্র হাতে পাওয়া পর্যন্ত পুরো পথটা একটা চিঠি পাঠানোর মতো — ধাপগুলো এখানে এক জায়গায়।</p>
+        <p class="ag-cta"><a href="job-board.html">কোন বিজ্ঞপ্তি চলছে? নিয়োগ বোর্ড দেখো</a></p>
+      </div>
+      <figure class="ag-scene" aria-label="অ্যানিমেশন: ফরম খামে ঢোকে, ফি-র ডাকটিকিট লাগে, খাম ডাকবাক্সে যায়, প্রবেশপত্র বেরিয়ে আসে">
+        <svg viewBox="0 0 600 300" role="img" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="agAir" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="28" fill="#c43c2f"/><rect x="14" width="7" height="28" fill="#1e3557"/>
+            </pattern>
+          </defs>
+          <path class="ag-route" d="M150 205 C 260 120, 360 120, 470 170" fill="none" stroke="#1e3557" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <!-- ডাকবাক্স -->
+          <g class="ag-box">
+            <rect x="440" y="150" width="96" height="120" rx="14" fill="#c43c2f"/>
+            <path d="M440 170 a48 40 0 0 1 96 0 v4 h-96 z" fill="#a8301f"/>
+            <rect x="460" y="182" width="56" height="9" rx="4.5" fill="#3b1410"/>
+            <text x="488" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#f6efe0">ডাক</text>
+            <rect x="472" y="270" width="32" height="22" fill="#7a2418"/>
+            <g class="ag-flag"><rect x="536" y="160" width="6" height="40" fill="#1e3557"/><rect x="542" y="160" width="26" height="16" fill="#f2c14e"/></g>
+          </g>
+          <!-- প্রবেশপত্র -->
+          <g class="ag-admit">
+            <rect x="452" y="70" width="72" height="96" rx="6" fill="#fffdf6" stroke="#1e3557" stroke-width="2"/>
+            <rect x="460" y="80" width="22" height="26" rx="3" fill="#d9b88a"/>
+            <g stroke="#9aa6b8" stroke-width="3" stroke-linecap="round"><line x1="488" y1="86" x2="516" y2="86"/><line x1="488" y1="96" x2="510" y2="96"/><line x1="460" y1="118" x2="516" y2="118"/><line x1="460" y1="128" x2="504" y2="128"/></g>
+            <text x="488" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#2f8f6b">প্রবেশপত্র</text>
+          </g>
+          <!-- খাম, ফরম ও ডাকটিকিট -->
+          <g class="ag-env">
+            <rect x="70" y="170" width="160" height="104" rx="8" fill="#fffdf6"/>
+            <rect x="70" y="170" width="160" height="104" rx="8" fill="none" stroke="url(#agAir)" stroke-width="9"/>
+            <path d="M70 274 L150 222 L230 274" fill="none" stroke="#e6dcc6" stroke-width="2"/>
+            <path class="ag-flap" d="M74 172 L150 224 L226 172 Z" fill="#efe4cc" stroke="#d9c9a5" stroke-width="2"/>
+            <g class="ag-form">
+              <rect x="92" y="96" width="116" height="140" rx="6" fill="#fff" stroke="#1e3557" stroke-width="2"/>
+              <text x="150" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3557">আবেদন ফরম</text>
+              <g stroke="#b7c0cc" stroke-width="4" stroke-linecap="round"><line x1="106" y1="140" x2="194" y2="140"/><line x1="106" y1="156" x2="182" y2="156"/><line x1="106" y1="172" x2="190" y2="172"/></g>
+            </g>
+            <g class="ag-stamp">
+              <rect x="186" y="182" width="34" height="40" fill="#2f8f6b" stroke="#fffdf6" stroke-width="3" stroke-dasharray="3 3"/>
+              <text x="203" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#fffdf6">ফি ✓</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="ag-phases">
+          <span class="ag-ph ag-ph-1">ফরম</span><span class="ag-ph ag-ph-2">ফি</span><span class="ag-ph ag-ph-3">জমা</span><span class="ag-ph ag-ph-4">প্রবেশপত্র</span>
+        </figcaption>
+      </figure>
     </div></section>
     <div class="wrap ag-root">
       <section aria-labelledby="agStepsH">
         <h2 id="agStepsH">আবেদনের ধাপ</h2>
-        <ol class="ag-steps">
+        <div class="ag-route-wrap"><span class="ag-pin" aria-hidden="true">✉</span><ol class="ag-steps">
           <li><div><b>মূল বিজ্ঞপ্তি পড়ো</b><p>পদ, শিক্ষাগত যোগ্যতা, বয়সসীমা (কোন তারিখে গণনা), কোটা, জেলা ও ফি মিলিয়ে নাও। বয়স ও যোগ্যতা না মিললে আবেদন পরে বাতিল হয়।</p></div></li>
           <li><div><b>ছবি ও স্বাক্ষর তৈরি রাখো</b><p>সাধারণত রঙিন ছবি ৩০০ × ৩০০ পিক্সেল (প্রায় ১০০ KB পর্যন্ত) আর স্বাক্ষর ৩০০ × ৮০ পিক্সেল (প্রায় ৬০ KB পর্যন্ত)। নিচের টুলে বানিয়ে নিতে পারো; তবে প্রতিটি বিজ্ঞপ্তির নির্দেশই চূড়ান্ত।</p></div></li>
           <li><div><b>ফরম পূরণ করো</b><p>প্রতিষ্ঠানের টেলিটক সাইটে Application Form খুলে পদ বেছে নাও। নাম, পিতা-মাতার নাম ও জন্মতারিখ এসএসসি সনদের সঙ্গে হুবহু মিলিয়ে লেখো। যে মোবাইল নম্বর দেবে, পরীক্ষার খবর সেখানেই এসএমএসে আসবে।</p></div></li>
           <li><div><b>জমা দিয়ে Applicant's Copy নামাও</b><p>Submit চাপার আগে পুরো ফরম আরেকবার পড়ো। জমা দিলে একটি Applicant's Copy তৈরি হয়, তাতে User ID থাকে। কপিটি ডাউনলোড ও প্রিন্ট করে রাখো।</p></div></li>
           <li><div><b>টেলিটক প্রিপেইড নম্বর থেকে ফি দাও</b><p>Applicant's Copy-তে লেখা নির্দেশ অনুযায়ী দুটি এসএমএস পাঠাতে হয় (নিচে উদাহরণ)। সাধারণত User ID পাওয়ার ৭২ ঘণ্টার মধ্যে ফি না দিলে আবেদন বাতিল হয়।</p></div></li>
           <li><div><b>প্রবেশপত্র নামাও</b><p>ফি জমার পর ফিরতি এসএমএসে User ID ও Password আসে। পরীক্ষার তারিখ ঘোষণা হলে একই সাইটের Admit Card অংশে এগুলো দিয়ে প্রবেশপত্র ডাউনলোড করে রঙিন প্রিন্ট নাও।</p></div></li>
-        </ol>
+        </ol></div>
         <div class="ag-sms" aria-label="ফি জমার এসএমএসের উদাহরণ">
-          <figure><figcaption>প্রথম এসএমএস</figcaption><code>CODE&nbsp;User ID</code> <small>১৬২২২ নম্বরে পাঠাও। CODE হলো প্রতিষ্ঠানের সংক্ষিপ্ত নাম (যেমন প্রাথমিক শিক্ষা অধিদপ্তরের জন্য DPER)। ফিরতি এসএমএসে একটি PIN আসবে।</small></figure>
-          <figure><figcaption>দ্বিতীয় এসএমএস</figcaption><code>CODE&nbsp;YES&nbsp;PIN</code> <small>আবার ১৬২২২ নম্বরে। কিছু বিজ্ঞপ্তিতে শেষে যোগাযোগের মোবাইল নম্বরও লিখতে হয় — Applicant's Copy-র নির্দেশ মানো।</small></figure>
+          <figure class="ag-phone"><figcaption>প্রথম এসএমএস → ১৬২২২</figcaption><code data-type="CODE User ID">CODE&nbsp;User ID</code> <small>১৬২২২ নম্বরে পাঠাও। CODE হলো প্রতিষ্ঠানের সংক্ষিপ্ত নাম (যেমন প্রাথমিক শিক্ষা অধিদপ্তরের জন্য DPER)। ফিরতি এসএমএসে একটি PIN আসবে।</small></figure>
+          <figure class="ag-phone"><figcaption>দ্বিতীয় এসএমএস → ১৬২২২</figcaption><code data-type="CODE YES PIN">CODE&nbsp;YES&nbsp;PIN</code> <small>আবার ১৬২২২ নম্বরে। কিছু বিজ্ঞপ্তিতে শেষে যোগাযোগের মোবাইল নম্বরও লিখতে হয় — Applicant's Copy-র নির্দেশ মানো।</small></figure>
         </div>
         <p class="ag-note">ফি শুধু টেলিটক প্রিপেইড নম্বর থেকে দেওয়া যায়। নিজের টেলিটক সিম না থাকলে পরিচিত কারও নম্বর ব্যবহার করা যায়, তবে PIN ও Password নিজে লিখে রাখো।</p>
       </section>
@@ -153,7 +200,7 @@
         </ul>
       </section>
     </div>
-    <div class="wrap"><p class="jb-foot">প্রশ্নপাঠ কোনো সরকারি প্রতিষ্ঠান নয়। এখানে টেলিটকের প্রচলিত নিয়ম সহজ করে বলা হয়েছে; প্রতিটি নিয়োগের আবেদন, ফি ও ছবির মাপের চূড়ান্ত নিয়ম সংশ্লিষ্ট বিজ্ঞপ্তি ও Applicant's Copy-তে থাকে। কোনো তথ্য ভুল মনে হলে <a href="contact.html">জানান</a>।</p></div>
+    <div class="wrap"><p class="ag-foot">প্রশ্নপাঠ কোনো সরকারি প্রতিষ্ঠান নয়। এখানে টেলিটকের প্রচলিত নিয়ম সহজ করে বলা হয়েছে; প্রতিটি নিয়োগের আবেদন, ফি ও ছবির মাপের চূড়ান্ত নিয়ম সংশ্লিষ্ট বিজ্ঞপ্তি ও Applicant's Copy-তে থাকে। কোনো তথ্য ভুল মনে হলে <a href="contact.html">জানান</a>।</p></div>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">

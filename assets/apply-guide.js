@@ -65,3 +65,52 @@
     });
   });
 })();
+
+// চলমান গ্রাফিক্স: ধাপ দেখা গেলে ডাকছাপ পড়ে, স্ক্রলের সঙ্গে খাম ডাকপথে নামে, এসএমএস টাইপ হয়।
+(function () {
+  "use strict";
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const steps = Array.from(document.querySelectorAll(".ag-steps li"));
+  const route = document.querySelector(".ag-route-wrap");
+  const codes = Array.from(document.querySelectorAll(".ag-phone code[data-type]"));
+  if (!("IntersectionObserver" in window)) { steps.forEach((li) => li.classList.add("is-in")); return; }
+  if (!still) document.documentElement.classList.add("ag-js");
+
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); seen.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
+  steps.forEach((li) => seen.observe(li));
+
+  if (route && !still) {
+    let raf = 0;
+    const move = () => {
+      raf = 0;
+      const r = route.getBoundingClientRect(), mid = window.innerHeight * 0.55;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height)));
+      route.style.setProperty("--p", p.toFixed(3));
+    };
+    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
+    window.addEventListener("resize", move);
+    move();
+  }
+
+  if (!still) {
+    const typer = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        typer.unobserve(en.target);
+        const el = en.target, full = el.dataset.type;
+        el.setAttribute("aria-label", full);
+        let i = 0;
+        el.textContent = "";
+        el.classList.add("is-typing");
+        const step = () => {
+          el.textContent = full.slice(0, ++i);
+          if (i < full.length) setTimeout(step, 85); else setTimeout(() => el.classList.remove("is-typing"), 1200);
+        };
+        setTimeout(step, 300);
+      });
+    }, { threshold: 0.6 });
+    codes.forEach((c) => typer.observe(c));
+  }
+})();

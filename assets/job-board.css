@@ -135,34 +135,3 @@
   .jb-row .jb-plat, .jb-row .jb-state { grid-column: 1 / -1; margin-top: .3rem; }
 }
 
-/* আবেদন ও প্রবেশপত্র গাইড */
-.ag-root { padding: 1.8rem 0 1rem; display: grid; gap: 2rem; }
-.ag-root h2 { font-size: 1.4rem; margin: 0 0 .8rem; color: var(--jb-board); }
-.ag-steps { list-style: none; counter-reset: ag; padding: 0; margin: 0; display: grid; gap: .8rem; }
-.ag-steps li { counter-increment: ag; display: grid; grid-template-columns: 3rem 1fr; gap: .9rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; }
-.ag-steps li::before { content: counter(ag, bengali); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 6px; background: var(--jb-flap); color: var(--jb-amber); font-weight: 700; font-size: 1.25rem; }
-.ag-steps b { display: block; margin-bottom: .15rem; }
-.ag-steps p { margin: 0; line-height: 1.7; color: var(--ink); }
-.ag-sms { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: .6rem; }
-.ag-sms figure { margin: 0; background: var(--jb-board); color: var(--jb-chalk); border-radius: 12px; padding: .9rem 1rem; }
-.ag-sms figcaption { font-weight: 700; color: var(--jb-amber); margin-bottom: .4rem; }
-.ag-sms code { font-family: Nunito, "Anek Bangla", sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; color: #fff; }
-.ag-sms small { display: block; color: #b9cfc4; margin-top: .35rem; line-height: 1.6; }
-.ag-note { line-height: 1.75; color: var(--muted); margin: .7rem 0 0; }
-.ag-tool { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; display: grid; gap: 1rem; }
-.ag-tool-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-.ag-drop { border: 2px dashed #b9c8bf; border-radius: 12px; padding: 1rem; display: grid; gap: .6rem; justify-items: start; }
-.ag-drop h3 { margin: 0; font-size: 1.05rem; }
-.ag-drop p { margin: 0; color: var(--muted); font-size: .92rem; }
-.ag-drop input[type=file] { font: inherit; max-width: 100%; }
-.ag-out { display: grid; gap: .4rem; justify-items: start; }
-.ag-out canvas { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #f4f6f2; }
-.ag-out a { font-weight: 700; }
-.ag-out p { margin: 0; font-size: .9rem; color: var(--ink); }
-.ag-check { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
-.ag-check label { display: flex; gap: .6rem; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .7rem .8rem; line-height: 1.6; cursor: pointer; }
-.ag-check input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: var(--jb-board); flex: none; }
-.ag-warn { background: #fff4ef; border: 1px solid #f1c7b8; border-radius: 12px; padding: 1rem 1.1rem; line-height: 1.75; }
-.ag-warn h2 { color: var(--jb-rail); }
-.ag-warn ul { margin: 0; padding-left: 1.2rem; }
-.ag-lead { margin: 0; }
