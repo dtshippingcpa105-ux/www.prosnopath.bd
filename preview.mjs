@@ -102,6 +102,9 @@ async function cached(file, extension) {
 
 // প্রতিটি অধ্যায়ের নিজস্ব ঠিকানা: /notes/<id>। notes.html-ই দেখানো হয়, তবে শিরোনাম, বিবরণ ও canonical অধ্যায় অনুযায়ী বদলায়।
 const noteMeta = JSON.parse(await readFile(fileURLToPath(new URL("note-meta.json", root)), "utf8").catch(() => "{}"));
+const noteStatic = JSON.parse(await readFile(fileURLToPath(new URL("note-static.json", root)), "utf8").catch(() => "{}"));
+// প্রতিটি শ্রেণি-বিষয়ের নোট পাতায় কোন ডেটা ফাইল লাগে (make-note-scripts.mjs যাচাই করে লিখেছে)
+const noteScripts = JSON.parse(await readFile(fileURLToPath(new URL("note-scripts.json", root)), "utf8").catch(() => "{}"));
 const noteCache = new Map();
 const attr = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 async function notePage(id) {
@@ -119,8 +122,18 @@ async function notePage(id) {
     .replace(/<title>[^<]*<\/title>/, "<title>" + title + "</title>")
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + description + '">')
     .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + title + '">')
-    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + description + '">');
-  const raw = Buffer.from(html);
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + description + '">')
+    .replace("</head>", () => (noteStatic[id] ? '  <script type="application/ld+json">' + noteStatic[id].ld + "</script>\n" : "") + "</head>")
+    .replace('<section class="page-hero themed-hero" id="notesOverview">', () => noteStatic[id] ? '<section class="page-hero themed-hero" id="notesOverview" hidden>' : '<section class="page-hero themed-hero" id="notesOverview">')
+    .replace('<h1>অধ্যায়ভিত্তিক নোট</h1>', () => noteStatic[id] ? '<h2>অধ্যায়ভিত্তিক নোট</h2>' : '<h1>অধ্যায়ভিত্তিক নোট</h1>')
+    .replace(/<noscript><p class="status-box">নোট ও অধ্যায়ের তালিকা[^<]*<\/p><\/noscript>/, (m) => noteStatic[id] ? "" : m)
+    .replace('<div id="noteIndex">', () => noteStatic[id] ? '<div id="noteIndex" hidden>' : '<div id="noteIndex">')
+    .replace('<article id="noteDetail" class="panel prose study-note" hidden></article>', () => noteStatic[id]
+      ? '<article id="noteDetail" class="panel prose study-note">' + noteStatic[id].body + "</article>"
+      : '<article id="noteDetail" class="panel prose study-note" hidden></article>');
+  const keep = noteScripts[meta.classId + "|" + meta.subjectId];
+  const trimmed = keep ? html.replace(/  <script defer src="([a-z0-9-]+\.js)\?v=[^"]*"><\/script>\n/g, (tag, file) => keep.includes(file) ? tag : "") : html;
+  const raw = Buffer.from(trimmed);
   const version = hashOf(raw);
   const entry = { base: base.version, raw, version, etag: '"' + version + '"',
     br: brotliCompressSync(raw, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 10 } }), gzip: gzipSync(raw, { level: 9 }) };
@@ -145,7 +158,7 @@ const server = createServer(hosted ? { headersTimeout: 10_000, requestTimeout: 2
     }
     response.setHeader("Referrer-Policy", "no-referrer");
     if (request.headers["x-forwarded-proto"] === "http") {
-      response.writeHead(303, { Location: publicOrigin + "/student.html", "Cache-Control": "no-store" }).end();
+      response.writeHead(301, { Location: publicOrigin + request.url, "Cache-Control": "no-store" }).end();
       return;
     }
   }
@@ -171,9 +184,24 @@ const server = createServer(hosted ? { headersTimeout: 10_000, requestTimeout: 2
     response.writeHead(200, headers).end(request.method === "HEAD" ? undefined : body);
     return;
   }
-  if (/^\/notes\/[^/]*\/?$/.test(path)) {
-    response.writeHead(302, { Location: "/notes.html", "Cache-Control": "no-store" }).end();
+  if (path === "/notes" || path === "/notes/") {
+    response.writeHead(301, { Location: "/notes.html", "Cache-Control": "public, max-age=3600" }).end();
     return;
+  }
+  // অজানা অধ্যায়ের ঠিকানা: আসল 404, যাতে সার্চ ইঞ্জিন ভুল ঠিকানা বাদ দেয়
+  if (/^\/notes\/[^/]*\/?$/.test(path)) {
+    response.writeHead(404, { "Content-Type": types.html, "Cache-Control": "no-cache" })
+      .end(request.method === "HEAD" ? undefined : missing);
+    return;
+  }
+  // পুরোনো notes.html?note=<id> ঠিকানা স্থায়ীভাবে /notes/<id>-এ যায়
+  if (path === "/notes.html") {
+    const query = new URL(request.url, "http://x").searchParams;
+    const legacy = query.get("note");
+    if (legacy && [...query.keys()].length === 1 && Object.hasOwn(noteMeta, legacy)) {
+      response.writeHead(301, { Location: "/notes/" + legacy, "Cache-Control": "public, max-age=86400" }).end();
+      return;
+    }
   }
   const file = path === "/" ? "index.html" : path.slice(1);
   if (/^assets\/video\/[a-z\d-]+\.mp4$/.test(file)) {

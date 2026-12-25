@@ -205,7 +205,7 @@
     PB.id("notesOverview").hidden = true;
     index.hidden = true;
     detail.hidden = false;
-    document.title = current.chapter + " — অধ্যায়ভিত্তিক নোট | " + SITE.name;
+    document.title = (current.number ? "অধ্যায় " + PB.bn(current.number) + ": " : "") + current.chapter + " — " + PB.classById(current.classId).name + " " + subjectName(current) + " | " + SITE.name;
     const selection = { class: current.classId, subject: current.subjectId, chapter: current.chapter };
     const savedQuiz = PB.id("studentNavLink")?.dataset.quizzes?.split(",").includes(current.id);
     const book = STUDY_CHAPTERS.filter((note) => note.classId === current.classId && note.subjectId === current.subjectId && note.number);
@@ -216,8 +216,12 @@
       + neighbors.map(([note, label]) => '<a class="btn btn-secondary" href="'
         + escape(PB.href("notes.html", { note: note.id })) + '">' + label + ' · ' + escape(note.chapter) + '</a>').join("")
       + '</nav>' : '';
-    detail.innerHTML = '<p class="note-subject">' + escape(PB.classById(current.classId).name) + ' · ' + escape(subjectName(current)) + '</p>'
-      + '<h1>' + escape(current.chapter) + '</h1><p><strong>শিখনলক্ষ্য</strong> ' + escape(current.goal) + '</p>'
+    const className = PB.classById(current.classId).name;
+    detail.innerHTML = '<nav class="note-breadcrumb muted" aria-label="অবস্থান"><a href="' + escape(PB.href("index.html")) + '">প্রশ্নপাঠ</a> › <a href="'
+      + escape(PB.href("notes.html", { class: current.classId })) + '">' + escape(className) + '</a> › <a href="'
+      + escape(PB.href("notes.html", { class: current.classId, subject: current.subjectId })) + '">' + escape(subjectName(current)) + '</a></nav>'
+      + '<p class="note-subject">' + escape(className) + ' · ' + escape(subjectName(current)) + '</p>'
+      + '<h1>' + (current.number ? 'অধ্যায় ' + PB.bn(current.number) + ': ' : '') + escape(current.chapter) + '</h1><p><strong>শিখনলক্ষ্য</strong> ' + escape(current.goal) + '</p>'
       + (current.hook ? '<p class="note-hook"><strong>কেন শিখব?</strong> ' + escape(current.hook) + '</p>' : '')
       + '<p class="muted">প্রশ্নপাঠের নিজস্ব অনুশীলনী। বিষয়শিক্ষকের পর্যালোচনার জন্য প্রস্তুত।</p>'
       + '<div class="note-tools"><span>⏱ প্রায় ' + PB.bn(readingMinutes(current)) + ' মিনিট · ' + PB.bn(current.keyPoints.length) + 'টি মূল ধারণা</span>'
@@ -239,6 +243,7 @@
       + '<section class="note-section"><h2>এ ভুলটি এড়ান</h2><p>' + escape(current.commonMistake) + '</p></section>'
       + quickCheck(current)
       + creative(current)
+      + (window.NoteStatic ? NoteStatic.shortQuestions(current, PB) + NoteStatic.mcqPractice(current, PB) : '')
       + '<div class="actions"><a class="btn btn-primary" href="' + escape(PB.href("question-bank.html", selection)) + '">অনুশীলনী ও সমাধান</a>'
       + '<a class="btn btn-secondary" href="' + escape(PB.href("quiz.html", selection)) + '">কুইজ দিন</a>'
       + (savedQuiz ? '<a class="btn btn-secondary" href="'

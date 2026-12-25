@@ -316,6 +316,13 @@ progress::-webkit-progress-value { background: var(--blue); }
 .note-tips { background: #eefaf3; border: 1px solid #bfe5cf; border-left: 5px solid #2f9e64; border-radius: 12px; padding: 1rem 1.15rem; }
 .note-tips ul { margin-bottom: 0; padding-inline-start: 1.25rem; }
 .note-tips li + li { margin-top: .45rem; }
+.note-short .short-item { border: 1px solid var(--line, #dfe4ee); border-radius: 10px; padding: .55rem .85rem; margin-top: .5rem; background: #fff; }
+.note-short .short-item summary { cursor: pointer; }
+.note-short .short-item[open] summary { margin-bottom: .4rem; }
+.note-mcq-list ol { padding-inline-start: 1.4rem; }
+.note-mcq-list li + li { margin-top: .8rem; }
+.note-mcq-list .mcq-options { color: var(--muted, #556); margin: .2rem 0; }
+.note-mcq-list summary { cursor: pointer; font-weight: 600; }
 .parent-topics { display: grid; gap: 1rem; }
 .parent-topics article { scroll-margin-top: 1rem; }
 .parent-topics .guide { margin-top: .6rem; }
@@ -895,3 +902,4 @@ button.art-book { padding: 0; border: 0; font: inherit; text-align: left; cursor
 .fc-recall details { border-top: 1px solid #e2e7ee; padding: 6px 0; }
 .fc-recall summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
 .fc-recall .fc-formula { margin-top: 6px; }
+.note-breadcrumb { font-size: .9rem; margin-bottom: .35rem; }
