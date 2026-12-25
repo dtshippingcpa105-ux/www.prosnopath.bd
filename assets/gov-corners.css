@@ -37,34 +37,46 @@
 .gc-page .btn-primary:hover { background: var(--gc-accent); }
 .gc-page .nt-neg input { accent-color: var(--gc-accent); }
 
-/* ———— ১১–২০তম গ্রেড: দাপ্তরিক নথি, লাল ফিতা আর টাইপরাইটার ———— */
-.gc-grade { --gc-ink: #1f3a2e; --gc-accent: #2f6b4f; --gc-accent-2: #e9d8a6; --gc-paper: #f4f3ec; --gc-line: #dad6c4; }
+/* ———— ১১–২০তম গ্রেড: আধুনিক অফিস ডেস্ক, ডাটা এন্ট্রি ও প্রিন্টার ———— */
+.gc-grade { --gc-ink: #13343f; --gc-accent: #1fa37a; --gc-paper: #f2f7f5; --gc-line: #d3e3dc; }
 .gc-grade .gc-hero { background:
-  repeating-linear-gradient(0deg, transparent 0 27px, rgba(233, 216, 166, .08) 27px 28px),
-  linear-gradient(170deg, #24503d, #173628); }
-.gc-grade .gc-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 7px; background: repeating-linear-gradient(90deg, #b23a3a 0 26px, #8f2b2b 26px 32px); }
-.gc-grade .gc-crumb a { color: #f1dfa8; }
-.gc-grade .gc-hub a { background: #f1e6c4; border-left: 5px solid #b23a3a; }
-.gc-grade .gc-hub li:nth-child(2) a { background: #fffdf5; }
-.gc-grade .gc-hub li:nth-child(3) a { background: #dfe9dc; }
-.gr-key { transform-origin: 50% 100%; animation: gr-key 1.2s steps(1) infinite; }
-.gr-key:nth-of-type(3n) { animation-delay: .4s; } .gr-key:nth-of-type(3n+1) { animation-delay: .8s; }
-@keyframes gr-key { 0%, 100% { transform: none; } 12% { transform: translateY(3px); } }
-.gr-carriage { animation: gr-carriage 9s linear infinite; }
-@keyframes gr-carriage { 0% { transform: translateX(0); } 30% { transform: translateX(-70px); } 31% { transform: translateX(0); } 62% { transform: translateX(-70px); } 63% { transform: translateX(0); } 94% { transform: translateX(-56px); } 100% { transform: translateX(-56px); } }
-.gr-line { clip-path: inset(0 100% 0 0); }
-.gr-line-1 { animation: gr-type1 9s steps(14) infinite; }
-.gr-line-2 { animation: gr-type2 9s steps(14) infinite; }
-.gr-line-3 { animation: gr-type3 9s steps(11) infinite; }
-@keyframes gr-type1 { 0% { clip-path: inset(0 100% 0 0); } 30%, 100% { clip-path: inset(0 0 0 0); } }
-@keyframes gr-type2 { 0%, 31% { clip-path: inset(0 100% 0 0); } 62%, 100% { clip-path: inset(0 0 0 0); } }
-@keyframes gr-type3 { 0%, 63% { clip-path: inset(0 100% 0 0); } 94%, 100% { clip-path: inset(0 0 0 0); } }
-.gr-paper { animation: gr-paper 9s ease-in-out infinite; }
-@keyframes gr-paper { 0%, 3% { transform: translateY(18px); } 30% { transform: translateY(10px); } 62% { transform: translateY(2px); } 94%, 100% { transform: translateY(-6px); } }
-.gr-stamp { transform-origin: 50% 100%; animation: gr-stamp 9s ease-in infinite; }
-@keyframes gr-stamp { 0%, 88% { transform: translateY(-70px); opacity: 0; } 92% { transform: translateY(0); opacity: 1; } 96% { transform: translateY(-12px); opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
-.gr-seal { opacity: 0; animation: gr-seal 9s steps(1) infinite; }
-@keyframes gr-seal { 0%, 91% { opacity: 0; } 92%, 99% { opacity: .9; } 100% { opacity: 0; } }
+  radial-gradient(circle at 85% 15%, rgba(31, 163, 122, .25) 0, transparent 45%),
+  linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 40px 40px,
+  linear-gradient(165deg, #12313b, #0b2129); }
+.gc-grade .gc-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: linear-gradient(90deg, #1fa37a 0 70%, #f5b83d 70% 100%); }
+.gc-grade .gc-crumb a { color: #9ff0d0; }
+.gc-grade .gc-hub a { background: #eafaf3; border-radius: 10px 10px 10px 2px; border-bottom: 4px solid #1fa37a; }
+.gc-grade .gc-hub li:nth-child(2) a { background: #fff; border-bottom-color: #13343f; }
+.gc-grade .gc-hub li:nth-child(3) a { background: #fdf0d2; border-bottom-color: #f5b83d; }
+.gd-cell { clip-path: inset(0 100% 0 0); animation: gd-fill 8s steps(6) infinite; }
+.gd-c2 { animation-name: gd-fill2; } .gd-c3 { animation-name: gd-fill3; } .gd-c4 { animation-name: gd-fill4; } .gd-c5 { animation-name: gd-fill5; }
+.gd-c6 { animation-name: gd-fill6; } .gd-c7 { animation-name: gd-fill7; } .gd-c8 { animation-name: gd-fill8; } .gd-c9 { animation-name: gd-fill9; }
+@keyframes gd-fill  { 0%, 2%  { clip-path: inset(0 100% 0 0); } 8%, 96%  { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill2 { 0%, 9%  { clip-path: inset(0 100% 0 0); } 15%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill3 { 0%, 16% { clip-path: inset(0 100% 0 0); } 21%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill4 { 0%, 22% { clip-path: inset(0 100% 0 0); } 28%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill5 { 0%, 29% { clip-path: inset(0 100% 0 0); } 35%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill6 { 0%, 36% { clip-path: inset(0 100% 0 0); } 41%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill7 { 0%, 42% { clip-path: inset(0 100% 0 0); } 48%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill8 { 0%, 49% { clip-path: inset(0 100% 0 0); } 55%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes gd-fill9 { 0%, 56% { clip-path: inset(0 100% 0 0); } 61%, 96% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+.gd-caret { animation: gd-blink .8s steps(1) infinite; }
+@keyframes gd-blink { 50% { opacity: 0; } }
+.gd-key { animation: gd-key .5s steps(1) infinite; }
+.gd-key:nth-of-type(2n) { animation-delay: .17s; } .gd-key:nth-of-type(3n) { animation-delay: .33s; }
+@keyframes gd-key { 0% { fill: #1fa37a; } 30%, 100% { fill: #fff; } }
+.gd-pointer { animation: gd-pointer 8s ease-in-out infinite; }
+@keyframes gd-pointer { 0%, 60% { transform: translate(250px, 150px); } 72%, 80% { transform: translate(376px, 204px); } 74% { transform: translate(376px, 206px) scale(.9); } 100% { transform: translate(250px, 150px); } }
+.gd-ripple { opacity: 0; transform-origin: 50% 50%; animation: gd-ripple 8s ease-out infinite; }
+@keyframes gd-ripple { 0%, 73% { opacity: 0; transform: scale(.4); } 75% { opacity: 1; transform: scale(.6); } 84%, 100% { opacity: 0; transform: scale(1.6); } }
+.gd-toast { opacity: 0; animation: gd-toast 8s ease infinite; }
+@keyframes gd-toast { 0%, 75% { opacity: 0; transform: translateY(8px); } 79%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.gd-print { animation: gd-print 8s ease-in-out infinite; }
+@keyframes gd-print { 0%, 76% { transform: translateY(40px); } 92%, 100% { transform: translateY(-6px); } }
+.gd-mouse { animation: gd-mouse 8s ease-in-out infinite; }
+@keyframes gd-mouse { 0%, 60%, 100% { transform: none; } 72%, 80% { transform: translate(6px, -4px); } }
+.gd-sticky { transform-origin: 50% 0%; animation: gd-sticky 5s ease-in-out infinite; }
+@keyframes gd-sticky { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
 .gr-typing textarea { width: 100%; min-height: 110px; font: inherit; font-size: 1.05rem; line-height: 1.7; padding: .7rem .8rem; border: 2px solid var(--gc-line); border-radius: 8px; background: #fffdf6; resize: vertical; }
 .gr-typing textarea:focus-visible { outline: 3px solid var(--gc-accent); outline-offset: 2px; }
@@ -134,23 +146,29 @@
 .ns-quiz p { margin: 0 0 .5rem; line-height: 1.7; }
 .ns-quiz .btn { margin-top: .2rem; }
 
-/* ———— ডিজিএফআই: টপোগ্রাফিক মানচিত্র ও কম্পাস ———— */
-.gc-dgfi { --gc-ink: #2b3a2a; --gc-accent: #4b5d3a; --gc-paper: #f3f1ea; --gc-line: #d8d3c0; }
-.gc-dgfi .gc-hero { background: linear-gradient(160deg, #3a4a2e, #263222); }
-.gc-dgfi .gc-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: linear-gradient(90deg, #d9722b, #d9c89e, #d9722b); }
-.gc-dgfi .gc-crumb a { color: #e6d6a8; }
-.gc-dgfi .gc-hub a { background: #ece3c8; border-radius: 4px 14px 4px 14px; }
-.gc-dgfi .gc-hub li:nth-child(2) a { background: #f7f3e6; }
-.gc-dgfi .gc-hub li:nth-child(3) a { background: #f1d3bb; }
-.dg-contour { stroke-dasharray: 6 5; animation: dg-flow 14s linear infinite; }
-.dg-contour:nth-of-type(2n) { animation-direction: reverse; animation-duration: 18s; }
-@keyframes dg-flow { to { stroke-dashoffset: -220; } }
-.dg-route { stroke-dasharray: 420; stroke-dashoffset: 420; animation: dg-route 7s ease-in-out infinite; }
-@keyframes dg-route { 0%, 8% { stroke-dashoffset: 420; } 60%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-.dg-flag { transform-origin: 0% 100%; animation: dg-flag 7s ease-out infinite; }
-@keyframes dg-flag { 0%, 58% { transform: scale(0); } 66%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
-.dg-needle { transform-origin: 50% 50%; animation: dg-needle 7s cubic-bezier(.3, 1.6, .5, 1) infinite; }
-@keyframes dg-needle { 0% { transform: rotate(-70deg); } 18% { transform: rotate(28deg); } 30% { transform: rotate(-12deg); } 40%, 100% { transform: rotate(0); } }
+/* ———— ডিজিএফআই: রাতের আকাশে ঘূর্ণমান পৃথিবী, উপগ্রহ ও সংকেত তরঙ্গ ———— */
+.gc-dgfi { --gc-ink: #2b3a22; --gc-accent: #6b7d3f; --gc-paper: #f3f1ea; --gc-line: #dcd6c2; }
+.gc-dgfi .gc-hero { background:
+  radial-gradient(ellipse at 50% 120%, rgba(201, 178, 124, .18) 0, transparent 55%),
+  linear-gradient(180deg, #141a10, #1d2418 60%, #232c1b); }
+.gc-dgfi .gc-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: repeating-linear-gradient(90deg, #c9b27c 0 40px, #e2733a 40px 48px); }
+.gc-dgfi .gc-crumb a { color: #e3cf96; }
+.gc-dgfi .gc-hub a { background: #efe6c9; border-radius: 0; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.gc-dgfi .gc-hub li:nth-child(2) a { background: #f8f4e6; }
+.gc-dgfi .gc-hub li:nth-child(3) a { background: #f4d6c2; }
+.dg-longs { animation: dg-spin 16s linear infinite; }
+.dg-land { animation: dg-spin 16s linear infinite; }
+@keyframes dg-spin { from { transform: translateX(0); } to { transform: translateX(-256px); } }
+.dg-orbit { offset-path: path("M60 230 A240 70 0 1 0 540 230 A240 70 0 1 0 60 230"); offset-rotate: 0deg; animation: dg-orbit 10s linear infinite; }
+@keyframes dg-orbit { to { offset-distance: 100%; } }
+.dg-wave { transform-origin: 50% 50%; animation: dg-wave 2.4s ease-out infinite; }
+.dg-w2 { animation-delay: 1.2s; }
+@keyframes dg-wave { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
+.dg-beam { animation: dg-beam 1s linear infinite; }
+@keyframes dg-beam { to { stroke-dashoffset: -22; } }
+.dg-star { animation: dg-star 3s ease-in-out infinite; }
+.dg-star:nth-of-type(2n) { animation-delay: -1.5s; } .dg-star:nth-of-type(3n) { animation-delay: -.8s; }
+@keyframes dg-star { 50% { opacity: .25; } }
 .dg-compass { position: relative; width: min(360px, 84vw); aspect-ratio: 1; margin: .4rem auto 0; border-radius: 50%; background: radial-gradient(circle, #f7f3e6 0 55%, #ece3c8 56% 100%); border: 3px solid #4b5d3a; }
 .dg-compass button { position: absolute; width: 6.6rem; min-height: 44px; margin: -22px 0 0 -3.3rem; font: inherit; font-weight: 700; font-size: .9rem; white-space: nowrap; padding: 0 .3rem; border: 2px solid #4b5d3a; background: #fff; color: #2b3a2a; border-radius: 22px; cursor: pointer; }
 .dg-compass button:hover { background: #ece3c8; }
@@ -187,9 +205,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .gc-page .gc-scene *, .gc-page .gc-scene { animation: none !important; }
-  .gr-line, .gr-seal { clip-path: none !important; opacity: 1 !important; }
-  .gr-stamp { display: none; }
-  .dg-route { stroke-dashoffset: 0; }
-  .dg-flag { transform: none; }
+  .gd-cell { clip-path: none !important; }
+  .gd-toast { opacity: 1 !important; }
+  .gd-pointer { transform: translate(376px, 204px); }
+  .dg-orbit { offset-distance: 30%; }
   .ca-flip.is-off { animation: none; }
 }

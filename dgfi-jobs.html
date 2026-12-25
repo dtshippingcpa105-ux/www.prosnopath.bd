@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="assets/premium.css?v=BqDvmvuhrNGy">
   <link rel="stylesheet" href="assets/career.css?v=cTaLnanlCUyg">
   <link rel="stylesheet" href="assets/ntrca.css?v=Cu5OmWSqZ45P">
-  <link rel="stylesheet" href="assets/gov-corners.css?v=ed664AViIBlR">
+  <link rel="stylesheet" href="assets/gov-corners.css?v=n6acWsXtCJmG">
   <script defer src="assets/app.js?v=42hNvPrZcXe9"></script>
   <script defer src="assets/govjobs-pool.js?v=fpPlty9VXGs0"></script>
   <script defer src="assets/ca-2026-12.js?v=qZp7wZI6I3YR"></script>
@@ -100,29 +100,39 @@
         <p class="gc-disclaim">প্রশ্নপাঠ কোনো সরকারি সংস্থা নয় এবং প্রতিরক্ষা গোয়েন্দা মহাপরিদপ্তর-এর সঙ্গে যুক্ত নয়। নিয়োগ বিজ্ঞপ্তি, যোগ্যতা ও আবেদনের তথ্য শুধু <a href="https://dgfi.gov.bd/" rel="noopener">dgfi.gov.bd</a> ও প্রকাশিত সরকারি বিজ্ঞপ্তি থেকে নিন।</p>
       </div>
       <figure class="gc-scene">
-        <svg viewBox="0 0 600 380" role="img" aria-labelledby="dgT"><title id="dgT">টপোগ্রাফিক মানচিত্রে রুট আঁকা হচ্ছে, কম্পাসের কাঁটা উত্তরে স্থির হচ্ছে</title>
-          <rect x="20" y="20" width="560" height="340" rx="6" fill="#d9c89e"/>
-          <g stroke="#b8a678" stroke-width="1"><path d="M20 88h560M20 156h560M20 224h560M20 292h560M132 20v340M244 20v340M356 20v340M468 20v340"/></g>
-          <g fill="none" stroke="#7a6a3e" stroke-width="2">
-            <path class="dg-contour" d="M120 250 C90 190 150 120 230 130 C300 140 320 210 280 250 C240 290 150 300 120 250 Z"/>
-            <path class="dg-contour" d="M150 240 C135 200 170 160 225 165 C270 170 280 215 255 238 C225 262 165 268 150 240 Z"/>
-            <path class="dg-contour" d="M180 228 C175 205 195 190 222 192 C245 195 250 215 238 228 C222 242 190 244 180 228 Z"/>
-            <path class="dg-contour" d="M360 110 C400 70 500 80 520 140 C540 200 470 230 420 210 C370 190 330 150 360 110 Z"/>
-            <path class="dg-contour" d="M390 125 C415 100 480 105 492 145 C502 182 460 196 430 184 C400 172 372 150 390 125 Z"/>
+        <svg viewBox="0 0 600 380" role="img" aria-labelledby="dgT"><title id="dgT">রাতের আকাশে পৃথিবীর চারপাশে উপগ্রহ ঘুরছে, মাটির স্টেশন থেকে সংকেত তরঙ্গ ছড়াচ্ছে</title>
+          <defs>
+            <clipPath id="dgGlobe"><circle cx="300" cy="230" r="128"/></clipPath>
+            <radialGradient id="dgShade" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#4f6136"/><stop offset=".7" stop-color="#2c3a20"/><stop offset="1" stop-color="#1a2313"/></radialGradient>
+          </defs>
+          <g fill="#e8dcb5"><circle class="dg-star" cx="60" cy="50" r="1.6"/><circle class="dg-star" cx="120" cy="110" r="1.2"/><circle class="dg-star" cx="200" cy="40" r="1.4"/><circle class="dg-star" cx="420" cy="36" r="1.5"/><circle class="dg-star" cx="520" cy="80" r="1.2"/><circle class="dg-star" cx="560" cy="170" r="1.5"/><circle class="dg-star" cx="40" cy="200" r="1.2"/><circle class="dg-star" cx="470" cy="130" r="1"/></g>
+          <ellipse cx="300" cy="230" rx="240" ry="70" fill="none" stroke="#c9b27c" stroke-width="1.5" stroke-dasharray="4 6" opacity=".55"/>
+          <circle cx="300" cy="230" r="128" fill="url(#dgShade)"/>
+          <g clip-path="url(#dgGlobe)" fill="none" stroke="#c9b27c" stroke-width="1.2" opacity=".55">
+            <path d="M172 190h256M172 230h256M172 270h256M180 150h240M180 310h240"/>
+            <g class="dg-longs">
+              <ellipse cx="300" cy="230" rx="30" ry="128"/><ellipse cx="300" cy="230" rx="80" ry="128"/><ellipse cx="300" cy="230" rx="120" ry="128"/>
+              <ellipse cx="556" cy="230" rx="30" ry="128"/><ellipse cx="556" cy="230" rx="80" ry="128"/><ellipse cx="556" cy="230" rx="120" ry="128"/>
+            </g>
+            <g class="dg-land" fill="#7d8f55" stroke="none" opacity=".9">
+              <path d="M262 178 c18 -10 40 -6 52 8 c10 12 4 30 -10 34 c-14 4 -22 18 -36 14 c-14 -4 -22 -22 -16 -36 z"/>
+              <path d="M330 250 c16 -6 34 2 38 16 c4 16 -12 26 -26 24 c-14 -2 -24 -10 -24 -22 z"/>
+              <path d="M518 178 c18 -10 40 -6 52 8 c10 12 4 30 -10 34 c-14 4 -22 18 -36 14 c-14 -4 -22 -22 -16 -36 z"/>
+              <path d="M586 250 c16 -6 34 2 38 16 c4 16 -12 26 -26 24 c-14 -2 -24 -10 -24 -22 z"/>
+            </g>
           </g>
-          <path d="M20 330 C120 300 180 320 260 300 C340 280 380 310 460 290 C520 276 560 290 580 284" fill="none" stroke="#5b8bb0" stroke-width="7" opacity=".7"/>
-          <g font-family="Nunito, sans-serif" font-size="11" fill="#5b4c26"><text x="26" y="84">২৪°N</text><text x="26" y="152">২৩°N</text><text x="26" y="220">২২°N</text><text x="136" y="354">৮৯°E</text><text x="248" y="354">৯০°E</text><text x="360" y="354">৯১°E</text></g>
-          <path class="dg-route" d="M90 300 C140 270 160 220 210 205 C270 188 300 230 340 200 C380 170 400 150 440 150" fill="none" stroke="#d9722b" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="90" cy="300" r="7" fill="#2b3a2a"/>
-          <g transform="translate(440 150)"><g class="dg-flag"><rect x="0" y="-40" width="3" height="40" fill="#2b3a2a"/><path d="M3 -40 L30 -32 L3 -24 Z" fill="#d9722b"/></g></g>
-          <g transform="translate(500 270)">
-            <circle cx="0" cy="0" r="52" fill="#f7f3e6" stroke="#2b3a2a" stroke-width="3"/>
-            <g font-size="12" font-weight="700" fill="#2b3a2a" text-anchor="middle"><text x="0" y="-36">উ</text><text x="0" y="45">দ</text><text x="40" y="5">পূ</text><text x="-40" y="5">প</text></g>
-            <g class="dg-needle"><path d="M0 -30 L7 0 L0 30 L-7 0 Z" fill="#2b3a2a"/><path d="M0 -30 L7 0 L-7 0 Z" fill="#d9722b"/></g>
-            <circle r="4" fill="#2b3a2a"/>
+          <circle cx="300" cy="230" r="128" fill="none" stroke="#c9b27c" stroke-width="2"/>
+          <g transform="translate(286 214)"><circle class="dg-wave" r="10" fill="none" stroke="#e2733a" stroke-width="2.5"/><circle class="dg-wave dg-w2" r="10" fill="none" stroke="#e2733a" stroke-width="2.5"/><circle r="5" fill="#e2733a"/></g>
+          <path class="dg-beam" d="M300 70 L286 214" stroke="#e2733a" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+          <g transform="translate(300 70)">
+            <rect x="-34" y="-6" width="24" height="12" fill="#c9b27c"/><rect x="10" y="-6" width="24" height="12" fill="#c9b27c"/>
+            <g stroke="#1d2418" stroke-width="1"><path d="M-28 -6v12M-22 -6v12M-16 -6v12M16 -6v12M22 -6v12M28 -6v12"/></g>
+            <rect x="-10" y="-10" width="20" height="20" rx="3" fill="#e8dcb5"/><path d="M0 10 v8" stroke="#e8dcb5" stroke-width="2"/><circle cy="20" r="3" fill="#e2733a"/>
           </g>
+          <g class="dg-orbit"><circle r="6" fill="#e8dcb5"/><rect x="-14" y="-3" width="8" height="6" fill="#c9b27c"/><rect x="6" y="-3" width="8" height="6" fill="#c9b27c"/></g>
+          <g font-family="Nunito, sans-serif" font-size="11" fill="#c9b27c" opacity=".85"><text x="30" y="350">LAT 23.7°N</text><text x="480" y="350">LON 90.4°E</text></g>
         </svg>
-        <figcaption>মানচিত্রে রুট আঁকা হয়, শেষে পতাকা ওঠে; কম্পাসের কাঁটা দুলে উত্তরে থামে।</figcaption>
+        <figcaption>পৃথিবী ঘোরে, উপগ্রহ কক্ষপথে চলে, মাটির স্টেশন থেকে সংকেত তরঙ্গ ছড়ায়। ছবিটি প্রশ্নপাঠের নিজের আঁকা।</figcaption>
       </figure>
     </div></section>
     <section class="wrap gc-tool-wrap" aria-labelledby="dgDirH">
