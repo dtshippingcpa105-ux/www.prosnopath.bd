@@ -27,6 +27,8 @@
   };
   const PASS = CFG.passPct === undefined ? 40 : CFG.passPct;
   const PENALTY = 0.25;
+  // বিষয়ভেদে আলাদা প্রশ্নসংখ্যা (t.perSubj), না থাকলে সব বিষয়ে t.per
+  const perOf = (t, s) => (t.perSubj && t.perSubj[s] !== undefined ? t.perSubj[s] : t.per);
   let run = null, tick = null;
 
   const clock = (ms) => {
@@ -59,7 +61,7 @@
       + '<p class="muted">মোট ' + bn(ALL.length) + 'টি প্রশ্নের মধ্যে তুমি ' + bn(seenN) + 'টি দেখেছ।</p></section>'
       + '<section class="nt-block" id="nt-test" aria-labelledby="ntTestH"><h2 class="cp-h" id="ntTestH">মডেল টেস্ট</h2>'
       + '<p class="nt-lead">' + esc(CFG.testLead || "বিষয়ভিত্তিক নম্বর বণ্টন মেনে ভান্ডার থেকে এলোমেলো প্রশ্ন আসে, প্রতিবার নতুন সেট।") + '</p><div class="mt-types">'
-      + Object.entries(TYPES).map(([k, t]) => '<article class="mt-type"><h3>' + esc(t.name) + '</h3><p><b>' + bn(ORDER.reduce((sum, s) => sum + Math.min(t.per, ALL.filter((x) => x.subj === s).length), 0)) + 'টি প্রশ্ন</b> · ' + bn(t.minutes) + ' মিনিট</p><p class="muted">' + esc(t.note) + '</p>'
+      + Object.entries(TYPES).map(([k, t]) => '<article class="mt-type"><h3>' + esc(t.name) + '</h3><p><b>' + bn(ORDER.reduce((sum, s) => sum + Math.min(perOf(t, s), ALL.filter((x) => x.subj === s).length), 0)) + 'টি প্রশ্ন</b> · ' + bn(t.minutes) + ' মিনিট</p><p class="muted">' + esc(t.note) + '</p>'
         + '<button type="button" class="btn ' + (k === "full" ? "btn-primary" : "btn-secondary") + '" data-begin="model:' + k + '"' + (cur ? " disabled" : "") + '>শুরু করো</button></article>').join("")
       + '</div><label class="nt-neg"><input type="checkbox" data-neg' + (st.neg ? " checked" : "") + '> প্রতি ভুল উত্তরে ০.২৫ নম্বর কাটো (নেগেটিভ মার্কিং)</label>'
       + '<p class="muted">' + esc(CFG.negNote || "১৯তম নিবন্ধনে নেগেটিভ মার্কিং থাকবে কি না, তা এখনো চূড়ান্ত হয়নি। দুই নিয়মেই অনুশীলন করে রাখো।") + '</p>'
@@ -137,7 +139,7 @@
     if (kind === "exam") { ids = byExam(arg).map((x) => x.id); title = EXAM[arg].name; minutes = Math.max(10, Math.round(ids.length * 0.6)); }
     else {
       const t = TYPES[arg];
-      ids = ORDER.flatMap((s) => shuffle(ALL.filter((x) => x.subj === s)).slice(0, t.per).map((x) => x.id));
+      ids = ORDER.flatMap((s) => shuffle(ALL.filter((x) => x.subj === s)).slice(0, perOf(t, s)).map((x) => x.id));
       title = t.name; minutes = t.minutes;
     }
     if (!ids.length) return;
