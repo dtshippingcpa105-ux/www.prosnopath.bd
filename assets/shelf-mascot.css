@@ -1,0 +1,115 @@
+/* হোমপেজের শ্রেণির তাক: ৫ম শ্রেণির আগে খুদে পাঠশালার পেঁচা-মাসকট (বইদানি), হাতে সাইনবোর্ড */
+/* মাসকট প্রথম সন্তান হওয়ায় বইয়ের উচ্চতা শ্রেণি ধরে ঠিক রাখা */
+@media (min-width: 901px) {
+  .shelf:has(.shelf-mascot) { grid-template-columns: minmax(0, 1.15fr) repeat(6, minmax(0, 1fr)); }
+  .shelf-mascot .sm-art { width: 132%; max-width: none; margin-left: -24%; }
+  .shelf-mascot .sm-bubble { top: -2.6rem; right: auto; left: 50%; margin-left: -4.4rem; border-radius: 14px 14px 14px 4px; }
+  .shelf .book-c5 { min-height: 14.2rem; }
+  .shelf .book-c6 { min-height: 15.6rem; }
+  .shelf .book-c7 { min-height: 15rem; }
+  .shelf .book-c8 { min-height: 16.4rem; }
+  .shelf .book-c9 { min-height: 17.4rem; }
+  .shelf .book-c11 { min-height: 16.2rem; }
+}
+
+.shelf-mascot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  align-self: end;
+  margin-bottom: .55rem;
+  text-decoration: none;
+  color: #3b2504;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-mascot:focus-visible { outline: 3px solid #f5b335; outline-offset: 6px; border-radius: 14px; }
+
+/* সাইনবোর্ড: রংধনুর ডোরা, কাঠের ফ্রেম */
+.sm-sign {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  width: 100%;
+  max-width: 11.5rem;
+  margin-left: -18%;
+  padding: .75rem .55rem .6rem;
+  border-radius: 12px;
+  background: #fff8e8;
+  border: 4px solid #a8693a;
+  box-shadow: 0 3px 0 #74431f, 0 10px 18px -8px rgba(91, 51, 21, .55);
+  text-align: center;
+  transform-origin: 18% 120%;
+  overflow: hidden;
+}
+.sm-stripe { position: absolute; inset: 0 0 auto 0; height: 7px;
+  background: linear-gradient(90deg, #d9507a 0 20%, #f0a72e 20% 40%, #f5d34a 40% 60%, #2e9b8f 60% 80%, #4a74d1 80%); }
+.sm-sign b { font: 700 clamp(1.05rem, 1.7vw, 1.3rem)/1.2 "Tiro Bangla", "Noto Serif Bengali", "Anek Bangla", serif; color: #1b2a55; margin-top: .2rem; }
+.sm-grade { display: inline-block; padding: .12rem .6rem; border-radius: 999px; background: #d9507a; color: #fff; font-weight: 700; font-size: clamp(.82rem, 1.2vw, .95rem); }
+.sm-sign small { font-size: .74rem; color: #6b5532; line-height: 1.3; }
+
+.sm-art { display: block; width: 100%; max-width: 13rem; height: auto; margin-top: -.35rem; overflow: visible; }
+.sm-art * { transform-box: fill-box; }
+.sm-owl { transform-origin: 50% 100%; }
+.sm-lids { transform-origin: 50% 0%; transform: scaleY(0); }
+.sm-wing-l { transform-origin: 90% 90%; }
+.sm-tassel { transform-origin: 50% 0%; }
+.sm-b1, .sm-b2, .sm-b3 { transform-origin: 50% 100%; }
+.sm-stars path { transform-origin: 50% 50%; opacity: 0; }
+
+/* কথার বুদ্বুদ: মাউস রাখলে বা ট্যাবে এলে */
+.sm-bubble {
+  position: absolute;
+  top: 46%;
+  right: -12%;
+  z-index: 3;
+  padding: .35rem .7rem;
+  border-radius: 14px 14px 14px 4px;
+  background: #1b2a55;
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px) scale(.9);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.3, 1.5, .5, 1);
+}
+.shelf-mascot:is(:hover, :focus-visible) .sm-bubble { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sm-lids { animation: sm-blink 4.6s infinite; }
+  .sm-wing-l { animation: sm-hold 6s ease-in-out infinite; }
+  .sm-sign { animation: sm-sway 6s ease-in-out infinite; }
+  .sm-tassel { animation: sm-tassel 3s ease-in-out infinite; }
+  .sm-s1 { animation: sm-twinkle 2.8s ease-in-out infinite; }
+  .sm-s2 { animation: sm-twinkle 2.8s ease-in-out 1.4s infinite; }
+  .shelf-mascot:is(:hover, :focus-visible) .sm-owl { animation: sm-hop .55s cubic-bezier(.3, 1.6, .5, 1); }
+  .shelf-mascot:is(:hover, :focus-visible) .sm-b3 { animation: sm-hop .55s cubic-bezier(.3, 1.6, .5, 1) .08s; }
+  /* তাক প্রথমবার দেখা গেলে পেঁচা লাফিয়ে আসে, ব্লক টুপ করে পড়ে */
+  .shelf-wait .shelf-mascot { opacity: 0; }
+  .shelf-enter .shelf-mascot { animation: sm-arrive .8s cubic-bezier(.2, .9, .25, 1.2) backwards; }
+  .shelf-enter .sm-b1 { animation: sm-drop .5s cubic-bezier(.3, 1.4, .5, 1) .55s backwards; }
+  .shelf-enter .sm-b2 { animation: sm-drop .5s cubic-bezier(.3, 1.4, .5, 1) .7s backwards; }
+  .shelf-enter .sm-b3 { animation: sm-drop .5s cubic-bezier(.3, 1.4, .5, 1) .85s backwards; }
+}
+@keyframes sm-blink { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+@keyframes sm-hold { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes sm-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes sm-tassel { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes sm-twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes sm-hop { 40% { transform: translateY(-14px); } 70% { transform: translateY(2px); } }
+@keyframes sm-arrive { from { opacity: 0; transform: translateY(-90px) rotate(-8deg); } 60% { opacity: 1; } }
+@keyframes sm-drop { from { transform: translateY(-60px); opacity: 0; } }
+
+/* ছোট পর্দায়: তাকের মাথায় পুরো চওড়া একটি সারি — বাঁয়ে পেঁচা, ডানে সাইনবোর্ড */
+@media (max-width: 900px) {
+  .shelf-mascot { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); align-items: end; gap: .6rem;
+    padding: .6rem .8rem 0; margin-bottom: 0; border-bottom: 10px solid #9a5b2c; border-radius: 0 0 4px 4px; }
+  .sm-art { grid-row: 1; grid-column: 1; max-width: 9rem; margin: 0; }
+  .sm-sign { grid-row: 1; grid-column: 2; margin: 0 0 1rem; max-width: 16rem; justify-self: start; transform-origin: 0% 100%; }
+  .sm-bubble { top: 8%; right: auto; left: 34%; }
+  .sm-pole { display: none; }
+}
