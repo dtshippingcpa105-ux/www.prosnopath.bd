@@ -130,4 +130,25 @@
       m("y = ২ˣ ও y = log₂x এর লেখচিত্র কোন রেখার সাপেক্ষে প্রতিসম?", ["x-অক্ষ", "y-অক্ষ", "y = x", "y = −x"], 2, "পরস্পর বিপরীত ফাংশনের লেখচিত্র y = x রেখার সাপেক্ষে প্রতিসম।")
     ]
   });
+
+  // ত্রিকোণমিতি অধ্যায়ে সঠিক উত্তর প্রায় সবই প্রথম তিন অপশনে পড়েছিল; চার অপশনে সমানভাবে ছড়িয়ে দেওয়া হলো।
+  // শুধু অপশনের ক্রম বদলায়, প্রশ্ন ও উত্তর একই থাকে; "সবগুলো/কোনোটিই" ধরনের অপশন থাকলে সে প্রশ্ন বাদ।
+  (() => {
+    const ch = STUDY_CHAPTERS.find((c) => c.classId === "c9" && c.subjectId === "highermath" && c.id === "ssc-hmath-trig");
+    if (!ch || !Array.isArray(ch.mcq)) return;
+    const fixed = /সবগুলো|সব কটি|কোনোটিই|উভয়|i, ii ও iii|All of|None of/;
+    const count = [0, 0, 0, 0];
+    ch.mcq.forEach((q) => { if (q.options.length === 4) count[q.answer] += 1; });
+    const target = Math.ceil(ch.mcq.length / 4);
+    for (const q of ch.mcq) {
+      if (q.options.length !== 4 || q.options.some((o) => fixed.test(o))) continue;
+      if (count[q.answer] <= target) continue;
+      const to = count.indexOf(Math.min(...count));
+      const opts = q.options.slice();
+      [opts[q.answer], opts[to]] = [opts[to], opts[q.answer]];
+      count[q.answer] -= 1; count[to] += 1;
+      q.options = opts; q.answer = to;
+    }
+  })();
+
 })();
