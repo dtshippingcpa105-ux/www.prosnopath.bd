@@ -49,5 +49,62 @@ window.NOTE_DIAGRAMS = Object.assign(window.NOTE_DIAGRAMS || {}, {
       pakistan: ["পাকিস্তান আমল", "আজকের বাংলাদেশ তখন পূর্ব পাকিস্তান; শাসনক্ষমতা ছিল পশ্চিম পাকিস্তানিদের হাতে।"],
       bd: ["স্বাধীন বাংলাদেশ", "নয় মাসের মুক্তিযুদ্ধের পর ১৬ই ডিসেম্বর ১৯৭১ বিজয় অর্জিত হয়।"]
     }
+  },
+  "c6-bgs-3": {
+    title: "সংস্কৃতির বরফখণ্ড: যা দেখি, যা দেখি না",
+    intro: "পানির ওপরের অংশ চোখে দেখা যায়, নিচের অংশ দেখা যায় না; সংস্কৃতিও তেমন। “চালাও” চাপলে লুকানো অংশ ভেসে উঠবে। যেকোনো ঘরে চাপ দাও।",
+    animated: true,
+    svg: `<svg viewBox="0 0 800 500" role="img" aria-label="বরফখণ্ড: পানির ওপরে বস্তুগত উপাদান ঘরবাড়ি, পোশাক, খাবার, নকশিকাঁথা; নিচে অবস্তুগত উপাদান ভাষা, বিশ্বাস, মূল্যবোধ, সংগীত, জ্ঞান">
+      <defs><linearGradient id="d3sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb7dd"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient></defs>
+      <rect width="800" height="500" rx="18" fill="#eaf6fc"/><path d="M0 210 H800 V482 q0 18 -18 18 H18 q-18 0 -18 -18z" fill="url(#d3sea)"/>
+      <path d="M232 210 L292 92 L372 118 L430 34 L516 104 L574 210z" fill="#fff" stroke="#9cc6dc" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M150 210 H656 L700 312 L590 458 L400 484 L224 452 L104 318z" fill="#cfeaf7" stroke="#8fc3de" stroke-width="4" stroke-linejoin="round" opacity=".92"/>
+      <path d="M0 210 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+      <text x="26" y="44" font-size="21" font-weight="700" fill="#14507a">বস্তুগত (দেখা যায়)</text><text x="26" y="246" font-size="21" font-weight="700" fill="#fff">অবস্তুগত</text><text x="26" y="270" font-size="16" fill="#fff">(দেখা যায় না)</text>
+      ${[["cloth",434,88,"পোশাক"],["food",368,136,"খাবার"],["kantha",496,136,"নকশিকাঁথা"],["house",420,182,"ঘরবাড়ি"]].map(([p,x,y,t])=>`<g data-part="${p}"><rect x="${x-56}" y="${y-16}" width="112" height="32" rx="16" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#5b3a14">${t}</text></g>`).join("")}
+      <g opacity="1"><animate id="b3up" attributeName="opacity" from="0" to="1" begin="indefinite" dur="1.8s" fill="freeze"/>
+      ${[["lang",280,302,"ভাষা"],["belief",426,302,"বিশ্বাস"],["value",572,302,"মূল্যবোধ"],["music",280,378,"সংগীত"],["know",426,378,"জ্ঞান"],["taste",566,378,"রুচিবোধ"]].map(([p,x,y,t])=>`<g data-part="${p}"><rect x="${x-60}" y="${y-22}" width="120" height="44" rx="22" fill="#1d4e75" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">${t}</text></g>`).join("")}</g>
+    </svg>`,
+    start: ["b3up"],
+    parts: {
+      cloth: ["পোশাক", "বস্তুগত উপাদান। প্রযুক্তি বদলালে শাড়ির রং, নকশা ও পরার ধরনও বদলায়।"],
+      house: ["ঘরবাড়ি", "ঘর চোখে দেখা যায়, তাই বস্তুগত। কিন্তু ঘর তৈরির জ্ঞান ও কৌশল অবস্তুগত।"],
+      food: ["খাবার", "ভাত-মাছ বা পিঠা দেখা যায় ও খাওয়া যায়, তাই বস্তুগত উপাদান।"],
+      kantha: ["নকশিকাঁথা", "কাপড় ও সুতার তৈরি বস্তুগত উপাদান, কিন্তু নকশায় ফুটে ওঠে শিল্পীর মনের ভাবনা।"],
+      lang: ["ভাষা", "শোনা ও বলা যায়, ধরা যায় না। বাংলা ভাষায় নানা ভাষা পরিবারের প্রভাব আছে।"],
+      belief: ["বিশ্বাস", "ধর্মীয় ও সামাজিক বিশ্বাস মানুষের মনে থাকে, আচরণে প্রকাশ পায়।"],
+      value: ["মূল্যবোধ", "কোনটি ভালো, কোনটি মন্দ সে বোধ। বড়দের সম্মান করা এর উদাহরণ।"],
+      music: ["সংগীত", "ভাটিয়ালি, ভাওয়াইয়া বা বাউল গানের সুর অবস্তুগত; বাজানোর একতারাটি বস্তুগত।"],
+      know: ["জ্ঞান", "চাষ, রান্না বা নৌকা বানানোর কৌশল। দেখা যায় না, কিন্তু এর ফল দেখা যায়।"],
+      taste: ["রুচিবোধ", "কী সুন্দর লাগে, কীভাবে সাজাতে ভালো লাগে, সেই বোধ নকশা ও পোশাকে প্রকাশ পায়।"]
+    }
+  },
+  "c6-bgs-4": {
+    title: "গ্রাম ও শহর: দেওয়া-নেওয়ার চক্র",
+    intro: "“চালাও” চাপলে দেখবে গ্রাম থেকে কী শহরে যায় আর শহর থেকে কী গ্রামে আসে। যেকোনো অংশে চাপ দাও।",
+    animated: true,
+    svg: `<svg viewBox="0 0 800 440" role="img" aria-label="গ্রাম থেকে শহরে খাদ্য, কাঁচামাল ও শ্রমিক; শহর থেকে গ্রামে শিল্পপণ্য, কাজ ও সেবা; নিচে অর্থনীতির চার খাত ও রেমিট্যান্স">
+      <rect width="800" height="440" rx="18" fill="#f3faf4"/>
+      <g data-part="village"><rect x="24" y="70" width="196" height="220" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><path d="M62 176 L112 134 L162 176z" fill="#b45309" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/><rect x="74" y="176" width="76" height="50" fill="#fcd9a5" stroke="#78350f" stroke-width="3"/><rect x="102" y="192" width="20" height="34" fill="#78350f"/><rect x="182" y="170" width="9" height="56" fill="#78350f"/><circle cx="186" cy="156" r="24" fill="#22a355" stroke="#166534" stroke-width="3"/>${[40,54,68,150,166].map(x=>`<path d="M${x} 244 v-14" stroke="#65a30d" stroke-width="4"/>`).join("")}<path d="M36 246 h172" stroke="#15803d" stroke-width="5" stroke-linecap="round"/><text x="122" y="277" text-anchor="middle" font-size="23" font-weight="700" fill="#14532d">গ্রাম</text></g>
+      <g data-part="city"><rect x="580" y="70" width="196" height="220" rx="18" fill="#e0e7ff" stroke="#4338ca" stroke-width="4"/>${[[606,136,42,108],[656,104,46,140],[710,152,42,92]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#818cf8" stroke="#3730a3" stroke-width="3"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${x+8+c*16}" y="${y+12+r*24}" width="9" height="12" fill="#fef9c3"/>`).join("")).join("")}`).join("")}<path d="M592 246 h172" stroke="#4338ca" stroke-width="5" stroke-linecap="round"/><text x="678" y="277" text-anchor="middle" font-size="23" font-weight="700" fill="#312e81">শহর</text></g>
+      <g data-part="go"><path d="M236 130 H552" stroke="#15803d" stroke-width="12"/><path d="M548 112 L576 130 L548 148z" fill="#15803d"/><text x="400" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#14532d">খাদ্য · কাঁচামাল · শ্রমিক</text></g>
+      <g data-part="come"><path d="M564 222 H250" stroke="#4338ca" stroke-width="12"/><path d="M252 204 L224 222 L252 240z" fill="#4338ca"/><text x="400" y="268" text-anchor="middle" font-size="19" font-weight="700" fill="#312e81">শিল্পপণ্য · কাজ · চিকিৎসা · উচ্চশিক্ষা</text></g>
+      ${[0,1,2].map(i=>`<circle r="10" fill="#facc15" stroke="#a16207" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.95;1" begin="b4go.begin+${(i*.7).toFixed(1)}s" dur="2.4s"/><animateMotion ${i?"":'id="b4go"'} begin="${i?`b4go.begin+${(i*.7).toFixed(1)}s`:"indefinite"}" dur="2.4s" path="M240 130 H545"/></circle><circle r="10" fill="#fb7185" stroke="#9f1239" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.95;1" begin="b4go.begin+${(2.4+i*.7).toFixed(1)}s" dur="2.4s"/><animateMotion begin="b4go.begin+${(2.4+i*.7).toFixed(1)}s" dur="2.4s" path="M560 222 H255"/></circle>`).join("")}
+      <text x="28" y="44" font-size="21" font-weight="700" fill="#14532d">একে অপরের ওপর নির্ভরশীল</text>
+      <text x="28" y="330" font-size="18" font-weight="700" fill="#334155">অর্থনীতির খাত:</text>
+      ${[["agri","কৃষি","#15803d"],["industry","শিল্প","#b45309"],["trade","বাণিজ্য","#0369a1"],["service","সেবা","#7e22ce"],["remit","রেমিট্যান্স","#be123c"]].map(([p,t,c],i)=>`<g data-part="${p}"><rect x="${24+i*152}" y="350" width="144" height="60" rx="14" fill="${c}"/><text x="${96+i*152}" y="387" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${t}</text></g>`).join("")}
+    </svg>`,
+    start: ["b4go"],
+    parts: {
+      village: ["গ্রামীণ অর্থনীতি", "প্রধানত কৃষি। সঙ্গে জেলে, তাঁতি, কামার, কুমার, ছুতার ও ছোট ব্যবসায়ী।"],
+      city: ["শহুরে অর্থনীতি", "অফিস, কারখানা, ব্যবসা, পরিবহন ও দিনমজুরি। শিল্পপতি থেকে শ্রমিক সবাই একে সচল রাখে।"],
+      go: ["গ্রাম থেকে শহরে", "চাল, সবজি, মাছ, পাটের মতো কাঁচামাল এবং কাজের খোঁজে আসা মানুষ।"],
+      come: ["শহর থেকে গ্রামে", "সার, যন্ত্রপাতি, কাপড় ও ওষুধ; সঙ্গে কাজের সুযোগ, চিকিৎসা ও উচ্চশিক্ষা।"],
+      agri: ["কৃষি খাত", "ফসল, পশুপালন, মৎস্যচাষ ও বনজ সম্পদ। খাদ্য ও শিল্পের কাঁচামাল দেয়।"],
+      industry: ["শিল্প খাত", "তৈরি পোশাক, পাটপণ্য, ওষুধ, কাগজ, বিদ্যুৎ ও নির্মাণ। পণ্য তৈরি হয়।"],
+      trade: ["ব্যবসা-বাণিজ্য", "দেশের ভেতরে অভ্যন্তরীণ বাণিজ্য; বিদেশের সঙ্গে আমদানি ও রপ্তানি।"],
+      service: ["সেবা খাত", "শিক্ষা, স্বাস্থ্য, পরিবহন, ব্যাংক-বিমা। পণ্য নয়, সেবা দেয়।"],
+      remit: ["রেমিট্যান্স", "প্রবাসীদের পাঠানো অর্থ। দেশে বৈদেশিক মুদ্রা আনে।"]
+    }
   }
 });
