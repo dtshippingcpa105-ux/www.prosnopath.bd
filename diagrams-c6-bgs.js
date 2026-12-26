@@ -106,5 +106,56 @@ window.NOTE_DIAGRAMS = Object.assign(window.NOTE_DIAGRAMS || {}, {
       service: ["সেবা খাত", "শিক্ষা, স্বাস্থ্য, পরিবহন, ব্যাংক-বিমা। পণ্য নয়, সেবা দেয়।"],
       remit: ["রেমিট্যান্স", "প্রবাসীদের পাঠানো অর্থ। দেশে বৈদেশিক মুদ্রা আনে।"]
     }
+  },
+  "c6-bgs-5": {
+    title: "রাষ্ট্রের চার খুঁটি",
+    intro: "রাষ্ট্র দাঁড়িয়ে থাকে চারটি খুঁটির ওপর। “চালাও” চাপলে দেখবে, সার্বভৌমত্বের খুঁটি সরে গেলে কী হয়। প্রতিটি খুঁটিতে চাপ দাও।",
+    animated: true,
+    svg: `<svg viewBox="0 0 800 440" role="img" aria-label="চারটি খুঁটির ওপর রাষ্ট্রের ছাদ: জনসমষ্টি, ভূখণ্ড, সরকার, সার্বভৌমত্ব">
+      <rect width="800" height="440" rx="18" fill="#eef6f3"/><rect x="40" y="392" width="720" height="26" rx="8" fill="#94a3b8"/><rect x="70" y="372" width="660" height="22" rx="6" fill="#cbd5e1"/>
+      <g data-part="state"><g><animateTransform id="b5tilt" attributeName="transform" type="rotate" values="0 90 170;0 90 170;4 90 170;4 90 170;0 90 170" keyTimes="0;.18;.34;.72;1" begin="indefinite" dur="5s"/><path d="M50 164 L400 40 L750 164z" fill="#006a4e" stroke="#00402f" stroke-width="5" stroke-linejoin="round"/><rect x="60" y="158" width="680" height="26" rx="5" fill="#0b8562" stroke="#00402f" stroke-width="4"/><circle cx="400" cy="92" r="17" fill="#f42a41"/><text x="400" y="144" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">রাষ্ট্র</text></g></g>
+      ${[["people",92,"জনসমষ্টি","#b45309"],["land",254,"ভূখণ্ড","#15803d"],["gov",416,"সরকার","#1d4ed8"],["sov",578,"সার্বভৌমত্ব","#be123c"]].map(([p,x,t,c])=>`<g data-part="${p}">${p==="sov"?'<animate attributeName="opacity" values="1;0;0;1;1" keyTimes="0;.18;.72;.92;1" begin="b5tilt.begin" dur="5s"/>':""}<rect x="${x}" y="186" width="130" height="18" rx="5" fill="${c}"/><rect x="${x+14}" y="204" width="102" height="152" fill="#fff" stroke="${c}" stroke-width="5"/><rect x="${x}" y="356" width="130" height="16" rx="5" fill="${c}"/><text x="${x+65}" y="340" text-anchor="middle" font-size="18" font-weight="700" fill="${c}">${t}</text></g>`).join("")}
+      <g data-part="people">${[[138,240],[176,240],[157,262]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#b45309"/><path d="M${x-15} ${y+36} q0 -24 15 -24 q15 0 15 24z" fill="#b45309"/>`).join("")}</g>
+      <g data-part="land"><path d="M284 296 L306 236 L324 264 L338 246 L356 296z" fill="#4ade80" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/><path d="M284 306 q12 -8 24 0 t24 0 t24 0" fill="none" stroke="#38bdf8" stroke-width="5"/></g>
+      <g data-part="gov"><path d="M446 250 L481 226 L516 250z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>${[454,476,498].map(x=>`<rect x="${x}" y="254" width="10" height="38" fill="#1d4ed8"/>`).join("")}<rect x="446" y="294" width="70" height="10" fill="#1d4ed8"/></g>
+      <g data-part="sov"><animate attributeName="opacity" values="1;0;0;1;1" keyTimes="0;.18;.72;.92;1" begin="b5tilt.begin" dur="5s"/><path d="M643 228 L674 240 V266 q0 26 -31 40 q-31 -14 -31 -40 V240z" fill="#fecdd3" stroke="#be123c" stroke-width="4" stroke-linejoin="round"/><path d="M629 266 l10 12 l20 -24" fill="none" stroke="#be123c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>`,
+    start: ["b5tilt"],
+    parts: {
+      state: ["রাষ্ট্র", "চারটি উপাদান একসঙ্গে থাকলেই রাষ্ট্র। একটি না থাকলে রাষ্ট্র হয় না।"],
+      people: ["জনসমষ্টি", "রাষ্ট্রের প্রাণ। কত মানুষ লাগবে তার নির্দিষ্ট সংখ্যা নেই। বাংলাদেশে প্রায় ১৬ কোটি ৯৮ লাখ (২০২২)।"],
+      land: ["ভূখণ্ড", "স্থল, জল ও আকাশসীমা। বাংলাদেশের আয়তন ১,৪৭,৫৭০ বর্গকিলোমিটার।"],
+      gov: ["সরকার", "আইন তৈরি করে ও রাষ্ট্র পরিচালনা করে। সরকার বদলায়, রাষ্ট্র থেকে যায়।"],
+      sov: ["সার্বভৌমত্ব", "সবচেয়ে গুরুত্বপূর্ণ উপাদান। এর বলে রাষ্ট্র অন্য দেশের নিয়ন্ত্রণমুক্ত থাকে। ঢাকা বা লন্ডনের এটি নেই, তাই তারা রাষ্ট্র নয়।"]
+    }
+  },
+  "c6-bgs-6": {
+    title: "দূষণ কোথা থেকে আসে?",
+    intro: "“চালাও” চাপলে ধোঁয়া, বর্জ্য ও শব্দ ছড়াতে দেখবে। ছবির প্রতিটি উৎসে চাপ দাও: ক্ষতি কী, আর আমরা কী করতে পারি।",
+    animated: true,
+    svg: `<svg viewBox="0 0 800 460" role="img" aria-label="দূষণের উৎস: কারখানা, গাড়ি, নদীতে বর্জ্য, মাইক, কাটা গাছ, প্লাস্টিক, কাটা পাহাড়; আর একটি নতুন চারা">
+      <rect width="800" height="460" rx="18" fill="#dff1fa"/><circle cx="726" cy="66" r="34" fill="#fcd34d"/>
+      <g data-part="hill"><path d="M560 250 L650 130 L700 178 L700 212 L742 212 L742 250z" fill="#8aa05a" stroke="#56692f" stroke-width="4" stroke-linejoin="round"/><path d="M700 178 V212 H742 V250 H690z" fill="#c98b52"/><text x="640" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#24330c">পাহাড় কাটা</text></g>
+      <rect y="250" width="800" height="110" fill="#b7d78a"/><path d="M0 360 H800 V442 q0 18 -18 18 H18 q-18 0 -18 -18z" fill="#64b2d8"/>
+      <g data-part="factory"><path d="M40 250 v-86 l44 30 v-30 l44 30 v-30 l44 30 v56z" fill="#94a3b8" stroke="#475569" stroke-width="4" stroke-linejoin="round"/><rect x="58" y="96" width="24" height="84" fill="#64748b" stroke="#475569" stroke-width="3"/><text x="106" y="240" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">কারখানা</text></g>
+      <g data-part="factory">${[0,1,2].map(i=>`<circle cx="${74+i*26}" cy="${80-i*20}" r="${15+i*6}" fill="#4b5563" opacity=".6"><animate ${i?"":'id="b6go"'} attributeName="cx" values="70;${200+i*30}" begin="${i?`b6go.begin+${i*.8}s`:"indefinite"}" dur="3s" repeatCount="2"/><animate attributeName="cy" values="90;${30+i*6}" begin="b6go.begin+${i*.8}s" dur="3s" repeatCount="2"/><animate attributeName="opacity" values=".75;0" begin="b6go.begin+${i*.8}s" dur="3s" repeatCount="2"/></circle>`).join("")}</g>
+      <g data-part="waste"><path d="M150 262 q44 40 54 100" fill="none" stroke="#475569" stroke-width="20"/><path d="M194 362 q24 34 96 30 q90 -6 150 26 q-110 24 -200 6 q-60 -14 -46 -62z" fill="#4b4453" opacity=".85"/><text x="296" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">নদীতে বর্জ্য</text>${[0,1].map(i=>`<circle cx="204" cy="372" r="8" fill="#2d2433" opacity="0"><animate attributeName="opacity" values="0;1;1;0" begin="b6go.begin+${i*1.2}s" dur="2.6s" repeatCount="2"/><animateMotion path="M0 0 q20 34 90 34 q80 0 130 16" begin="b6go.begin+${i*1.2}s" dur="2.6s" repeatCount="2"/></circle>`).join("")}</g>
+      <g data-part="car"><path d="M300 304 q4 -34 36 -34 h46 q26 0 40 30 q26 2 26 22 h-160 q0 -18 12 -18z" fill="#ef4444" stroke="#991b1b" stroke-width="4" stroke-linejoin="round"/><path d="M322 300 q4 -18 20 -18 h14 v18z M364 282 h16 q14 0 22 18 h-38z" fill="#dbeafe"/><circle cx="326" cy="324" r="14" fill="#1f2937"/><circle cx="418" cy="324" r="14" fill="#1f2937"/><circle cx="272" cy="314" r="12" fill="#6b7280" opacity=".7"/><circle cx="250" cy="304" r="16" fill="#6b7280" opacity=".5"/><text x="370" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#7f1d1d">কালো ধোঁয়া</text></g>
+      <g data-part="sound"><rect x="286" y="150" width="8" height="98" fill="#475569"/><path d="M290 150 L340 126 V190 L290 168z" fill="#f59e0b" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>${[0,1,2].map(i=>`<path d="M${354+i*16} ${138-i*8} q${12+i*4} ${20+i*8} 0 ${40+i*16}" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round"><animate attributeName="opacity" values="1;.1;1" begin="b6go.begin+${(i*.2).toFixed(1)}s" dur=".8s" repeatCount="7"/></path>`).join("")}<text x="372" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#78350f">শব্দ</text></g>
+      <g data-part="tree">${[488,530].map(x=>`<rect x="${x}" y="300" width="24" height="26" fill="#92400e"/><ellipse cx="${x+12}" cy="300" rx="14" ry="5" fill="#fcd9a5" stroke="#92400e" stroke-width="2"/>`).join("")}<text x="520" y="348" text-anchor="middle" font-size="17" font-weight="700" fill="#5b2a0c">কাটা গাছ</text></g>
+      <g data-part="plastic"><rect x="536" y="392" width="16" height="36" rx="5" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/><rect x="540" y="383" width="8" height="10" fill="#0369a1"/><path d="M566 400 h30 v28 h-30z M572 400 q9 -16 18 0" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/><text x="656" y="422" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">প্লাস্টিক</text></g>
+      <g data-part="hope"><path d="M680 336 v-44" stroke="#15803d" stroke-width="6" stroke-linecap="round"/><path d="M680 304 q-30 -4 -32 -30 q30 0 32 30z M680 296 q28 -8 30 -34 q-30 2 -30 34z" fill="#22c55e" stroke="#15803d" stroke-width="3"/><path d="M656 336 h48" stroke="#92400e" stroke-width="7" stroke-linecap="round"/><text x="748" y="324" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">সমাধান</text></g>
+    </svg>`,
+    start: ["b6go"],
+    parts: {
+      factory: ["কারখানার ধোঁয়া (বায়ুদূষণ)", "শ্বাসকষ্ট বাড়ায়, বাতাস গরম করে। করণীয়: লোকালয় থেকে দূরে কারখানা ও ধোঁয়া শোধনের ব্যবস্থা।"],
+      waste: ["নদীতে বর্জ্য (পানিদূষণ)", "মাছ মরে, পানি ব্যবহারের অযোগ্য হয়। করণীয়: বর্জ্য শোধন করে ফেলা, নদী-খালে ময়লা না ফেলা।"],
+      car: ["গাড়ির কালো ধোঁয়া (বায়ুদূষণ)", "পুরোনো গাড়ি বেশি ধোঁয়া ছাড়ে। করণীয়: এমন গাড়ি বন্ধে সচেতনতা; কাছের পথে হাঁটা বা সাইকেল।"],
+      sound: ["মাইক ও হর্ন (শব্দদূষণ)", "মাথাব্যথা, ঘুমের সমস্যা ও কানের ক্ষতি করে। করণীয়: স্কুল ও হাসপাতালের পাশে শব্দ না করা।"],
+      tree: ["গাছ কাটা", "ভূমিক্ষয় ও গরম বাড়ে, পাখি আশ্রয় হারায়। করণীয়: অযথা গাছ না কাটা, কাটলে আরও লাগানো।"],
+      plastic: ["একবার ব্যবহারের প্লাস্টিক", "সহজে পচে না, নর্দমা আটকায়, মাটি ও পানি দূষিত করে। করণীয়: কাপড়ের ব্যাগ ও রিসাইক্লিং।"],
+      hill: ["পাহাড় কাটা", "ঢাল দুর্বল হয়ে পাহাড়ধস হয়। করণীয়: পাহাড় না কাটা, ঢালে ঘর না বানানো।"],
+      hope: ["একটি চারা", "একটি গাছ ছায়া দেয়, মাটি আটকায়, বাতাস পরিষ্কার রাখে। তুমিও একটি চারা লাগাও।"]
+    }
   }
 });
