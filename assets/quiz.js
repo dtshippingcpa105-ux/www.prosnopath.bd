@@ -7,7 +7,7 @@
   const classSelect = get("quizClass");
   const subjectSelect = get("quizSubject");
   const chapterSelect = get("quizChapter");
-  const questions = PB.entries().filter((entry) => entry.mcq.length);
+  const questions = PB.indexEntries().filter((entry) => entry.mcq.length);
   const options = get("quizOptions");
   const next = get("quizNext");
   const skip = get("quizSkip");
@@ -69,6 +69,8 @@
     selected = questions.find((entry) => entry.classId === classSelect.value
       && entry.subjectId === subjectSelect.value && entry.chapter === chapterSelect.value);
     get("quizStart").disabled = !selected;
+    // বিষয় বাছাই হলেই প্রশ্ন আগেভাগে নামানো শুরু, যাতে শুরু চাপলে অপেক্ষা না লাগে
+    if (selected && !studentQuiz) PB.loadGroup(selected.classId, selected.subjectId).catch(() => {});
     const count = studentQuiz && pilotQuestionCount ? pilotQuestionCount : selected?.mcq.length;
     get("quizSetInfo").textContent = count ? PB.bn(count) + "টি প্রশ্ন" : "কোনো কুইজ পাওয়া যায়নি।";
   }
@@ -114,6 +116,23 @@
         startButton.disabled = false;
       }
     } else {
+      if (!customItems && !Array.isArray(selected.mcq)) {
+        // সূচিতে শুধু সংখ্যা থাকে; এই শ্রেণি-বিষয়ের প্রশ্ন এখন নামানো হয়
+        busy = true;
+        showStudentStatus("প্রশ্ন লোড হচ্ছে…");
+        try {
+          await PB.loadGroup(selected.classId, selected.subjectId);
+          const { classId, subjectId, chapter } = selected;
+          selected = PB.entries().find((entry) => entry.classId === classId && entry.subjectId === subjectId && entry.chapter === chapter) ?? selected;
+          showStudentStatus("");
+        } catch (error) {
+          showStudentStatus(error.message);
+          return;
+        } finally {
+          busy = false;
+        }
+        if (!Array.isArray(selected.mcq)) return;
+      }
       items = shuffle(customItems ?? selected.mcq);
     }
     answers = [];

@@ -2,7 +2,7 @@
   const root = document.querySelector(".premium-home");
   if (!root) return;
   const escape = PB.escape;
-  const entries = PB.entries();
+  const entries = PB.indexEntries();
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
   const glyphs = {
@@ -52,7 +52,7 @@
   const stats = {
     mcq: entries.reduce((sum, entry) => sum + entry.mcq.length, 0),
     written: entries.reduce((sum, entry) => sum + entry.short.length, 0),
-    resources: STUDY_CHAPTERS.length,
+    resources: window.PB_INDEX?.resources ?? STUDY_CHAPTERS.length,
     subjects: new Set(entries.map((entry) => entry.subjectId)).size
   };
   // তাকের প্রতিটি বইয়ে সেই শ্রেণির বিষয় ও অধ্যায়ের সংখ্যা

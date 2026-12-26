@@ -188,6 +188,38 @@ const PB = {
     return [...entries.values()];
   },
 
+  // হালকা সূচি (assets/data-index.js): প্রশ্ন না নামিয়েই অধ্যায় ও প্রশ্নের সংখ্যা।
+  // mcq/short-এ শুধু length থাকে; আসল প্রশ্ন লাগলে আগে loadGroup() ডাকতে হয়।
+  indexEntries() {
+    const index = window.PB_INDEX;
+    if (!index) return this.entries();
+    return index.entries.map(([classId, subjectId, chapter, mcq, short, noteId]) =>
+      ({ classId, subjectId, chapter, mcq: { length: mcq }, short: { length: short }, ...(noteId ? { noteId } : {}) }));
+  },
+
+  // একটি শ্রেণি-বিষয়ের প্রশ্নের ডেটা ফাইলগুলো ক্রমানুসারে নামায় (যেগুলো আগে থেকে পাতায় নেই)
+  loadGroup(classId, subjectId) {
+    const index = window.PB_INDEX;
+    const list = index?.groups[classId + "|" + subjectId];
+    if (!list) return Promise.resolve();
+    this.groupLoads ??= new Map();
+    const key = classId + "|" + subjectId;
+    if (this.groupLoads.has(key)) return this.groupLoads.get(key);
+    const present = new Set([...document.scripts].map((script) => (script.getAttribute("src") || "").split("?")[0]));
+    const wanted = list.map((n) => index.files[n]).filter((src) => !present.has(src.split("?")[0]));
+    const loads = wanted.map((src) => new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = false;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("প্রশ্ন লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"));
+      document.head.append(script);
+    }));
+    const done = Promise.all(loads).catch((error) => { this.groupLoads.delete(key); throw error; });
+    this.groupLoads.set(key, done);
+    return done;
+  },
+
   // কোনো শ্রেণির বিষয়ের অবস্থা: "ready" (নোট বা পূর্ণ সেট আছে), "sample" (শুধু কয়েকটি নমুনা প্রশ্ন), "none"
   subjectStatus(classId, subjectId, entries = this.entries()) {
     const own = entries.filter((entry) => entry.classId === classId && entry.subjectId === subjectId);
