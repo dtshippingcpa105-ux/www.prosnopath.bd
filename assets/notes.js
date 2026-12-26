@@ -145,14 +145,14 @@
   }
 
   // কোন শিক্ষাবর্ষের বই ধরে নোট লেখা হয়েছে। বই বদলালে শুধু এখানে বদলাতে হবে।
-  const BOOK_EDITION = { c5: "২০২৫ শিক্ষাবর্ষের পরিমার্জিত সংস্করণ", c6: "২০২৬ শিক্ষাবর্ষ", c8: "২০২৬ শিক্ষাবর্ষ", c9: "২০২৫ শিক্ষাবর্ষ থেকে নির্ধারিত সংস্করণ" };
+  const BOOK_EDITION = { c5: "২০২৫ শিক্ষাবর্ষের পরিমার্জিত সংস্করণ", c6: "২০২৬ শিক্ষাবর্ষ", "c6-bgs": "২০২৫ শিক্ষাবর্ষ", c8: "২০২৬ শিক্ষাবর্ষ", c9: "২০২৫ শিক্ষাবর্ষ থেকে নির্ধারিত সংস্করণ" };
   function citation(note) {
     if (/প্রশ্নকাঠামো/.test(note.source?.label || "")) {
       return '<aside class="note-citation" aria-label="তথ্যসূত্র"><p><strong>তথ্যসূত্র:</strong> ' + escape(note.source.label.replace(/^এনসিটিবি · /, "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ")) + '।</p>'
         + '<p class="muted">অনুচ্ছেদ, ব্যাখ্যা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব লেখা।</p></aside>';
     }
     const book = PB.classById(note.classId).name + "র " + subjectName(note);
-    const edition = BOOK_EDITION[note.classId];
+    const edition = (BOOK_EDITION[note.classId + "-" + note.subjectId] || BOOK_EDITION[note.classId]);
     const where = [note.number ? "অধ্যায় " + PB.bn(note.number) : "", note.source?.pages ? "পৃষ্ঠা " + note.source.pages : ""].filter(Boolean).join(", ");
     return '<aside class="note-citation" aria-label="তথ্যসূত্র"><p><strong>তথ্যসূত্র:</strong> জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), '
       + escape(book) + ' পাঠ্যবই' + (edition ? ' (' + escape(edition) + ')' : '') + (where ? ', ' + escape(where) : '') + '।</p>'
