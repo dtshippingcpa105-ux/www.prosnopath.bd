@@ -12,7 +12,10 @@
 
   const SUBJ = Object.fromEntries(window.CP_SUBJECTS.map(([id, name]) => [id, { name }]));
   const PAT = Object.fromEntries(window.CP_PATTERNS);
-  const Q = window.CP.map(([subj, pat, q, opts, why, exams]) => ({ id: hash(subj + q), subj, pat, q, opts, why, exams }));
+  // একই বিষয়ে হুবহু একই প্রশ্নবাক্য (যেমন 'কোন বানানটি শুদ্ধ?') থাকলে পরেরটির পরিচয়ে প্রথম অপশনও যুক্ত হয়; আগেরটির পরিচয় (ও শিক্ষার্থীর অগ্রগতি) অপরিবর্তিত থাকে।
+  const usedIds = new Set();
+  const qid = (subj, q, opts) => { let id = hash(subj + q); if (usedIds.has(id)) id = hash(subj + q + opts[0]); usedIds.add(id); return id; };
+  const Q = window.CP.map(([subj, pat, q, opts, why, exams]) => ({ id: qid(subj, q, opts), subj, pat, q, opts, why, exams }));
   const LEVELS = [
     { min: 3, cls: "lv-red", label: "৩+ বার এসেছে" },
     { min: 2, cls: "lv-orange", label: "২ বার এসেছে" },
@@ -54,7 +57,7 @@
       + '<section class="cp-legend" aria-labelledby="legH"><h2 id="legH">রং ও তারকার মানে</h2><ul>'
       + '<li><span class="cp-star">★</span> মূল নিয়োগ পরীক্ষায় এসেছে; পাশে পরীক্ষার নাম লেখা থাকে।</li>'
       + LEVELS.map((l) => '<li><span class="cp-lv ' + l.cls + '">' + l.label + '</span>' + ({ "lv-red": " সবচেয়ে গুরুত্বপূর্ণ; বারবার ফিরে আসে।", "lv-orange": " একাধিকবার এসেছে।", "lv-blue": " একবার এসেছে।", "lv-gray": " প্রশ্নপাঠের তৈরি অনুশীলনী প্রশ্ন।" })[l.cls] + '</li>').join("")
-      + '</ul><p class="muted">★ চিহ্ন বসে কেবল তখনই, যখন দুটি আলাদা প্রকাশিত সমাধানে উত্তর মিলেছে। সব প্রশ্ন প্রশ্নপাঠের নিজের ভাষায় লেখা। শেষ হালনাগাদ: ' + esc(window.CP_UPDATED) + '। ভুল চোখে পড়লে <a href="contact.html">জানাও</a>।</p></section>';
+      + '</ul><p class="muted">★ চিহ্ন বসে কেবল তখনই, যখন দুটি আলাদা প্রকাশিত সমাধানে উত্তর মিলেছে। বিগত বিসিএসের প্রশ্ন ও অপশন মূল রূপে রাখা; বাকি প্রশ্ন আর সব ব্যাখ্যা প্রশ্নপাঠের নিজের ভাষায় লেখা। শেষ হালনাগাদ: ' + esc(window.CP_UPDATED) + '। ভুল চোখে পড়লে <a href="contact.html">জানাও</a>।</p></section>';
     if (focusSel) root.querySelector(focusSel)?.focus();
   }
 

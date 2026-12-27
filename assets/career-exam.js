@@ -13,7 +13,9 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* সংরক্ষণ না হলেও পরীক্ষা চলবে */ } };
 
   const SUBJ = Object.fromEntries(window.CP_SUBJECTS.map(([id, name]) => [id, name]));
-  const Q = Object.fromEntries(window.CP.map(([subj, pat, q, opts, why, exams]) => { const id = hash(subj + q); return [id, { id, subj, q, opts, why, exams }]; }));
+  const usedIds = new Set();
+  const qid = (subj, q, opts) => { let id = hash(subj + q); if (usedIds.has(id)) id = hash(subj + q + opts[0]); usedIds.add(id); return id; };
+  const Q = Object.fromEntries(window.CP.map(([subj, pat, q, opts, why, exams]) => { const id = qid(subj, q, opts); return [id, { id, subj, q, opts, why, exams }]; }));
   // ৫০তম বিসিএস প্রিলির নম্বর বণ্টন (পিএসসির সিলেবাস, ডিসেম্বর ২০২৫)
   const MARKS = { bn: 30, en: 30, bd: 25, intl: 25, geo: 10, sci: 15, ict: 15, math: 20, mental: 15, ethics: 15 };
   const TYPES = {
