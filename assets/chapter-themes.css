@@ -214,3 +214,5 @@ main.ct-on.ct-ch-c6-english2-7 { --ct-ink: #1f5f57; --ct-accent: #2f8f83; --ct-s
 main.ct-on.ct-ch-c6-english2-8 { --ct-ink: #232c7a; --ct-accent: #3b4cc0; --ct-soft: #eaedff; --c1: #2f8f83; --c2: #c2562a; --c3: #3b6fd1; --c4: #7a4fb3; background: #f5f6ff; }
 main.ct-on.ct-ch-c6-english2-9 { --ct-ink: #3f6212; --ct-accent: #4d7c0f; --ct-soft: #eef8e0; --c1: #3b6fd1; --c2: #4d7c0f; --c3: #4a9fbd; --c4: #b8860b; background: linear-gradient(90deg, #eef4ff, #f3fbef); }
 main.ct-on.ct-ch-c6-english2-10 { --ct-ink: #4a2a8a; --ct-accent: #6a3fb5; --ct-soft: #f1eaff; --c1: #2f8f83; --c2: #c8322a; --c3: #3b6fd1; --c4: #e8a317; background: #f8f4ff; }
+main.ct-on.ct-ch-c6-english2-11 { --ct-ink: #1f3a6e; --ct-accent: #2f7fe0; --ct-soft: #e6effb; --c1: #2f7fe0; --c2: #c2562a; --c3: #2f8f83; --c4: #7a4fb3; background: linear-gradient(#eef4fb, #f7faff); }
+main.ct-on.ct-ch-c6-english2-12 { --ct-ink: #8a4b12; --ct-accent: #e2553f; --ct-soft: #fff0e2; --c1: #e8a75a; --c2: #6dbb4a; --c3: #e2553f; --c4: #7a4fb3; background: #fffaf3; }

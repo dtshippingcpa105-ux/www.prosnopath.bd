@@ -504,8 +504,43 @@
   ${tag(label, 20, 12, "#ffffff", "#4a2a8a")}
 </svg>`;
 
+
+  /* ---------- ইংরেজি ২য় পত্র: Unit 9–10 দৃশ্য ---------- */
+  const mailScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাঁয়ে full block format-এর একটি চিঠির পাতা, যার অংশগুলোর নাম লেখা: date, inside address, subject, salutation, body, closing; ডানে ল্যাপটপের পর্দায় To ও Subject ঘরসহ একটি e-mail আর উড়ে যাওয়া খাম">
+  <rect width="480" height="300" fill="#eef4fb"/>
+  <g transform="translate(30 30)"><rect width="190" height="250" rx="6" fill="#fff" stroke="#9db4d6" stroke-width="2"/>
+  ${[["Date", 18, "#2f7fe0"], ["Inside address", 46, "#2f8f83"], ["Subject: …", 86, "#c2562a"], ["Dear Sir,", 112, "#7a4fb3"], ["Body", 138, "#4a5568"], ["Yours sincerely,", 206, "#7a4fb3"], ["Signature", 230, "#2f7fe0"]].map(([t, y, c]) => `<text x="14" y="${y + 6}" font-size="12" font-weight="800" fill="${c}">${t}</text>`).join("")}
+  <g fill="#d5e0f0">${[150, 162, 174, 186].map((y) => `<rect x="14" y="${y}" width="${y === 186 ? 110 : 160}" height="6" rx="3"/>`).join("")}</g><g fill="#d5e0f0"><rect x="14" y="60" width="110" height="6" rx="3"/><rect x="14" y="70" width="90" height="6" rx="3"/></g></g>
+  <g transform="translate(250 70)"><rect width="200" height="130" rx="10" fill="#1f2a44"/><rect x="10" y="10" width="180" height="110" rx="4" fill="#fff"/><rect x="-14" y="130" width="228" height="12" rx="6" fill="#5b6b8c"/>
+  <text x="20" y="34" font-size="12" font-weight="800" fill="#2f7fe0">To:</text><rect x="46" y="25" width="130" height="12" rx="3" fill="#e3edfb"/><text x="50" y="35" font-size="10" fill="#2f5aa6">info@library.org</text>
+  <text x="20" y="56" font-size="12" font-weight="800" fill="#c2562a">Subject:</text><rect x="74" y="47" width="102" height="12" rx="3" fill="#fbe9e0"/>
+  <g fill="#d5e0f0">${[72, 84, 96].map((y) => `<rect x="20" y="${y}" width="${y === 96 ? 90 : 150}" height="6" rx="3"/>`).join("")}</g>
+  <rect x="124" y="98" width="52" height="16" rx="8" fill="#2f8f83"/><text x="150" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Send</text></g>
+  <g transform="translate(380 26) rotate(-12)"><rect width="60" height="38" rx="4" fill="#ffd166" stroke="#c7861a" stroke-width="2"/><path d="M0 0l30 22L60 0" fill="none" stroke="#c7861a" stroke-width="2"/></g>
+  <path d="M352 64q14-14 28-20" stroke="#c7861a" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+  ${tag(label, 250, 234, "#ffffff", "#1f3a6e")}
+</svg>`;
+
+  const sandwichScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাঁয়ে তিন স্তরের স্যান্ডউইচ: ওপরের রুটি topic sentence, মাঝে লেটুস-টমেটোর body, নিচের রুটি concluding sentence; ডানে My village লেখা মাকড়সা-নকশা বা spidergram, চারপাশে পয়েন্ট">
+  <rect width="480" height="300" fill="#fff8ef"/>
+  <g transform="translate(30 40)">
+  <path d="M0 50q0-50 110-50t110 50z" fill="#e8a75a" stroke="#b8752e" stroke-width="2"/><g fill="#f6d9a8">${[[50, 26], [90, 16], [130, 18], [170, 30]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3"/>`).join("")}</g>
+  <text x="110" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#6b3d12">Topic sentence</text>
+  <path d="M-6 58q20-12 40 0t40 0 40 0 40 0 40 0 40 0v12H-6z" fill="#6dbb4a"/>
+  <rect x="4" y="70" width="212" height="40" rx="6" fill="#e2553f"/><text x="110" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Body</text>
+  <rect x="0" y="110" width="220" height="12" rx="4" fill="#f5c542"/>
+  <rect x="0" y="124" width="220" height="40" rx="10" fill="#e8a75a" stroke="#b8752e" stroke-width="2"/><text x="110" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#6b3d12">Concluding sentence</text></g>
+  <g transform="translate(360 140)">${[["school", -70, -70], ["farming", 64, -66], ["festival", 84, 6], ["river", 50, 72], ["people", -64, 70], ["market", -88, 0]].map(([t, x, y]) => `<path d="M0 0L${x} ${y}" stroke="#7a4fb3" stroke-width="2"/><g><rect x="${x - 30}" y="${y - 12}" width="60" height="24" rx="12" fill="#fff" stroke="#7a4fb3" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#4a2a8a">${t}</text></g>`).join("")}
+  <circle r="30" fill="#7a4fb3"/><text y="-2" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">My</text><text y="12" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">village</text></g>
+  ${tag(label, 30, 230, "#ffffff", "#8a4b12")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
+    "c6-english2-11": { name: "Letter and Inbox", line: "কাগজের চিঠির আট অংশ আর ল্যাপটপের e-mail-এর To ও Subject — দুই পথেই ভদ্র ভাষায় কাজের কথা।", svg: () => mailScene("Letters and E-mails"), colorful: true },
+    "c6-english2-12": { name: "The Paragraph Sandwich", line: "ওপরে topic sentence, মাঝে body, নিচে concluding sentence — আর point খুঁজতে মাকড়সা-নকশা spidergram।", svg: () => sandwichScene("Writing Paragraphs"), colorful: true },
     "c6-bangla2-5": { name: "শব্দের অর্থ-রাজ্য", line: "কুল গাছে ফল, নদীর কূলে নৌকা — উচ্চারণ এক, অর্থ আলাদা। আর নয়ন, লোচন, আঁখি — নাম আলাদা, অর্থ এক।", svg: () => meaningScene("বাগর্থ"), colorful: true },
     "c6-bangla2-6": { name: "শুদ্ধ বানানের খাতা", line: "বাঙালি না বাঙালী? স্টেশন না ষ্টেশন? খাতায় টিক আর কাটাকুটিতে শিখি বানানের নিয়ম।", svg: () => spellingScene("বানান"), colorful: true },
     "c6-bangla2-7": { name: "লেখার ট্রাফিক সিগন্যাল", line: "কমায় একটু থামো, দাঁড়িতে পুরো থামো — প্রশ্ন, আবেগ, তালিকা প্রত্যেকের আলাদা সংকেত।", svg: () => signScene("বিরামচিহ্ন"), colorful: true },

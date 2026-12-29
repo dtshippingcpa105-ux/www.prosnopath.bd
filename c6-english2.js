@@ -638,6 +638,132 @@
         ["Punctuate: ‘emil the only son of his parents is intelligent brave and honest’", "Emil, the only son of his parents, is intelligent, brave and honest.", 2]
       ],
       ""
+    ],
+    [11, "Unit 9: Letters and E-mails",
+      "Formal letter-এর অংশগুলো চিনে সঠিক format-এ আবেদনপত্র ও চিঠি লিখতে এবং আসল e-mail-এর মতো করে e-mail লিখতে শেখা।",
+      [
+        "Formal letter (আনুষ্ঠানিক চিঠি) লেখা হয় প্রধান শিক্ষক, কোনো প্রতিষ্ঠান বা কর্মকর্তার কাছে — আবেদন, অনুরোধ, আমন্ত্রণ বা তথ্য চাওয়ার জন্য। এর ভাষা ভদ্র, সংক্ষিপ্ত ও সরাসরি।",
+        "একটি আদর্শ formal letter-এর আটটি অংশ: ১. sender’s address (প্রেরকের ঠিকানা), ২. date (তারিখ), ৩. inside address (প্রাপকের পদবি ও ঠিকানা), ৪. salutation (সম্ভাষণ), ৫. subject line (বিষয়), ৬. body (মূল অংশ), ৭. closing (সমাপ্তিসূচক শব্দ), ৮. signature (স্বাক্ষর ও নাম)।",
+        "Sender’s address ও date: চিঠি কে, কোথা থেকে, কবে লিখছে তা বোঝায়। তারিখ পরিষ্কারভাবে লেখো — যেমন 12 January 2027।",
+        "Inside address: যাঁকে লিখছ তাঁর পদবি ও প্রতিষ্ঠানের ঠিকানা — The Headteacher / Rupnagar High School / Mirpur, Dhaka।",
+        "Subject line এক লাইনে চিঠির উদ্দেশ্য জানায়: Subject: Application for leave of absence। প্রাপক এক নজরেই বুঝে যান চিঠি কী নিয়ে।",
+        "Salutation: Dear Sir / Dear Madam / Dear Sir or Madam; নাম জানলে Dear Ms Halder। Closing: Yours sincerely, Yours faithfully, With best regards; ছাত্রছাত্রীর আবেদনে Your obedient student-ও চলে।",
+        "Body তিন ভাগে সাজাও: প্রথম অনুচ্ছেদে নিজের পরিচয় ও কেন লিখছ; মাঝের অনুচ্ছেদে কারণ বা বিস্তারিত; শেষ অনুচ্ছেদে কী চাও তা ভদ্রভাবে অনুরোধ এবং উত্তরের প্রত্যাশা (I look forward to your reply)।",
+        "Full block format: পুরো চিঠি বাঁ margin ঘেঁষে, single space-এ; শুধু অনুচ্ছেদের মাঝে এক লাইন ফাঁকা। এটি সবচেয়ে প্রচলিত layout।",
+        "Modified block format: ঠিকানাগুলো বাঁ দিকে, কিন্তু তারিখ ও প্রেরকের ঠিকানা ওপরে ডানে এবং closing ও signature নিচে মাঝ বরাবর ডানে। Semi-block format কম ব্যবহৃত — এতে অনুচ্ছেদের প্রথম লাইন একটু ভেতরে (indent) থাকে।",
+        "পরীক্ষায় খাম বা ডাকটিকিট আঁকার দরকার নেই; আঁকলে বাড়তি নম্বরও নেই, নম্বর কাটাও নেই। তবে খাতায় যথেষ্ট margin ও পরিচ্ছন্ন বিন্যাস রাখো।",
+        "E-mail লিখতে আসল e-mail-এর মতো অংশ রাখতে হয়: To (প্রাপকের e-mail id), Subject, তারপর salutation, body, closing ও নাম। ভাষা formal letter-এর মতোই ভদ্র, কিন্তু সাধারণত আরও সংক্ষিপ্ত।",
+        "Word limit মেনে লেখো: সাধারণত ১০% কম-বেশি গ্রহণযোগ্য — ২০০ শব্দের কাজ ১৮০ থেকে ২২০ শব্দের মধ্যে। কিন্তু নির্দেশে ‘not more than 150 words’ থাকলে সেই সীমা পার করবে না।"
+      ],
+      "Subject line বাদ দেওয়া, Dear Sir লিখে শেষে কোনো closing না দেওয়া, কিংবা e-mail-এ প্রাপকের e-mail id ও Subject না লিখে সাধারণ চিঠির মতো লেখা — এগুলোই সবচেয়ে বেশি দেখা যায়। আর word limit অনেক বেশি ছাড়িয়ে যাওয়াও ভুল।",
+      [
+        ["How many parts does an ideal formal letter have, according to the book?", ["eight", "four", "five", "twelve"], "Sender’s address থেকে signature পর্যন্ত আটটি অংশ।"],
+        ["The address of the person you are writing to is called the —", ["inside address", "sender’s address", "return address", "home address"], "প্রাপকের ঠিকানাই inside address।"],
+        ["‘Dear Sir’ in a letter is called the —", ["salutation", "closing", "subject line", "signature"], "সম্ভাষণ = salutation।"],
+        ["‘Yours sincerely’ at the end of a letter is the —", ["closing", "salutation", "inside address", "body"], "সমাপ্তিসূচক অংশ।"],
+        ["What tells the reader the purpose of a letter in one line?", ["the subject line", "the date", "the signature", "the salutation"], "Subject line।"],
+        ["In which format is the entire letter left-margined?", ["full block format", "modified block format", "semi-block format", "centred format"], "সব কিছু বাঁ দিকে।"],
+        ["In modified block format, the date and sender’s address are placed at the —", ["top right", "bottom left", "top left", "middle of the page"], "ওপরে ডানে।"],
+        ["In full block format, a blank line is left —", ["between paragraphs", "after every sentence", "after every word", "nowhere"], "শুধু অনুচ্ছেদের মাঝে double space।"],
+        ["Which format is used less often and indents the paragraphs?", ["semi-block", "full block", "modified block", "memo"], "Semi-block কম ব্যবহৃত।"],
+        ["Do students need to draw an envelope or stamp in the exam?", ["No, it is not needed.", "Yes, it is a must.", "Yes, it earns extra marks.", "Only the stamp is needed."], "দরকার নেই; বাড়তি নম্বরও নেই।"],
+        ["If a 200-word letter is asked, an acceptable length is —", ["between 180 and 220 words", "between 100 and 300 words", "exactly 250 words", "at least 400 words"], "১০% কম-বেশি।"],
+        ["If the instruction says ‘not more than 150 words’, you should —", ["not go above 150 words", "write 165 words", "write 200 words", "ignore the limit"], "সর্বোচ্চ সীমা মানতে হবে।"],
+        ["Which of these is a correct subject line?", ["Subject: Application for a transfer certificate", "Subject: Hello my dear sir how are you", "Subject: 12 January 2027", "Subject: Yours faithfully"], "উদ্দেশ্য স্পষ্ট।"],
+        ["To whom would you write an application for a school picnic?", ["the headteacher", "the bus driver", "a shopkeeper", "a cricket player"], "স্কুলের বিষয় — প্রধান শিক্ষক।"],
+        ["A student who changes schools needs a —", ["transfer certificate", "driving licence", "birth certificate", "bank statement"], "Transfer certificate।"],
+        ["Which closing suits a student’s application to the headteacher?", ["Your obedient student", "Love and kisses", "See you, bro", "Cheers mate"], "ভদ্র ও আনুষ্ঠানিক।"],
+        ["Which salutation is right when you know the reader’s name?", ["Dear Ms Halder", "Hey Halder", "Dear Sir or Madam Halder", "Hi there"], "নাম জানলে Dear + পদবি + নাম।"],
+        ["In an e-mail, the receiver’s e-mail id is written in the —", ["To field", "Subject field", "signature", "body"], "To: প্রাপকের ঠিকানা।"],
+        ["Which part must an e-mail have that a paper letter usually does not?", ["the receiver’s e-mail id", "a salutation", "a body", "a closing"], "e-mail id।"],
+        ["The main message of a letter is written in the —", ["body", "subject line", "date", "inside address"], "মূল অংশ = body।"],
+        ["The first paragraph of the body usually tells —", ["who you are and why you are writing", "your favourite food", "a list of thanks", "the date again"], "পরিচয় ও উদ্দেশ্য।"],
+        ["The last paragraph of the body usually —", ["makes a polite request and expects a reply", "introduces a new topic", "repeats the address", "gives the date"], "অনুরোধ ও উত্তরের প্রত্যাশা।"],
+        ["Which sentence suits the end of a formal letter?", ["I look forward to your reply.", "Bye, talk later!", "LOL, see you.", "Whatever you think."], "আনুষ্ঠানিক বাক্য।"],
+        ["Which is a correct way to write the date?", ["12 January 2027", "12/january", "january twelve-ish", "Jan, the twelfth day maybe"], "দিন, মাস, বছর স্পষ্ট।"],
+        ["‘The Headteacher, Rupnagar High School, Mirpur, Dhaka’ is an example of —", ["an inside address", "a salutation", "a subject line", "a closing"], "প্রাপকের ঠিকানা।"],
+        ["The language of a formal letter should be —", ["polite and to the point", "full of slang", "very long and repeated", "rude but short"], "ভদ্র ও সরাসরি।"],
+        ["An e-mail to the British Council asking about an English course is a request for —", ["information", "a transfer certificate", "a scholarship", "a visa"], "তথ্য চাওয়া।"],
+        ["A letter inviting another school’s team to a debate is a letter of —", ["invitation", "complaint", "apology", "condolence"], "আমন্ত্রণপত্র।"],
+        ["Where does the signature go?", ["after the closing", "before the salutation", "above the date", "in the subject line"], "Closing-এর নিচে।"],
+        ["Compared with a paper letter, a formal e-mail is usually —", ["shorter but still polite", "ruder", "written without any subject", "written only in capital letters"], "সংক্ষিপ্ত কিন্তু ভদ্র।"]
+      ],
+      [
+        ["Name the eight parts of a formal letter.", "1. Sender’s address 2. Date 3. Inside address 4. Salutation 5. Subject line 6. Body 7. Closing 8. Signature.", 2],
+        ["What is the difference between full block and modified block format?", "In full block format the whole letter starts from the left margin and is single-spaced, with a blank line between paragraphs. In modified block format the addresses are on the left, but the date and sender’s address are at the top right, and the closing and signature are at the bottom right of centre.", 2],
+        ["What is a subject line? Write one for a leave application.", "A subject line tells the purpose of the letter in one line. Example: Subject: Application for three days’ leave.", 2],
+        ["What parts must an e-mail have?", "The receiver’s e-mail id (To), a Subject, a salutation, the body, a closing and the sender’s name.", 2],
+        ["What does the book say about the word limit?", "Usually 10% above or below the limit is acceptable; for a 200-word task, 180–220 words. But if the instruction says ‘not more than’ a number, you must not go above it.", 2],
+        ["How should the body of a formal letter be arranged?", "First paragraph: introduce yourself and say why you are writing. Middle: give the reason or details. Last: make a polite request and say you look forward to a reply.", 2],
+        ["Write a suitable salutation and closing for a letter to a headteacher.", "Salutation: Dear Sir / Dear Madam. Closing: Your obedient student / Yours sincerely, followed by the student’s name, class and roll.", 2],
+        ["Write an application to your headteacher for leave for two days because of illness (about 80 words).", "12 January 2027\nThe Headteacher\nRupnagar High School, Mirpur, Dhaka\nSubject: Application for two days’ leave\nDear Sir,\nI am Rafiq Islam, a student of Class Six, Section A, Roll 14. I have had a high fever since last night, and the doctor has advised me to rest for two days. So I will not be able to attend school on 12 and 13 January. I request you to kindly grant me leave for these two days.\nYour obedient student,\nRafiq Islam", 5],
+        ["Write an e-mail to a library asking about its opening hours and membership (about 70 words).", "To: info@citylibrary.org\nSubject: Request for information about membership\nDear Sir or Madam,\nI am a student of Class Six at Rupnagar High School. I would like to become a member of your library. Could you please tell me your opening hours, the membership fee and the documents I need to bring? I would be grateful for your reply.\nWith best regards,\nNabila Hasan", 5],
+        ["Write an invitation letter from your school debating club to another school’s club (about 80 words).", "15 January 2027\nThe Secretary\nRiverside School Debating Club, Khulna\nSubject: Invitation to an inter-school debate\nDear Secretary,\nOur debating club is organising an inter-school debate competition on 14 February 2027 at our school auditorium. Your club is well known for its fine speakers, so we warmly invite your team to take part. Please let us know the names of your three debaters by 5 February.\nI look forward to your reply.\nBest wishes,\nTania Rahman\nSecretary, Rupnagar High School Debating Club", 5]
+      ],
+      ""
+    ],
+    [12, "Unit 10: Writing Paragraphs",
+      "Topic sentence, body ও concluding sentence দিয়ে একটি ভাবনাকে গুছিয়ে paragraph লিখতে এবং বর্ণনা, তালিকা, উদাহরণ ও ঘটনা-বর্ণন — চার ধরনের paragraph চিনে লিখতে শেখা।",
+      [
+        "Paragraph হলো কয়েকটি বাক্যের সমষ্টি, যেগুলো মিলে একটিমাত্র মূল ভাবনা (single idea) ফুটিয়ে তোলে। এক paragraph-এ একটিই বিষয় — একসঙ্গে দুই-তিন বিষয় নয়।",
+        "Paragraph-এর তিন অংশ: ১. topic sentence — প্রথম বাক্য, যা মূল ভাবনা জানায়; ২. body — মাঝের সমর্থক বাক্যগুলো; ৩. concluding sentence — শেষ বাক্য, যা ভাবনাটা গুটিয়ে আনে।",
+        "ভালো topic sentence ছোট ও স্পষ্ট: My village is very dear to me. বা I love my school where I learn many things. পড়লেই বোঝা যায় বাকিটা কী নিয়ে।",
+        "Body-র প্রতিটি বাক্য topic sentence-কে সমর্থন করবে — তথ্য, কারণ, উদাহরণ বা বর্ণনা দিয়ে। বিষয়ের বাইরের বাক্য বাদ দাও।",
+        "Concluding sentence নতুন কথা আনে না; মূল ভাবনাকে অন্যভাবে আবার বলে বা অনুভূতি জানায়: I am proud of my school.",
+        "Model 1 — description (বর্ণনামূলক): কোনো স্থান, মানুষ বা বস্তুর বৈশিষ্ট্য বর্ণনা — My School, My Favourite Hobby, Your Locality। প্রশ্নের উত্তর সাজিয়ে লেখা সহজ: কোথায়? কেমন? কী বিশেষ?",
+        "Model 2 — listing (তালিকা): topic sentence-এর পক্ষে একের পর এক point দেওয়া হয়। আগে spidergram আঁকো — মাঝে বিষয়, চারপাশে point — তারপর সেগুলো বাক্যে জোড়া দাও।",
+        "Listing paragraph-এ point জুড়তে linking words কাজে লাগে: First, Second, Also, Moreover, Besides, Finally।",
+        "Model 3 — examples (উদাহরণ দিয়ে): মূল কথাকে কয়েকটি নির্দিষ্ট উদাহরণ দিয়ে বোঝানো — My dreams in the next five years-এ প্রতিটি স্বপ্ন একটি উদাহরণ। for example, such as, for instance শব্দ সাহায্য করে।",
+        "Model 4 — narrative (ঘটনা-বর্ণন): অতীতের কোনো অভিজ্ঞতা বা ঘটনা ক্রমানুসারে বলা — A Day Out, কীভাবে ঈদ/পূজা/বড়দিন কাটালে। এখানে past tense ব্যবহার হয়: we went, we saw, it was।",
+        "Narrative-এ ঘটনার ক্রম বোঝাতে time words: First, Then, After that, Later, In the afternoon, At last। শেষে সবচেয়ে মজার বা স্মরণীয় মুহূর্ত বলো।",
+        "লেখার ধাপ: বিষয় বোঝো → cue-প্রশ্নের উত্তর বা spidergram দিয়ে point খোঁজো → topic sentence লেখো → point-গুলো বাক্যে সাজাও → concluding sentence দাও → বানান, tense ও বিরামচিহ্ন মিলিয়ে নাও।"
+      ],
+      "অনেকে topic sentence ছাড়াই শুরু করে, কিংবা এক paragraph-এ স্কুল, পরিবার, খেলা — সব মিশিয়ে ফেলে। আবার narrative paragraph-এ অতীতের ঘটনা present tense-এ লিখে ফেলে (we go boating yesterday ভুল; we went boating yesterday ঠিক)।",
+      [
+        ["A paragraph develops —", ["a single idea", "many unrelated ideas", "only a title", "a list of words"], "একটিমাত্র মূল ভাবনা।"],
+        ["The first sentence of a paragraph that states the main idea is the —", ["topic sentence", "concluding sentence", "body", "title"], "Topic sentence।"],
+        ["The sentences in the middle of a paragraph are called the —", ["body", "topic sentence", "heading", "conclusion"], "মাঝের অংশ = body।"],
+        ["The last sentence that wraps up the idea is the —", ["concluding sentence", "topic sentence", "subject line", "salutation"], "Concluding sentence।"],
+        ["Which is the best topic sentence for ‘My Village’?", ["My village is very dear to me.", "We had rice for lunch.", "The bus was late yesterday.", "Cricket is played with a bat."], "মূল ভাবনা স্পষ্ট।"],
+        ["Which sentence does NOT belong in a paragraph about ‘My School’?", ["My uncle bought a new car last week.", "Our school has a big playground.", "The teachers are very caring.", "We have a rich library."], "বিষয়ের বাইরে।"],
+        ["A paragraph that tells the features of a place or person is written by —", ["description", "listing", "narration", "examples"], "বর্ণনামূলক।"],
+        ["A paragraph that gives a list of points supporting the topic sentence is written by —", ["listing", "narration", "description", "dialogue"], "তালিকা।"],
+        ["A spidergram is used to —", ["collect points around a topic", "draw a spider", "count words", "write the date"], "মাঝে বিষয়, চারপাশে point।"],
+        ["‘My dreams in the next five years’ is developed mainly by —", ["examples", "narration of the past", "dialogue", "a letter format"], "প্রতিটি স্বপ্ন একটি উদাহরণ।"],
+        ["A narrative paragraph usually tells about —", ["past experiences or events", "future plans only", "grammar rules", "a list of prices"], "অতীতের ঘটনা।"],
+        ["Which tense is mainly used in a narrative paragraph?", ["past tense", "future tense", "present continuous", "no tense"], "Past tense।"],
+        ["Choose the correct sentence for a narrative paragraph:", ["Last week we went boating on the Jamuna.", "Last week we go boating on the Jamuna.", "Last week we will go boating.", "Last week we going boating."], "অতীত — went।"],
+        ["Which linking word best introduces the first point in a listing paragraph?", ["First", "Finally", "In conclusion", "Yesterday"], "First।"],
+        ["‘for example’ and ‘such as’ are most useful in a paragraph developed by —", ["examples", "listing only", "narration only", "a letter"], "উদাহরণ।"],
+        ["Which word shows the order of events in a story?", ["Then", "However", "Because", "Although"], "সময়ের ক্রম।"],
+        ["A concluding sentence should —", ["sum up the main idea", "start a new topic", "give a new list", "repeat the title only"], "মূল ভাবনা গুটিয়ে আনা।"],
+        ["Which is a good concluding sentence for ‘My School’?", ["I am proud to be a student of this school.", "Our school has four acres of land.", "There are many trees in Dhaka.", "Tomorrow is Friday."], "অনুভূতি দিয়ে শেষ।"],
+        ["‘Your Locality’, ‘Your Family’ and ‘Your Hobby’ in the book are practised as —", ["descriptive paragraphs", "narrative paragraphs", "e-mails", "dialogues"], "বর্ণনামূলক।"],
+        ["‘How I spent the last Eid’ should be written as a —", ["narrative paragraph", "listing paragraph", "formal letter", "notice"], "অতীতের অভিজ্ঞতা।"],
+        ["Cue questions help you to —", ["find ideas for the paragraph", "count marks", "draw pictures", "skip the topic sentence"], "point খুঁজতে।"],
+        ["‘What is your hobby? Why do you enjoy it?’ — these cues help to write about —", ["your hobby", "your village", "a day out", "your dreams"], "শখ।"],
+        ["Which sentence supports the topic ‘My favourite teacher’?", ["She explains every lesson patiently.", "The river is very long.", "I like mangoes in summer.", "The train left at noon."], "বিষয়ের পক্ষে।"],
+        ["How many main ideas should one paragraph have?", ["one", "three", "five", "as many as possible"], "একটি।"],
+        ["Which is the right order of a paragraph?", ["topic sentence → body → concluding sentence", "body → topic sentence → title", "concluding sentence → body → topic sentence", "title → date → signature"], "শুরু, মাঝ, শেষ।"],
+        ["‘Moreover’ is used to —", ["add another point", "show the past", "end the paragraph", "ask a question"], "আরও একটি point।"],
+        ["Which sentence would end a narrative paragraph best?", ["It was a day I will never forget.", "First, we got up early.", "Then we took a boat.", "My village is in Satkhira."], "স্মরণীয় অনুভূতি।"],
+        ["Before writing, it is useful to —", ["collect points with cues or a spidergram", "write the conclusion first without thinking", "copy a guidebook", "skip planning"], "আগে point খোঁজা।"],
+        ["After writing a paragraph, you should check —", ["spelling, tense and punctuation", "only the length of the title", "the colour of the ink", "nothing"], "মিলিয়ে নেওয়া।"],
+        ["A paragraph about ‘Important aspects of my village’ that lists education, farming and festivals is developed by —", ["listing", "narration", "dialogue", "letter writing"], "Listing।"]
+      ],
+      [
+        ["What is a paragraph?", "A paragraph is a group of sentences that develops a single main idea.", 2],
+        ["Name the three parts of a paragraph and say what each does.", "1. Topic sentence: states the main idea. 2. Body: supporting sentences with facts, reasons or examples. 3. Concluding sentence: sums up the idea.", 2],
+        ["What is a topic sentence? Give an example.", "It is the first sentence of a paragraph that tells the main idea. Example: My village is very dear to me.", 2],
+        ["Name the four models of paragraph writing in the book.", "1. Description 2. Listing 3. Examples 4. Narrative.", 2],
+        ["What is a spidergram and how does it help?", "A spidergram is a diagram with the topic in the middle and points around it like a spider’s legs. It helps to collect and arrange points before writing a listing paragraph.", 2],
+        ["Which tense is used in a narrative paragraph and why?", "The past tense, because a narrative paragraph tells about experiences or events that have already happened.", 2],
+        ["Write four linking or time words useful in paragraphs.", "First, Then, Moreover, Finally (also: After that, For example, Besides, At last).", 2],
+        ["Write a descriptive paragraph on ‘My School’ (about 100 words).", "I love my school, Rupnagar High School, where I learn many things every day. It stands beside a quiet road in Mirpur, Dhaka. About nine hundred students study here. The building has three floors with bright classrooms, a science laboratory and a small library. In front of it there is a wide playground where we play football and cricket in the break. Our teachers are kind and patient; they help us whenever we are in trouble. Every year the school holds a sports day and a cultural programme. I am proud to be a student of this school.", 5],
+        ["Write a listing paragraph on ‘My Best Friend’ (about 100 words).", "My best friend Rafi has many good qualities. First, he is honest; he never tells a lie, even to escape a scolding. Second, he is hard-working and always finishes his homework on time. Moreover, he is helpful. When I was ill last month, he brought me his notes every day. He is also a good footballer and the captain of our class team. Besides, he loves reading storybooks and often lends them to me. Finally, he respects our teachers and his parents. For all these reasons I feel lucky to have Rafi as my friend.", 5],
+        ["Write a narrative paragraph on ‘A Day Out with My Family’ (about 100 words).", "Last Friday my family and I went on a day out to a riverside village near our town. We started early in the morning by bus. First, we walked through green paddy fields and watched farmers at work. Then we hired a small boat and sailed on the river for an hour. My little brother was excited to see fishermen casting their nets. At noon we ate rice, fish and vegetables at a village restaurant. In the afternoon we visited an old banyan tree and took many photos. We returned home in the evening. It was a day I will never forget.", 5]
+      ],
+      ""
     ]
 
   ];
@@ -797,7 +923,42 @@
         "Exclamation mark একটাই — !!! নয়।",
         "লেখা শেষে চোখ বুলাও: শুরুতে capital, শেষে চিহ্ন, নামগুলোয় capital।"
       ]
+    },
+    11: {
+      hook: "স্কুল বদলাতে transfer certificate চাই, পিকনিক চাই, বিতর্কে অন্য স্কুলকে ডাকতে চাই — সব কাজের দরজা খোলে একটি সুন্দর করে লেখা চিঠি বা e-mail।",
+      important: [1, 4, 6, 7, 10, 11],
+      tables: [
+        { title: "Formal letter-এর আট অংশ", headings: ["অংশ", "কী লিখবে", "উদাহরণ"],
+          rows: [["Sender’s address", "তোমার ঠিকানা", "Mirpur, Dhaka"], ["Date", "লেখার তারিখ", "12 January 2027"], ["Inside address", "প্রাপকের পদবি ও ঠিকানা", "The Headteacher, Rupnagar High School"], ["Salutation", "সম্ভাষণ", "Dear Sir / Dear Madam"], ["Subject line", "এক লাইনে উদ্দেশ্য", "Subject: Application for leave"], ["Body", "পরিচয় → কারণ → অনুরোধ", "I am a student of Class Six…"], ["Closing", "সমাপ্তি", "Yours sincerely / Your obedient student"], ["Signature", "স্বাক্ষর ও নাম", "Rafiq Islam, Class Six, Roll 14"]] },
+        { title: "তিন রকম layout", headings: ["Format", "বৈশিষ্ট্য"],
+          rows: [["Full block", "সব বাঁ margin-এ, single space, অনুচ্ছেদের মাঝে এক লাইন ফাঁকা — সবচেয়ে প্রচলিত"], ["Modified block", "ঠিকানা বাঁয়ে; তারিখ ও প্রেরকের ঠিকানা ওপরে ডানে; closing ও signature নিচে ডান দিকে"], ["Semi-block", "Modified block-এর মতো, তবে প্রতি অনুচ্ছেদের প্রথম লাইন indent — কম ব্যবহৃত"]] },
+        { title: "Letter বনাম E-mail", headings: ["বিষয়", "Formal letter", "E-mail"],
+          rows: [["প্রাপকের ঠিকানা", "Inside address", "To: e-mail id"], ["বিষয়", "Subject line", "Subject field"], ["দৈর্ঘ্য", "তুলনামূলক বড়", "সাধারণত সংক্ষিপ্ত"], ["ভাষা", "ভদ্র, আনুষ্ঠানিক", "ভদ্র, আনুষ্ঠানিক"]] }
+      ],
+      tips: [
+        "শুরুর আগে নিজেকে তিন প্রশ্ন করো: কাকে লিখছি? কেন লিখছি? কী চাই?",
+        "Subject line ভুলবে না — পরীক্ষক এক নজরে উদ্দেশ্য খোঁজেন।",
+        "E-mail-এ To আর Subject না লিখলে সেটি e-mail হয় না।",
+        "শব্দসীমা ১০% কম-বেশি চলে, কিন্তু ‘not more than’ থাকলে সীমা পার নয়।"
+      ]
+    },
+    12: {
+      hook: "একটি paragraph যেন একটি স্যান্ডউইচ: ওপরে topic sentence-এর রুটি, মাঝে body-র ভরপুর পুর, নিচে concluding sentence-এর রুটি — একটি বাদ পড়লেই সব খুলে পড়ে!",
+      important: [0, 1, 4, 6, 9, 11],
+      tables: [
+        { title: "Paragraph-এর তিন অংশ", headings: ["অংশ", "কাজ", "My School থেকে উদাহরণ"],
+          rows: [["Topic sentence", "মূল ভাবনা জানায়", "I love my school where I learn many things."], ["Body", "তথ্য, কারণ, উদাহরণ দিয়ে সমর্থন", "It has a big playground and caring teachers."], ["Concluding sentence", "ভাবনা গুটিয়ে আনে", "I am proud of my school."]] },
+        { title: "চার রকম paragraph", headings: ["Model", "কীভাবে এগোয়", "বিষয়ের উদাহরণ", "কাজের শব্দ"],
+          rows: [["Description", "বৈশিষ্ট্যের বর্ণনা", "My School, My Hobby, Your Locality", "situated, has, is famous for"], ["Listing", "একের পর এক point (spidergram)", "Important aspects of my village", "First, Also, Moreover, Finally"], ["Examples", "উদাহরণ দিয়ে বোঝানো", "My dreams in the next five years", "for example, such as"], ["Narrative", "অতীতের ঘটনা ক্রমানুসারে (past tense)", "A Day Out, How I spent the last Eid", "Then, After that, At last"]] }
+      ],
+      tips: [
+        "লেখার আগে cue-প্রশ্নের উত্তর বা spidergram দিয়ে ৫–৬টি point জোগাড় করো।",
+        "প্রতিটি বাক্যকে জিজ্ঞেস করো: তুমি কি topic sentence-কে সাহায্য করছ? না করলে বাদ।",
+        "Narrative মানেই past tense: went, saw, ate, was।",
+        "শেষে বানান, tense, capital letter আর full stop মিলিয়ে নাও।"
+      ]
     }
+
   };
   STUDY_ADD("c6", "ষষ্ঠ", "english2", BOOK, CHAPTERS);
   if (typeof STUDY_CHAPTERS !== "undefined") {

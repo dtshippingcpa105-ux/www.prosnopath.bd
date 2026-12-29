@@ -216,6 +216,7 @@ button, select, summary { cursor: pointer; }
 .short-answer summary, .review summary { color: var(--navy); font-weight: 700; }
 .short-answer summary { padding-block: .25rem; }
 .short-answer p, .review p { margin-top: .6rem; color: var(--muted); }
+.short-item p, .short-answer p { white-space: pre-line; }
 
 .filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: .85rem; }
 #bookFilters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); padding: clamp(.9rem, 3vw, 1.3rem); }
