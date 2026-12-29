@@ -156,3 +156,39 @@ main.ct-on.ct-science {
 @media (prefers-reduced-motion: reduce) { .cb-f.is-on span, .cb-f.is-on::after { animation: none; } .cb-f.is-on::after { width: min(60%, 260px); } }
 @media (max-width: 640px) { .cb-dots { display: none; } .cb-f span { font-size: 1.2rem; } .cb { padding: 10px 10px 0; } .cb-slate { padding: 14px 14px 10px; min-height: 230px; } .cb-tray { margin: 0 -10px; } }
 @media print { .cb { display: none; } }
+
+/* ---------- ৬ষ্ঠ শ্রেণি বাংলা (চারুপাঠ): প্রতি পাঠে আলাদা রং ---------- */
+main.ct-on.ct-bangla.ct-ch-c6-bangla-1 { --ct-ink: #7a3f0c; --ct-accent: #c77a12; --ct-soft: #fff1d2; --c1: #e8a317; --c2: #2f8f83; --c3: #c2562a; --c4: #6d8b2f;
+  background: radial-gradient(#e8a31722 1.6px, transparent 1.7px) 0 0 / 26px 26px, linear-gradient(#fff8e8, #fbeccb); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-2 { --ct-ink: #5a2466; --ct-accent: #b4458f; --ct-soft: #fbeaf6; --c1: #b4458f; --c2: #e0a100; --c3: #6a5acd; --c4: #e2557a;
+  background: radial-gradient(circle at 85% 6%, #fff6c766 0 22px, transparent 23px), linear-gradient(#f7edfb, #fff3ec); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-3 { --ct-ink: #1d2f63; --ct-accent: #b8862f; --ct-soft: #eef2fb; --c1: #2f56a8; --c2: #c9952e; --c3: #1d8a8a; --c4: #a8552e;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cpath d='M10 36l18-26 18 26zM48 36l12-17 12 17z' fill='none' stroke='%23b8862f' stroke-width='1.5' opacity='.14'/%3E%3C/svg%3E") 0 0 / 90px 40px, linear-gradient(#f3f6fc, #fbf4e4); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-4 { --ct-ink: #14502d; --ct-accent: #c8322a; --ct-soft: #eaf6ee; --c1: #1f7a45; --c2: #c8322a; --c3: #b8863b; --c4: #2f5d8a;
+  background: radial-gradient(circle, #c8322a1f 0 5px, transparent 6px) 0 0 / 56px 56px, linear-gradient(#f2faf4, #fff6ef); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-5 { --ct-ink: #174a8c; --ct-accent: #2f7fe0; --ct-soft: #eaf4ff; --c1: #2f7fe0; --c2: #ff7a59; --c3: #4a4f63; --c4: #12a3a3;
+  background: linear-gradient(180deg, #e3f1ff 0%, #f6fbff 55%, #fff1e6 100%); }
+
+/* রঙিন নোট: মূল কথাগুলো রঙিন কার্ডে, টেবিলে রঙিন মাথা */
+.ct-colorful .study-note .note-section > ul { list-style: none; padding-left: 0; display: grid; gap: .6rem; }
+.ct-colorful .study-note .note-section > ul > li {
+  --k: var(--c1);
+  position: relative; padding: .7rem .85rem .7rem 1.1rem; border-radius: 12px; line-height: 1.75;
+  background: color-mix(in srgb, var(--k) 9%, #fff); border-left: 6px solid var(--k);
+}
+.ct-colorful .study-note .note-section > ul > li:nth-child(4n+2) { --k: var(--c2); }
+.ct-colorful .study-note .note-section > ul > li:nth-child(4n+3) { --k: var(--c3); }
+.ct-colorful .study-note .note-section > ul > li:nth-child(4n+4) { --k: var(--c4); }
+.ct-colorful .study-note .note-section > ul > li.note-important { box-shadow: 0 0 0 2px color-mix(in srgb, var(--k) 45%, transparent) inset; }
+.ct-colorful .note-star { background: var(--ct-accent); }
+.ct-colorful .note-table { border-radius: 12px; border: 2px solid color-mix(in srgb, var(--c2) 40%, #fff); }
+.ct-colorful .note-table caption { color: var(--ct-ink); padding-left: .6rem; }
+.ct-colorful .note-table thead { background: var(--ct-accent); color: #fff; }
+.ct-colorful .note-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--c2) 8%, #fff); }
+.ct-colorful .note-table tbody tr > :first-child { font-weight: 700; color: var(--ct-ink); min-width: 6.5em; }
+.ct-colorful .note-tips > ul > li { --k: var(--c2); border-left-style: dashed; }
+.ct-colorful .note-hook { background: color-mix(in srgb, var(--c2) 12%, #fff); border-color: color-mix(in srgb, var(--c2) 40%, #fff); }
+.ct-colorful .note-section h2 { display: inline-block; padding: .15rem .7rem; border-radius: 999px; background: color-mix(in srgb, var(--ct-accent) 14%, #fff); }
+@supports not (background: color-mix(in srgb, red 10%, white)) {
+  .ct-colorful .study-note .note-section > ul > li { background: #fff; }
+}
