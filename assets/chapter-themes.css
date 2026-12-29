@@ -192,3 +192,13 @@ main.ct-on.ct-bangla.ct-ch-c6-bangla-5 { --ct-ink: #174a8c; --ct-accent: #2f7fe0
 @supports not (background: color-mix(in srgb, red 10%, white)) {
   .ct-colorful .study-note .note-section > ul > li { background: #fff; }
 }
+
+/* ---------- ৬ষ্ঠ শ্রেণি ব্যাকরণ: অধ্যায়ভিত্তিক রং ---------- */
+main.ct-on.ct-ch-c6-bangla2-1 { --ct-ink: #155e51; --ct-accent: #1f7a68; --ct-soft: #e3f5f0; --c1: #1f7a68; --c2: #c2562a; --c3: #7a4fb3; --c4: #b8860b; background: linear-gradient(#eefaf6, #fbf6ec); }
+main.ct-on.ct-ch-c6-bangla2-2 { --ct-ink: #7a2a45; --ct-accent: #b03a5b; --ct-soft: #fdeaf0; --c1: #b03a5b; --c2: #2f7fe0; --c3: #d9822b; --c4: #6a3fb5; background: radial-gradient(#b03a5b14 1.5px, transparent 1.6px) 0 0 / 22px 22px, #fff6f8; }
+main.ct-on.ct-ch-c6-bangla2-3 { --ct-ink: #2f5a1f; --ct-accent: #5a8a2a; --ct-soft: #eef8e6; --c1: #2f8f83; --c2: #e2557a; --c3: #e8a317; --c4: #7a4fb3; background: linear-gradient(90deg, #5a8a2a10 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(#5a8a2a10 1px, transparent 1px) 0 0 / 28px 28px, #f7fcf2; }
+main.ct-on.ct-ch-c6-bangla2-4 { --ct-ink: #232c7a; --ct-accent: #3b4cc0; --ct-soft: #eaedff; --c1: #e2557a; --c2: #e8a317; --c3: #2f8f83; --c4: #3b4cc0; background: linear-gradient(#f2f4ff, #fbfbff); }
+main.ct-on.ct-ch-c6-english2-1 { --ct-ink: #174a8c; --ct-accent: #2f7fe0; --ct-soft: #e8f2ff; --c1: #2f7fe0; --c2: #ff7a59; --c3: #12a3a3; --c4: #7a4fb3; background: #f3f8ff; }
+main.ct-on.ct-ch-c6-english2-2 { --ct-ink: #7a4a0c; --ct-accent: #c7861a; --ct-soft: #fff2d9; --c1: #e8a317; --c2: #2f8f83; --c3: #c2562a; --c4: #6d8b2f; background: radial-gradient(circle, #e8a3171c 0 6px, transparent 7px) 0 0 / 48px 48px, #fffaf0; }
+main.ct-on.ct-ch-c6-english2-3 { --ct-ink: #3f6212; --ct-accent: #4d7c0f; --ct-soft: #eef8e0; --c1: #4d7c0f; --c2: #c2562a; --c3: #2f7fe0; --c4: #b8860b; background: linear-gradient(#f5fbec, #fdfcf5); }
+main.ct-on.ct-ch-c6-english2-4 { --ct-ink: #4a2a8a; --ct-accent: #6a3fb5; --ct-soft: #f1eaff; --c1: #9a7bd1; --c2: #6a3fb5; --c3: #3b6fd1; --c4: #e2557a; background: linear-gradient(90deg, #f3edff, #f7f4ff 50%, #edf3ff); }
