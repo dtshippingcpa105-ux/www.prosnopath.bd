@@ -370,8 +370,154 @@
   ${tag(label, 20, 14, "#ffffff", "#4a2a8a")}
 </svg>`;
 
+
+  /* ---------- ব্যাকরণ: দ্বিতীয় দফার অধ্যায়-দৃশ্য ---------- */
+  const card = (x, y, w, h, fill, ink, lines, fs = 16) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${ink}" stroke-width="2"/>${lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 26 + i * (fs + 6)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${ink}">${t}</text>`).join("")}</g>`;
+
+  const meaningScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাঁয়ে লাল কুলে ভরা কুল গাছ, ডানে নদীর কূলে নৌকা; মাঝে সমশব্দ লেখা সেতু, নিচে সমার্থশব্দের কার্ড নয়ন, লোচন, আঁখি">
+  <rect width="480" height="300" fill="#fff4e6"/>
+  <path d="M0 220h480v80H0z" fill="#e7d3a8"/>
+  <path d="M290 200q60-20 190-6v26H290z" fill="#4a9fbd"/><path d="M300 214h40M380 208h50" stroke="#d8f0f6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 220V140" stroke="#6b4a2c" stroke-width="10"/><circle cx="80" cy="120" r="50" fill="#4f8b3b"/>
+  <g fill="#d64545">${[[60, 100], [96, 98], [70, 130], [104, 128], [86, 112], [50, 122]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6"/>`).join("")}</g>
+  <g transform="translate(380 176)"><path d="M0 20q40 10 80 0l-8 10q-32 6-64 0z" fill="#6b4226"/><path d="M40 20v-36" stroke="#4a2e1a" stroke-width="3"/><path d="M42-14q24 14 16 34H42z" fill="#f4e3c4"/></g>
+  ${card(40, 48, 84, 36, "#fff", "#b03a5b", ["কুল"])}${card(356, 48, 84, 36, "#fff", "#1d6f8a", ["কূল"])}
+  <path d="M140 66h200" stroke="#c2562a" stroke-width="3" stroke-dasharray="6 6"/>${card(186, 46, 108, 40, "#c2562a", "#fff", ["সমশব্দ"])}
+  ${card(150, 236, 56, 34, "#fff", "#6a3fb5", ["নয়ন"], 15)}${card(212, 236, 60, 34, "#fff", "#6a3fb5", ["লোচন"], 15)}${card(278, 236, 56, 34, "#fff", "#6a3fb5", ["আঁখি"], 15)}
+  ${tag(label, 170, 100, "#ffffff", "#8a4b12")}
+</svg>`;
+
+  const spellingScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="রুলটানা খাতায় পেনসিলে লেখা শুদ্ধ বানান বাঙালি, ইংরেজি, স্টেশন, কারণ পাশে টিকচিহ্ন; অশুদ্ধ বাঙালী, ষ্টেশন কেটে দেওয়া">
+  <rect width="480" height="300" fill="#eef6ff"/>
+  <g transform="rotate(-3 240 160)"><rect x="70" y="40" width="340" height="230" rx="8" fill="#fffef8" stroke="#9db4d6" stroke-width="2"/>
+  ${[80, 116, 152, 188, 224].map((y) => `<path d="M90 ${y + 20}h300" stroke="#c9d8ee" stroke-width="2"/>`).join("")}<path d="M110 40v230" stroke="#f2a0a0" stroke-width="2"/>
+  ${[["বাঙালি", "বাঙালী", 96], ["ইংরেজি", "ইংরেজী", 132], ["স্টেশন", "ষ্টেশন", 168], ["কারণ", "কারন", 204]].map(([ok, bad, y]) => `<text x="126" y="${y}" font-size="20" font-weight="800" fill="#1f7a45">${ok}</text><path d="M206 ${y - 8}l6 7 12-14" stroke="#1f7a45" stroke-width="4" fill="none" stroke-linecap="round"/><text x="262" y="${y}" font-size="20" font-weight="700" fill="#b03a3a">${bad}</text><path d="M258 ${y - 7}h66" stroke="#b03a3a" stroke-width="3"/>`).join("")}</g>
+  <g transform="translate(390 196) rotate(35)"><rect width="22" height="110" fill="#f5b400"/><path d="M0 110l11 22 11-22z" fill="#f6d7a7"/><path d="M8 126l3 6 3-6z" fill="#333"/><rect width="22" height="14" fill="#e2557a"/></g>
+  ${tag(label, 20, 14, "#ffffff", "#174a8c")}
+</svg>`;
+
+  const signScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="এঁকেবেঁকে চলা রাস্তার ধারে সংকেতের খুঁটিতে বিরামচিহ্ন: কমা অল্প থামো, দাঁড়ি পুরো থামো, প্রশ্নচিহ্ন, বিস্ময়চিহ্ন, কোলন ও সেমিকোলন">
+  <rect width="480" height="300" fill="#eef9f1"/>
+  <path d="M-10 270q120-60 240-30t260-70" stroke="#8a8f99" stroke-width="40" fill="none"/><path d="M-10 270q120-60 240-30t260-70" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
+  ${[[40, 150, ",", "একটু থামো", "#2f8f83"], [118, 120, "।", "পুরো থামো", "#c8322a"], [196, 136, "?", "প্রশ্ন", "#3b6fd1"], [274, 112, "!", "আবেগ", "#e8a317"], [352, 90, ":", "তালিকা", "#6a3fb5"], [420, 70, ";", "বেশি থামো", "#b03a5b"]].map(([x, y, m, t, c]) => `<g><path d="M${x + 24} ${y + 50}v${200 - y}" stroke="#6b6f7a" stroke-width="5"/><circle cx="${x + 24}" cy="${y + 22}" r="26" fill="${c}"/><text x="${x + 24}" y="${y + 36}" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">${m}</text><text x="${x + 24}" y="${y + 66}" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2b2b">${t}</text></g>`).join("")}
+  ${tag(label, 20, 14, "#ffffff", "#1f5a33")}
+</svg>`;
+
+  const dictScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="খোলা বিশাল অভিধানের পাশে অ, আ, ক, ক্ষ, খ লেখা রঙিন ট্যাব; পাতায় উনুন শব্দের ভুক্তি, ওপরে আতশকাচ">
+  <rect width="480" height="300" fill="#f6f0ff"/>
+  <path d="M60 230q90-30 180 0q90-30 180 0V80q-90-30-180 0q-90-30-180 0z" fill="#fffdf5" stroke="#6a3fb5" stroke-width="3"/><path d="M240 80v150" stroke="#6a3fb5" stroke-width="3"/>
+  ${["অ", "আ", "ক", "ক্ষ", "খ"].map((t, i) => `<g><rect x="420" y="${78 + i * 30}" width="36" height="26" rx="5" fill="${["#e2557a", "#e8a317", "#2f8f83", "#3b6fd1", "#6a3fb5"][i]}"/><text x="438" y="${97 + i * 30}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${t}</text></g>`).join("")}
+  <text x="90" y="118" font-size="18" font-weight="800" fill="#6a3fb5">উনুন</text><text x="146" y="118" font-size="14" fill="#555">[উনুন্] বি</text><text x="90" y="142" font-size="15" fill="#333">চুলা।</text>
+  <text x="90" y="176" font-size="18" font-weight="800" fill="#6a3fb5">অনাথ</text><text x="146" y="176" font-size="14" fill="#555">[অনাথ্] বিণ</text><text x="90" y="200" font-size="15" fill="#333">এতিম।</text>
+  <g fill="#c9bfe6">${[108, 128, 148, 168, 188].map((y) => `<rect x="262" y="${y}" width="${120 - (y % 3) * 10}" height="8" rx="4"/>`).join("")}</g>
+  <g transform="translate(330 40)"><circle r="34" fill="#ffffff88" stroke="#4a2a8a" stroke-width="6"/><path d="M24 24l34 34" stroke="#4a2a8a" stroke-width="10" stroke-linecap="round"/></g>
+  ${tag(label, 20, 14, "#ffffff", "#4a2a8a")}
+</svg>`;
+
+  const funnelScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাঁয়ে লম্বা লেখার পাতা ফানেলে ঢুকে ছোট কার্ডে পরিণত হচ্ছে, যার নাম সারাংশ; ডানে একটি ছোট বাক্য থেকে বড় বেলুন ফুলে উঠছে, নাম ভাবসম্প্রসারণ">
+  <rect width="480" height="300" fill="#fff8ec"/>
+  <g transform="translate(40 60)"><rect width="110" height="70" rx="6" fill="#fff" stroke="#c7861a" stroke-width="2"/><g fill="#e8d6b0">${[12, 24, 36, 48].map((y) => `<rect x="12" y="${y}" width="86" height="6" rx="3"/>`).join("")}</g></g>
+  <path d="M40 140h140l-50 60v30h-40v-30z" fill="#e8a317"/>
+  <g transform="translate(76 238)"><rect width="66" height="34" rx="6" fill="#fff" stroke="#c7861a" stroke-width="2"/><rect x="10" y="14" width="46" height="6" rx="3" fill="#e8d6b0"/></g>
+  <text x="110" y="290" text-anchor="middle" font-size="15" font-weight="800" fill="#8a5a0c">সারাংশ · সারমর্ম</text>
+  <g transform="translate(300 230)"><rect width="120" height="30" rx="6" fill="#fff" stroke="#2f8f83" stroke-width="2"/><text x="60" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#2f8f83">চরিত্র অমূল্য সম্পদ</text></g>
+  <path d="M360 230v-30" stroke="#2f8f83" stroke-width="3"/>
+  <ellipse cx="360" cy="128" rx="80" ry="72" fill="#2f8f8333" stroke="#2f8f83" stroke-width="3"/>
+  <g font-size="13" font-weight="700" fill="#1f5f57" text-anchor="middle"><text x="360" y="104">মূলভাব</text><text x="360" y="126">ব্যাখ্যা</text><text x="360" y="148">দৃষ্টান্ত</text><text x="360" y="170">উপসংহার</text></g>
+  <text x="360" y="290" text-anchor="middle" font-size="15" font-weight="800" fill="#1f5f57">ভাবসম্প্রসারণ</text>
+  ${tag(label, 150, 12, "#ffffff", "#8a5a0c")}
+</svg>`;
+
+  const letterScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="ডাকটিকিট লাগানো খামের বাঁয়ে প্রেরক, ডানে প্রাপক; পাশে খোলা চিঠি আর তিন ধাপের প্রবন্ধ: ভূমিকা, মূল অংশ, উপসংহার">
+  <rect width="480" height="300" fill="#eef5ff"/>
+  <g transform="translate(30 60)"><rect width="220" height="130" rx="6" fill="#fffaf0" stroke="#3b6fd1" stroke-width="2"/><path d="M0 0l110 70L220 0" fill="none" stroke="#3b6fd1" stroke-width="2"/><rect x="176" y="10" width="34" height="40" fill="#e2557a"/><path d="M180 14h26v32h-26z" fill="none" stroke="#fff" stroke-dasharray="3 3"/>
+  <text x="14" y="104" font-size="12" font-weight="800" fill="#174a8c">প্রেরক</text><text x="150" y="104" font-size="12" font-weight="800" fill="#174a8c">প্রাপক</text></g>
+  <g transform="translate(60 200)"><rect width="150" height="80" rx="4" fill="#fff" stroke="#9db4d6"/><text x="138" y="18" text-anchor="end" font-size="10" fill="#555">ঠিকানা, তারিখ</text><text x="10" y="36" font-size="11" font-weight="700" fill="#174a8c">প্রিয় …,</text><g fill="#c9d8ee">${[46, 56, 66].map((y) => `<rect x="10" y="${y}" width="120" height="5" rx="2"/>`).join("")}</g></g>
+  ${[["ভূমিকা", "#3b6fd1", 50], ["মূল অংশ", "#2f8f83", 120], ["উপসংহার", "#e8a317", 190]].map(([t, c, y], i) => `<g><rect x="290" y="${y}" width="160" height="${i === 1 ? 62 : 52}" rx="8" fill="${c}"/><text x="370" y="${y + 32}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${t}</text></g>`).join("")}
+  <path d="M370 102v18M370 182v8" stroke="#555" stroke-width="3"/>
+  ${tag(label, 20, 12, "#ffffff", "#174a8c")}
+</svg>`;
+
+  const doorsScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="তিনটি রঙিন দরজা: a লেখা দরজার সামনে একটি বল, an লেখা দরজার সামনে একটি আপেল, the লেখা দরজার ওপরে সূর্য">
+  <rect width="480" height="300" fill="#eaf4ff"/>
+  <path d="M0 250h480v50H0z" fill="#cfe0f5"/>
+  ${[["a", 50, "#2f7fe0"], ["an", 190, "#ff7a59"], ["the", 330, "#7a4fb3"]].map(([t, x, c]) => `<g><rect x="${x}" y="70" width="100" height="180" rx="50" ry="40" fill="${c}"/><rect x="${x + 12}" y="88" width="76" height="150" rx="38" ry="30" fill="#ffffff22"/><circle cx="${x + 80}" cy="170" r="6" fill="#fff"/><text x="${x + 50}" y="140" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">${t}</text></g>`).join("")}
+  <circle cx="74" cy="262" r="16" fill="#fff" stroke="#2f7fe0" stroke-width="3"/><path d="M58 262h32M74 246v32" stroke="#2f7fe0" stroke-width="2"/>
+  <g transform="translate(240 260)"><circle r="16" fill="#e23c2c"/><path d="M0-16q4-10 10-12" stroke="#5a3a1a" stroke-width="3" fill="none"/><path d="M2-18q10-6 14 2-8 4-14-2z" fill="#3f8a4a"/></g>
+  <g transform="translate(380 40)"><circle r="20" fill="#ffd21f"/>${Array.from({ length: 8 }, (_, i) => `<path d="M0 -28v-8" stroke="#ffb000" stroke-width="4" stroke-linecap="round" transform="rotate(${i * 45})"/>`).join("")}</g>
+  <g font-size="13" font-weight="700" fill="#174a8c" text-anchor="middle"><text x="100" y="292">a ball</text><text x="240" y="292">an apple</text><text x="400" y="292">the sun</text></g>
+  ${tag(label, 20, 12, "#ffffff", "#174a8c")}
+</svg>`;
+
+  const keysScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="দেয়ালের হুকে ঝুলছে চাবি, প্রতিটির ট্যাগে my থেকে mine, our থেকে ours; পাশে Rina’s লেখা নামফলকসহ স্কুলব্যাগ আর the girls’ লেখা দোলনা">
+  <rect width="480" height="300" fill="#fff6e6"/>
+  <rect x="30" y="40" width="240" height="14" rx="7" fill="#8a5a2b"/>
+  ${[["my → mine", 50, "#e8a317"], ["our → ours", 130, "#2f8f83"], ["her → hers", 210, "#c2562a"]].map(([t, x, c], i) => `<g><circle cx="${x + 10}" cy="60" r="5" fill="#555"/><path d="M${x + 10} 60v30" stroke="#555" stroke-width="2"/><circle cx="${x + 10}" cy="104" r="14" fill="none" stroke="${c}" stroke-width="6"/><path d="M${x + 10} 118v56M${x + 10} 150h12M${x + 10} 164h10" stroke="${c}" stroke-width="6" stroke-linecap="round"/><rect x="${x - 18}" y="184" width="66" height="28" rx="6" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x + 15}" y="203" text-anchor="middle" font-size="11" font-weight="800" fill="${c}">${t}</text></g>`).join("")}
+  <g transform="translate(300 90)"><rect width="110" height="130" rx="20" fill="#3b6fd1"/><rect x="20" y="-18" width="70" height="30" rx="14" fill="none" stroke="#2b4f9a" stroke-width="8"/><rect x="18" y="40" width="74" height="30" rx="6" fill="#fff"/><text x="55" y="61" text-anchor="middle" font-size="16" font-weight="800" fill="#3b6fd1">Rina’s</text></g>
+  <g transform="translate(300 236)"><path d="M0 40V0h140v40" stroke="#6b4a2c" stroke-width="6" fill="none"/><path d="M40 0v26M100 0v26" stroke="#555" stroke-width="2"/><rect x="30" y="26" width="80" height="10" fill="#c2562a"/><text x="70" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#8a4b12">the girls’</text></g>
+  ${tag(label, 20, 230, "#ffffff", "#8a4b12")}
+</svg>`;
+
+  const ingScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাঁয়ে খাঁচায় গান গাওয়া টিয়া, নিচে লেখা a singing parrot — participle; ডানে দৌড়ানো ছেলে, নিচে লেখা Jogging is good — gerund">
+  <rect width="480" height="300" fill="#eefbea"/>
+  <path d="M0 240h480v60H0z" fill="#cfeec3"/>
+  <g transform="translate(120 130)"><path d="M-60 60V-30q0-50 60-50t60 50v90z" fill="none" stroke="#8a6b4a" stroke-width="4"/>${[-40, -20, 0, 20, 40].map((x) => `<path d="M${x} -70v130" stroke="#8a6b4a" stroke-width="2"/>`).join("")}<ellipse cx="0" cy="10" rx="18" ry="26" fill="#2eb85c"/><circle cx="0" cy="-20" r="14" fill="#2eb85c"/><path d="M10-20l12 4-12 6z" fill="#e23c2c"/><circle cx="4" cy="-24" r="3" fill="#222"/><g fill="#6a3fb5"><text x="30" y="-40" font-size="18">♪</text><text x="44" y="-60" font-size="14">♫</text></g></g>
+  <g transform="translate(350 140)"><circle cx="0" cy="-56" r="14" fill="#c08457"/><path d="M0-42l-6 40" stroke="#3b6fd1" stroke-width="14" stroke-linecap="round"/><path d="M-4-30l-22 14M-4-30l20-6" stroke="#c08457" stroke-width="6" stroke-linecap="round"/><path d="M-6-2l-20 30M-6-2l18 24 14 4" stroke="#333" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-60-20h-30M-60-6h-22" stroke="#7aa" stroke-width="3" stroke-linecap="round"/></g>
+  ${card(40, 250, 170, 38, "#fff", "#2f8f83", ["a singing parrot"], 15)}${card(270, 250, 170, 38, "#fff", "#3b6fd1", ["Jogging is good."], 15)}
+  <g font-size="12" font-weight="800"><text x="125" y="244" text-anchor="middle" fill="#2f8f83">PARTICIPLE (adjective)</text><text x="355" y="244" text-anchor="middle" fill="#3b6fd1">GERUND (noun)</text></g>
+  ${tag(label, 20, 12, "#ffffff", "#1f5f57")}
+</svg>`;
+
+  const fiveBubbleScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="পাঁচটি রঙিন কথার বুদবুদ, প্রতিটির শেষে আলাদা চিহ্ন: affirmative ও negative-এ দাঁড়ি, interrogative-এ প্রশ্নচিহ্ন, imperative ও exclamatory-তে বিস্ময়চিহ্ন">
+  <rect width="480" height="300" fill="#f2f4ff"/>
+  ${[["I have to go.", "Affirmative", 30, 50, "#2f8f83"], ["You cannot go.", "Negative", 250, 50, "#c2562a"], ["Did he ring you?", "Interrogative", 30, 130, "#3b6fd1"], ["Don’t be late.", "Imperative", 250, 130, "#7a4fb3"], ["So nice of you!", "Exclamatory", 140, 210, "#e8a317"]].map(([t, k, x, y, c]) => `<g><rect x="${x}" y="${y}" width="200" height="44" rx="20" fill="${c}"/><path d="M${x + 30} ${y + 44}l-8 14 22-14" fill="${c}"/><text x="${x + 100}" y="${y + 28}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${t}</text><text x="${x + 100}" y="${y + 70}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${k}</text></g>`).join("")}
+  ${tag(label, 150, 6, "#ffffff", "#232c7a")}
+</svg>`;
+
+  const thereItScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাঁয়ে জানালা দিয়ে দেখা বৃষ্টি আর ঘড়ি, লেখা It’s raining ও It’s 11 o’clock; ডানে মাঠ আর পুকুর, লেখা There is a pond ও There are trees">
+  <rect width="480" height="300" fill="#f3fbef"/>
+  <g transform="translate(30 50)"><rect width="190" height="170" rx="8" fill="#9fb6d6" stroke="#6b4a2c" stroke-width="8"/><path d="M95 0v170M0 85h190" stroke="#6b4a2c" stroke-width="6"/><g stroke="#e9f2ff" stroke-width="3" stroke-linecap="round">${[20, 50, 80, 120, 150, 170].map((x, i) => `<path d="M${x} ${10 + (i % 2) * 20}l-6 18M${x - 4} ${100 + (i % 2) * 14}l-6 18"/>`).join("")}</g><g transform="translate(140 40)"><circle r="22" fill="#fff" stroke="#333" stroke-width="3"/><path d="M0 0v-14M0 0h0v0" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M0 0l-12 0" stroke="#333" stroke-width="3" stroke-linecap="round"/></g></g>
+  ${card(30, 232, 190, 56, "#fff", "#3b6fd1", ["It’s raining.", "It’s 11 o’clock."], 14)}
+  <path d="M250 200q110-30 220 0v20H250z" fill="#8fc56a"/>
+  <ellipse cx="320" cy="190" rx="50" ry="16" fill="#4a9fbd"/>
+  ${[[400, 150], [440, 160], [270, 156]].map(([x, y]) => `<g><path d="M${x} ${y + 40}v-30" stroke="#6b4a2c" stroke-width="6"/><circle cx="${x}" cy="${y}" r="20" fill="#3f8a4a"/></g>`).join("")}
+  ${card(260, 232, 200, 56, "#fff", "#4d7c0f", ["There is a pond.", "There are trees."], 14)}
+  ${tag(label, 150, 10, "#ffffff", "#3f6212")}
+</svg>`;
+
+  const marksScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বড় রঙিন অক্ষরে ভেসে থাকা ইংরেজি বিরামচিহ্ন: comma, full stop, question mark, exclamation mark, quotation marks, colon, semicolon, apostrophe এবং বড় হাতের A ও ছোট হাতের a">
+  <rect width="480" height="300" fill="#f5efff"/>
+  ${[[",", 50, 120, "#2f8f83"], [".", 120, 110, "#c8322a"], ["?", 180, 130, "#3b6fd1"], ["!", 250, 120, "#e8a317"], ["“ ”", 320, 130, "#7a4fb3"], [":", 410, 120, "#b03a5b"], [";", 70, 230, "#3b4cc0"], ["’", 150, 220, "#4d7c0f"]].map(([m, x, y, c]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="76" font-weight="900" fill="${c}">${m}</text>`).join("")}
+  <g transform="translate(250 170)"><rect width="190" height="90" rx="14" fill="#fff" stroke="#6a3fb5" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="56" font-weight="900" fill="#6a3fb5">A</text><text x="120" y="68" text-anchor="middle" font-size="44" font-weight="700" fill="#9a7bd1">a</text><text x="160" y="40" font-size="12" font-weight="700" fill="#4a2a8a">Aa</text></g>
+  ${tag(label, 20, 12, "#ffffff", "#4a2a8a")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
+    "c6-bangla2-5": { name: "শব্দের অর্থ-রাজ্য", line: "কুল গাছে ফল, নদীর কূলে নৌকা — উচ্চারণ এক, অর্থ আলাদা। আর নয়ন, লোচন, আঁখি — নাম আলাদা, অর্থ এক।", svg: () => meaningScene("বাগর্থ"), colorful: true },
+    "c6-bangla2-6": { name: "শুদ্ধ বানানের খাতা", line: "বাঙালি না বাঙালী? স্টেশন না ষ্টেশন? খাতায় টিক আর কাটাকুটিতে শিখি বানানের নিয়ম।", svg: () => spellingScene("বানান"), colorful: true },
+    "c6-bangla2-7": { name: "লেখার ট্রাফিক সিগন্যাল", line: "কমায় একটু থামো, দাঁড়িতে পুরো থামো — প্রশ্ন, আবেগ, তালিকা প্রত্যেকের আলাদা সংকেত।", svg: () => signScene("বিরামচিহ্ন"), colorful: true },
+    "c6-bangla2-8": { name: "অভিধানের খোঁজ", line: "অ, আ, ক, ক্ষ, খ — বর্ণানুক্রমের ট্যাব ধরে আতশকাচে খুঁজে বের করি ‘উনুন’-এর মানে।", svg: () => dictScene("অভিধান"), colorful: true },
+    "c6-bangla2-9": { name: "ছোট করি, বড় করি", line: "লম্বা লেখা ফানেলে ঢুকে হয় সারাংশ; ছোট্ট বাক্য বেলুনের মতো ফুলে হয় ভাবসম্প্রসারণ।", svg: () => funnelScene("নির্মিতি (১)"), colorful: true },
+    "c6-bangla2-10": { name: "খাম, চিঠি আর প্রবন্ধ", line: "খামের বাঁয়ে প্রেরক, ডানে প্রাপক; আর প্রবন্ধের তিন সিঁড়ি — ভূমিকা, মূল অংশ, উপসংহার।", svg: () => letterScene("নির্মিতি (২)"), colorful: true },
+    "c6-english2-5": { name: "Three Doors", line: "a-দরজায় a ball, an-দরজায় an apple, আর the-দরজার ওপরে একমাত্র the sun।", svg: () => doorsScene("Articles"), colorful: true },
+    "c6-english2-6": { name: "Whose Key?", line: "my থেকে mine, our থেকে ours; ব্যাগে Rina’s, দোলনায় the girls’ — মালিকানার চাবিগুলো চিনে নাও।", svg: () => keysScene("Possessives"), colorful: true },
+    "c6-english2-7": { name: "Singing and Jogging", line: "a singing parrot — -ing এখানে adjective; Jogging is good — -ing এখানে noun।", svg: () => ingScene("Gerund and Participle"), colorful: true },
+    "c6-english2-8": { name: "Five Bubbles", line: "বলা, না বলা, প্রশ্ন, আদেশ, আবেগ — পাঁচ বুদবুদে পাঁচ রকম sentence।", svg: () => fiveBubbleScene("Sentences"), colorful: true },
+    "c6-english2-9": { name: "Window and Field", line: "জানালায় বৃষ্টি আর ঘড়ি — It; মাঠে পুকুর আর গাছ — There।", svg: () => thereItScene("Introductory There and It"), colorful: true },
+    "c6-english2-10": { name: "The Mark Parade", line: "comma, full stop, question mark, quotes, colon, semicolon, apostrophe — আর বড় হাতের A।", svg: () => marksScene("Punctuation and Capitalisation"), colorful: true },
     "c6-bangla2-1": { name: "এক ভাষা, অনেক রূপ", line: "পোলা, পোয়া, হুত, ছাওয়াল — সবার মানে ‘ছেলে’। আঞ্চলিক রূপের ভিড়ে সবাইকে জোড়ে প্রমিত ভাষা; আর আছে ইশারা ও সংকেতের ভাষা।", svg: () => dialectScene("ভাষা ও বাংলা ভাষা"), colorful: true },
     "c6-bangla2-2": { name: "ধ্বনির কারখানা", line: "ফুসফুস থেকে বাতাস উঠে কোথাও বাধা পায়, কোথাও পায় না — ঠোঁট, দাঁত, তালু, জিভে তৈরি হয় স্বর আর ব্যঞ্জন।", svg: () => mouthScene("ধ্বনিতত্ত্ব"), colorful: true },
     "c6-bangla2-3": { name: "শব্দ গড়ার ব্লক", line: "উপসর্গ আগে, প্রত্যয় পরে, দুই শব্দে সমাস — ছোট ছোট টুকরো জুড়ে জন্ম নেয় নতুন শব্দ।", svg: () => blocksScene("রূপতত্ত্ব"), colorful: true },
