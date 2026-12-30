@@ -227,6 +227,67 @@
       </article>`).join("")}`).join("")}${BOOK.key === "eft7" ? (() => { const ch = encodeURIComponent(`Unit ${U.no}: ${U.title}`); const q = `class=c7&subject=english&chapter=${ch}`; return `<p class="eft-exam-more">আরও অনুশীলন: <a href="quiz.html?${q}">এই ইউনিটের কুইজ</a> · <a href="question-bank.html?${q}">প্রশ্নব্যাংক</a> · <a href="paper-builder.html?${q}">প্রশ্নপত্র তৈরি</a></p>`; })() : ""}</div>`);
   }
 
+
+  // ── গভীর পাঠ (৬ষ্ঠ শ্রেণি): থিম, এক নজরে ধারণা, ধাপে ধাপে বাংলা, বাক্য গঠন, বইয়ের সমাধান, বাড়তি অনুশীলন, বাড়তি গল্প ──
+  function themeSec() {
+    const T = U.theme;
+    if (!T) return "";
+    return `<section class="eft-theme" aria-label="এই লেসনের থিম: ${esc(T.name)}"><div class="eft-theme-art">${T.svg}</div>
+      <div class="eft-theme-text"><p class="eft-theme-kicker">এই লেসনের দৃশ্য</p><h2>${esc(T.name)}</h2><p>${esc(T.line)}</p></div></section>`;
+  }
+
+  function conceptSec() {
+    const C = U.concept;
+    if (!C) return "";
+    return section("concept", "💡", "এক নজরে পুরো লেসন", esc(C.intro || "লেসনটা কী শেখায়, কোন অংশে কী আছে আর শেষে কী পারতে হবে।"),
+      `<div class="eft-concept">${C.cards.map(([icon, h, body]) => `<article><span aria-hidden="true">${icon}</span><h3>${esc(h)}</h3><p>${line(body)}</p></article>`).join("")}</div>
+      ${C.big ? `<p class="eft-bigidea"><b>মূল কথা:</b> ${esc(C.big)}</p>` : ""}`);
+  }
+
+  function stepsSec() {
+    if (!U.steps) return "";
+    return section("steps", "🪜", "ধাপে ধাপে বাংলা ব্যাখ্যা",
+      "বইয়ের প্রতিটি অংশ ধরে ধরে বাংলায় বোঝানো হলো। আগে বইয়ের ইংরেজি অংশটা পড়ো, তারপর এখানে মিলিয়ে নাও। চাবি-বাক্যে 🔊 চাপলে উচ্চারণ শুনবে।",
+      `<ol class="eft-steps">${U.steps.map((s) => `<li><header><span class="eft-step-k" lang="en">${esc(s.k)}</span><h3>${esc(s.t)}</h3></header>
+        ${s.bn.map((p) => `<p>${esc(p)}</p>`).join("")}
+        ${s.keys ? `<div class="eft-keys"><h4>চাবি-বাক্য ও অর্থ</h4><ul>${s.keys.map(([en, bn]) => `<li><span lang="en">${esc(en)}</span>${hear(en)}<small>${esc(bn)}</small></li>`).join("")}</ul></div>` : ""}
+        ${s.note ? `<p class="eft-step-note">${esc(s.note)}</p>` : ""}</li>`).join("")}</ol>`);
+  }
+
+  function makeSec() {
+    if (!U.make) return "";
+    return section("make", "🧱", "শব্দ দিয়ে বাক্য গঠন", "প্রতিটি শব্দের অর্থ, বাক্যে বসানোর ছাঁচ আর উদাহরণ দেখো। তারপর নিজে একটা বাক্য লিখে নমুনার সাথে মিলাও।",
+      `<div class="eft-make">${U.make.map((m) => `<article><header><b lang="en">${esc(m.w)}</b>${hear(m.w)}<span>${esc(m.bn)}</span></header>
+        <p class="eft-pattern" lang="en">${esc(m.pat)}</p>
+        <ul>${m.ex.map(([en, bn]) => `<li><span lang="en">${esc(en)}</span>${hear(en)}<small>${esc(bn)}</small></li>`).join("")}</ul>
+        <p class="eft-make-task">✍️ ${esc(m.task)}</p>${reveal("নমুনা বাক্য", line(m.model))}</article>`).join("")}</div>`);
+  }
+
+  const actList = (acts) => acts.map((a) => `<article class="eft-act"><h4><span class="eft-act-k" lang="en">${esc(a.k)}</span> ${esc(a.q)}</h4>${a.hint ? `<p class="eft-act-hint">${esc(a.hint)}</p>` : ""}${a.items ? list(a.items, "ol") : ""}${reveal("✅ সমাধান দেখো", list(a.a, a.ol ? "ol" : "ul") + (a.note ? `<p class="eft-act-note">${esc(a.note)}</p>` : ""))}</article>`).join("");
+
+  function solveSec() {
+    if (!U.solve) return "";
+    return section("solve", "✅", "বইয়ের অনুশীলনীর সমাধান", "বইয়ের প্রতিটি কাজ বাংলায় বুঝিয়ে উত্তর দেওয়া হলো। আগে নিজে চেষ্টা করো, তারপর সমাধান খুলে মিলিয়ে দেখো।",
+      `<div class="eft-solve">${actList(U.solve)}</div>`);
+  }
+
+  function moreSec() {
+    if (!U.more) return "";
+    return section("more", "🏋️", "বাড়তি অনুশীলনী (বইয়ের ধাঁচে)", "বইয়ের প্রশ্নগুলোর মতো করেই নতুন প্রশ্ন। খাতায় লিখে উত্তর মিলিয়ে নাও।",
+      `<div class="eft-solve">${actList(U.more)}</div>`);
+  }
+
+  function taleSec() {
+    const S = U.tale;
+    if (!S) return "";
+    return section("tale", "📗", "বাড়তি গল্প: " + esc(S.bnTitle), "লেসনের ভাষা আর ধারণা নতুন এক গল্পে। আগে ইংরেজিটা পড়ো, না বুঝলে পাশের বাংলা দেখো।",
+      `<article class="eft-tale"><h3 lang="en">${esc(S.title)}</h3>
+        <div class="eft-tale-paras">${S.en.map((p, i) => `<div class="eft-tale-row"><p lang="en">${esc(p)} ${hear(p)}</p><details class="eft-tale-bn"><summary>বাংলা</summary><p>${esc(S.bn[i])}</p></details></div>`).join("")}</div>
+        ${S.words ? `<p class="eft-tale-words"><b>গল্পের শব্দ:</b> ${S.words.map(([w, b]) => `<span><i lang="en">${esc(w)}</i> = ${esc(b)}</span>`).join("")}</p>` : ""}
+        <h4>গল্প থেকে প্রশ্ন</h4><ol class="eft-drill">${S.qs.map(([q, a]) => `<li>${line(q)}${reveal("উত্তর", line(a))}</li>`).join("")}</ol>
+        ${S.link ? `<p class="eft-tale-link">🔗 ${esc(S.link)}</p>` : ""}</article>`);
+  }
+
   function tipSec() {
     return `<aside class="eft-tip"><h2>অভিভাবক ও শিক্ষকদের জন্য</h2><p>${esc(U.tip)}</p><p class="eft-fine">পাঠ্যবইয়ের স্বত্ব এনসিটিবির। এখানে মূল পাঠ পুনর্মুদ্রণ করা হয়নি; বইয়ের পাশে অনুশীলনের জন্য সহায়িকা দেওয়া হয়েছে।</p></aside>`;
   }
@@ -386,9 +447,10 @@
   }
   document.title = `${CLS} ইংরেজি ${UL} ${bnDigits(unitNo)}: ${U.title} | প্রশ্নপাঠ`;
   root.innerHTML = `<div class="wrap">${hero()}
-    <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}<a href="#story">মূলভাব</a><a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a>${U.lessons ? '<a href="#lessons">লেসন ও সমাধান</a>' : ""}${U.grammar ? '<a href="#grammar">গ্রামার</a>' : ""}<a href="#blanks">অনুশীলন</a>${U.exam ? '<a href="#exam">মডেল প্রশ্ন</a>' : ""}<a href="kothapakhi.html?unit=${U.no}" class="eft-speak">🎤 Speak with KothaPakhi</a></nav>
-    ${videoSec()}${storySec()}${lessonsSec()}${sentencesSec()}${vocabSec()}${rulesSec()}${grammarSec()}${practiceSec()}${examSec()}${tipSec()}
+    <nav class="eft-jump" aria-label="এই পাতায়">${U.video ? '<a href="#video">ভিডিও</a>' : ""}${U.concept ? '<a href="#concept">এক নজরে</a>' : ""}<a href="#story">মূলভাব</a>${U.steps ? '<a href="#steps">ধাপে ধাপে বাংলা</a>' : ""}<a href="#lines">বাক্য</a><a href="#vocab">শব্দ</a><a href="#rules">নিয়ম</a>${U.lessons ? '<a href="#lessons">লেসন ও সমাধান</a>' : ""}${U.make ? '<a href="#make">বাক্য গঠন</a>' : ""}${U.grammar ? '<a href="#grammar">গ্রামার</a>' : ""}${U.solve ? '<a href="#solve">বইয়ের সমাধান</a>' : ""}${U.more ? '<a href="#more">বাড়তি অনুশীলনী</a>' : ""}${U.tale ? '<a href="#tale">বাড়তি গল্প</a>' : ""}<a href="#blanks">অনুশীলন</a>${U.exam ? '<a href="#exam">মডেল প্রশ্ন</a>' : ""}<a href="kothapakhi.html?unit=${U.no}" class="eft-speak">🎤 Speak with KothaPakhi</a></nav>
+    ${themeSec()}${videoSec()}${conceptSec()}${storySec()}${stepsSec()}${lessonsSec()}${sentencesSec()}${vocabSec()}${makeSec()}${rulesSec()}${grammarSec()}${solveSec()}${moreSec()}${taleSec()}${practiceSec()}${examSec()}${tipSec()}
     <h2 class="eft-shelf-h">বইয়ের সব ${UL}</h2>${shelf()}</div>`;
+  if (U.theme?.pal) { const pg = root.closest(".eft-page") || root; for (const [k, v] of Object.entries(U.theme.pal)) pg.style.setProperty("--" + k, v); pg.classList.add("eft-themed"); }
   renderCard();
 
   root.addEventListener("click", (e) => {
