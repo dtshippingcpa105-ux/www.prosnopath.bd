@@ -217,5 +217,173 @@ window.NOTE_DIAGRAMS = Object.assign(window.NOTE_DIAGRAMS || {}, {
       o2: ["অক্সিজেন", "খাদ্য তৈরির সময় উপজাত হিসেবে অক্সিজেন বের হয়। এই অক্সিজেনই আমরা শ্বাসে নিই।"],
       glucose: ["গ্লুকোজ", "সালোকসংশ্লেষণে তৈরি সরল শর্করা। উদ্ভিদ এটি শক্তির জন্য ব্যবহার করে বা শ্বেতসার হিসেবে জমা রাখে।"]
     }
+  },
+  "c6-science-6": {
+    title: "চোখের ভেতরে আলোর পথ",
+    intro: "“চালাও” চাপলে দেখবে বস্তু থেকে আলো কর্নিয়া, পিউপিল ও লেন্স পেরিয়ে রেটিনায় উল্টো প্রতিবিম্ব তৈরি করছে। যেকোনো অংশে চাপ দিয়ে তার কাজ পড়ো।",
+    animated: true,
+    svg: `<svg viewBox="0 0 680 360" role="img" aria-label="চোখের প্রস্থচ্ছেদ: সামনে কর্নিয়া, আইরিশ ও পিউপিল, তার পেছনে লেন্স ও সিলিয়ারি পেশি, ভেতরে রেটিনা, পেছনে অপটিক স্নায়ু; বাঁয়ে একটি গাছ থেকে আলোকরশ্মি লেন্স পেরিয়ে রেটিনায় উল্টো গাছ তৈরি করছে">
+      <defs><radialGradient id="d6v" cx=".45" cy=".5"><stop offset="0" stop-color="#eef7ff"/><stop offset="1" stop-color="#cfe6f7"/></radialGradient>
+      <marker id="d6a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e8a317"/></marker></defs>
+      <rect width="680" height="360" fill="#fbf7ff"/>
+      <g data-part="object"><rect x="54" y="190" width="8" height="40" fill="#8a5a2b"/><path d="M58 120 L28 196 H88 Z" fill="#4f9a3a"/><text x="58" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#3b2a12">বস্তু</text></g>
+      <g data-part="sclera"><circle cx="420" cy="180" r="140" fill="#fff" stroke="#9aa6b2" stroke-width="10"/></g>
+      <g data-part="choroid"><circle cx="420" cy="180" r="130" fill="none" stroke="#b5476b" stroke-width="5" stroke-dasharray="560 260" transform="rotate(118 420 180)"/></g>
+      <g data-part="retina"><circle cx="420" cy="180" r="124" fill="url(#d6v)" stroke="#e07a2f" stroke-width="5" stroke-dasharray="520 260" transform="rotate(122 420 180)"/></g>
+      <g data-part="cornea"><path d="M285 115 Q250 180 285 245" fill="#dff1ff" stroke="#3a8fd6" stroke-width="4"/></g>
+      <g data-part="iris"><rect x="294" y="118" width="14" height="44" rx="5" fill="#5b3a8a"/><rect x="294" y="198" width="14" height="44" rx="5" fill="#5b3a8a"/></g>
+      <g data-part="pupil"><rect x="294" y="162" width="14" height="36" fill="#111"/><text x="300" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#111">পিউপিল</text><path d="M300 262 V202" stroke="#111" stroke-width="1"/></g>
+      <g data-part="ciliary"><rect x="318" y="110" width="12" height="40" rx="5" fill="#e8a317"/><rect x="318" y="210" width="12" height="40" rx="5" fill="#e8a317"/></g>
+      <g data-part="lens"><ellipse cx="330" cy="180" rx="20" ry="38" fill="#fff6c9" stroke="#c28a12" stroke-width="3"/></g>
+      <g data-part="nerve"><path d="M556 168 C600 160 630 150 670 140 L670 214 C630 204 600 196 556 192 Z" fill="#f2c94c" stroke="#b8860b" stroke-width="2"/><text x="618" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5a00">অপটিক স্নায়ু</text></g>
+      <g data-part="rays" opacity="0"><animate attributeName="opacity" values="0;1" begin="indefinite" dur="0.6s" fill="freeze" id="d6go"/>
+        <path d="M58 124 L330 172 L540 232" fill="none" stroke="#e8a317" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#d6a)"><animate attributeName="stroke-dashoffset" values="40;0" begin="d6go.begin" dur="0.8s" repeatCount="6"/></path>
+        <path d="M58 226 L330 188 L540 128" fill="none" stroke="#3a8fd6" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#d6a)"><animate attributeName="stroke-dashoffset" values="40;0" begin="d6go.begin" dur="0.8s" repeatCount="6"/></path></g>
+      <g data-part="image" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.6;1" begin="d6go.begin" dur="2.5s" fill="freeze"/>
+        <g transform="translate(538 180) scale(0.4 -0.4) translate(-58 -175)"><rect x="54" y="190" width="8" height="40" fill="#8a5a2b"/><path d="M58 120 L28 196 H88 Z" fill="#4f9a3a"/></g>
+        <text x="520" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#a8340f">রেটিনায় উল্টো প্রতিবিম্ব</text></g>
+      <text x="270" y="100" font-size="12" font-weight="700" fill="#1d5f91">কর্নিয়া</text><text x="352" y="104" font-size="12" font-weight="700" fill="#8a5a00">লেন্স</text>
+      <text x="420" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#555">স্ক্লেরা (সাদা বাইরের স্তর)</text>
+    </svg>`,
+    start: ["d6go"],
+    parts: {
+      object: ["বস্তু", "বস্তু থেকে আসা বা প্রতিফলিত আলো চোখে ঢুকলেই আমরা বস্তুটি দেখি।"],
+      sclera: ["স্ক্লেরা", "অক্ষিগোলকের বাইরের সাদা, শক্ত স্তর। চোখের আকৃতি রক্ষা করে; এর ভেতর দিয়ে আলো ঢোকে না।"],
+      choroid: ["কোরয়েড", "স্ক্লেরার নিচের রঞ্জিত স্তর; এতে অনেক রক্তনালি থাকে, যা চোখে পুষ্টি জোগায়।"],
+      retina: ["রেটিনা", "সবচেয়ে ভেতরের আলোক-সংবেদী স্তর। এখানে রড ও কোন কোষ আলো টের পায় আর প্রতিবিম্ব তৈরি হয়।"],
+      cornea: ["কর্নিয়া", "স্ক্লেরার সামনের স্বচ্ছ চকচকে অংশ। এর ভেতর দিয়েই আলো প্রথম চোখে ঢোকে।"],
+      iris: ["আইরিশ", "কর্নিয়ার পেছনের কালো (রঙিন) পর্দা। এর পেশি সংকুচিত-প্রসারিত হয়ে পিউপিল ছোট-বড় করে।"],
+      pupil: ["পিউপিল বা চোখের মণি", "আইরিশের মাঝের ছিদ্র। বেশি আলোয় ছোট হয়, কম আলোয় বড় হয়।"],
+      ciliary: ["সিলিয়ারি পেশি", "লেন্স এই পেশিতে আটকানো। সংকোচন-প্রসারণে লেন্সের বাঁক বদলায়, ফলে কাছে-দূরে দুই রকম বস্তুই স্পষ্ট দেখা যায়।"],
+      lens: ["লেন্স", "দ্বি-উত্তল স্বচ্ছ অংশ। আলোকে বাঁকিয়ে রেটিনার ওপর ফেলে প্রতিবিম্ব তৈরি করে।"],
+      nerve: ["অপটিক স্নায়ু", "রেটিনার খবর মস্তিষ্কে পৌঁছে দেয়। মস্তিষ্কই উল্টো প্রতিবিম্বকে সোজা করে বুঝিয়ে দেয়।"],
+      rays: ["আলোকরশ্মি", "গাছের ওপরের অংশের আলো লেন্স পেরিয়ে রেটিনার নিচে, আর নিচের অংশের আলো ওপরে পড়ে — তাই প্রতিবিম্ব উল্টো হয়।"],
+      image: ["রেটিনায় প্রতিবিম্ব", "রেটিনায় বস্তুর ছোট ও উল্টো প্রতিবিম্ব তৈরি হয়।"]
+    }
+  },
+  "c6-science-7": {
+    title: "কোন চামচ তাপ আগে পৌঁছায়?",
+    intro: "গরম পানির বিকারে অ্যালুমিনিয়াম, কাচ ও প্লাস্টিকের চামচ। প্রতিটির হাতলে মোম দিয়ে একটি মুদ্রা লাগানো। “চালাও” চাপলে দেখবে কোন মুদ্রা আগে খসে পড়ে।",
+    animated: true,
+    svg: `<svg viewBox="0 0 680 380" role="img" aria-label="ত্রিপদী স্ট্যান্ডের ওপর পানিভর্তি বিকার, নিচে স্পিরিট ল্যাম্প; বিকারে তিনটি চামচ — অ্যালুমিনিয়াম, কাচ ও প্লাস্টিক; প্রতিটির হাতলের মাথায় মোমে আটকানো মুদ্রা, যা ক্রমানুসারে খসে পড়ে">
+      <defs><linearGradient id="d7w" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9fd3f5"/><stop offset="1" stop-color="#4a9fd8"/></linearGradient></defs>
+      <rect width="680" height="380" fill="#fff8f0"/>
+      <g data-part="lamp"><rect x="300" y="318" width="80" height="34" rx="8" fill="#7a8794"/><path d="M340 318 C326 296 336 284 340 270 C344 284 354 296 340 318Z" fill="#f39c3d"><animate attributeName="d" values="M340 318 C326 296 336 284 340 270 C344 284 354 296 340 318Z;M340 318 C328 298 334 282 340 266 C346 282 352 298 340 318Z;M340 318 C326 296 336 284 340 270 C344 284 354 296 340 318Z" dur="0.7s" repeatCount="indefinite"/></path></g>
+      <path d="M250 262 H430 M262 262 L240 350 M418 262 L440 350" stroke="#555" stroke-width="5"/>
+      <g data-part="beaker"><path d="M262 140 V258 H418 V140" fill="none" stroke="#6b7280" stroke-width="4"/><rect x="264" y="170" width="152" height="86" fill="url(#d7w)" opacity=".85"/>
+        ${[0,1,2,3].map(i => `<circle cx="${290+i*36}" cy="246" r="4" fill="#fff" opacity=".8"><animate attributeName="cy" values="248;175" dur="${1.2+i*0.2}s" begin="${i*0.3}s" repeatCount="indefinite"/></circle>`).join("")}</g>
+      ${[["al","অ্যালুমিনিয়াম","#9aa6b2",-32,"d7a",1.2],["gl","কাচ","#bfe6ef",0,"d7b",2.8],["pl","প্লাস্টিক","#e2553f",32,"d7c",4.6]].map(([k,n,c,dx,id,t]) => `
+      <g data-part="${k}"><line x1="${340+dx*0.6}" y1="240" x2="${340+dx*3.6}" y2="70" stroke="${c}" stroke-width="10" stroke-linecap="round"/><ellipse cx="${340+dx*0.5}" cy="242" rx="11" ry="7" fill="${c}"/>
+        <text x="${340+dx*3.6}" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#3b2a12">${n}</text>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 120" keyTimes="0;.7;1" begin="d7go.begin+${t-0.9}s" dur="1.2s" fill="freeze" id="${id}"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.7;1" begin="d7go.begin+${t-0.9}s" dur="1.2s" fill="freeze"/>
+          <ellipse cx="${340+dx*3.6}" cy="82" rx="10" ry="5" fill="#f7f1c7" stroke="#b8a24a"/><circle cx="${340+dx*3.6}" cy="90" r="11" fill="#e8b83a" stroke="#a47a12" stroke-width="2"/></g></g>`).join("")}
+      <g data-part="order" opacity="0"><animate attributeName="opacity" values="0;1" begin="d7c.end" dur="0.5s" fill="freeze"/>
+        <rect x="470" y="150" width="190" height="96" rx="12" fill="#fff" stroke="#c2562a" stroke-width="2"/>
+        <text x="565" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="#a8340f">মুদ্রা খসার ক্রম</text>
+        <text x="565" y="200" text-anchor="middle" font-size="13" fill="#333">১. অ্যালুমিনিয়াম</text><text x="565" y="219" text-anchor="middle" font-size="13" fill="#333">২. কাচ</text><text x="565" y="238" text-anchor="middle" font-size="13" fill="#333">৩. প্লাস্টিক</text></g>
+      <rect x="0" y="0" width="0" height="0"><animate attributeName="width" values="0;0" begin="indefinite" dur="0.1s" id="d7go"/></rect>
+    </svg>`,
+    start: ["d7go"],
+    parts: {
+      lamp: ["স্পিরিট ল্যাম্প", "তাপের উৎস। স্পিরিট দাহ্য, তাই ল্যাম্প সাবধানে জ্বালাতে ও নেভাতে হয়।"],
+      beaker: ["গরম পানির বিকার", "পানি চামচগুলোর নিচের অংশে তাপ দেয়; সেই তাপ চামচের ভেতর দিয়ে হাতলের মাথায় মোমে পৌঁছায়।"],
+      al: ["অ্যালুমিনিয়ামের চামচ", "ধাতু, তাই তাপ সুপরিবাহী। তাপ সবচেয়ে দ্রুত হাতলে পৌঁছায়, মোম আগে গলে, মুদ্রা সবার আগে খসে।"],
+      gl: ["কাচের চামচ", "কাচ অ্যালুমিনিয়ামের চেয়ে কম কিন্তু প্লাস্টিকের চেয়ে বেশি তাপ পরিবহন করে, তাই এর মুদ্রা দ্বিতীয়।"],
+      pl: ["প্লাস্টিকের চামচ", "প্লাস্টিক তাপের কুপরিবাহী; তাপ অনেক ধীরে আসে, মুদ্রা সবার শেষে খসে। তাই হাঁড়ির হাতল প্লাস্টিক বা কাঠের হয়।"],
+      order: ["সিদ্ধান্ত", "তাপ পরিবাহিতা: অ্যালুমিনিয়াম > কাচ > প্লাস্টিক। থামা ঘড়ি দিয়ে প্রতিটি মুদ্রা খসার সময় মেপে খাতায় লিখে রাখো।"]
+    }
+  },
+  "c6-science-8": {
+    title: "পাতন যন্ত্র: লবণ-পানি থেকে বিশুদ্ধ পানি",
+    intro: "“চালাও” চাপলে দেখবে ফ্লাস্কের পানি বাষ্প হয়ে শীতকে ঢুকছে, ঠান্ডা হয়ে ফোঁটা ফোঁটা পানি হয়ে গ্রাহক ফ্লাস্কে জমছে। প্রতিটি অংশে চাপ দিয়ে নাম ও কাজ পড়ো।",
+    animated: true,
+    svg: `<svg viewBox="0 0 680 380" role="img" aria-label="পাতন যন্ত্র: বাঁয়ে হিটারের ওপর লবণাক্ত পানিভর্তি গোলতলী ফ্লাস্ক ও তার মুখে থার্মোমিটার; সেখান থেকে হেলানো শীতক, যার বাইরের নলে ঠান্ডা পানি ঢোকে ও বের হয়; ডানে নিচে গ্রাহক ফ্লাস্কে বিশুদ্ধ পানির ফোঁটা জমছে">
+      <rect width="680" height="380" fill="#f2fbf8"/>
+      <g data-part="heater"><rect x="70" y="300" width="130" height="40" rx="6" fill="#4a5568"/><rect x="84" y="292" width="102" height="10" rx="4" fill="#e2553f"><animate attributeName="fill" values="#e2553f;#f39c3d;#e2553f" dur="1.2s" repeatCount="indefinite"/></rect><text x="135" y="326" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">হিটার</text></g>
+      <g data-part="flask"><path d="M120 150 V190 C70 205 60 290 135 292 C210 290 200 205 150 190 V150 Z" fill="#fff" fill-opacity=".6" stroke="#6b7280" stroke-width="3"/>
+        <path d="M78 245 C82 282 110 290 135 290 C160 290 190 282 192 245 Z" fill="#7cc4e8"/>
+        ${[0,1,2].map(i => `<circle cx="${112+i*22}" cy="280" r="4" fill="#fff"><animate attributeName="cy" values="282;250" dur="0.9s" begin="${i*0.3}s" repeatCount="indefinite"/></circle>`).join("")}
+        <text x="135" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#10466b">লবণ-পানি</text></g>
+      <g data-part="thermo"><rect x="130" y="70" width="8" height="120" rx="4" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><rect x="132" y="130" width="4" height="58" fill="#e2553f"><animate attributeName="y" values="160;110" begin="d8go.begin" dur="3s" fill="freeze"/><animate attributeName="height" values="28;78" begin="d8go.begin" dur="3s" fill="freeze"/></rect><text x="146" y="80" font-size="12" font-weight="700" fill="#a8340f">১০০°C</text></g>
+      <g data-part="condenser"><path d="M152 168 L520 268" stroke="#9aa6b2" stroke-width="30" stroke-linecap="round" opacity=".55"/><path d="M152 168 L540 274" stroke="#6b7280" stroke-width="5"/>
+        <path d="M190 160 V140 M470 238 V270" stroke="#3a8fd6" stroke-width="6"/><text x="196" y="134" font-size="11" font-weight="700" fill="#1d5f91">ঠান্ডা পানি বের হয়</text><text x="430" y="300" font-size="11" font-weight="700" fill="#1d5f91">ঠান্ডা পানি ঢোকে</text>
+        <text x="330" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#334155" transform="rotate(15 330 196)">শীতক</text></g>
+      <g data-part="steam" opacity="0"><animate attributeName="opacity" values="0;1" begin="d8go.begin+1s" dur="0.5s" fill="freeze"/>
+        ${[0,1,2,3,4].map(i => `<circle r="5" fill="#fff" stroke="#9aa6b2"><animateMotion path="M152 168 L520 268" begin="d8go.begin+${1+i*0.5}s" dur="2.4s" repeatCount="6"/></circle>`).join("")}</g>
+      <g data-part="receiver"><path d="M520 270 V300 C480 310 480 360 545 360 C610 360 610 310 570 300 V270" fill="#fff" fill-opacity=".6" stroke="#6b7280" stroke-width="3"/>
+        <rect x="492" y="352" width="106" height="0" fill="#9bd7f0"><animate attributeName="height" values="0;0;0" begin="indefinite" dur="1s"/></rect>
+        <path d="M494 352 Q545 358 596 352 L598 352 Z" fill="#9bd7f0"><animate attributeName="d" values="M494 352 Q545 358 596 352 L596 352 Z;M488 330 Q545 362 602 330 L602 352 Q545 362 488 352 Z" begin="d8go.begin+2s" dur="6s" fill="freeze"/></path>
+        <circle cx="545" cy="282" r="4" fill="#3a8fd6" opacity="0"><animate attributeName="cy" values="282;330" begin="d8go.begin+2.2s" dur="0.8s" repeatCount="7"/><animate attributeName="opacity" values="1;1;0" begin="d8go.begin+2.2s" dur="0.8s" repeatCount="7"/></circle>
+        <text x="545" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#0f5a7a">বিশুদ্ধ পানি</text></g>
+      <rect width="0" height="0"><animate attributeName="width" values="0;0" begin="indefinite" dur="0.1s" id="d8go"/></rect>
+    </svg>`,
+    start: ["d8go"],
+    parts: {
+      heater: ["হিটার", "ফ্লাস্কে তাপ দেয়। হিটার না থাকলে স্পিরিট ল্যাম্প দিয়েও তাপ দেওয়া যায়।"],
+      flask: ["গোলতলী ফ্লাস্ক", "এখানে লবণাক্ত পানি রাখা হয়। তাপে পানি বাষ্প হয়ে ওপরে ওঠে, লবণ ফ্লাস্কেই থেকে যায়।"],
+      thermo: ["থার্মোমিটার", "তাপমাত্রা দেখায়। প্রায় ১০০° সেলসিয়াসে পানি ফুটে বাষ্প হয়।"],
+      condenser: ["শীতক (condenser)", "ভেতরের সরু কাচের নলের চারপাশে ঠান্ডা পানি বয়ে বাষ্পকে শীতল করে আবার পানি বানায় — ঘনীভবন। ঠান্ডা পানি নিচ দিয়ে ঢোকে, ওপর দিয়ে বের হয়।"],
+      steam: ["বাষ্প", "বাষ্পীভবনে তৈরি পানির বাষ্প শীতকের নল দিয়ে এগোয়।"],
+      receiver: ["গ্রাহক ফ্লাস্ক", "ঘনীভূত বিশুদ্ধ পানি ফোঁটায় ফোঁটায় এখানে জমে। পাতন = বাষ্পীভবন + ঘনীভবন। গোলতলী ফ্লাস্কের পানি তিন-চতুর্থাংশ কমলে তাপ দেওয়া বন্ধ করতে হয়।"]
+    }
+  },
+  "c6-science-9": {
+    title: "দর্পণে প্রতিফলনের নিয়ম",
+    intro: "“চালাও” চাপলে টর্চের আলো দর্পণে পড়ে ফিরে যাবে। আপতন কোণ ও প্রতিফলন কোণ দুটিই অভিলম্বের সাথে মাপা — দেখো দুটি সমান।",
+    animated: true,
+    svg: `<svg viewBox="0 0 680 360" role="img" aria-label="অনুভূমিক সমতল দর্পণের ওপর একটি খাড়া অভিলম্ব; বাঁ দিক থেকে আপতিত রশ্মি ৫০ ডিগ্রি আপতন কোণে দর্পণে পড়ে ডান দিকে ৫০ ডিগ্রি প্রতিফলন কোণে ফিরে যায়; পাশে একটি পেরিস্কোপের ছোট চিত্র">
+      <defs><marker id="d9a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+      <rect width="680" height="360" fill="#f3f6ff"/>
+      <g data-part="mirror"><rect x="60" y="280" width="400" height="12" fill="#b9d6f2" stroke="#3b6fd1" stroke-width="2"/>${Array.from({length:20}, (_,i) => `<line x1="${66+i*20}" y1="292" x2="${56+i*20}" y2="306" stroke="#3b6fd1" stroke-width="2"/>`).join("")}<text x="100" y="326" font-size="13" font-weight="700" fill="#1f3a6e">সমতল দর্পণ</text></g>
+      <g data-part="normal"><line x1="260" y1="60" x2="260" y2="280" stroke="#555" stroke-width="2" stroke-dasharray="8 6"/><text x="268" y="70" font-size="13" font-weight="700" fill="#333">অভিলম্ব</text></g>
+      <g data-part="torch"><g transform="translate(78 54) rotate(40)"><rect x="-10" y="-14" width="56" height="28" rx="6" fill="#4a5568"/><rect x="44" y="-18" width="14" height="36" rx="4" fill="#f2c94c"/></g></g>
+      <g data-part="incident"><path d="M104 96 L260 280" stroke="#e2553f" stroke-width="4" stroke-dasharray="14 8" marker-end="url(#d9a)"><animate attributeName="stroke-dashoffset" values="44;0" begin="indefinite" dur="0.7s" repeatCount="8" id="d9go"/></path><text x="120" y="160" font-size="13" font-weight="700" fill="#a8340f">আপতিত রশ্মি</text></g>
+      <g data-part="reflected" opacity="0"><animate attributeName="opacity" values="0;1" begin="d9go.begin+0.6s" dur="0.4s" fill="freeze"/><path d="M260 280 L416 96" stroke="#2f8f83" stroke-width="4" stroke-dasharray="14 8" marker-end="url(#d9a)"><animate attributeName="stroke-dashoffset" values="44;0" begin="d9go.begin+0.6s" dur="0.7s" repeatCount="8"/></path><text x="350" y="160" font-size="13" font-weight="700" fill="#1f6b62">প্রতিফলিত রশ্মি</text></g>
+      <g data-part="angles"><path d="M260 210 A70 70 0 0 0 206 235" fill="none" stroke="#e2553f" stroke-width="3"/><text x="214" y="206" font-size="14" font-weight="800" fill="#a8340f">৫০°</text>
+        <path d="M260 210 A70 70 0 0 1 314 235" fill="none" stroke="#2f8f83" stroke-width="3"/><text x="280" y="206" font-size="14" font-weight="800" fill="#1f6b62">৫০°</text>
+        <rect x="150" y="18" width="220" height="30" rx="15" fill="#fff" stroke="#3b6fd1"/><text x="260" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#1f3a6e">আপতন কোণ = প্রতিফলন কোণ</text></g>
+      <g data-part="periscope" transform="translate(520 40)"><rect x="40" y="0" width="40" height="260" fill="#e7d3b5" stroke="#8a5a2b" stroke-width="3"/><rect x="0" y="0" width="40" height="40" fill="#e7d3b5" stroke="#8a5a2b" stroke-width="3"/><rect x="80" y="220" width="40" height="40" fill="#e7d3b5" stroke="#8a5a2b" stroke-width="3"/>
+        <line x1="44" y1="4" x2="76" y2="36" stroke="#3b6fd1" stroke-width="5"/><line x1="44" y1="224" x2="76" y2="256" stroke="#3b6fd1" stroke-width="5"/>
+        <path d="M-20 20 H60 V240 H140" fill="none" stroke="#e8a317" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <text x="60" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#5b3a1a">পেরিস্কোপ (৪৫°)</text></g>
+    </svg>`,
+    start: ["d9go"],
+    parts: {
+      mirror: ["সমতল দর্পণ", "মসৃণ ও চকচকে তল, তাই এখানে নিয়মিত প্রতিফলন হয় এবং স্পষ্ট প্রতিবিম্ব তৈরি হয়।"],
+      normal: ["অভিলম্ব", "যে বিন্দুতে আলো পড়ে, সেখানে দর্পণের ওপর ৯০° কোণে আঁকা রেখা। কোণগুলো এর সাথেই মাপা হয়।"],
+      torch: ["টর্চ", "আলোর উৎস। টর্চ সরালে আপতন কোণ বদলায়, আর প্রতিফলিত আলো সমান কোণে অন্য দিকে সরে যায়।"],
+      incident: ["আপতিত রশ্মি", "যে রশ্মি দর্পণে এসে পড়ে। এটি অভিলম্বের সাথে যে কোণ করে, তা আপতন কোণ (এখানে ৫০°)।"],
+      reflected: ["প্রতিফলিত রশ্মি", "দর্পণ থেকে ফিরে যাওয়া রশ্মি। অভিলম্বের সাথে এর কোণ প্রতিফলন কোণ (৫০°)।"],
+      angles: ["প্রতিফলনের নিয়ম", "আপতন কোণ = প্রতিফলন কোণ। আলো অভিলম্ব বরাবর পড়লে দুটিই ০°, আলো একই পথে ফেরে। দর্পণের তলের সাথে কোণ মাপলে ৯০° থেকে বিয়োগ করতে হবে।"],
+      periscope: ["পেরিস্কোপ", "দুটি সমতল দর্পণ টিউবের দেয়ালের সাথে ৪৫° কোণে ও পরস্পর সমান্তরাল। আলো দুবার প্রতিফলিত হয়ে বাধার ওপাশের দৃশ্য চোখে আনে।"]
+    }
+  },
+  "c6-science-10": {
+    title: "দূরত্ব বনাম সরণ: আনিলার হাঁটা",
+    intro: "“চালাও” চাপলে আনিলা দক্ষিণে ১০ মিটার গিয়ে উত্তরে ৪ মিটার ফিরবে। দেখো, মোট পথ (দূরত্ব) আর শুরু থেকে শেষ পর্যন্ত সোজা দূরত্ব (সরণ) কেন আলাদা।",
+    animated: true,
+    svg: `<svg viewBox="0 0 680 320" role="img" aria-label="একটি সোজা রাস্তায় ১ মিটার পরপর দাগ; আনিলা শূন্য বিন্দু থেকে ডানে দক্ষিণ দিকে ১০ মিটার যায়, তারপর ৪ মিটার বাঁয়ে উত্তরে ফেরে; ওপরে দূরত্ব ১৪ মিটার আর নিচে সরণ ৬ মিটার দেখানো">
+      <defs><marker id="d10a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs>
+      <rect width="680" height="320" fill="#f7fbef"/>
+      <g data-part="road"><rect x="40" y="170" width="600" height="34" fill="#cfd6dd"/>${Array.from({length:11}, (_,i) => `<line x1="${60+i*56}" y1="170" x2="${60+i*56}" y2="204" stroke="#fff" stroke-width="2"/><text x="${60+i*56}" y="222" text-anchor="middle" font-size="12" fill="#333">${["০","১","২","৩","৪","৫","৬","৭","৮","৯","১০"][i]}</text>`).join("")}
+        <text x="50" y="250" font-size="13" font-weight="700" fill="#1f3a6e">← উত্তর</text><text x="630" y="250" text-anchor="end" font-size="13" font-weight="700" fill="#1f3a6e">দক্ষিণ →</text></g>
+      <g data-part="start"><circle cx="60" cy="187" r="9" fill="#3b6fd1"/><text x="60" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a6e">শুরু</text></g>
+      <g data-part="walker"><g><animateTransform attributeName="transform" type="translate" values="0 0;560 0;336 0" keyTimes="0;.7;1" begin="indefinite" dur="6s" fill="freeze" id="d10go"/>
+        <circle cx="60" cy="132" r="10" fill="#c08457"/><path d="M60 142 V164 M60 150 L48 158 M60 150 L72 158 M60 164 L50 178 M60 164 L70 178" stroke="#7a4fb3" stroke-width="5" stroke-linecap="round"/></g></g>
+      <g data-part="distance" opacity="0"><animate attributeName="opacity" values="0;1" begin="d10go.end" dur="0.5s" fill="freeze"/>
+        <path d="M60 96 H620" stroke="#e2553f" stroke-width="3" marker-end="url(#d10a)"/><path d="M620 110 H396" stroke="#e2553f" stroke-width="3" marker-end="url(#d10a)"/>
+        <rect x="190" y="40" width="300" height="34" rx="17" fill="#fff" stroke="#e2553f" stroke-width="2"/><text x="340" y="63" text-anchor="middle" font-size="15" font-weight="800" fill="#a8340f">দূরত্ব = ১০ + ৪ = ১৪ মিটার</text></g>
+      <g data-part="displacement" opacity="0"><animate attributeName="opacity" values="0;1" begin="d10go.end+0.6s" dur="0.5s" fill="freeze"/>
+        <path d="M60 266 H396" stroke="#2f8f83" stroke-width="5" marker-end="url(#d10a)"/>
+        <rect x="120" y="276" width="340" height="34" rx="17" fill="#fff" stroke="#2f8f83" stroke-width="2"/><text x="290" y="299" text-anchor="middle" font-size="15" font-weight="800" fill="#1f6b62">সরণ = ১০ − ৪ = ৬ মিটার (দক্ষিণে)</text></g>
+    </svg>`,
+    start: ["d10go"],
+    parts: {
+      road: ["সোজা রাস্তা", "প্রতি দাগ ১ মিটার। শূন্য থেকে ডানে গেলে দক্ষিণ, বাঁয়ে গেলে উত্তর।"],
+      start: ["শুরুর বিন্দু (প্রসঙ্গ-কাঠামো)", "এই বিন্দুর সাপেক্ষেই আনিলার অবস্থান মাপা হচ্ছে।"],
+      walker: ["আনিলা", "প্রথমে দক্ষিণে ১০ মিটার, তারপর উল্টো দিকে উত্তরে ৪ মিটার হাঁটে।"],
+      distance: ["দূরত্ব", "দিক না দেখে মোট যতটুকু পথ হাঁটা হলো: ১০ + ৪ = ১৪ মিটার।"],
+      displacement: ["সরণ", "শুরু থেকে শেষ অবস্থান পর্যন্ত নির্দিষ্ট দিকে সোজা দূরত্ব: ১০ − ৪ = ৬ মিটার দক্ষিণে। ১৪ সেকেন্ডে হাঁটলে দ্রুতি ১ মি/সে, কিন্তু বেগ ৬ ÷ ১৪ ≈ ০.৪৩ মি/সে দক্ষিণে।"]
+    }
   }
 });

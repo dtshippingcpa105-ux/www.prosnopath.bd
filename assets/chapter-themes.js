@@ -537,8 +537,87 @@
   ${tag(label, 30, 230, "#ffffff", "#8a4b12")}
 </svg>`;
 
+
+  /* ---------- ৬ষ্ঠ শ্রেণি বিজ্ঞান: অধ্যায় ৬–১০ দৃশ্য ---------- */
+  const senseScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="পাঁচ ইন্দ্রিয়ের মেলা: মাঝে একটি মস্তিষ্ক, তার চারদিকে চোখ, কান, নাক, জিহ্বা ও হাতের তালু, প্রতিটি থেকে রঙিন রেখা মস্তিষ্কে খবর পাঠাচ্ছে">
+  <rect width="480" height="300" fill="#fbf3ff"/>
+  ${[[90,70,"#3b6fd1"],[390,70,"#e2553f"],[70,190,"#2f8f83"],[410,190,"#e8a317"],[240,250,"#7a4fb3"]].map(([x,y,c]) => `<path d="M240 140 L${x} ${y}" stroke="${c}" stroke-width="3" stroke-dasharray="7 6"/>`).join("")}
+  <g transform="translate(240 135)"><ellipse rx="62" ry="46" fill="#f6b8c8" stroke="#b5476b" stroke-width="3"/><path d="M-40 -10 q15 -22 32 -4 q14 -24 30 -2 q16 -16 22 8 M-46 14 q20 12 40 0 q20 14 44 -2" fill="none" stroke="#b5476b" stroke-width="3"/><text y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#7a2a45">মস্তিষ্ক</text></g>
+  <g transform="translate(90 70)"><ellipse rx="34" ry="18" fill="#fff" stroke="#3b6fd1" stroke-width="3"/><circle r="11" fill="#5b3a8a"/><circle r="5" fill="#111"/></g>
+  <g transform="translate(390 70)"><path d="M-12 -28 C18 -34 26 -4 10 10 C0 18 4 30 -8 28 C-20 26 -26 -24 -12 -28Z" fill="#f2c4a0" stroke="#e2553f" stroke-width="3"/><path d="M-4 -14 C8 -16 10 -2 2 4" fill="none" stroke="#e2553f" stroke-width="2"/></g>
+  <g transform="translate(70 190)"><path d="M0 -30 C10 -10 16 6 14 16 C8 24 -8 24 -14 16 C-16 6 -10 -10 0 -30Z" fill="#f2c4a0" stroke="#2f8f83" stroke-width="3"/><circle cx="-6" cy="14" r="3" fill="#2f8f83"/><circle cx="6" cy="14" r="3" fill="#2f8f83"/></g>
+  <g transform="translate(410 190)"><path d="M-26 -8 C-26 -24 26 -24 26 -8 C26 22 -26 22 -26 -8Z" fill="#f28b9a" stroke="#e8a317" stroke-width="3"/><path d="M0 -14 V12" stroke="#c2566a" stroke-width="2"/></g>
+  <g transform="translate(240 250)"><path d="M-24 18 V-6 C-24 -14 -14 -14 -14 -6 V-24 C-14 -32 -4 -32 -4 -24 V-28 C-4 -36 6 -36 6 -28 V-22 C6 -30 16 -30 16 -22 V6 C16 22 4 26 -6 26 C-16 26 -24 24 -24 18Z" fill="#f2c4a0" stroke="#7a4fb3" stroke-width="3"/></g>
+  ${tag(label, 20, 12, "#ffffff", "#5b2a6e")}
+</svg>`;
+
+  const matterLabScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="রান্নাঘর-ল্যাব: চুলার ওপর অ্যালুমিনিয়ামের পাতিলে পানি ফুটছে, পাশে থার্মোমিটারে ১০০ ডিগ্রি; টেবিলে বরফের টুকরা, গলন্ত মোমবাতি, ব্যাটারি-বাল্বের জ্বলন্ত বর্তনী আর হাতুড়ির পাশে ভাঙা কয়লা">
+  <rect width="480" height="300" fill="#fff6ec"/><rect y="232" width="480" height="68" fill="#d9b58c"/>
+  <g transform="translate(40 120)"><rect x="0" y="80" width="120" height="30" rx="6" fill="#4a5568"/><path d="M40 80 C30 64 40 56 44 46 C48 56 58 64 50 80Z" fill="#f39c3d"/><path d="M76 80 C66 64 76 56 80 46 C84 56 94 64 86 80Z" fill="#f39c3d"/>
+  <path d="M10 20 H110 L102 72 H18 Z" fill="#c9d1d9" stroke="#7a8794" stroke-width="3"/><rect x="18" y="24" width="84" height="16" fill="#7cc4e8"/>${[0,1,2].map(i => `<path d="M${36+i*22} 16 q-8 -14 0 -28 q8 -14 0 -28" fill="none" stroke="#9aa6b2" stroke-width="3" opacity=".8"/>`).join("")}</g>
+  <g transform="translate(178 70)"><rect x="0" y="0" width="12" height="120" rx="6" fill="#fff" stroke="#6b7280" stroke-width="2"/><rect x="3" y="16" width="6" height="100" fill="#e2553f"/><circle cx="6" cy="122" r="10" fill="#e2553f"/><text x="20" y="22" font-size="13" font-weight="800" fill="#a8340f">১০০°C</text></g>
+  <g transform="translate(240 186)">${[[0,0],[22,6],[10,-14]].map(([x,y]) => `<rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="#dff3ff" stroke="#6aa9d6" stroke-width="2"/>`).join("")}<text x="18" y="44" font-size="11" font-weight="700" fill="#1d5f91">০°C</text></g>
+  <g transform="translate(318 130)"><rect x="0" y="30" width="20" height="72" fill="#f7f1c7" stroke="#b8a24a" stroke-width="2"/><path d="M10 30 C2 18 8 10 10 0 C12 10 18 18 10 30Z" fill="#f39c3d"/><path d="M2 40 q-6 14 -2 26" stroke="#f7f1c7" stroke-width="5" fill="none"/></g>
+  <g transform="translate(360 150)"><rect x="0" y="20" width="46" height="62" rx="6" fill="#3b6fd1"/><text x="14" y="42" font-size="16" font-weight="800" fill="#fff">+</text><path d="M46 40 H92 V20 M46 70 H100 V20" fill="none" stroke="#c2562a" stroke-width="3"/><circle cx="96" cy="10" r="12" fill="#ffe27a" stroke="#c28a12" stroke-width="2"/>${[0,60,120,180,240,300].map(a => `<line x1="96" y1="-8" x2="96" y2="-16" stroke="#f5b82e" stroke-width="3" transform="rotate(${a} 96 10)"/>`).join("")}</g>
+  <g transform="translate(250 250)"><rect x="0" y="0" width="60" height="10" rx="4" fill="#8a5a2b" transform="rotate(-20)"/><rect x="-6" y="-14" width="24" height="18" rx="3" fill="#4a5568" transform="rotate(-20)"/>${[[70,6],[84,0],[92,12],[78,16]].map(([x,y]) => `<path d="M${x} ${y} l8 -4 l4 8 l-9 3z" fill="#222"/>`).join("")}</g>
+  ${tag(label, 20, 12, "#ffffff", "#8a3b12")}
+</svg>`;
+
+  const mixtureScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="মিশ্রণের কারখানা: বাঁয়ে ফানেলে ফিল্টার কাগজ দিয়ে কাদাপানি ছেঁকে নিচের বিকারে পরিষ্কার পানি পড়ছে; মাঝে তিনটি টেস্টটিউবে হালকা থেকে গাঢ় নীল তুঁতের দ্রবণ; ডানে এক গ্লাস দুধ আর কাদাপানির গ্লাস যার তলায় মাটি জমেছে">
+  <rect width="480" height="300" fill="#eefaf6"/><rect y="250" width="480" height="50" fill="#bfe3d6"/>
+  <g transform="translate(40 60)"><rect x="56" y="0" width="8" height="190" fill="#6b7280"/><rect x="20" y="70" width="60" height="6" rx="3" fill="#6b7280"/>
+  <path d="M0 40 H72 L44 80 V104 H28 V80 Z" fill="#fff" stroke="#6b7280" stroke-width="3"/><path d="M8 44 H64 L40 76 H32 Z" fill="#a87c52"/><path d="M14 44 L36 76 L58 44" fill="none" stroke="#fff" stroke-width="2"/>
+  <circle cx="36" cy="120" r="4" fill="#7cc4e8"/><path d="M4 140 V190 H68 V140" fill="none" stroke="#6b7280" stroke-width="3"/><rect x="7" y="160" width="58" height="28" fill="#bfe6f7"/></g>
+  <g transform="translate(180 90)"><rect x="-10" y="110" width="140" height="10" rx="4" fill="#8a5a2b"/>${["#cde9fb","#7fbdf0","#2f6fd1"].map((c,i) => `<rect x="${i*44}" y="0" width="26" height="110" rx="13" fill="#fff" stroke="#6b7280" stroke-width="2"/><rect x="${i*44+3}" y="44" width="20" height="62" rx="10" fill="${c}"/>`).join("")}
+  <text x="56" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4f91">পাতলা → ঘন</text></g>
+  <g transform="translate(350 120)"><path d="M0 0 H44 L40 110 H4 Z" fill="#fff" stroke="#6b7280" stroke-width="2"/><path d="M3 20 H41 L40 108 H4 Z" fill="#fbfaf2"/><text x="22" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#555">দুধ</text>
+  <path d="M60 0 H104 L100 110 H64 Z" fill="#fff" stroke="#6b7280" stroke-width="2"/><path d="M63 20 H101 L100 92 H64 Z" fill="#d8c4a4"/><path d="M64 92 H100 L100 108 H64 Z" fill="#7a5a3a"/><text x="82" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#555">কাদাপানি</text></g>
+  ${tag(label, 20, 12, "#ffffff", "#0f5a5a")}
+</svg>`;
+
+  const mirrorScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="আয়না-ঘর: সূর্য থেকে সোজা আলোকরশ্মি একটি আয়নায় পড়ে সমান কোণে প্রতিফলিত হচ্ছে; আয়নার সামনে একটি মেয়ে ও আয়নার পেছনে তার সমান মাপের উল্টো-পাশের প্রতিবিম্ব; ডানে দেয়ালের পেছন থেকে পেরিস্কোপ দিয়ে ফুল দেখা">
+  <rect width="480" height="300" fill="#eef3ff"/><rect y="250" width="480" height="50" fill="#c9d6ef"/>
+  <circle cx="60" cy="56" r="26" fill="#ffd166"/>${[0,45,90,135,180,225,270,315].map(a => `<line x1="60" y1="18" x2="60" y2="8" stroke="#f5b82e" stroke-width="3" transform="rotate(${a} 60 56)"/>`).join("")}
+  <path d="M82 72 L170 160 L258 72" fill="none" stroke="#e8a317" stroke-width="3" stroke-dasharray="8 6"/><line x1="170" y1="160" x2="170" y2="66" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="120" y="160" width="100" height="8" fill="#b9d6f2" stroke="#3b6fd1" stroke-width="2"/>
+  <rect x="236" y="120" width="10" height="130" fill="#b9d6f2" stroke="#3b6fd1" stroke-width="2"/>
+  <g transform="translate(196 196)"><circle r="10" fill="#c08457"/><path d="M0 10 V40 M0 22 L-12 14 M0 22 L12 30 M0 40 L-8 54 M0 40 L8 54" stroke="#e2553f" stroke-width="5" stroke-linecap="round"/></g>
+  <g transform="translate(286 196)" opacity=".55"><circle r="10" fill="#c08457"/><path d="M0 10 V40 M0 22 L12 14 M0 22 L-12 30 M0 40 L-8 54 M0 40 L8 54" stroke="#e2553f" stroke-width="5" stroke-linecap="round"/></g>
+  <path d="M206 266 H236 M256 266 H276" stroke="#3b6fd1" stroke-width="2"/><text x="241" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#1f3a6e">সমান দূরত্ব</text>
+  <g transform="translate(356 96)"><rect x="34" y="40" width="18" height="114" fill="#a8a29e"/><rect x="0" y="0" width="22" height="130" fill="#e7d3b5" stroke="#8a5a2b" stroke-width="2"/><rect x="-24" y="0" width="24" height="22" fill="#e7d3b5" stroke="#8a5a2b" stroke-width="2"/><rect x="22" y="108" width="24" height="22" fill="#e7d3b5" stroke="#8a5a2b" stroke-width="2"/>
+  <line x1="2" y1="2" x2="20" y2="20" stroke="#3b6fd1" stroke-width="4"/><line x1="2" y1="110" x2="20" y2="128" stroke="#3b6fd1" stroke-width="4"/>
+  <g transform="translate(-60 -6)"><circle r="9" fill="#e0557f"/><path d="M0 9 V40" stroke="#3f8a4a" stroke-width="3"/></g></g>
+  ${tag(label, 20, 230, "#ffffff", "#1f3a6e")}
+</svg>`;
+
+  const motionScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="গতির মাঠ: ওপরে রেললাইনে চলন্ত ট্রেন ও প্ল্যাটফর্মে দাঁড়ানো একজন; মাঝে সাইকেল চালানো এক কিশোর, যার চাকা ঘুরছে; পাশে দেয়ালঘড়ির দোলক ও সিলিং ফ্যান; নিচে দৌড়ের ট্র্যাকে স্টপ-ওয়াচ হাতে একজন">
+  <rect width="480" height="300" fill="#f3faeb"/>
+  <rect y="78" width="480" height="8" fill="#6b7280"/>${Array.from({length:16}, (_,i) => `<rect x="${i*30}" y="86" width="16" height="5" fill="#8a5a2b"/>`).join("")}
+  <g transform="translate(150 34)"><rect width="150" height="44" rx="10" fill="#2f8f83"/>${[0,1,2,3].map(i => `<rect x="${12+i*34}" y="10" width="22" height="16" rx="3" fill="#dff3ef"/>`).join("")}<circle cx="30" cy="46" r="7" fill="#333"/><circle cx="120" cy="46" r="7" fill="#333"/></g>
+  ${[0,1,2].map(i => `<path d="M${112-i*14} ${46+i*10} h-30" stroke="#2f8f83" stroke-width="3" stroke-linecap="round" opacity="${0.7-i*0.2}"/>`).join("")}
+  <g transform="translate(360 40)"><circle r="7" fill="#c08457"/><path d="M0 7 V28 M0 28 L-6 38 M0 28 L6 38" stroke="#7a4fb3" stroke-width="4" stroke-linecap="round"/></g>
+  <g transform="translate(70 170)"><circle cx="0" cy="40" r="22" fill="none" stroke="#333" stroke-width="4"/><circle cx="70" cy="40" r="22" fill="none" stroke="#333" stroke-width="4"/><path d="M0 40 L30 10 L60 10 L70 40 M30 10 L40 40 L0 40 M40 40 L60 10" fill="none" stroke="#e2553f" stroke-width="4"/>
+  ${[0,60,120].map(a => `<line x1="0" y1="22" x2="0" y2="58" stroke="#666" stroke-width="1.5" transform="rotate(${a} 0 40)"/><line x1="70" y1="22" x2="70" y2="58" stroke="#666" stroke-width="1.5" transform="rotate(${a} 70 40)"/>`).join("")}
+  <circle cx="34" cy="-16" r="9" fill="#c08457"/><path d="M34 -7 L40 14 M38 0 L58 8" stroke="#3b6fd1" stroke-width="5" stroke-linecap="round"/><path d="M-30 40 a30 30 0 0 1 10 -22" fill="none" stroke="#e2553f" stroke-width="2" marker-end=""/></g>
+  <g transform="translate(250 120)"><rect x="-26" y="0" width="52" height="110" rx="8" fill="#8a5a2b"/><circle cy="24" r="18" fill="#fff" stroke="#5b3a1a" stroke-width="2"/><path d="M0 24 V12 M0 24 L8 28" stroke="#333" stroke-width="2"/>
+  <line x1="0" y1="46" x2="-14" y2="94" stroke="#c9a227" stroke-width="3"/><circle cx="-14" cy="96" r="7" fill="#e8b83a"/><path d="M-22 100 a22 22 0 0 0 30 0" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="3 3"/></g>
+  <g transform="translate(400 150)"><circle r="6" fill="#4a5568"/>${[0,120,240].map(a => `<ellipse cx="0" cy="-26" rx="8" ry="24" fill="#9aa6b2" transform="rotate(${a})"/>`).join("")}<path d="M34 -20 a40 40 0 0 1 0 40" fill="none" stroke="#2f8f83" stroke-width="2"/></g>
+  <path d="M0 262 H480" stroke="#e2553f" stroke-width="22"/><path d="M0 262 H480" stroke="#fff" stroke-width="2" stroke-dasharray="20 14"/>
+  ${tag(label, 300, 210, "#ffffff", "#1f5f2a")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
+    "c6-science-6": { name: "পাঁচ ইন্দ্রিয়ের মেলা", line: "চোখ, কান, নাক, জিহ্বা আর ত্বক — পাঁচ সংবাদদাতা প্রতিমুহূর্তে মস্তিষ্কে খবর পাঠায়।", svg: () => senseScene("সংবেদী অঙ্গ"), colorful: true },
+    "c6-science-7": { name: "রান্নাঘরের ল্যাব", line: "ফুটন্ত পানি ১০০°, গলন্ত বরফ ০°, জ্বলে ওঠা বাল্ব আর হাতুড়ির ঘায়ে ভাঙা কয়লা — পদার্থ চেনার পরীক্ষাগার।", svg: () => matterLabScene("পদার্থের বৈশিষ্ট্য"), colorful: true },
+    "c6-science-8": { name: "মিশ্রণের কারখানা", line: "ছাঁকনিতে কাদা আটকায়, তুঁতের নীল গাঢ় হয়, দুধ থাকে কলয়েড আর কাদাপানি জমায় তলানি।", svg: () => mixtureScene("মিশ্রণ"), colorful: true },
+    "c6-science-9": { name: "আয়না-ঘর", line: "আলো চলে সোজা পথে, আয়নায় ফেরে সমান কোণে — আর পেরিস্কোপে দেয়ালের ওপাশের ফুল।", svg: () => mirrorScene("আলোর ঘটনা"), colorful: true },
+    "c6-science-10": { name: "গতির মাঠ", line: "চলন্ত ট্রেন, ঘুরন্ত চাকা, দুলন্ত দোলক আর স্টপ-ওয়াচে মাপা দৌড় — কে স্থির, কে গতিশীল, তা নির্ভর করে কার চোখে দেখছ।", svg: () => motionScene("গতি"), colorful: true },
     "c6-english2-11": { name: "Letter and Inbox", line: "কাগজের চিঠির আট অংশ আর ল্যাপটপের e-mail-এর To ও Subject — দুই পথেই ভদ্র ভাষায় কাজের কথা।", svg: () => mailScene("Letters and E-mails"), colorful: true },
     "c6-english2-12": { name: "The Paragraph Sandwich", line: "ওপরে topic sentence, মাঝে body, নিচে concluding sentence — আর point খুঁজতে মাকড়সা-নকশা spidergram।", svg: () => sandwichScene("Writing Paragraphs"), colorful: true },
     "c6-bangla2-5": { name: "শব্দের অর্থ-রাজ্য", line: "কুল গাছে ফল, নদীর কূলে নৌকা — উচ্চারণ এক, অর্থ আলাদা। আর নয়ন, লোচন, আঁখি — নাম আলাদা, অর্থ এক।", svg: () => meaningScene("বাগর্থ"), colorful: true },
