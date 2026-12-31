@@ -985,6 +985,62 @@
   ${tag(label, 14, 14, "#ffffff", "#2a5a3a")}
 </svg>`;
 
+  const minarTimelineScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="ভোরের লাল সূর্যের সামনে শহিদ মিনারের মতো স্তম্ভের সারি; নিচে সময়রেখায় ১৯৫২, ১৯৫৪, ১৯৬৬, ১৯৬৯, ১৯৭০ ও ১৯৭১ — প্রতিটি সালে একটি করে আলোর বিন্দু">
+  <rect width="480" height="300" fill="#f4f7f2"/>
+  <circle cx="240" cy="118" r="58" fill="#d8312a"/>
+  <rect x="150" y="196" width="180" height="10" fill="#9aa39a"/>
+  ${[[170,120,22],[200,96,22],[240,70,26],[280,96,22],[310,120,22]].map(([x,y,w]) => `<g><rect x="${x-w/2}" y="${y}" width="${w}" height="${196-y}" fill="none" stroke="#2f3a33" stroke-width="5"/>${y<100?`<path d="M${x-w/2} ${y} q${w/2} -14 ${w} 0" fill="none" stroke="#2f3a33" stroke-width="5"/>`:""}</g>`).join("")}
+  <path d="M30 248 H450" stroke="#1f6f3a" stroke-width="4"/>
+  ${[["১৯৫২","ভাষা"],["১৯৫৪","যুক্তফ্রন্ট"],["১৯৬৬","ছয় দফা"],["১৯৬৯","গণঅভ্যুত্থান"],["১৯৭০","নির্বাচন"],["১৯৭১","বিজয়"]].map(([y,t],i) => `<g transform="translate(${55+i*74} 248)"><circle r="9" fill="${i===5?"#d8312a":"#1f6f3a"}" stroke="#fff" stroke-width="3"/><text y="-16" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a2a">${y}</text><text y="28" text-anchor="middle" font-size="11" fill="#3a4a3f">${t}</text></g>`).join("")}
+  ${tag(label, 14, 14, "#ffffff", "#1f6f3a")}
+</svg>`;
+
+  const festivalWheelScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="মাঝে ‘বাংলাদেশের সংস্কৃতি’ লেখা বৃত্ত; চারপাশে ছয়টি উৎসবের প্রতীক — ঈদের চাঁদ-তারা, পূজার প্রদীপ, বুদ্ধপূর্ণিমার ফানুস, বড়দিনের তারা-গাছ, বৈসাবির জলের ফোঁটা আর নৌকাবাইচের নৌকা">
+  <rect width="480" height="300" fill="#fff8ec"/>
+  <circle cx="240" cy="158" r="56" fill="#e05a2b"/><text x="240" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">বৈচিত্র্যে</text><text x="240" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">ঐক্য</text>
+  ${[["ঈদ",240,62,"#2f8f5a"],["পূজা",360,100,"#e0a21b"],["বুদ্ধপূর্ণিমা",370,216,"#c0732a"],["বড়দিন",240,262,"#c23a3a"],["বৈসাবি",110,216,"#2a8ac0"],["নৌকাবাইচ",120,100,"#6a4ab0"]].map(([t,x,y,c],i) => `<g><path d="M240 158 L${x} ${y}" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="${x}" cy="${y}" r="30" fill="#fff" stroke="${c}" stroke-width="4"/>${[
+    `<path d="M${x-8} ${y-12} a12 12 0 1 0 10 20 a9 9 0 1 1 -10 -20z" fill="${c}"/><circle cx="${x+9}" cy="${y-8}" r="3" fill="${c}"/>`,
+    `<ellipse cx="${x}" cy="${y+8}" rx="12" ry="4" fill="${c}"/><path d="M${x} ${y-12} c6 8 5 14 0 17 c-5 -3 -6 -9 0 -17z" fill="#ff7a2b"/>`,
+    `<path d="M${x-9} ${y-12} h18 l4 22 h-26z" fill="${c}" opacity=".85"/><path d="M${x} ${y+10} v8" stroke="${c}" stroke-width="2"/>`,
+    `<path d="M${x} ${y-14} l12 22 h-24z" fill="#2f8f5a"/><rect x="${x-3}" y="${y+8}" width="6" height="6" fill="#7a4a2a"/><circle cx="${x}" cy="${y-15}" r="3" fill="#e0a21b"/>`,
+    `<path d="M${x} ${y-14} c10 14 10 22 0 24 c-10 -2 -10 -10 0 -24z" fill="${c}"/>`,
+    `<path d="M${x-18} ${y+2} q18 10 36 0 l-4 6 h-28z" fill="${c}"/>${[0,1,2,3].map(k=>`<path d="M${x-10+k*7} ${y+2} l-4 -10" stroke="${c}" stroke-width="2"/>`).join("")}`][i]}<text x="${x}" y="${y+46}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${t}</text></g>`).join("")}
+  ${tag(label, 14, 14, "#ffffff", "#9a3a12")}
+</svg>`;
+
+  const familyNestScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="একটি ঘরের ভেতরে পরিবারের সদস্যরা — দাদা-দাদি, মা-বাবা, ভাইবোন — মাঝে ছোট্ট শিশু; প্রত্যেকের কাছ থেকে শিশুর দিকে তীর, তীরে লেখা ভাষা, শৃঙ্খলা, সহযোগিতা, আত্মপরিচয়">
+  <rect width="480" height="300" fill="#f3f6fb"/>
+  <path d="M60 120 L240 34 L420 120z" fill="#c2563a"/><rect x="76" y="118" width="328" height="160" rx="6" fill="#fff6ea" stroke="#c2563a" stroke-width="3"/>
+  <g transform="translate(240 200)"><circle r="26" fill="#ffd36b"/><circle cx="-8" cy="-4" r="3" fill="#333"/><circle cx="8" cy="-4" r="3" fill="#333"/><path d="M-8 8 q8 7 16 0" stroke="#333" stroke-width="2" fill="none"/><text y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4a10">শিশু</text></g>
+  ${[["মা","ভাষা",140,160,"#d24a6a"],["বাবা","শৃঙ্খলা",340,160,"#3b6fd1"],["ভাইবোন","সহযোগিতা",130,246,"#2f8f83"],["দাদা-দাদি","আত্মপরিচয়",350,246,"#8a5ac0"]].map(([n,w,x,y,c]) => `<g><path d="M${x} ${y} L${x+(240-x)*0.62} ${y+(200-y)*0.62}" stroke="${c}" stroke-width="3" marker-end="url(#fnArr)"/><circle cx="${x}" cy="${y}" r="20" fill="${c}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${n.length>4?n.slice(0,4):n}</text><rect x="${(x+240)/2-36}" y="${(y+200)/2-24}" width="72" height="20" rx="10" fill="#fff" stroke="${c}"/><text x="${(x+240)/2}" y="${(y+200)/2-9}" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${w}</text></g>`).join("")}
+  <defs><marker id="fnArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#555"/></marker></defs>
+  ${tag(label, 14, 14, "#ffffff", "#9a3a22")}
+</svg>`;
+
+  const tradePortScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাঁয়ে ধানক্ষেত ও কৃষক, মাঝে পোশাক কারখানা, ডানে সমুদ্রবন্দরে কনটেইনার জাহাজ; ওপরে দুটি দণ্ড — আমদানি ৬৬,৭২৫ ও রপ্তানি ৪৪,৪৭৫ মিলিয়ন ডলার (২০২৩-২৪)">
+  <rect width="480" height="300" fill="#eef5fb"/>
+  <rect y="210" width="160" height="90" fill="#8cc26a"/>${Array.from({length: 8}, (_, i) => `<path d="M${10+i*19} 300 q6 -30 10 -64" stroke="#5a9a3a" stroke-width="3" fill="none"/>`).join("")}
+  <g transform="translate(176 140)"><rect width="120" height="70" fill="#8aa0c0"/><path d="M0 0 l30 -22 v22 l30 -22 v22 l30 -22 v22 l30 -22 v22z" fill="#6a80a0"/><rect x="96" y="-50" width="12" height="50" fill="#6a80a0"/>${[0,1,2,3].map(k=>`<rect x="${10+k*28}" y="20" width="18" height="14" fill="#fff"/>`).join("")}<text x="60" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">তৈরি পোশাক</text></g>
+  <rect x="296" y="230" width="184" height="70" fill="#5a9ad0"/>
+  <g transform="translate(330 196)"><path d="M0 34 h130 l-14 22 h-104z" fill="#334a6a"/>${[["#e2553f",0],["#e8a317",30],["#2f8f83",60],["#3b6fd1",90]].map(([c,x])=>`<rect x="${10+x}" y="6" width="26" height="28" fill="${c}"/>`).join("")}</g>
+  <g font-size="12" font-weight="700"><text x="300" y="66" fill="#7a2f12">আমদানি</text><rect x="360" y="54" width="100" height="16" fill="#e2553f"/><text x="300" y="98" fill="#1f5a3a">রপ্তানি</text><rect x="360" y="86" width="67" height="16" fill="#2f8f5a"/><text x="300" y="124" font-size="10" fill="#445">২০২৩-২৪, মিলিয়ন ডলার: ৬৬,৭২৫ বনাম ৪৪,৪৭৫</text></g>
+  ${tag(label, 14, 14, "#ffffff", "#1f4a7a")}
+</svg>`;
+
+  const citizenPillarsScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="তিনটি স্তম্ভ — বুদ্ধিমত্তা, আত্মসংযম, বিবেক-বিচার — একটি ছাদ ধরে আছে, ছাদে লেখা সুনাগরিক; পাশে একটি ব্যালট বাক্স ও আইনের বই">
+  <rect width="480" height="300" fill="#f2f6f4"/>
+  <path d="M90 92 L240 40 L390 92z" fill="#1f6f5a"/><rect x="90" y="92" width="300" height="20" fill="#2a8a70"/><text x="240" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">সুনাগরিক</text>
+  ${[["বুদ্ধিমত্তা",130,"#3b6fd1"],["আত্মসংযম",240,"#e8a317"],["বিবেক-বিচার",350,"#d24a6a"]].map(([t,x,c]) => `<g><rect x="${x-24}" y="112" width="48" height="128" fill="${c}"/>${[0,1,2].map(k=>`<path d="M${x-14+k*14} 118 v116" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`).join("")}<rect x="${x-32}" y="240" width="64" height="12" fill="${c}"/><text x="${x}" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${t}</text></g>`).join("")}
+  <rect x="70" y="252" width="340" height="6" fill="#9aa"/>
+  <g transform="translate(418 196)"><rect width="44" height="40" rx="4" fill="#fff" stroke="#1f6f5a" stroke-width="3"/><rect x="12" y="-6" width="20" height="6" fill="#1f6f5a"/><path d="M14 -16 h16 v14 h-16z" fill="#fff" stroke="#1f6f5a" stroke-width="2"/><text x="22" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6f5a">ভোট</text></g>
+  ${tag(label, 14, 14, "#ffffff", "#1f6f5a")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
     "c6-science-6": { name: "পাঁচ ইন্দ্রিয়ের মেলা", line: "চোখ, কান, নাক, জিহ্বা আর ত্বক — পাঁচ সংবাদদাতা প্রতিমুহূর্তে মস্তিষ্কে খবর পাঠায়।", svg: () => senseScene("সংবেদী অঙ্গ"), colorful: true },
@@ -1039,6 +1095,11 @@
     "c6-bangla-8": { name: "সেকাল-একালের সাঁকো", line: "নৌকা আর খড়ের ঘর থেকে উঁচু দালান — সব বদলেছে, শুধু বদলায়নি কলাপাতায় গরম ভাতে ঘি-এর স্বপ্ন।", svg: () => twoEraScene("কতকাল ধরে"), colorful: true },
     "c6-bangla-9": { name: "দেয়ালের ভাষা", line: "ইটের দেয়ালে ১৯৬৯, ১৯৭১, ১৯৯০ আর ২০২৪ — রেখা আর রঙে লেখা প্রতিবাদের ইতিহাস।", svg: () => posterWallScene("কার্টুন ও পোস্টার"), colorful: true },
     "c6-bangla-10": { name: "প্রথম আলোর দেশ", line: "ধানখেতে ভোরের সূর্য, বনে সুগন্ধি ফুল, আকাশে হাসিমুখ চাঁদ — যে আলোয় প্রথম চোখ মেলা, সেই আলোতেই শেষবার।", svg: () => motherlandScene("জন্মভূমি"), colorful: true },
+    "c7-bgs-1": { name: "শহিদ মিনার থেকে বিজয়", line: "ভোরের লাল সূর্যের সামনে মিনারের স্তম্ভ, নিচে সময়রেখা — বায়ান্ন, চুয়ান্ন, ছেষট্টি, ঊনসত্তর, সত্তর পেরিয়ে একাত্তরের বিজয়।", svg: () => minarTimelineScene("মুক্তিসংগ্রাম"), colorful: true },
+    "c7-bgs-2": { name: "উৎসবের চাকা", line: "ঈদের চাঁদ, পূজার প্রদীপ, পূর্ণিমার ফানুস, বড়দিনের গাছ, বৈসাবির জল আর নৌকাবাইচ — সব মিলে বৈচিত্র্যে ঐক্য।", svg: () => festivalWheelScene("সংস্কৃতি ও বৈচিত্র্য"), colorful: true },
+    "c7-bgs-3": { name: "পরিবারের নীড়", line: "মায়ের কাছে ভাষা, বাবার কাছে শৃঙ্খলা, ভাইবোনের কাছে সহযোগিতা, দাদা-দাদির কাছে আত্মপরিচয় — মাঝে বেড়ে ওঠে শিশু।", svg: () => familyNestScene("পরিবারে শিশু"), colorful: true },
+    "c7-bgs-4": { name: "মাঠ থেকে বন্দর", line: "ধানক্ষেত, পোশাক কারখানা আর কনটেইনার জাহাজ — আর ওপরে আমদানি-রপ্তানির দুই দণ্ডের হিসাব।", svg: () => tradePortScene("বাংলাদেশের অর্থনীতি"), colorful: true },
+    "c7-bgs-5": { name: "সুনাগরিকের তিন স্তম্ভ", line: "বুদ্ধিমত্তা, আত্মসংযম আর বিবেক-বিচার — তিন স্তম্ভে দাঁড়িয়ে আছে সুনাগরিকের ছাদ।", svg: () => citizenPillarsScene("নাগরিক"), colorful: true },
     "c6-bangla-1": {
       name: "সোনালি প্রান্তরের পরীক্ষা",
       line: "উট, গাভি আর ছাগলে ভরা মাঠ — দূর থেকে আসছেন এক পথিক। কে মনে রাখবে আগের দিনের কথা?",
@@ -1160,7 +1221,8 @@
   }
 
   function apply(note, detail) {
-    const fam = family(note.subjectId);
+    // অন্য বিষয়ে (যেমন বাংলাদেশ ও বিশ্বপরিচয়) থিম চালু হয় কেবল নিজস্ব অধ্যায়-দৃশ্য থাকলে।
+    const fam = family(note.subjectId) || (CHAPTERS[note.id] ? "social" : "");
     const main = detail.closest("main");
     if (!fam || !main) return;
     const t = tone(note.classId);
