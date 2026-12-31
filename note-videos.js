@@ -10,5 +10,7 @@ window.NOTE_VIDEOS = {
   "c6-science-8": { src: "assets/video/c6-science-8.mp4", poster: "assets/c6-science-8-poster.jpg", length: "৫:০১" },
   "c6-science-9": { src: "assets/video/c6-science-9.mp4", poster: "assets/c6-science-9-poster.jpg", length: "৫:০১" },
   "c6-science-10": { src: "assets/video/c6-science-10.mp4", poster: "assets/c6-science-10-poster.jpg", length: "৫:০০" },
+  "c7-bangla-1": { src: "assets/video/c7-bangla-1.mp4", poster: "assets/c7-bangla-1-poster.jpg", length: "৫:০০" },
+  "c7-bangla2-5": { src: "assets/video/c7-bangla2-5.mp4", poster: "assets/c7-bangla2-5-poster.jpg", length: "৫:০০" },
   "c7-math-1": { src: "assets/video/c7-math-1.mp4", poster: "assets/c7-math-1-poster.jpg", length: "৭:৩৬", voice: true, practice: true }
 };
