@@ -1027,7 +1027,7 @@
   <g transform="translate(176 140)"><rect width="120" height="70" fill="#8aa0c0"/><path d="M0 0 l30 -22 v22 l30 -22 v22 l30 -22 v22 l30 -22 v22z" fill="#6a80a0"/><rect x="96" y="-50" width="12" height="50" fill="#6a80a0"/>${[0,1,2,3].map(k=>`<rect x="${10+k*28}" y="20" width="18" height="14" fill="#fff"/>`).join("")}<text x="60" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">তৈরি পোশাক</text></g>
   <rect x="296" y="230" width="184" height="70" fill="#5a9ad0"/>
   <g transform="translate(330 196)"><path d="M0 34 h130 l-14 22 h-104z" fill="#334a6a"/>${[["#e2553f",0],["#e8a317",30],["#2f8f83",60],["#3b6fd1",90]].map(([c,x])=>`<rect x="${10+x}" y="6" width="26" height="28" fill="${c}"/>`).join("")}</g>
-  <g font-size="12" font-weight="700"><text x="300" y="66" fill="#7a2f12">আমদানি</text><rect x="360" y="54" width="100" height="16" fill="#e2553f"/><text x="300" y="98" fill="#1f5a3a">রপ্তানি</text><rect x="360" y="86" width="67" height="16" fill="#2f8f5a"/><text x="300" y="124" font-size="10" fill="#445">২০২৩-২৪, মিলিয়ন ডলার: ৬৬,৭২৫ বনাম ৪৪,৪৭৫</text></g>
+  <g font-size="12" font-weight="700"><text x="300" y="66" fill="#7a2f12">আমদানি</text><rect x="360" y="54" width="100" height="16" fill="#e2553f"/><text x="410" y="66" text-anchor="middle" font-size="10" fill="#fff">৬৬,৭২৫</text><text x="300" y="98" fill="#1f5a3a">রপ্তানি</text><rect x="360" y="86" width="67" height="16" fill="#2f8f5a"/><text x="393" y="98" text-anchor="middle" font-size="10" fill="#fff">৪৪,৪৭৫</text><text x="300" y="124" font-size="10" fill="#445">২০২৩-২৪ · মিলিয়ন ডলার</text></g>
   ${tag(label, 14, 14, "#ffffff", "#1f4a7a")}
 </svg>`;
 
