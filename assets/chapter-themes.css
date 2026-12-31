@@ -241,3 +241,15 @@ main.ct-on.ct-ch-c7-bangla2-7 { --ct-ink: #1f3f8a; --ct-accent: #3b6fd1; --ct-so
 main.ct-on.ct-ch-c7-bangla2-8 { --ct-ink: #7a4a10; --ct-accent: #d99a12; --ct-soft: #fdf1d6; --c1: #e2553f; --c2: #3b6fd1; --c3: #2f8f83; --c4: #a07a10; background: radial-gradient(circle at 85% 0, #fbe8b8 0, transparent 45%), #fdfaf2; }
 main.ct-on.ct-ch-c7-bangla2-9 { --ct-ink: #7a2f12; --ct-accent: #c2562a; --ct-soft: #f8e9e0; --c1: #c2562a; --c2: #3b6fd1; --c3: #6b4a2a; --c4: #2f8f83; background: radial-gradient(circle at 10% 0, #f3ddd0 0, transparent 45%), radial-gradient(circle at 90% 0, #dde6f8 0, transparent 40%), #f7f9f4; }
 main.ct-on.ct-ch-c7-bangla2-10 { --ct-ink: #7a2a5a; --ct-accent: #b3418a; --ct-soft: #fae6f1; --c1: #e2553f; --c2: #2f8f83; --c3: #e8a317; --c4: #3b6fd1; background: radial-gradient(circle at 50% 0, #f7d8ea 0, transparent 50%), #fdf6f9; }
+
+/* ৬ষ্ঠ শ্রেণি বাংলা পাঠ ৬–১০ */
+main.ct-on.ct-bangla.ct-ch-c6-bangla-6 { --ct-ink: #1f4f9a; --ct-accent: #2f6fd6; --ct-soft: #eef4fd; --c1: #2f6fd6; --c2: #e2553f; --c3: #2f8f83; --c4: #7b52c7;
+  background: linear-gradient(180deg, #eaf2fd 0%, #fbfdff 60%, #fff8e8 100%); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-7 { --ct-ink: #7a2f12; --ct-accent: #c2562a; --ct-soft: #fff3e4; --c1: #c2562a; --c2: #3b6fd1; --c3: #d24a6a; --c4: #a07a10;
+  background: linear-gradient(180deg, #fff1de 0%, #fffaf2 55%, #fdeee8 100%); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-8 { --ct-ink: #8a4a10; --ct-accent: #c98a1a; --ct-soft: #fdf3df; --c1: #c98a1a; --c2: #2a6aa8; --c3: #4a9a4a; --c4: #8a5a2a;
+  background: linear-gradient(90deg, #fbecd0 0%, #fff9ee 50%, #e9f0f8 100%); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-9 { --ct-ink: #7a2f12; --ct-accent: #c8735a; --ct-soft: #fbece6; --c1: #c8735a; --c2: #1f6f3a; --c3: #e8a317; --c4: #3b6fd1;
+  background: linear-gradient(180deg, #f8e4dc 0%, #fff8f4 60%, #fff6d8 100%); }
+main.ct-on.ct-bangla.ct-ch-c6-bangla-10 { --ct-ink: #2a5a3a; --ct-accent: #ff8a3d; --ct-soft: #eef8e8; --c1: #3f8a34; --c2: #ff8a3d; --c3: #2a8ac0; --c4: #c9a04a;
+  background: linear-gradient(180deg, #ffeed2 0%, #f8fcf2 55%, #e4f4dc 100%); }

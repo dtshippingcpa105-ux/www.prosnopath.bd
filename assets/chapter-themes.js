@@ -921,6 +921,70 @@
   ${tag(label, 14, 14, "#ffffff", "#7a2a5a")}
 </svg>`;
 
+  const serviceHomesScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="নীলপাড় সাদা শাড়ির মতো একটি লম্বা ফিতা চারটি ছোট সেবাঘরকে জুড়েছে — নির্মল হৃদয়, শিশুভবন, নবজীবন আবাস ও প্রেমনিবাস; মাঝখানে একটি জ্বলন্ত প্রদীপ">
+  <rect width="480" height="300" fill="#f3f7fd"/>
+  <path d="M0 196 C120 160 200 236 300 200 S440 170 480 190 L480 214 C440 196 380 228 300 224 S120 186 0 220z" fill="#fff" stroke="#2f6fd6" stroke-width="5"/>
+  <path d="M0 210 C120 176 200 250 300 214 S440 184 480 204" fill="none" stroke="#2f6fd6" stroke-width="2"/>
+  ${[["নির্মল হৃদয়","মৃত্যুপথযাত্রী",58,"#e2553f"],["শিশুভবন","অনাথ শিশু",168,"#e8a317"],["নবজীবন আবাস","প্রতিবন্ধী শিশু",290,"#2f8f83"],["প্রেমনিবাস","কুষ্ঠরোগী",404,"#7b52c7"]].map(([n,w,x,c]) => `<g><rect x="${x-40}" y="104" width="80" height="62" rx="6" fill="${c}"/><path d="M${x-48} 106 L${x} 72 L${x+48} 106z" fill="${c}" opacity=".75"/><rect x="${x-10}" y="134" width="20" height="32" rx="3" fill="#fff"/><text x="${x}" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${n}</text><text x="${x}" y="264" text-anchor="middle" font-size="11" fill="#445">${w}</text></g>`).join("")}
+  <g transform="translate(240 40)"><ellipse cx="0" cy="18" rx="22" ry="7" fill="#c78a2a"/><path d="M0 -10 C10 2 8 12 0 14 C-8 12 -10 2 0 -10z" fill="#ffb347"/><circle cx="0" cy="4" r="22" fill="#ffd36b" opacity=".25"/></g>
+  ${tag(label, 14, 14, "#ffffff", "#1f4f9a")}
+</svg>`;
+
+  const craftStallScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="লোকশিল্পের দোকান: জামদানির নকশা কাটা কাপড়, ফোঁড় তোলা নকশিকাঁথা, পোড়ামাটির কলস, কাঁসার থালা আর গোটানো শীতলপাটি">
+  <rect width="480" height="300" fill="#fff6ea"/>
+  <path d="M20 60 h440 l-20 28 h-400z" fill="#c2562a"/>${Array.from({length: 11}, (_, i) => `<path d="M${40+i*40} 88 q20 16 40 0" fill="${i%2?"#e8a317":"#c2562a"}"/>`).join("")}
+  <rect x="40" y="250" width="400" height="14" fill="#8a5a2a"/>
+  <g transform="translate(52 112)"><rect width="92" height="132" rx="4" fill="#f4f0e6" stroke="#9aa3b8"/>${Array.from({length: 12}, (_, i) => `<path d="M${14+(i%3)*30} ${16+Math.floor(i/3)*30} l8 -8 8 8 -8 8z" fill="#3b6fd1" opacity=".8"/>`).join("")}<text x="46" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3f8a">জামদানি</text></g>
+  <g transform="translate(158 120)"><rect width="100" height="100" rx="4" fill="#fde3e3" stroke="#d24a6a"/><circle cx="50" cy="50" r="26" fill="none" stroke="#d24a6a" stroke-width="3" stroke-dasharray="4 4"/><path d="M50 24 v52 M24 50 h52" stroke="#2f8f83" stroke-width="3" stroke-dasharray="3 4"/><path d="M8 8 h84 v84 h-84z" fill="none" stroke="#e8a317" stroke-width="2" stroke-dasharray="2 4"/><text x="50" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#9a2a4a">নকশিকাঁথা</text></g>
+  <g transform="translate(300 150)"><path d="M10 0 h28 l4 10 c18 8 22 40 6 62 h-48 c-16 -22 -12 -54 6 -62z" fill="#c2562a"/><path d="M-2 40 h52" stroke="#fff3" stroke-width="3"/><text x="24" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2f12">পোড়ামাটি</text></g>
+  <g transform="translate(372 152)"><ellipse cx="34" cy="40" rx="34" ry="12" fill="#e0b040" stroke="#a07a10" stroke-width="2"/><ellipse cx="34" cy="38" rx="22" ry="6" fill="none" stroke="#a07a10"/><text x="34" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5a10">কাঁসা</text></g>
+  <g transform="translate(372 108)"><rect width="70" height="22" rx="11" fill="#d8b46a"/>${Array.from({length: 6}, (_, i) => `<path d="M${8+i*10} 2 v18" stroke="#9a7a3a"/>`).join("")}<text x="35" y="-6" text-anchor="middle" font-size="11" font-weight="700" fill="#6a4a1a">শীতলপাটি</text></g>
+  ${tag(label, 14, 14, "#ffffff", "#7a2f12")}
+</svg>`;
+
+  const twoEraScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="মাঝে একটি স্বপ্নের মেঘে কলাপাতায় গরম ভাত আর ঘি; বাঁয়ে সেকাল — নদীতে নৌকা, খড়ের ঘর; ডানে একাল — দালান; নিচে লেখা: কতকাল ধরে একই স্বপ্ন">
+  <rect width="240" height="300" fill="#fbecd0"/><rect x="240" width="240" height="300" fill="#e4ecf6"/>
+  <text x="120" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#8a4a10">সেকাল</text><text x="360" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#2a4a7a">একাল</text>
+  <rect y="226" width="240" height="74" fill="#7fb3d6"/><path d="M30 238 h80 l-12 14 h-56z" fill="#6b4a2a"/><path d="M68 238 v-34 l22 30z" fill="#fff"/>
+  <g transform="translate(140 160)"><rect width="70" height="66" fill="#d9a35a"/><path d="M-10 4 L35 -30 L80 4z" fill="#c9a04a"/><rect x="26" y="34" width="18" height="32" fill="#6b4a2a"/></g>
+  ${[[270,120,40,106],[320,90,44,136],[372,140,40,86],[420,110,40,116]].map(([x,y,w,h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8aa0c0"/>${Array.from({length: Math.floor(h/24)}, (_, j) => `<rect x="${x+8}" y="${y+8+j*24}" width="10" height="10" fill="#fff"/><rect x="${x+w-18}" y="${y+8+j*24}" width="10" height="10" fill="#fff"/>`).join("")}`).join("")}
+  <rect x="240" y="226" width="240" height="74" fill="#9aa5b2"/>
+  <g transform="translate(240 150)"><ellipse cx="0" cy="0" rx="88" ry="52" fill="#fff" stroke="#c9a04a" stroke-width="3"/><circle cx="-70" cy="58" r="7" fill="#fff" stroke="#c9a04a" stroke-width="2"/><circle cx="-84" cy="74" r="4" fill="#fff" stroke="#c9a04a" stroke-width="2"/><path d="M-56 12 C-30 -28 30 -28 56 12z" fill="#4a9a4a"/><ellipse cx="0" cy="4" rx="34" ry="14" fill="#fffdf6"/><circle cx="20" cy="-2" r="6" fill="#f2c23a"/><text x="0" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#6a4a1a">গরম ভাত · গাওয়া ঘি</text></g>
+  <text x="240" y="286" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">কতকাল ধরে একই স্বপ্ন</text>
+  ${tag(label, 14, 14, "#ffffff", "#8a4a10")}
+</svg>`;
+
+  const posterWallScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="ইটের দেয়ালে চারটি চিত্র: ১৯৬৯ সালের কার্টুনের মতো একটি গরু যার দুধ অন্যদিকে যাচ্ছে, ১৯৭১ সালের পোস্টার ‘সদা জাগ্রত’, ১৯৯০ সালের ব্যঙ্গচিত্রের ফ্রেম, আর ২০২৪ সালের রঙিন গ্রাফিতি; নিচে রঙের স্প্রে ক্যান ও তুলি">
+  <rect width="480" height="300" fill="#c8735a"/>
+  ${Array.from({length: 12}, (_, r) => Array.from({length: 9}, (_, c) => `<rect x="${(r%2?-26:0)+c*56}" y="${r*26}" width="52" height="22" fill="#d6866b" opacity=".55"/>`).join("")).join("")}
+  <g transform="translate(26 62)"><rect width="100" height="120" fill="#fffdf2" stroke="#333" stroke-width="2"/><ellipse cx="48" cy="58" rx="28" ry="16" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="20" cy="50" r="9" fill="#fff" stroke="#333" stroke-width="2"/><path d="M30 74 v14 M64 74 v14" stroke="#333" stroke-width="2"/><path d="M14 92 q-6 8 4 8 M54 74 q18 30 40 14" stroke="#3b6fd1" stroke-width="3" fill="none"/><text x="50" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#333">১৯৬৯</text></g>
+  <g transform="translate(140 50)"><rect width="96" height="132" fill="#1f6f3a"/><circle cx="48" cy="48" r="26" fill="#e2553f"/><text x="48" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">সদা জাগ্রত</text><text x="48" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#f2c23a">১৯৭১</text></g>
+  <g transform="translate(250 66)"><rect width="96" height="116" fill="#fff" stroke="#111" stroke-width="3"/><path d="M14 20 q34 -14 68 0 v54 q-34 16 -68 0z" fill="none" stroke="#111" stroke-width="2"/><circle cx="36" cy="40" r="4" fill="#111"/><circle cx="60" cy="40" r="4" fill="#111"/><path d="M34 60 q14 -8 28 0" stroke="#111" stroke-width="2" fill="none"/><text x="48" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#111">১৯৯০</text></g>
+  <g transform="translate(360 54)"><path d="M0 20 q30 -30 60 0 t50 0 v110 h-110z" fill="#ffd34d"/><path d="M10 60 q40 -40 90 10" stroke="#e2553f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M14 98 q40 20 84 -6" stroke="#3b6fd1" stroke-width="8" fill="none" stroke-linecap="round"/><text x="55" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#5a3a00">২০২৪ গ্রাফিতি</text></g>
+  <g transform="translate(150 214)"><rect width="26" height="54" rx="6" fill="#2f8f83"/><rect x="6" y="-8" width="14" height="10" fill="#666"/><path d="M28 -6 l26 -12 M28 -2 l30 0 M28 2 l26 12" stroke="#2f8f83" stroke-width="2" stroke-dasharray="2 4"/></g>
+  <g transform="translate(300 216)"><rect x="0" y="20" width="70" height="8" rx="4" fill="#8a5a2a"/><path d="M70 18 h18 l8 6 -8 6 h-18z" fill="#7b52c7"/></g>
+  ${tag(label, 14, 14, "#ffffff", "#7a2f12")}
+</svg>`;
+
+  const motherlandScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="ভোরের সূর্য উঠছে সবুজ ধানখেত আর নদীর ওপর; বাঁ পাশে সুগন্ধি ফুলের গাছ, আকাশের অন্য কোণে হাসিমুখ চাঁদের ফালি; মাঝখানে খোলা চোখের প্রতীক, যার ওপর আলো পড়ছে">
+  <defs><linearGradient id="mlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset=".6" stop-color="#ffeed2"/><stop offset="1" stop-color="#eaf6e0"/></linearGradient></defs>
+  <rect width="480" height="300" fill="url(#mlSky)"/>
+  <circle cx="240" cy="196" r="54" fill="#ff8a3d"/><circle cx="240" cy="196" r="80" fill="#ff8a3d" opacity=".18"/>
+  ${Array.from({length: 9}, (_, i) => `<path d="M240 196 L${240+Math.cos(Math.PI+i*Math.PI/8)*130} ${196+Math.sin(Math.PI+i*Math.PI/8)*130}" stroke="#ffb347" stroke-width="3" opacity=".5"/>`).join("")}
+  <path d="M396 64 a24 24 0 1 0 14 40 a20 20 0 1 1 -14 -40z" fill="#fff7c2"/><path d="M380 92 q8 6 16 0" stroke="#c9a04a" stroke-width="2" fill="none"/>
+  <rect y="200" width="480" height="100" fill="#5fae4a"/>${Array.from({length: 16}, (_, i) => `<path d="M${i*32} 300 q14 -46 20 -96" stroke="#3f8a34" stroke-width="3" fill="none"/>`).join("")}
+  <path d="M0 262 C120 244 220 284 480 252 L480 276 C240 300 120 270 0 286z" fill="#7fc3e6"/>
+  <g transform="translate(70 120)"><path d="M0 80 v-70" stroke="#5a7a2a" stroke-width="4"/>${[[0,0],[-16,18],[16,20],[-8,40],[12,44]].map(([x,y]) => `<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a => `<ellipse cx="0" cy="-6" rx="4" ry="7" fill="#fff" transform="rotate(${a})"/>`).join("")}<circle r="3" fill="#ff8a3d"/></g>`).join("")}</g>
+  <g transform="translate(240 120)"><path d="M-46 0 Q0 -36 46 0 Q0 36 -46 0z" fill="#fff" stroke="#2a5a3a" stroke-width="3"/><circle r="15" fill="#2a5a3a"/><circle r="6" fill="#111"/><circle cx="-5" cy="-5" r="3" fill="#fff"/></g>
+  <text x="240" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#7a3a00">প্রথম আলো · শেষ আলো</text>
+  ${tag(label, 14, 14, "#ffffff", "#2a5a3a")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
     "c6-science-6": { name: "পাঁচ ইন্দ্রিয়ের মেলা", line: "চোখ, কান, নাক, জিহ্বা আর ত্বক — পাঁচ সংবাদদাতা প্রতিমুহূর্তে মস্তিষ্কে খবর পাঠায়।", svg: () => senseScene("সংবেদী অঙ্গ"), colorful: true },
@@ -970,6 +1034,11 @@
     "c7-bangla2-8": { name: "থামার মাপকাঠি", line: "রুলারে মাপা বিরতি — কমা ছোট, সেমিকোলন দ্বিগুণ, দাঁড়ি পুরো এক সেকেন্ড; হাইফেন আর ঊর্ধ্বকমায় শূন্য।", svg: () => pauseRulerScene("বিরামচিহ্ন"), colorful: true },
     "c7-bangla2-9": { name: "ণ-ষ-এর মোড়", line: "মোড়ের খুঁটিতে দুই তীর — তৎসম শব্দ গেলে ণ-ষ-এর পথে, বিদেশি, ক্রিয়া আর সমাস গেলে ন-স-এর পথে।", svg: () => crossroadScene("বানান"), colorful: true },
     "c7-bangla2-10": { name: "এক শব্দের অনেক মুখ", line: "‘মাথা’ একটাই, মুখ চারটি — মেধা, আগা, শ্রেষ্ঠ, মস্তক; আর দিন-দীন, কুল-কূলের যমজ-রহস্য।", svg: () => manyFacesScene("শব্দার্থ"), colorful: true },
+    "c6-bangla-6": { name: "নীলপাড় শাড়ির সেবাপথ", line: "নির্মল হৃদয় থেকে প্রেমনিবাস — একটি নীলপাড় সাদা শাড়ির পথ জুড়ে চার সেবাঘর, মাঝে জ্বলছে ভালোবাসার প্রদীপ।", svg: () => serviceHomesScene("মাদার তেরেসা"), colorful: true },
+    "c6-bangla-7": { name: "লোকশিল্পের দোকান", line: "জামদানির নকশা, কাঁথার ফোঁড়, পোড়ামাটির কলস, কাঁসার থালা আর শীতলপাটি — বাংলার কারিগরের হাতের জাদু।", svg: () => craftStallScene("আমাদের লোকশিল্প"), colorful: true },
+    "c6-bangla-8": { name: "সেকাল-একালের সাঁকো", line: "নৌকা আর খড়ের ঘর থেকে উঁচু দালান — সব বদলেছে, শুধু বদলায়নি কলাপাতায় গরম ভাতে ঘি-এর স্বপ্ন।", svg: () => twoEraScene("কতকাল ধরে"), colorful: true },
+    "c6-bangla-9": { name: "দেয়ালের ভাষা", line: "ইটের দেয়ালে ১৯৬৯, ১৯৭১, ১৯৯০ আর ২০২৪ — রেখা আর রঙে লেখা প্রতিবাদের ইতিহাস।", svg: () => posterWallScene("কার্টুন ও পোস্টার"), colorful: true },
+    "c6-bangla-10": { name: "প্রথম আলোর দেশ", line: "ধানখেতে ভোরের সূর্য, বনে সুগন্ধি ফুল, আকাশে হাসিমুখ চাঁদ — যে আলোয় প্রথম চোখ মেলা, সেই আলোতেই শেষবার।", svg: () => motherlandScene("জন্মভূমি"), colorful: true },
     "c6-bangla-1": {
       name: "সোনালি প্রান্তরের পরীক্ষা",
       line: "উট, গাভি আর ছাগলে ভরা মাঠ — দূর থেকে আসছেন এক পথিক। কে মনে রাখবে আগের দিনের কথা?",
