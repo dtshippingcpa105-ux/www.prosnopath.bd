@@ -1041,6 +1041,72 @@
   ${tag(label, 14, 14, "#ffffff", "#1f6f5a")}
 </svg>`;
 
+  const climateStormScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="উপকূলে ঘূর্ণিঝড়ের ঘূর্ণি, নিচে উঁচু ঢেউ; পাশে থার্মোমিটার ও একটি আশ্রয়কেন্দ্র; কোণে সূর্য ও শীতের তুষার-চিহ্ন">
+  <rect width="480" height="300" fill="#eaf3fa"/>
+  <circle cx="420" cy="52" r="26" fill="#f2b233"/>
+  <g transform="translate(170 110)">${[70,52,34,18].map((r,i)=>`<path d="M${-r} 0 A${r} ${r} 0 1 1 0 ${r}" fill="none" stroke="${["#5b7fa6","#3f6b96","#2d5a86","#1d4a76"][i]}" stroke-width="9" stroke-linecap="round"/>`).join("")}<circle r="7" fill="#1d4a76"/></g>
+  <path d="M0 236 Q40 206 80 236 T160 236 T240 236 T320 236 T400 236 T480 236 V300 H0z" fill="#2f7fb8"/>
+  <path d="M0 256 Q40 232 80 256 T160 256 T240 256 T320 256 T400 256 T480 256 V300 H0z" fill="#1f6494"/>
+  <g transform="translate(300 150)"><rect width="66" height="56" fill="#f7f1e3" stroke="#a0522d" stroke-width="3"/><path d="M-8 2 L33 -26 L74 2z" fill="#c0522d"/><rect x="24" y="26" width="18" height="30" fill="#a0522d"/><text x="33" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#a0522d">আশ্রয়</text></g>
+  <g transform="translate(410 110)"><rect x="-7" y="0" width="14" height="96" rx="7" fill="#fff" stroke="#c23b3b" stroke-width="3"/><rect x="-3" y="30" width="6" height="62" fill="#c23b3b"/><circle cy="102" r="12" fill="#c23b3b"/></g>
+  <text x="40" y="286" font-size="14" font-weight="700" fill="#fff">ঢেউ · জলোচ্ছ্বাস</text>
+  ${tag(label, 14, 14, "#ffffff", "#1d4a76")}
+</svg>`;
+
+  const populationStepsScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="ছোট মানুষ-প্রতীকে ভরা একটি মানচিত্র-খণ্ড, পাশে নামতে থাকা বৃদ্ধির হারের সিঁড়ি: ২.৪৮, ২.১৭, ১.৫৯, ১.২২; গ্রাম থেকে শহরের দিকে তীর">
+  <rect width="480" height="300" fill="#fbf4ec"/>
+  <path d="M40 70 L170 56 L200 120 L182 236 L70 250 L34 170z" fill="#f3d9b8" stroke="#b5651d" stroke-width="3"/>
+  ${Array.from({length:24},(_,i)=>{const x=62+(i%6)*20,y=92+Math.floor(i/6)*36,c=["#b5651d","#2e8b7a","#c0392b","#3a5fa8"][i%4];return `<g fill="${c}"><circle cx="${x}" cy="${y}" r="5"/><rect x="${x-5}" y="${y+6}" width="10" height="14" rx="4"/></g>`}).join("")}
+  ${[["২.৪৮",250,110,"১৯৭৪"],["২.১৭",305,140,"১৯৯১"],["১.৫৯",360,170,"২০০১"],["১.২২",415,200,"২০২২"]].map(([v,x,y,yr],i)=>`<g><rect x="${x-24}" y="${y}" width="48" height="${240-y}" fill="${["#c0392b","#d9822b","#e0b12f","#2e8b7a"][i]}"/><text x="${x}" y="${y-8}" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3410">${v}</text><text x="${x}" y="258" text-anchor="middle" font-size="12" fill="#5a3410">${yr}</text></g>`).join("")}
+  <text x="332" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#5a3410">বৃদ্ধির হার (%)</text>
+  ${tag(label, 14, 14, "#ffffff", "#b5651d")}
+</svg>`;
+
+  const shieldLawScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="একটি বড় ঢাল, তার ভেতরে কলম-বই ও হাত ধরা দুই মেয়ে; বাঁ পাশে কাটা চিহ্ন দেওয়া টাকার বান্ডিল ও উপহারের বাক্স; ডান পাশে আইনের দাঁড়িপাল্লা">
+  <rect width="480" height="300" fill="#f6eef7"/>
+  <path d="M240 44 L326 74 V150 Q326 222 240 260 Q154 222 154 150 V74z" fill="#7d3c98" stroke="#4a235a" stroke-width="4"/>
+  <g transform="translate(212 110)" fill="#fff"><circle cx="8" cy="10" r="9"/><path d="M-4 24 h24 l6 46 h-36z"/><circle cx="48" cy="10" r="9"/><path d="M36 24 h24 l6 46 h-36z"/><path d="M20 40 h16" stroke="#fff" stroke-width="5"/></g>
+  <rect x="196" y="196" width="88" height="26" rx="4" fill="#f4d03f"/><text x="240" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#4a235a">শিক্ষা</text>
+  <g transform="translate(40 130)"><rect width="70" height="40" rx="4" fill="#6ab04c"/><text x="35" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">৳৳৳</text><rect x="12" y="52" width="46" height="40" fill="#e17055"/><path d="M12 64 h46 M35 52 v40" stroke="#f4d03f" stroke-width="4"/><path d="M-6 -8 L82 102 M82 -8 L-6 102" stroke="#c0392b" stroke-width="7" stroke-linecap="round"/></g>
+  <g transform="translate(395 120)" stroke="#4a235a" stroke-width="4" fill="none"><path d="M0 0 v90 M-30 90 h60 M-44 14 h88"/><path d="M-44 14 l-16 40 h32z M44 14 l-16 40 h32z" fill="#f4d03f"/></g>
+  <text x="395" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#4a235a">আইন</text>
+  ${tag(label, 14, 14, "#ffffff", "#7d3c98")}
+</svg>`;
+
+  const elderHandsScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="একটি বটগাছের ছায়ায় লাঠি হাতে একজন প্রবীণ ও পাশে একটি শিশু বই হাতে; ডানে বই হাতে এক তরুণী; নিচে দুটি চাকা একসঙ্গে ঘুরছে">
+  <rect width="480" height="300" fill="#f1f7ee"/>
+  <rect x="96" y="120" width="26" height="120" fill="#7a5230"/><circle cx="109" cy="96" r="70" fill="#5c9e4a"/><circle cx="60" cy="118" r="38" fill="#4f8d3f"/><circle cx="160" cy="116" r="40" fill="#6aae56"/>
+  <g transform="translate(170 150)"><circle cx="0" cy="0" r="13" fill="#e8c39e"/><path d="M-10 -6 q10 -14 20 0" fill="#ddd"/><rect x="-14" y="14" width="28" height="48" rx="8" fill="#8e6e53"/><path d="M20 20 v64" stroke="#5a3e28" stroke-width="5" stroke-linecap="round"/></g>
+  <g transform="translate(220 176)"><circle cx="0" cy="0" r="10" fill="#e8c39e"/><rect x="-11" y="11" width="22" height="34" rx="7" fill="#e67e22"/><rect x="-14" y="20" width="16" height="12" fill="#fff" stroke="#2c3e50" stroke-width="2"/></g>
+  <g transform="translate(340 140)"><circle cx="0" cy="0" r="14" fill="#c99a72"/><path d="M-15 -2 q15 -24 30 0 v16 h-30z" fill="#2c3e50"/><path d="M-16 16 h32 l8 66 h-48z" fill="#c0392b"/><rect x="10" y="32" width="22" height="16" fill="#fff" stroke="#2c3e50" stroke-width="2"/></g>
+  ${[[300,262],[380,262]].map(([x,y])=>`<g><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#2c3e50" stroke-width="5"/><path d="M${x-20} ${y} h40 M${x} ${y-20} v40" stroke="#2c3e50" stroke-width="3"/></g>`).join("")}<path d="M300 262 H380" stroke="#2c3e50" stroke-width="5"/>
+  <text x="40" y="282" font-size="14" font-weight="700" fill="#2f6b2a">সম্মান · সমান অধিকার</text>
+  ${tag(label, 14, 14, "#ffffff", "#2f6b2a")}
+</svg>`;
+
+  const asiaCardsScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="পাঁচটি রঙিন কার্ডে পাঁচ দেশের রাজধানী: নয়াদিল্লি, বেইজিং, টোকিও, সিউল, কুয়ালালামপুর; জাপানের কার্ডে উদীয়মান সূর্য">
+  <rect width="480" height="300" fill="#fdf6ee"/>
+  <path d="M0 250 Q120 220 240 250 T480 250 V300 H0z" fill="#e9d8c4"/>
+  ${[["ভারত","নয়াদিল্লি","#e67e22",40,70],["চীন","বেইজিং","#c0392b",180,56],["জাপান","টোকিও","#ffffff",320,70],["কোরিয়া","সিউল","#2e5aa8",110,160],["মালয়েশিয়া","কুয়ালালামপুর","#1e8449",260,160]].map(([n,c,bg,x,y])=>{const ink=bg==="#ffffff"?"#b03a2e":"#fff";return `<g><rect x="${x}" y="${y}" width="124" height="74" rx="12" fill="${bg}" stroke="#7a4a1e" stroke-width="2.5"/><text x="${x+62}" y="${y+30}" text-anchor="middle" font-size="17" font-weight="700" fill="${ink}">${n}</text><text x="${x+62}" y="${y+54}" text-anchor="middle" font-size="12" fill="${ink}">${c}</text></g>`}).join("")}
+  <circle cx="424" cy="80" r="9" fill="#c0392b"/>
+  ${tag(label, 14, 14, "#ffffff", "#7a4a1e")}
+</svg>`;
+
+  const unPeaceScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="হালকা নীল পটভূমিতে বৃত্তাকার বিশ্বমানচিত্র ঘিরে জলপাই পাতা; পাশে নীল হেলমেট পরা শান্তিরক্ষী ও একটি সাদা পায়রা; নিচে ১৯৪৫ ও ১৯৩ লেখা">
+  <rect width="480" height="300" fill="#e3f1fb"/>
+  <g transform="translate(180 146)"><circle r="78" fill="#5b9bd5"/>${[20,40,60].map(r=>`<circle r="${r}" fill="none" stroke="#fff" stroke-width="2"/>`).join("")}<path d="M-78 0 H78 M0 -78 V78 M-55 -55 L55 55 M55 -55 L-55 55" stroke="#fff" stroke-width="2"/>${Array.from({length:9},(_,i)=>{const a=(200+i*16)*Math.PI/180;return `<ellipse cx="${(96*Math.cos(a)).toFixed(1)}" cy="${(96*Math.sin(a)).toFixed(1)}" rx="11" ry="5" fill="#3f8f4f" transform="rotate(${200+i*16+90} ${(96*Math.cos(a)).toFixed(1)} ${(96*Math.sin(a)).toFixed(1)})"/>`}).join("")}${Array.from({length:9},(_,i)=>{const a=(340-i*16)*Math.PI/180;return `<ellipse cx="${(96*Math.cos(a)).toFixed(1)}" cy="${(96*Math.sin(a)).toFixed(1)}" rx="11" ry="5" fill="#3f8f4f" transform="rotate(${340-i*16+90} ${(96*Math.cos(a)).toFixed(1)} ${(96*Math.sin(a)).toFixed(1)})"/>`}).join("")}</g>
+  <g transform="translate(370 120)"><path d="M-22 0 q22 -30 44 0z" fill="#4a90d9"/><rect x="-22" y="-2" width="44" height="6" fill="#2f6fb0"/><circle cy="18" r="15" fill="#c99a72"/><rect x="-22" y="36" width="44" height="60" rx="8" fill="#4f6d3a"/><text x="0" y="-6" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">UN</text></g>
+  <g transform="translate(400 60)" fill="#fff" stroke="#8aa" stroke-width="1.5"><path d="M0 0 q14 -10 28 0 q-6 10 -28 0z"/><path d="M8 -2 q6 -18 20 -20 q-4 14 -20 20z"/></g>
+  <text x="300" y="262" font-size="15" font-weight="700" fill="#1f4e79">১৯৪৫ · ১৯৩ সদস্য</text>
+  ${tag(label, 14, 14, "#ffffff", "#1f4e79")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
     "c6-science-6": { name: "পাঁচ ইন্দ্রিয়ের মেলা", line: "চোখ, কান, নাক, জিহ্বা আর ত্বক — পাঁচ সংবাদদাতা প্রতিমুহূর্তে মস্তিষ্কে খবর পাঠায়।", svg: () => senseScene("সংবেদী অঙ্গ"), colorful: true },
@@ -1100,6 +1166,12 @@
     "c7-bgs-3": { name: "পরিবারের নীড়", line: "মায়ের কাছে ভাষা, বাবার কাছে শৃঙ্খলা, ভাইবোনের কাছে সহযোগিতা, দাদা-দাদির কাছে আত্মপরিচয় — মাঝে বেড়ে ওঠে শিশু।", svg: () => familyNestScene("পরিবারে শিশু"), colorful: true },
     "c7-bgs-4": { name: "মাঠ থেকে বন্দর", line: "ধানক্ষেত, পোশাক কারখানা আর কনটেইনার জাহাজ — আর ওপরে আমদানি-রপ্তানির দুই দণ্ডের হিসাব।", svg: () => tradePortScene("বাংলাদেশের অর্থনীতি"), colorful: true },
     "c7-bgs-5": { name: "সুনাগরিকের তিন স্তম্ভ", line: "বুদ্ধিমত্তা, আত্মসংযম আর বিবেক-বিচার — তিন স্তম্ভে দাঁড়িয়ে আছে সুনাগরিকের ছাদ।", svg: () => citizenPillarsScene("নাগরিক"), colorful: true },
+    "c7-bgs-6": { name: "ঝড়-বৃষ্টির দেশ", line: "কালবৈশাখী, বন্যা, খরা আর উপকূলে ঘূর্ণিঝড় — বদলে যাওয়া জলবায়ুর সঙ্গে বাঁচতে শেখার পাঠ।", svg: () => climateStormScene("জলবায়ু"), colorful: true },
+    "c7-bgs-7": { name: "নামতে থাকা সিঁড়ি", line: "মানুষ বাড়ছে, কিন্তু বৃদ্ধির হার নামছে ২.৪৮ থেকে ১.২২-এ — দক্ষ হলে এই ভিড়ই হবে দেশের শক্তি।", svg: () => populationStepsScene("জনসংখ্যা"), colorful: true },
+    "c7-bgs-8": { name: "মেয়েদের ঢাল", line: "যৌতুকের টাকায় কাটা দাগ, বাল্যবিবাহে না — শিক্ষা আর আইনের ঢালে নিরাপদ মেয়েরা।", svg: () => shieldLawScene("সামাজিক সমস্যা"), colorful: true },
+    "c7-bgs-9": { name: "বটতলার দুই প্রজন্ম", line: "প্রবীণের অভিজ্ঞতা আর নারীর সমান অধিকার — গাড়ির দুই চাকার মতো একসঙ্গে ঘুরলে তবেই এগোয় সমাজ।", svg: () => elderHandsScene("অধিকার"), colorful: true },
+    "c7-bgs-10": { name: "পাঁচ প্রতিবেশীর কার্ড", line: "নয়াদিল্লি, বেইজিং, টোকিও, সিউল, কুয়ালালামপুর — এশিয়ার পাঁচ দেশের সঙ্গে বাংলাদেশের বন্ধুত্বের খাতা।", svg: () => asiaCardsScene("এশিয়া"), colorful: true },
+    "c7-bgs-11": { name: "নীল হেলমেটের শপথ", line: "জলপাই পাতায় ঘেরা পৃথিবী আর শান্তিরক্ষীর নীল হেলমেট — ১৯৩ দেশের মিলনমেলায় বাংলাদেশের গর্বিত উপস্থিতি।", svg: () => unPeaceScene("জাতিসংঘ"), colorful: true },
     "c6-bangla-1": {
       name: "সোনালি প্রান্তরের পরীক্ষা",
       line: "উট, গাভি আর ছাগলে ভরা মাঠ — দূর থেকে আসছেন এক পথিক। কে মনে রাখবে আগের দিনের কথা?",
