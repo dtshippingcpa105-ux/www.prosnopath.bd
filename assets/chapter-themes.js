@@ -1169,6 +1169,95 @@
   ${tag(label, 14, 14, "#ffffff", "#2e7d32")}
 </svg>`;
 
+  const eftGateScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="নতুন স্কুলের গেটে একটি ছেলে, পাশে অভিনন্দনের তারকা, রেলস্টেশনের ট্রেন ও মেঘে Well done! লেখা বুদবুদ">
+  <rect width="480" height="300" fill="#eef6ff"/>
+  <rect x="0" y="232" width="480" height="68" fill="#cfe3c8"/>
+  <rect x="40" y="96" width="150" height="136" rx="6" fill="#d9573f"/>
+  <rect x="60" y="118" width="30" height="30" fill="#fff5d6"/><rect x="140" y="118" width="30" height="30" fill="#fff5d6"/>
+  <rect x="96" y="170" width="38" height="62" fill="#7a3b2e"/>
+  <text x="115" y="88" font-size="16" font-weight="700" text-anchor="middle" fill="#1f4e79">New School</text>
+  <circle cx="226" cy="190" r="14" fill="#f2c59a"/><rect x="214" y="204" width="24" height="30" rx="6" fill="#2b7bd6"/>
+  <path d="M300 60 l10 22 24 3 -18 16 5 24 -21-12 -21 12 5-24 -18-16 24-3z" fill="#f5b82e"/>
+  <rect x="340" y="40" width="120" height="44" rx="20" fill="#fff" stroke="#2b7bd6" stroke-width="3"/>
+  <text x="400" y="68" font-size="17" font-weight="700" text-anchor="middle" fill="#2b7bd6">Well done!</text>
+  <rect x="270" y="170" width="190" height="52" rx="10" fill="#1f8a70"/>
+  <rect x="284" y="182" width="28" height="20" fill="#e6fff6"/><rect x="324" y="182" width="28" height="20" fill="#e6fff6"/><rect x="364" y="182" width="28" height="20" fill="#e6fff6"/><rect x="404" y="182" width="28" height="20" fill="#e6fff6"/>
+  <circle cx="300" cy="226" r="9" fill="#333"/><circle cx="430" cy="226" r="9" fill="#333"/>
+  <path d="M250 236 H480" stroke="#6b4f3a" stroke-width="4"/>
+  ${tag(label, 14, 14, "#ffffff", "#1f4e79")}
+</svg>`;
+  const eftMarketScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="বাজারের তালিকা হাতে পাটের ব্যাগ, ডিমের ট্রে ও তেলের বোতল; পাশে সাদা মাটির পাহাড় আর নীল নদী">
+  <rect width="480" height="300" fill="#fff8ec"/>
+  <path d="M250 210 Q300 110 350 200 Q390 120 450 210z" fill="#f4f1ea" stroke="#c9bfae" stroke-width="3"/>
+  <path d="M240 228 Q330 206 480 232 V260 Q360 240 240 252z" fill="#5fb3d9"/>
+  <rect x="40" y="40" width="120" height="170" rx="8" fill="#ffffff" stroke="#e39b2d" stroke-width="3"/>
+  <text x="100" y="66" font-size="15" font-weight="700" text-anchor="middle" fill="#b8641a">List</text>
+  <g font-size="12" fill="#5b4636"><text x="54" y="92">✓ potatoes</text><text x="54" y="114">✓ a dozen eggs</text><text x="54" y="136">✓ a litre of oil</text><text x="54" y="158">✓ tomatoes</text><text x="54" y="180">✓ salt</text></g>
+  <path d="M176 150 h70 l-8 80 h-54z" fill="#c8a165" stroke="#8a6a3a" stroke-width="3"/>
+  <path d="M190 150 q21-30 42 0" stroke="#8a6a3a" stroke-width="4" fill="none"/>
+  <rect x="196" y="120" width="16" height="36" rx="4" fill="#f2c94c"/>
+  <g fill="#fff3d6" stroke="#d9b36b" stroke-width="2"><ellipse cx="60" cy="250" rx="11" ry="14"/><ellipse cx="86" cy="250" rx="11" ry="14"/><ellipse cx="112" cy="250" rx="11" ry="14"/></g>
+  ${tag(label, 14, 14, "#ffffff", "#b8641a")}
+</svg>`;
+  const eftMemorialScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="ভোরের আকাশে জাতীয় স্মৃতিসৌধের ত্রিকোণ চূড়া, সামনে ফুল; পাশে কেশরওয়ালা সিংহ আর আকাশে রংধনু">
+  <rect width="480" height="300" fill="#fff1ea"/>
+  <path d="M40 200 A200 200 0 0 1 440 200" stroke="#e53935" stroke-width="8" fill="none"/>
+  <path d="M52 200 A188 188 0 0 1 428 200" stroke="#fbc02d" stroke-width="8" fill="none"/>
+  <path d="M64 200 A176 176 0 0 1 416 200" stroke="#43a047" stroke-width="8" fill="none"/>
+  <path d="M76 200 A164 164 0 0 1 404 200" stroke="#1e88e5" stroke-width="8" fill="none"/>
+  <rect x="0" y="238" width="480" height="62" fill="#a5d6a7"/>
+  <path d="M200 238 L240 70 L280 238z" fill="#8d6e63"/><path d="M180 238 L240 110 L300 238z" fill="#a1887f" opacity=".8"/>
+  <g fill="#e53935"><circle cx="210" cy="246" r="6"/><circle cx="226" cy="250" r="6"/><circle cx="256" cy="248" r="6"/><circle cx="270" cy="246" r="6"/></g>
+  <circle cx="390" cy="230" r="30" fill="#e9a23b"/><circle cx="390" cy="230" r="18" fill="#f7d08a"/>
+  <circle cx="383" cy="226" r="3" fill="#3a2a1a"/><circle cx="397" cy="226" r="3" fill="#3a2a1a"/>
+  <rect x="60" y="226" width="40" height="28" rx="4" fill="#fff"/><path d="M60 226 l20 14 20-14" stroke="#c0392b" stroke-width="2" fill="none"/>
+  ${tag(label, 14, 14, "#ffffff", "#8d3b2f")}
+</svg>`;
+  const eftWondersScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="পিরামিড, তাজমহলের গম্বুজ আর আইফেল টাওয়ারের পাশে উড়োজাহাজ ও পৃথিবীর গোলক">
+  <rect width="480" height="300" fill="#eaf4ff"/>
+  <rect x="0" y="232" width="480" height="68" fill="#f3d9a4"/>
+  <path d="M30 232 L100 130 L170 232z" fill="#e0b35c" stroke="#b8862e" stroke-width="3"/>
+  <rect x="190" y="170" width="90" height="62" fill="#ffffff" stroke="#c7ccd6" stroke-width="2"/>
+  <path d="M205 170 Q235 112 265 170z" fill="#ffffff" stroke="#c7ccd6" stroke-width="2"/>
+  <rect x="184" y="140" width="6" height="92" fill="#ffffff" stroke="#c7ccd6"/><rect x="280" y="140" width="6" height="92" fill="#ffffff" stroke="#c7ccd6"/>
+  <path d="M330 232 L360 80 L390 232 M340 180 H380 M346 140 H374" stroke="#6b5b4e" stroke-width="4" fill="none"/>
+  <path d="M410 60 l40 -10 -8 8 z M400 64 h46" stroke="#2b6cb0" stroke-width="4" fill="#2b6cb0"/>
+  <circle cx="430" cy="160" r="30" fill="#5fb3d9"/><path d="M412 150 q14 -10 30 4 q-6 14 -20 12z M428 176 q10 4 14 -6" fill="#66bb6a"/>
+  ${tag(label, 14, 14, "#ffffff", "#2b6cb0")}
+</svg>`;
+  const eftConcertScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="মঞ্চে গিটার, সুরের চিহ্ন, ঝুলন্ত পোলো শার্ট আর পরীক্ষার খাতা ও পেনসিল">
+  <rect width="480" height="300" fill="#f3efff"/>
+  <path d="M20 240 H300 V210 H20z" fill="#5e3a8c"/>
+  <path d="M60 40 L20 210 M260 40 L300 210" stroke="#f5b82e" stroke-width="3" opacity=".7"/>
+  <ellipse cx="160" cy="170" rx="34" ry="28" fill="#c8793a"/><ellipse cx="160" cy="132" rx="22" ry="20" fill="#c8793a"/>
+  <rect x="154" y="40" width="12" height="96" fill="#6b3f1f"/><circle cx="160" cy="165" r="9" fill="#3a2414"/>
+  <g fill="#7c4dff" font-size="26" font-weight="700"><text x="210" y="90">♪</text><text x="236" y="120">♫</text><text x="90" y="80">♪</text></g>
+  <path d="M320 60 H440" stroke="#8a7f9e" stroke-width="3"/>
+  <path d="M340 60 l-22 18 10 14 10 -6 v60 h64 v-60 l10 6 10 -14 -22 -18 q-30 14 -60 0z" fill="#7ec8e3" stroke="#3b8fb3" stroke-width="2"/>
+  <rect x="330" y="200" width="110" height="70" rx="6" fill="#fff" stroke="#b39ddb" stroke-width="3"/>
+  <path d="M344 222 h80 M344 238 h70 M344 254 h56" stroke="#b39ddb" stroke-width="3"/>
+  <path d="M420 190 l26 26 -8 8 -26 -26z" fill="#f5b82e"/>
+  ${tag(label, 14, 14, "#ffffff", "#5e3a8c")}
+</svg>`;
+  const eftGardenScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="মাটি ফুঁড়ে ওঠা ছোট সবুজ চারার পাশে ব্যাঙ ও কোলাব্যাঙ; ওপরে মেঘ থেকে বৃষ্টি ও সূর্য, পাশে খামে নিমন্ত্রণপত্র">
+  <rect width="480" height="300" fill="#eefbef"/>
+  <circle cx="420" cy="56" r="28" fill="#f5b82e"/>
+  <ellipse cx="120" cy="56" rx="60" ry="22" fill="#cfd8dc"/><ellipse cx="160" cy="48" rx="40" ry="20" fill="#cfd8dc"/>
+  <g stroke="#4f9ed6" stroke-width="3"><path d="M90 86 l-6 14"/><path d="M120 88 l-6 14"/><path d="M150 86 l-6 14"/><path d="M180 84 l-6 14"/></g>
+  <rect x="0" y="220" width="480" height="80" fill="#8d6e4a"/>
+  <g stroke="#2e7d32" stroke-width="4" fill="#66bb6a"><path d="M180 222 v-26"/><path d="M180 200 q-14 -6 -18 -18 q14 2 18 18z"/><path d="M220 222 v-20"/><path d="M220 206 q12 -6 18 -16 q-14 0 -18 16z"/><path d="M260 222 v-30"/><path d="M260 198 q-14 -8 -16 -20 q14 4 16 20z"/></g>
+  <ellipse cx="90" cy="200" rx="30" ry="22" fill="#4caf50"/><circle cx="78" cy="182" r="8" fill="#fff"/><circle cx="102" cy="182" r="8" fill="#fff"/><circle cx="78" cy="182" r="3"/><circle cx="102" cy="182" r="3"/>
+  <ellipse cx="350" cy="202" rx="32" ry="22" fill="#8d8a4c"/><circle cx="337" cy="184" r="8" fill="#fff"/><circle cx="363" cy="184" r="8" fill="#fff"/><circle cx="337" cy="184" r="3"/><circle cx="363" cy="184" r="3"/>
+  <rect x="396" y="120" width="60" height="40" rx="4" fill="#fff"/><path d="M396 120 l30 20 30 -20" stroke="#e57373" stroke-width="2" fill="none"/>
+  ${tag(label, 14, 14, "#ffffff", "#2e7d32")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
     "c6-science-1": { name: "মাপজোখের টেবিল", line: "রুলারে দৈর্ঘ্য, মাপচোঙে আয়তন, থার্মোমিটারে তাপমাত্রা আর দাঁড়িপাল্লায় ভর — সবার আগে চাই ঠিক এককটি।", svg: () => rulerLabScene("পরিমাপ"), colorful: true },
@@ -1176,6 +1265,12 @@
     "c6-science-3": { name: "কোষের দুই বাড়ি", line: "চারকোনা দেয়ালঘেরা উদ্ভিদকোষ আর গোলগাল প্রাণিকোষ — দুই বাড়িতেই কর্তা নিউক্লিয়াস।", svg: () => cellCityScene("কোষ"), colorful: true },
     "c6-science-4": { name: "গাছের মানচিত্র", line: "মাটির নিচে মূল, ওপরে কাণ্ড, পাতা, ফুল আর ফল — একটি আদর্শ সপুষ্পক উদ্ভিদের পুরো নকশা।", svg: () => plantAnatomyScene("উদ্ভিদের অংশ"), colorful: true },
     "c6-science-5": { name: "পাতার রান্নাঘর", line: "রোদ, পানি আর কার্বন ডাই-অক্সাইড মিলিয়ে পাতা রাঁধে গ্লুকোজ, উপহার দেয় অক্সিজেন।", svg: () => sunLeafScene("সালোকসংশ্লেষণ"), colorful: true },
+    "c6-english-1": { name: "নতুন স্কুল, নতুন বন্ধু", line: "স্কুলের গেটে প্রথম দিন, বন্ধুর সাফল্যে ‘Well done!’, স্টেশনে বিদায় আর বুলবুলের মতো কর্মীদের ধন্যবাদ।", svg: () => eftGateScene("Lessons 1–6"), colorful: true },
+    "c6-english-2": { name: "বাজারের থলে ও সাদা পাহাড়", line: "এক ডজন ডিম, এক লিটার তেল, সুস্থ থাকার নিয়ম আর সোমেশ্বরীর তীরে বিরিশিরির সাদা মাটির পাহাড়।", svg: () => eftMarketScene("Lessons 7–12"), colorful: true },
+    "c6-english-3": { name: "স্মৃতিসৌধ থেকে রংধনু", line: "বিজয়ের ফুল, সিংহের কেশরের শিক্ষা, প্রবীণদের জন্য চিঠি আর আকাশজোড়া রংধনু-সেতু।", svg: () => eftMemorialScene("Lessons 13–18"), colorful: true },
+    "c6-english-4": { name: "বিস্ময়ের বিশ্বগ্রাম", line: "পিরামিড, তাজমহল, আইফেল টাওয়ার থেকে উড়োজাহাজ আর মোবাইল — পৃথিবী এখন এক গ্রাম।", svg: () => eftWondersScene("Lessons 19–24"), colorful: true },
+    "c6-english-5": { name: "গিটারের সুর ও পরীক্ষার খাতা", line: "কনসার্ট ফর বাংলাদেশের গিটার, আকাশি নীল পোলো শার্ট, আন্দ্রের স্বপ্ন আর পরীক্ষার হলের নিয়ম।", svg: () => eftConcertScene("Lessons 25–29"), colorful: true },
+    "c6-english-6": { name: "ধৈর্যের বাগান", line: "বৃষ্টি আর রোদে ধীরে ধীরে মাথা তোলা চারা — টোডের বাগান, রবিনের নিমন্ত্রণ আর পানির গল্প।", svg: () => eftGardenScene("Lessons 30–33"), colorful: true },
     "c6-science-6": { name: "পাঁচ ইন্দ্রিয়ের মেলা", line: "চোখ, কান, নাক, জিহ্বা আর ত্বক — পাঁচ সংবাদদাতা প্রতিমুহূর্তে মস্তিষ্কে খবর পাঠায়।", svg: () => senseScene("সংবেদী অঙ্গ"), colorful: true },
     "c6-science-7": { name: "রান্নাঘরের ল্যাব", line: "ফুটন্ত পানি ১০০°, গলন্ত বরফ ০°, জ্বলে ওঠা বাল্ব আর হাতুড়ির ঘায়ে ভাঙা কয়লা — পদার্থ চেনার পরীক্ষাগার।", svg: () => matterLabScene("পদার্থের বৈশিষ্ট্য"), colorful: true },
     "c6-science-8": { name: "মিশ্রণের কারখানা", line: "ছাঁকনিতে কাদা আটকায়, তুঁতের নীল গাঢ় হয়, দুধ থাকে কলয়েড আর কাদাপানি জমায় তলানি।", svg: () => mixtureScene("মিশ্রণ"), colorful: true },

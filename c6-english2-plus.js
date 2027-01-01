@@ -76,7 +76,7 @@
       ["Fill in with suitable prepositions: The cat is ___ the bed. We go to school ___ Sunday. He lives ___ Dhaka.", "under/on, on, in — The cat is under the bed. We go to school on Sunday. He lives in Dhaka."],
       ["Join with ‘because’: ‘He could not come. He was ill.’", "He could not come because he was ill."],
       ["Write two sentences using ‘so’ and ‘but’.", "It was raining, so we stayed at home. He is rich, but he is not happy."],
-      ["Identify the parts of speech of the underlined-type words: ‘Alas! He died in the accident yesterday.’", "Alas — interjection; in — preposition; yesterday — adverb (time); died — verb; He — pronoun।"]
+      ["Identify the parts of speech of the words in this sentence: ‘Alas! He died in the accident yesterday.’", "Alas — interjection; in — preposition; yesterday — adverb (time); died — verb; He — pronoun।"]
     ]
   });
 
