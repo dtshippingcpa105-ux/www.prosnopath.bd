@@ -277,3 +277,8 @@ main.ct-on.ct-ch-c7-bgs-10 { --ct-ink: #7a4a1e; --ct-accent: #c0392b; --ct-soft:
   background: linear-gradient(180deg, #fdf0e2 0%, #fffdfa 60%, #eaf3fb 100%); }
 main.ct-on.ct-ch-c7-bgs-11 { --ct-ink: #1f4e79; --ct-accent: #4a90d9; --ct-soft: #e6f2fb; --c1: #4a90d9; --c2: #3f8f4f; --c3: #d4a017; --c4: #1f4e79;
   background: linear-gradient(180deg, #e2f0fb 0%, #fbfdff 60%, #eef7ea 100%); }
+main.ct-on.ct-ch-c6-science-1 { --ct-ink: #1f5f8b; --ct-accent: #2f8fc0; --ct-soft: #e8f4fb; --c1: #2f8fc0; --c2: #e8a317; --c3: #c0392b; --c4: #4a5568; background: linear-gradient(#f0f8fd, #fbfdff); }
+main.ct-on.ct-ch-c6-science-2 { --ct-ink: #2f5d27; --ct-accent: #4a9c3f; --ct-soft: #edf7e8; --c1: #5b8fd6; --c2: #2f9e8f; --c3: #b57a3c; --c4: #d2563f; background: linear-gradient(#f1f9ec, #fcfefb); }
+main.ct-on.ct-ch-c6-science-3 { --ct-ink: #4f2a73; --ct-accent: #8e5bb5; --ct-soft: #f4edfa; --c1: #8e5bb5; --c2: #3f9e3a; --c3: #d97a4a; --c4: #5aa0c0; background: linear-gradient(#f7f1fc, #fdfbff); }
+main.ct-on.ct-ch-c6-science-4 { --ct-ink: #2f6a1f; --ct-accent: #5fae3c; --ct-soft: #eef8e8; --c1: #5fae3c; --c2: #c2185b; --c3: #b03a2e; --c4: #8a5a2b; background: linear-gradient(#f2faee, #fdfaf5); }
+main.ct-on.ct-ch-c6-science-5 { --ct-ink: #2e6b2f; --ct-accent: #e3a21a; --ct-soft: #fff7df; --c1: #4caf50; --c2: #f5b82e; --c3: #1f6fb2; --c4: #1f8a70; background: linear-gradient(#fffbea, #f3fbf1); }

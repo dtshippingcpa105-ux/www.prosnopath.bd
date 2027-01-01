@@ -1107,8 +1107,75 @@
   ${tag(label, 14, 14, "#ffffff", "#1f4e79")}
 </svg>`;
 
+  const rulerLabScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="একটি মাপনি সিলিন্ডারে ডোবানো পাথর, একটি রুলার, একটি থার্মোমিটার ও একটি দাঁড়িপাল্লা">
+  <rect width="480" height="300" fill="#eef6fb"/>
+  <rect x="40" y="226" width="400" height="30" rx="4" fill="#f6d67a" stroke="#8a6a12" stroke-width="2"/>
+  ${Array.from({length:21},(_,i)=>`<path d="M${50+i*19} 226 v${i%5===0?16:9}" stroke="#8a6a12" stroke-width="2"/>`).join("")}
+  ${[0,5,10,15,20].map((v,i)=>`<text x="${50+i*95}" y="252" text-anchor="middle" font-size="11" fill="#8a6a12">${["০","৫","১০","১৫","২০"][i]}</text>`).join("")}
+  <g transform="translate(92 76)"><path d="M0 0 h56 v140 h-56z" fill="#ffffff" fill-opacity=".6" stroke="#2f6f9e" stroke-width="3"/><rect x="3" y="60" width="50" height="77" fill="#7cc4e8"/>${[20,40,60,80,100,120].map(y=>`<path d="M0 ${y} h12" stroke="#2f6f9e" stroke-width="2"/>`).join("")}<ellipse cx="28" cy="118" rx="16" ry="11" fill="#8a8f98"/></g>
+  <g transform="translate(206 66)"><rect x="-8" y="0" width="16" height="130" rx="8" fill="#fff" stroke="#c0392b" stroke-width="3"/><rect x="-3" y="48" width="6" height="80" fill="#c0392b"/><circle cy="138" r="14" fill="#c0392b"/></g>
+  <g transform="translate(330 96)" stroke="#4a5568" stroke-width="4" fill="none"><path d="M0 0 v106 M-36 106 h72 M-62 14 h124"/><path d="M-62 14 l-20 44 h40z M62 14 l-20 44 h40z" fill="#e8a317"/></g>
+  ${tag(label, 14, 14, "#ffffff", "#2f6f9e")}
+</svg>`;
+
+  const fiveKingdomScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="পাঁচটি রঙিন বৃত্তে জীবজগতের পাঁচ রাজ্য: মনেরা, প্রোটিস্টা, ছত্রাক, উদ্ভিদ ও প্রাণী, মাঝে একটি গাছের কাণ্ড থেকে শাখা ছড়িয়েছে">
+  <rect width="480" height="300" fill="#f3f9ee"/>
+  <path d="M240 280 V168" stroke="#7a5230" stroke-width="12" stroke-linecap="round"/>
+  ${[[70,112],[155,76],[240,60],[325,76],[410,112]].map(([x,y])=>`<path d="M240 170 Q${(240+x)/2} ${y+60} ${x} ${y+26}" stroke="#7a5230" stroke-width="5" fill="none"/>`).join("")}
+  ${[["মনেরা",70,112,"#5b8fd6"],["প্রোটিস্টা",155,76,"#2f9e8f"],["ছত্রাক",240,60,"#b57a3c"],["উদ্ভিদ",325,76,"#4a9c3f"],["প্রাণী",410,112,"#d2563f"]].map(([t,x,y,c])=>`<g><circle cx="${x}" cy="${y}" r="36" fill="${c}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${t}</text></g>`).join("")}
+  <text x="240" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#2f5d27">জীবজগৎ</text>
+  ${tag(label, 14, 14, "#ffffff", "#2f5d27")}
+</svg>`;
+
+  const cellCityScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="পাশাপাশি একটি চারকোনা উদ্ভিদকোষ ও একটি গোলাকার প্রাণিকোষ; উদ্ভিদকোষে সবুজ প্লাস্টিড ও বড় কোষগহ্বর, দুটিতেই নিউক্লিয়াস">
+  <rect width="480" height="300" fill="#f6f1fb"/>
+  <g transform="translate(40 58)"><rect width="180" height="170" rx="12" fill="#c9e8b5" stroke="#3f7f2f" stroke-width="6"/><rect x="8" y="8" width="164" height="154" rx="8" fill="#e6f5da" stroke="#7fb86a" stroke-width="2"/><ellipse cx="100" cy="92" rx="48" ry="40" fill="#bfe3f2" stroke="#5aa0c0" stroke-width="2"/><circle cx="40" cy="44" r="18" fill="#8e5bb5"/><circle cx="40" cy="44" r="6" fill="#5a2f7f"/>${[[34,120],[146,40],[150,132],[60,146]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="6" fill="#3f9e3a"/>`).join("")}</g>
+  <g transform="translate(350 143)"><ellipse rx="88" ry="78" fill="#fde2cf" stroke="#d97a4a" stroke-width="3"/><circle cx="-6" cy="-4" r="24" fill="#8e5bb5"/><circle cx="-6" cy="-4" r="8" fill="#5a2f7f"/>${[[40,30],[-44,36],[34,-40]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="6" fill="#e8a317"/>`).join("")}</g>
+  <text x="130" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#3f7f2f">উদ্ভিদকোষ</text>
+  <text x="350" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#b5542a">প্রাণিকোষ</text>
+  ${tag(label, 14, 14, "#ffffff", "#5a2f7f")}
+</svg>`;
+
+  const plantAnatomyScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="একটি সপুষ্পক উদ্ভিদ: মাটির নিচে মূল, ওপরে কাণ্ড, পাতা, ফুল ও ফল, পাশে অংশগুলোর নাম">
+  <rect width="480" height="300" fill="#f4fbf2"/>
+  <rect y="206" width="480" height="94" fill="#c89a6a"/>
+  <path d="M200 206 v-150" stroke="#4f8a2c" stroke-width="9" stroke-linecap="round"/>
+  ${[[200,160,-1],[200,126,1],[200,94,-1]].map(([x,y,s])=>`<path d="M${x} ${y} q${s*40} -26 ${s*74} -6 q${s*-34} 18 ${s*-74} 6z" fill="#5fae3c"/>`).join("")}
+  <g transform="translate(200 50)">${[0,72,144,216,288].map(a=>`<ellipse rx="9" ry="16" cy="-14" fill="#f07aa0" transform="rotate(${a})"/>`).join("")}<circle r="8" fill="#f2c230"/></g>
+  <circle cx="248" cy="118" r="9" fill="#d2453a"/>
+  <path d="M200 206 v50 M200 228 l-30 28 M200 224 l32 30 M200 244 l-18 24 M200 246 l20 22" stroke="#f1e3c8" stroke-width="5" stroke-linecap="round"/>
+  ${[["ফুল",56,"#c2185b"],["ফল",118,"#b03a2e"],["পাতা",150,"#2f7a2c"],["কাণ্ড",188,"#4f6f2c"],["মূল",250,"#6b3e1d"]].map(([t,y,c])=>`<g><path d="M${t==="ফুল"?214:t==="ফল"?258:t==="পাতা"?270:t==="কাণ্ড"?206:214} ${y} H330" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="338" y="${y+5}" font-size="15" font-weight="700" fill="${c}">${t}</text></g>`).join("")}
+  ${tag(label, 14, 14, "#ffffff", "#2f7a2c")}
+</svg>`;
+
+  const sunLeafScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="সূর্যের আলো একটি বড় সবুজ পাতায় পড়ছে; পাতায় কার্বন ডাই-অক্সাইড ও পানি ঢুকছে এবং গ্লুকোজ ও অক্সিজেন বের হচ্ছে">
+  <rect width="480" height="300" fill="#fffbe9"/>
+  <circle cx="70" cy="62" r="34" fill="#f5b82e"/>
+  ${[0,40,80,120,160,200,240,280,320].map(a=>`<path d="M${70+44*Math.cos(a*Math.PI/180)} ${62+44*Math.sin(a*Math.PI/180)} L${70+58*Math.cos(a*Math.PI/180)} ${62+58*Math.sin(a*Math.PI/180)}" stroke="#f5b82e" stroke-width="4"/>`).join("")}
+  <path d="M104 86 L200 130 M96 100 L190 150" stroke="#f5b82e" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M170 150 Q250 50 360 120 Q290 230 170 150z" fill="#4caf50" stroke="#2e7d32" stroke-width="4"/>
+  <path d="M170 150 Q270 130 350 124" stroke="#2e7d32" stroke-width="3" fill="none"/>
+  <g font-size="14" font-weight="700">
+    <text x="60" y="210" fill="#4a5568">কার্বন ডাই-অক্সাইড →</text>
+    <text x="80" y="246" fill="#1f6fb2">পানি →</text>
+    <text x="330" y="206" fill="#b36b00">→ গ্লুকোজ</text>
+    <text x="330" y="242" fill="#1f8a70">→ অক্সিজেন</text>
+  </g>
+  ${tag(label, 14, 14, "#ffffff", "#2e7d32")}
+</svg>`;
+
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
+    "c6-science-1": { name: "মাপজোখের টেবিল", line: "রুলারে দৈর্ঘ্য, মাপচোঙে আয়তন, থার্মোমিটারে তাপমাত্রা আর দাঁড়িপাল্লায় ভর — সবার আগে চাই ঠিক এককটি।", svg: () => rulerLabScene("পরিমাপ"), colorful: true },
+    "c6-science-2": { name: "পাঁচ রাজ্যের গাছ", line: "মনেরা থেকে প্রাণী — একটি কাণ্ড থেকে পাঁচ শাখায় ছড়িয়ে আছে পৃথিবীর প্রায় ৮৭ লক্ষ ধরনের জীব।", svg: () => fiveKingdomScene("জীবজগৎ"), colorful: true },
+    "c6-science-3": { name: "কোষের দুই বাড়ি", line: "চারকোনা দেয়ালঘেরা উদ্ভিদকোষ আর গোলগাল প্রাণিকোষ — দুই বাড়িতেই কর্তা নিউক্লিয়াস।", svg: () => cellCityScene("কোষ"), colorful: true },
+    "c6-science-4": { name: "গাছের মানচিত্র", line: "মাটির নিচে মূল, ওপরে কাণ্ড, পাতা, ফুল আর ফল — একটি আদর্শ সপুষ্পক উদ্ভিদের পুরো নকশা।", svg: () => plantAnatomyScene("উদ্ভিদের অংশ"), colorful: true },
+    "c6-science-5": { name: "পাতার রান্নাঘর", line: "রোদ, পানি আর কার্বন ডাই-অক্সাইড মিলিয়ে পাতা রাঁধে গ্লুকোজ, উপহার দেয় অক্সিজেন।", svg: () => sunLeafScene("সালোকসংশ্লেষণ"), colorful: true },
     "c6-science-6": { name: "পাঁচ ইন্দ্রিয়ের মেলা", line: "চোখ, কান, নাক, জিহ্বা আর ত্বক — পাঁচ সংবাদদাতা প্রতিমুহূর্তে মস্তিষ্কে খবর পাঠায়।", svg: () => senseScene("সংবেদী অঙ্গ"), colorful: true },
     "c6-science-7": { name: "রান্নাঘরের ল্যাব", line: "ফুটন্ত পানি ১০০°, গলন্ত বরফ ০°, জ্বলে ওঠা বাল্ব আর হাতুড়ির ঘায়ে ভাঙা কয়লা — পদার্থ চেনার পরীক্ষাগার।", svg: () => matterLabScene("পদার্থের বৈশিষ্ট্য"), colorful: true },
     "c6-science-8": { name: "মিশ্রণের কারখানা", line: "ছাঁকনিতে কাদা আটকায়, তুঁতের নীল গাঢ় হয়, দুধ থাকে কলয়েড আর কাদাপানি জমায় তলানি।", svg: () => mixtureScene("মিশ্রণ"), colorful: true },
