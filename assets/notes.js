@@ -28,7 +28,7 @@
   const letters = ["ক", "খ", "গ", "ঘ", "ঙ"];
 
   function readingMinutes(note) {
-    const text = [note.goal, ...note.keyPoints, note.example?.prompt, ...(note.example?.steps ?? []), note.commonMistake, ...(note.tips ?? []),
+    const text = [note.goal, ...note.keyPoints, note.example?.prompt, ...(note.example?.steps ?? []), ...(note.examples ?? []).flatMap((ex) => [ex.title, ex.prompt, ...ex.steps, ex.answer]), note.commonMistake, ...(note.tips ?? []),
       ...(note.tables ?? []).flatMap((t) => t.rows.flat())].join(" ");
     return Math.max(3, Math.round(text.length / 550));
   }
@@ -240,6 +240,8 @@
       + (current.example ? '<section class="note-section note-example"' + (hasPollinationLesson ? ' id="pollination-types" tabindex="-1"' : '')
         + '><h2>সমাধানসহ উদাহরণ</h2><p>' + escape(current.example.prompt)
         + '</p>' + list("ol", current.example.steps) + '</section>' : '')
+      + (current.examples ?? []).map((ex, i) => '<section class="note-section note-example note-worked"><h2>ধাপে ধাপে অংক ' + PB.bn(i + 1) + (ex.title ? ': ' + escape(ex.title) : '') + '</h2><p>' + escape(ex.prompt)
+        + '</p>' + list("ol", ex.steps) + (ex.answer ? '<p class="worked-answer"><strong>উত্তর:</strong> ' + escape(ex.answer) + '</p>' : '') + '</section>').join("")
       + '<section class="note-section"><h2>এ ভুলটি এড়ান</h2><p>' + escape(current.commonMistake) + '</p></section>'
       + quickCheck(current)
       + creative(current)

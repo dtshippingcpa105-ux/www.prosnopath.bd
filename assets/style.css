@@ -904,3 +904,4 @@ button.art-book { padding: 0; border: 0; font: inherit; text-align: left; cursor
 .fc-recall summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
 .fc-recall .fc-formula { margin-top: 6px; }
 .note-breadcrumb { font-size: .9rem; margin-bottom: .35rem; }
+.worked-answer { margin: .6rem 0 0; font-weight: 600; }

@@ -59,6 +59,7 @@ for (const c of chapters) {
       + '</tbody></table></div></section>').join("")
     + (c.tips?.length ? '<section class="note-section note-tips"><h2>💡 মনে রাখার কৌশল</h2>' + list("ul", c.tips) + '</section>' : '')
     + (c.example ? '<section class="note-section note-example"><h2>সমাধানসহ উদাহরণ</h2><p>' + esc(c.example.prompt) + '</p>' + list("ol", c.example.steps ?? []) + '</section>' : '')
+    + (c.examples ?? []).map((ex, i) => '<section class="note-section note-example note-worked"><h2>ধাপে ধাপে অংক ' + bn(i + 1) + (ex.title ? ': ' + esc(ex.title) : '') + '</h2><p>' + esc(ex.prompt) + '</p>' + list("ol", ex.steps ?? []) + (ex.answer ? '<p class="worked-answer"><strong>উত্তর:</strong> ' + esc(ex.answer) + '</p>' : '') + '</section>').join("")
     + '<section class="note-section"><h2>এ ভুলটি এড়ান</h2><p>' + esc(c.commonMistake) + '</p></section>'
     + (creative ? '<section class="note-section note-creative"><h2>সৃজনশীল প্রশ্ন</h2>' + creative + '</section>' : '')
     + NoteStatic.shortQuestions(c, helpers) + NoteStatic.mcqPractice(c, helpers)
