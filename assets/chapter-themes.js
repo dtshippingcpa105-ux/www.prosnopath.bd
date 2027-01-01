@@ -1286,7 +1286,7 @@
   ${tag(label, 14, 14, "#ffffff", "#ef6c00")}
 </svg>`;
   const foodPlateScene = (label) => `
-<svg viewBox="0 0 480 300" role="img" aria-label="সুষম খাদ্যের থালা ছয় ভাগে — ভাত, মাছ, ডাল, শাকসবজি, ফল ও এক গ্লাস পানি; পাশে আয়োডিন পরীক্ষার টেস্টটিউবে বেগুনি রং">
+<svg viewBox="0 0 480 300" role="img" aria-label="সুষম খাদ্যের থালা — শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ ও আঁশের ভাগ, পাশে এক গ্লাস পানি; পাশে আয়োডিন পরীক্ষার টেস্টটিউবে বেগুনি রং">
   <rect width="480" height="300" fill="#fffdf2"/>
   <circle cx="200" cy="150" r="115" fill="#ffffff" stroke="#d7ccc8" stroke-width="6"/>
   <g stroke="#ffffff" stroke-width="4">
@@ -1297,7 +1297,7 @@
     <path d="M200 150 L100 207 A115 115 0 0 1 100 93z" fill="#ef9a9a"/>
     <path d="M200 150 L100 93 A115 115 0 0 1 200 35z" fill="#fff59d"/>
   </g>
-  <g font-size="13" font-weight="700" fill="#4e342e" text-anchor="middle"><text x="236" y="90">শর্করা</text><text x="262" y="156">আমিষ</text><text x="230" y="222">স্নেহ</text><text x="166" y="222">ভিটামিন</text><text x="140" y="156">খনিজ</text><text x="166" y="90">ভাত</text></g>
+  <g font-size="13" font-weight="700" fill="#4e342e" text-anchor="middle"><text x="236" y="90">শর্করা</text><text x="262" y="156">আমিষ</text><text x="230" y="222">স্নেহ</text><text x="166" y="222">ভিটামিন</text><text x="140" y="156">খনিজ</text><text x="166" y="90">আঁশ</text></g>
   <rect x="360" y="120" width="40" height="80" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="3"/><rect x="363" y="150" width="34" height="47" fill="#64b5f6"/>
   <text x="380" y="222" font-size="12" font-weight="700" text-anchor="middle" fill="#1565c0">পানি</text>
   <rect x="424" y="90" width="20" height="100" rx="10" fill="#fff" stroke="#9e9e9e" stroke-width="2"/><rect x="426" y="140" width="16" height="48" rx="8" fill="#6a1b9a"/>
