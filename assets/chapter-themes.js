@@ -1258,6 +1258,68 @@
   ${tag(label, 14, 14, "#ffffff", "#2e7d32")}
 </svg>`;
 
+  const leverSeesawScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="ত্রিভুজ ফালক্রামের ওপর লম্বা দণ্ড; এক প্রান্তে বড় পাথর (ভার), অন্য প্রান্তে নিচে চাপ দেওয়া তীর (বল); পাশে কপিকলে ঝোলানো বালতি ও ঢালু তল">
+  <rect width="480" height="300" fill="#fff6e8"/>
+  <rect x="0" y="236" width="480" height="64" fill="#e8d2a6"/>
+  <path d="M150 236 L172 196 L194 236z" fill="#8d6e63"/>
+  <path d="M40 214 L320 180" stroke="#5d4037" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="70" cy="194" rx="32" ry="22" fill="#9e9e9e" stroke="#616161" stroke-width="3"/>
+  <path d="M305 120 V168 M293 156 l12 14 12 -14" stroke="#e65100" stroke-width="5" fill="none"/>
+  <g font-size="13" font-weight="700"><text x="44" y="166" fill="#424242">ভার</text><text x="316" y="118" fill="#e65100">বল</text><text x="150" y="258" fill="#5d4037">ফালক্রাম</text></g>
+  <path d="M360 40 H460" stroke="#6d4c41" stroke-width="6"/><circle cx="410" cy="64" r="18" fill="none" stroke="#1565c0" stroke-width="5"/>
+  <path d="M392 64 V150 M428 64 V120" stroke="#1565c0" stroke-width="3"/><path d="M416 120 h24 l-4 26 h-16z" fill="#42a5f5"/>
+  <path d="M340 236 L460 236 L460 186z" fill="#ffcc80" stroke="#ef6c00" stroke-width="3"/>
+  ${tag(label, 14, 14, "#ffffff", "#e65100")}
+</svg>`;
+  const earthLayersScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="কাটা পৃথিবীর তিন স্তর — শিলামণ্ডল, গুরুমণ্ডল ও কেন্দ্রমণ্ডল; পাশে সূর্য, চাঁদ ও লাভা উগরে দেওয়া আগ্নেয়গিরি">
+  <rect width="480" height="300" fill="#0f1b3d"/>
+  <g fill="#fff" opacity=".8"><circle cx="30" cy="30" r="1.5"/><circle cx="120" cy="60" r="1.2"/><circle cx="440" cy="250" r="1.5"/><circle cx="300" cy="30" r="1.2"/><circle cx="60" cy="260" r="1.3"/></g>
+  <circle cx="420" cy="58" r="30" fill="#ffca28"/><circle cx="350" cy="90" r="12" fill="#cfd8dc"/>
+  <circle cx="180" cy="160" r="110" fill="#4fc3f7"/><path d="M110 110 q30 -20 60 0 q-10 30 -50 20z M200 190 q40 -10 60 20 q-30 20 -60 -5z" fill="#66bb6a"/>
+  <path d="M180 160 L180 50 A110 110 0 0 1 290 160z" fill="#8d6e63"/>
+  <path d="M180 160 L180 90 A70 70 0 0 1 250 160z" fill="#ef6c00"/>
+  <path d="M180 160 L180 125 A35 35 0 0 1 215 160z" fill="#fdd835"/>
+  <g font-size="12" font-weight="700" fill="#fff"><text x="300" y="150">শিলামণ্ডল</text><text x="300" y="172">গুরুমণ্ডল</text><text x="300" y="194">কেন্দ্রমণ্ডল</text></g>
+  <path d="M340 290 L380 220 L420 290z" fill="#6d4c41"/><path d="M380 220 q-8 -20 4 -34 q6 14 -4 34z M376 226 q-10 30 -20 60 M384 226 q8 30 18 60" stroke="#ff5722" stroke-width="5" fill="#ff7043"/>
+  ${tag(label, 14, 14, "#ffffff", "#ef6c00")}
+</svg>`;
+  const foodPlateScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="সুষম খাদ্যের থালা ছয় ভাগে — ভাত, মাছ, ডাল, শাকসবজি, ফল ও এক গ্লাস পানি; পাশে আয়োডিন পরীক্ষার টেস্টটিউবে বেগুনি রং">
+  <rect width="480" height="300" fill="#fffdf2"/>
+  <circle cx="200" cy="150" r="115" fill="#ffffff" stroke="#d7ccc8" stroke-width="6"/>
+  <g stroke="#ffffff" stroke-width="4">
+    <path d="M200 150 L200 35 A115 115 0 0 1 300 93z" fill="#fff3c4"/>
+    <path d="M200 150 L300 93 A115 115 0 0 1 300 207z" fill="#ffab91"/>
+    <path d="M200 150 L300 207 A115 115 0 0 1 200 265z" fill="#ffe082"/>
+    <path d="M200 150 L200 265 A115 115 0 0 1 100 207z" fill="#a5d6a7"/>
+    <path d="M200 150 L100 207 A115 115 0 0 1 100 93z" fill="#ef9a9a"/>
+    <path d="M200 150 L100 93 A115 115 0 0 1 200 35z" fill="#fff59d"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#4e342e" text-anchor="middle"><text x="236" y="90">শর্করা</text><text x="262" y="156">আমিষ</text><text x="230" y="222">স্নেহ</text><text x="166" y="222">ভিটামিন</text><text x="140" y="156">খনিজ</text><text x="166" y="90">ভাত</text></g>
+  <rect x="360" y="120" width="40" height="80" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="3"/><rect x="363" y="150" width="34" height="47" fill="#64b5f6"/>
+  <text x="380" y="222" font-size="12" font-weight="700" text-anchor="middle" fill="#1565c0">পানি</text>
+  <rect x="424" y="90" width="20" height="100" rx="10" fill="#fff" stroke="#9e9e9e" stroke-width="2"/><rect x="426" y="140" width="16" height="48" rx="8" fill="#6a1b9a"/>
+  ${tag(label, 14, 14, "#ffffff", "#e65100")}
+</svg>`;
+  const ecoCycleScene = (label) => `
+<svg viewBox="0 0 480 300" role="img" aria-label="গাছ, সূর্য, মৌমাছি, পাখি ও গরু; গাছ থেকে গরুর দিকে অক্সিজেনের তীর এবং গরু থেকে গাছের দিকে কার্বন ডাই-অক্সাইডের তীর; পাশে পরিষ্কার খাল ও দূষিত খালের তুলনা">
+  <rect width="480" height="300" fill="#eaf7ee"/>
+  <circle cx="60" cy="50" r="26" fill="#fdd835"/>
+  <rect x="0" y="230" width="480" height="70" fill="#a5d6a7"/>
+  <rect x="120" y="140" width="18" height="92" fill="#6d4c41"/><circle cx="129" cy="120" r="52" fill="#43a047"/>
+  <circle cx="110" cy="110" r="5" fill="#fff59d"/><circle cx="150" cy="100" r="5" fill="#fff59d"/>
+  <ellipse cx="300" cy="214" rx="42" ry="22" fill="#8d6e63"/><circle cx="342" cy="200" r="14" fill="#8d6e63"/>
+  <path d="M186 120 Q250 90 300 180" stroke="#1e88e5" stroke-width="3" fill="none" marker-end="url(#a1)"/>
+  <path d="M270 200 Q220 200 180 150" stroke="#e53935" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+  <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#1e88e5"/></marker></defs>
+  <g font-size="12" font-weight="700"><text x="220" y="96" fill="#1e88e5">অক্সিজেন</text><text x="196" y="214" fill="#e53935">কার্বন ডাই-অক্সাইড</text></g>
+  <ellipse cx="186" cy="70" rx="8" ry="5" fill="#fbc02d"/><path d="M182 66 l-4 -6 M190 66 l4 -6" stroke="#333" stroke-width="1.5"/>
+  <rect x="380" y="240" width="90" height="16" fill="#4fc3f7"/><rect x="380" y="270" width="90" height="16" fill="#5d4037"/>
+  <g font-size="11" font-weight="700" fill="#263238"><text x="388" y="235">পরিষ্কার</text><text x="388" y="266" fill="#4e342e">দূষিত</text></g>
+  ${tag(label, 14, 14, "#ffffff", "#2e7d32")}
+</svg>`;
   /* ---------- অধ্যায়ের দৃশ্য (না থাকলে বিষয়ের সাধারণ দৃশ্য) ---------- */
   const CHAPTERS = {
     "c6-science-1": { name: "মাপজোখের টেবিল", line: "রুলারে দৈর্ঘ্য, মাপচোঙে আয়তন, থার্মোমিটারে তাপমাত্রা আর দাঁড়িপাল্লায় ভর — সবার আগে চাই ঠিক এককটি।", svg: () => rulerLabScene("পরিমাপ"), colorful: true },
@@ -1265,6 +1327,10 @@
     "c6-science-3": { name: "কোষের দুই বাড়ি", line: "চারকোনা দেয়ালঘেরা উদ্ভিদকোষ আর গোলগাল প্রাণিকোষ — দুই বাড়িতেই কর্তা নিউক্লিয়াস।", svg: () => cellCityScene("কোষ"), colorful: true },
     "c6-science-4": { name: "গাছের মানচিত্র", line: "মাটির নিচে মূল, ওপরে কাণ্ড, পাতা, ফুল আর ফল — একটি আদর্শ সপুষ্পক উদ্ভিদের পুরো নকশা।", svg: () => plantAnatomyScene("উদ্ভিদের অংশ"), colorful: true },
     "c6-science-5": { name: "পাতার রান্নাঘর", line: "রোদ, পানি আর কার্বন ডাই-অক্সাইড মিলিয়ে পাতা রাঁধে গ্লুকোজ, উপহার দেয় অক্সিজেন।", svg: () => sunLeafScene("সালোকসংশ্লেষণ"), colorful: true },
+    "c6-science-11": { name: "লিভারের দোলনা", line: "ছোট্ট একটি ইটের ঠেসে লম্বা দণ্ড তুলে ফেলে বিশাল পাথর — কম বলে বেশি কাজের কৌশল, কপিকল আর ঢালু তল।", svg: () => leverSeesawScene("বল ও সরল যন্ত্র"), colorful: true },
+    "c6-science-12": { name: "পৃথিবীর পেঁয়াজ-স্তর", line: "মহাবিস্ফোরণের ধুলো থেকে জন্ম, ওপরে শক্ত শিলামণ্ডল, মাঝে আধা-গলিত গুরুমণ্ডল, ভেতরে জ্বলন্ত কেন্দ্র।", svg: () => earthLayersScene("পৃথিবীর উৎপত্তি ও গঠন"), colorful: true },
+    "c6-science-13": { name: "ছয় রঙের থালা", line: "শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ আর পানি — ছয় ভাগ মিলেই সুষম খাদ্যের থালা।", svg: () => foodPlateScene("খাদ্য ও পুষ্টি"), colorful: true },
+    "c6-science-14": { name: "নিঃশ্বাসের আদান-প্রদান", line: "গাছ দেয় অক্সিজেন, গরু ফেরত দেয় কার্বন ডাই-অক্সাইড, মৌমাছি ঘটায় পরাগায়ন — ভারসাম্যের চক্র।", svg: () => ecoCycleScene("পরিবেশের ভারসাম্য"), colorful: true },
     "c6-english-1": { name: "নতুন স্কুল, নতুন বন্ধু", line: "স্কুলের গেটে প্রথম দিন, বন্ধুর সাফল্যে ‘Well done!’, স্টেশনে বিদায় আর বুলবুলের মতো কর্মীদের ধন্যবাদ।", svg: () => eftGateScene("Lessons 1–6"), colorful: true },
     "c6-english-2": { name: "বাজারের থলে ও সাদা পাহাড়", line: "এক ডজন ডিম, এক লিটার তেল, সুস্থ থাকার নিয়ম আর সোমেশ্বরীর তীরে বিরিশিরির সাদা মাটির পাহাড়।", svg: () => eftMarketScene("Lessons 7–12"), colorful: true },
     "c6-english-3": { name: "স্মৃতিসৌধ থেকে রংধনু", line: "বিজয়ের ফুল, সিংহের কেশরের শিক্ষা, প্রবীণদের জন্য চিঠি আর আকাশজোড়া রংধনু-সেতু।", svg: () => eftMemorialScene("Lessons 13–18"), colorful: true },
