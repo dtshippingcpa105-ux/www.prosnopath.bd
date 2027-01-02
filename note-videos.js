@@ -12,5 +12,10 @@ window.NOTE_VIDEOS = {
   "c6-science-10": { src: "assets/video/c6-science-10.mp4", poster: "assets/c6-science-10-poster.jpg", length: "৫:০০" },
   "c7-bangla-1": { src: "assets/video/c7-bangla-1.mp4", poster: "assets/c7-bangla-1-poster.jpg", length: "৫:০০" },
   "c7-bangla2-5": { src: "assets/video/c7-bangla2-5.mp4", poster: "assets/c7-bangla2-5-poster.jpg", length: "৫:০০" },
-  "c7-math-1": { src: "assets/video/c7-math-1.mp4", poster: "assets/c7-math-1-poster.jpg", length: "৭:৩৬", voice: true, practice: true }
+  "c7-math-1": { src: "assets/video/c7-math-1.mp4", poster: "assets/c7-math-1-poster.jpg", length: "৭:৩৬", voice: true, practice: true },
+  "c7-science-1": { src: "assets/video/c7-science-1.mp4", poster: "assets/c7-science-1-poster.jpg", length: "৫:৫১" },
+  "c7-science-2": { src: "assets/video/c7-science-2.mp4", poster: "assets/c7-science-2-poster.jpg", length: "৫:৪৫" },
+  "c7-science-3": { src: "assets/video/c7-science-3.mp4", poster: "assets/c7-science-3-poster.jpg", length: "৫:৫৭" },
+  "c7-science-4": { src: "assets/video/c7-science-4.mp4", poster: "assets/c7-science-4-poster.jpg", length: "৫:৫৬" },
+  "c7-science-5": { src: "assets/video/c7-science-5.mp4", poster: "assets/c7-science-5-poster.jpg", length: "৫:৩৬" }
 };
