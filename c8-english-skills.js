@@ -247,7 +247,7 @@
     ]
   ],
 
-  ["little-bird", "Reading: The Little Bird", EFT, "Unit 5, Lesson 1 (পৃ. ৪৫–৪৭)",
+  ["little-bird", "Reading: The Little Bird", EFT, "৪৫–৪৭ (Unit 5, Lesson 1)",
     "English For Today-র ‘The Little Bird’ গল্পের ঘটনা, চরিত্র ও শিক্ষা বুঝে seen passage-এর প্রশ্নের উত্তর দিতে পারবে।",
     [
       "উৎস: English For Today (৮ম শ্রেণি), Unit 5 ‘Humans and Environment’, Lesson 1। গল্পটি লিও টলস্টয়ের লেখা ছোট গল্প অবলম্বনে।",
