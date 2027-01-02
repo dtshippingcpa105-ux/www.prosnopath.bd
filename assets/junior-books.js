@@ -262,6 +262,271 @@
       + `<small>${book.pdfNote || "এনসিটিবির ২০২৬ শিক্ষাবর্ষের সরকারি লিংক। নতুন বছরের বই প্রকাশ হলে লিংক হালনাগাদ হবে।"}</small></div>`;
   }
 
+  const chapterVideos = {
+    "c4-bangla-4": {
+      "time": "৫:১৪",
+      "tag": "নদীর পাড় থেকে শিল্পের জগতে",
+      "part": [
+        [
+          0,
+          "ছবির ভেতর গল্প"
+        ],
+        [
+          55.76,
+          "নদীর নতুন শব্দ"
+        ],
+        [
+          79.78,
+          "স্বপ্ন ও চেষ্টা"
+        ],
+        [
+          142.93,
+          "ছবির বিষয় চিনে নিই"
+        ],
+        [
+          201.04,
+          "সময়ের রেখা"
+        ],
+        [
+          225.94,
+          "নিজের ভাষায় লিখি"
+        ],
+        [
+          253.26,
+          "নিজে যাচাই করি"
+        ]
+      ]
+    },
+    "c4-bangla-5": {
+      "time": "৫:৩১",
+      "tag": "চড়ুই আর বাবুইয়ের দুই ঘর",
+      "part": [
+        [
+          0,
+          "দুটি বাসা"
+        ],
+        [
+          46.85,
+          "কথোপকথন বুঝি"
+        ],
+        [
+          102.12,
+          "কবিতার শব্দ"
+        ],
+        [
+          169.17,
+          "বিপরীত শব্দ"
+        ],
+        [
+          204.23,
+          "পড়ি আর ভাবি"
+        ],
+        [
+          244.95,
+          "খাতায় পাঁচ বাক্য"
+        ],
+        [
+          271.63,
+          "নিজে যাচাই করি"
+        ]
+      ]
+    },
+    "c4-science-5": {
+      "time": "৫:৫৬",
+      "tag": "জীবাণুর পথ থামাই",
+      "part": [
+        [
+          0,
+          "টিফিনের আগে"
+        ],
+        [
+          30.06,
+          "একদিনের পাঁচ অভ্যাস"
+        ],
+        [
+          77.9,
+          "পানি থেকে রোগ"
+        ],
+        [
+          133.64,
+          "পানিশূন্যতা"
+        ],
+        [
+          191.19,
+          "হাত ধোয়ার অনুশীলন"
+        ],
+        [
+          253.07,
+          "রোগ প্রতিরোধ"
+        ],
+        [
+          290.7,
+          "নিজে যাচাই করি"
+        ]
+      ]
+    },
+    "c4-math-2": {
+      "time": "৪:৫৪",
+      "tag": "বইমেলার হিসাব",
+      "part": [
+        [
+          0,
+          "বইমেলায় যাই"
+        ],
+        [
+          18.06,
+          "হাতে রেখে যোগ"
+        ],
+        [
+          71.75,
+          "শূন্য পেরিয়ে বিয়োগ"
+        ],
+        [
+          121.52,
+          "উত্তর যাচাই"
+        ],
+        [
+          161.18,
+          "খালি ঘর"
+        ],
+        [
+          190.31,
+          "দুই ধাপের সমস্যা"
+        ],
+        [
+          218.31,
+          "নিজে যাচাই করি"
+        ]
+      ]
+    },
+    "c4-math-3": {
+      "time": "৪:৪৯",
+      "tag": "সারি সাজিয়ে গুণ শিখি",
+      "part": [
+        [
+          0,
+          "সমান দল"
+        ],
+        [
+          40.98,
+          "গুণের কৌশল"
+        ],
+        [
+          75.21,
+          "ভেঙে গুণ করি"
+        ],
+        [
+          108.97,
+          "কলামে গুণ"
+        ],
+        [
+          151.53,
+          "তিন অঙ্কের গুণক"
+        ],
+        [
+          187.38,
+          "বাজারের সমস্যা"
+        ],
+        [
+          213.1,
+          "নিজে যাচাই করি"
+        ]
+      ]
+    },
+    "c4-math-4": {
+      "time": "৪:৫৩",
+      "tag": "সমান করে ভাগাভাগি",
+      "part": [
+        [
+          0,
+          "ভাগের দুই অর্থ"
+        ],
+        [
+          56.67,
+          "দীর্ঘ ভাগ"
+        ],
+        [
+          99.9,
+          "ভাগফলে শূন্য"
+        ],
+        [
+          133.58,
+          "দশের দল"
+        ],
+        [
+          152.49,
+          "দুই অঙ্কের ভাজক"
+        ],
+        [
+          182.32,
+          "কথার অঙ্ক"
+        ],
+        [
+          216.68,
+          "নিজে যাচাই করি"
+        ]
+      ]
+    },
+    "c4-math-5": {
+      "time": "৫:০৮",
+      "tag": "গল্প থেকে অঙ্ক",
+      "part": [
+        [
+          0,
+          "বাজারের গল্প"
+        ],
+        [
+          25.04,
+          "প্রতীকের পাঁচ দল"
+        ],
+        [
+          74.89,
+          "রাশি ও বাক্য"
+        ],
+        [
+          134.54,
+          "কোন কাজ আগে"
+        ],
+        [
+          186.93,
+          "সত্য মিথ্যা আর অজানা"
+        ],
+        [
+          219.81,
+          "এক বাক্যে সমাধান"
+        ],
+        [
+          244.71,
+          "নিজে যাচাই করি"
+        ]
+      ]
+    }
+  };
+
+  function addVideo(id, title) {
+    const meta = chapterVideos[id], nav = root.querySelector(".jb-path");
+    if (!meta || !nav || root.querySelector("#video")) return;
+    nav.insertAdjacentHTML("afterbegin", '<a href="#video">🎬 ভিডিও পাঠ</a>');
+    const section = document.createElement("section");
+    section.id = "video";
+    section.className = "jb-sec jb-video";
+    section.innerHTML = '<h2>🎬 ভিডিও পাঠ · ' + esc(title) + ' (' + meta.time + ')</h2>'
+      + '<p class="jb-note">' + esc(meta.tag) + '। কুইজে উত্তর দেওয়ার আগে ভিডিও থামিয়ে নিজে চেষ্টা করো।</p>'
+      + '<video controls preload="none" playsinline width="960" height="540" aria-label="' + esc(title) + '" poster="assets/' + id + '-poster.jpg"><source src="assets/video/' + id + '.mp4" type="video/mp4"></video>'
+      + '<label>অংশ বেছে দেখো <select aria-label="ভিডিওর অংশ" style="max-width:100%;padding:.45em;font:inherit;border-radius:8px;color:#10385a;background:#fff">'
+      + meta.part.map(([at, label]) => '<option value="' + at + '">' + bn(Math.floor(at / 60)) + ':' + bn(String(Math.floor(at % 60)).padStart(2,"0")) + ' · ' + esc(label) + '</option>').join("")
+      + '</select></label>';
+    nav.after(section);
+    const player = section.querySelector("video"), selector = section.querySelector("select");
+    selector.addEventListener("change", () => {
+      player.currentTime = Number(selector.value);
+      player.play().catch(() => {});
+    });
+    player.addEventListener("timeupdate", () => {
+      if (document.activeElement !== selector) selector.selectedIndex = meta.part.filter(([at]) => at <= player.currentTime + .02).length - 1;
+    });
+  }
+
   function toc(cid, subj) {
     const c = BOOKS[cid], book = c?.[subj];
     if (!book) return shelf();
@@ -273,7 +538,7 @@
       + '<ol class="jb-toc">' + book.chapters.map((t, i) => {
         const id = `${cid}-${subj}-${i + 1}`, ready = Boolean(LESSONS[id] || RICH[id]);
         const label = (subj === "english" ? "Unit " + (i + 1) : "অধ্যায় " + bn(i + 1));
-        const body = `<span class="jb-n">${subj === "english" ? i + 1 : bn(i + 1)}</span><span class="jb-t"><small>${label}${cid === "c4" && subj === "english" && i < 6 ? " · 🎬 ভিডিও পাঠ" : ""}</small>${esc(t)}</span>`
+        const body = `<span class="jb-n">${subj === "english" ? i + 1 : bn(i + 1)}</span><span class="jb-t"><small>${label}${cid === "c4" && i < ({ english: 6, bangla: 5, science: 5, math: 5 }[subj] || 0) ? " · 🎬 ভিডিও পাঠ" : ""}</small>${esc(t)}</span>`
           + (ready ? `<span class="jb-go">${done[id] ? "✓ শেষ" : "পড়ি →"}</span>` : '<span class="jb-wait">শিগগিরই</span>');
         return ready ? `<li><a href="${href({ b: cid + "-" + subj, ch: i + 1 })}">${body}</a></li>` : `<li class="is-soon">${body}</li>`;
       }).join("") + "</ol>";
@@ -296,6 +561,7 @@
         + `<p class="jb-source">অধ্যায়ের বিষয় ও ক্রম: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB), ${book.year || "২০২৬"} শিক্ষাবর্ষের পাঠ্যবই। ব্যাখ্যা, উদাহরণ, ছবি, খেলা ও প্রশ্ন প্রশ্নপাঠের নিজস্ব।</p>`;
       root.classList.add("jb-rich");
       const out = R.render({ root, esc, say, tone, store, award, head, foot, lessonId: id });
+      addVideo(id, book.chapters[n - 1]);
       if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
       return out;
     }
