@@ -102,7 +102,8 @@
     const steps = ["আগে যাচাই", "1 Song", "2 How are you?", "3 Wishes", "4 Special wishes", "5 My card", "Final test"];
 
     root.innerHTML = head
-      + `<nav class="jb-path" aria-label="ইউনিটের ধাপ">${steps.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a><a href="#more">✍️ More practice</a></nav>`
+      + `<nav class="jb-path" aria-label="ইউনিটের ধাপ"><a href="#video">🎬 ভিডিও পাঠ</a>${steps.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a><a href="#more">✍️ More practice</a></nav>`
+      + `<section class="jb-sec jb-video" id="video"><h2>🎬 ভিডিও পাঠ · Have a Great Day!</h2><p class="jb-note">শুভেচ্ছা জানানো আর তার উত্তর দেওয়া শোনো। এবার নিজে বলো।</p><video controls preload="none" playsinline aria-label="Have a Great Day!" poster="assets/c4-english-2-poster.jpg" width="960" height="540"><source src="assets/video/c4-english-2.mp4" type="video/mp4"></video></section>`
       + `<section class="jb-sec jb-outcomes"><h2>এই ইউনিট শেষে আমি পারব</h2><ol>${OUTCOMES.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`
       + `<p class="jb-meta"><span>⏱ মোট ৪ দিন, রোজ ২০–২৫ মিনিট</span><span>🔊 সব ইংরেজি লাইনে ছুঁলে শোনা যাবে — শুনে জোরে বলো</span></p></section>`
 

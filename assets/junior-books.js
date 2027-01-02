@@ -273,7 +273,7 @@
       + '<ol class="jb-toc">' + book.chapters.map((t, i) => {
         const id = `${cid}-${subj}-${i + 1}`, ready = Boolean(LESSONS[id] || RICH[id]);
         const label = (subj === "english" ? "Unit " + (i + 1) : "অধ্যায় " + bn(i + 1));
-        const body = `<span class="jb-n">${subj === "english" ? i + 1 : bn(i + 1)}</span><span class="jb-t"><small>${label}</small>${esc(t)}</span>`
+        const body = `<span class="jb-n">${subj === "english" ? i + 1 : bn(i + 1)}</span><span class="jb-t"><small>${label}${cid === "c4" && subj === "english" && i < 6 ? " · 🎬 ভিডিও পাঠ" : ""}</small>${esc(t)}</span>`
           + (ready ? `<span class="jb-go">${done[id] ? "✓ শেষ" : "পড়ি →"}</span>` : '<span class="jb-wait">শিগগিরই</span>');
         return ready ? `<li><a href="${href({ b: cid + "-" + subj, ch: i + 1 })}">${body}</a></li>` : `<li class="is-soon">${body}</li>`;
       }).join("") + "</ol>";
