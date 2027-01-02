@@ -67,8 +67,11 @@
       const nav = ["আগে যাচাই", "1 Read", "2 Words", ...U.sections.map((s) => s.nav), "Write", "Final test"];
       const nS = U.sections.length, wId = 3 + nS, fId = 4 + nS;
 
+      const unitNo = Number(U.id.split("-").pop());
+      const videoTitle = {3:"My School Assembly",4:"Enjoying Annual Sports",5:"The Little Doctor",6:"Sounds and Numbers"}[unitNo];
       root.innerHTML = head
-        + `<nav class="jb-path" aria-label="ইউনিটের ধাপ">${nav.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a><a href="#more">✍️ আরও অনুশীলন</a></nav>`
+        + `<nav class="jb-path" aria-label="ইউনিটের ধাপ"><a href="#video">🎬 ভিডিও পাঠ</a>${nav.map((s, i) => `<a href="#s${i}">${s}</a>`).join("")}<a href="#story">📖 গল্প</a><a href="#games">🎮 খেলা</a><a href="#more">✍️ আরও অনুশীলন</a></nav>`
+        + `<section class="jb-sec jb-video" id="video"><h2>🎬 ভিডিও পাঠ · ${videoTitle}</h2><p class="jb-note">ইংরেজি বাক্য শুনে নিজে বলো। কুইজ এলে ভিডিও থামিয়ে উত্তর দাও, তারপর মিলিয়ে দেখো।</p><video controls preload="none" playsinline aria-label="${videoTitle}" poster="assets/c4-english-${unitNo}-poster.jpg" width="960" height="540"><source src="assets/video/c4-english-${unitNo}.mp4" type="video/mp4"></video></section>`
         + `<section class="jb-sec jb-outcomes"><h2>এই ইউনিট শেষে আমি পারব</h2><ol>${U.outcomes.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`
         + `<p class="jb-meta"><span>⏱ মোট ${bn(U.days)} দিন, রোজ ২০–২৫ মিনিট</span><span>🔊 সব ইংরেজি লাইনে ছুঁলে শোনা যাবে</span><span>📒 খাতা-পেনসিল সাথে রাখো</span></p></section>`
         + `<section class="jb-sec" id="s0"><h2>আগে যাচাই করি</h2>` + U.warmup.map((w, i) => mcq(w[0], w[1], "w" + i, w[2])).join("") + `<p class="jb-result" data-warm hidden></p></section>`
